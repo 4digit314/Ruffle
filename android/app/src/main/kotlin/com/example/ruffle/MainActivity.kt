@@ -86,6 +86,14 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_space")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "availableBytes") { result.notImplemented(); return@setMethodCallHandler }
+                try {
+                    val path = call.arguments as? String ?: throw IllegalArgumentException()
+                    result.success(android.os.StatFs(path).availableBytes)
+                } catch (_: Exception) { result.error("STORAGE_UNAVAILABLE", "Cannot inspect available storage", null) }
+            }
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
