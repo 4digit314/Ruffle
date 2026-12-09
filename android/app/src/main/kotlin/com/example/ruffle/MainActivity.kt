@@ -18,6 +18,17 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
+    private var wp05: Wp05Probe? = null
+
+    override fun onResume() {
+        super.onResume()
+        wp05?.foreground()
+    }
+
+    override fun onPause() {
+        wp05?.pause()
+        super.onPause()
+    }
     private var wp03Selection: MethodChannel.Result? = null
     private val wp03Input = java.util.concurrent.atomic.AtomicReference<java.io.InputStream?>()
     private val wp03Pending = java.util.concurrent.atomic.AtomicReference<MethodChannel.Result?>()
@@ -75,6 +86,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/wp03_import")
