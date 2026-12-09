@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 3);
+    expect(db.select('PRAGMA user_version').single.values.single, 4);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 4');
+    db.execute('PRAGMA user_version = 5');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 4);
+    expect(db.select('PRAGMA user_version').single.values.single, 5);
   });
 
   test(
@@ -172,6 +172,9 @@ void main() {
       db.execute(
         "CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END",
       );
+      db.execute('DROP TRIGGER thumbnail_quota_insert');
+      db.execute('DROP TRIGGER thumbnail_quota_update');
+      db.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
       db.execute('UPDATE database_meta SET schema_version=1');
       db.execute('PRAGMA user_version=1');
       db.execute(
@@ -181,12 +184,12 @@ void main() {
         "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
       );
       migrateDatabase(db);
-      expect(db.select('PRAGMA user_version').single.values.single, 3);
+      expect(db.select('PRAGMA user_version').single.values.single, 4);
       expect(
         db
             .select('SELECT schema_version FROM database_meta')
             .single['schema_version'],
-        3,
+        4,
       );
       expect(
         () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
@@ -241,6 +244,9 @@ void main() {
     db.execute('DROP TRIGGER media_chunk_reservation_update');
     db.execute('DROP TRIGGER media_reservation_not_below_chunks');
     db.execute('DROP TRIGGER failed_asset_has_no_chunks');
+    db.execute('DROP TRIGGER thumbnail_quota_insert');
+    db.execute('DROP TRIGGER thumbnail_quota_update');
+    db.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
     db.execute('UPDATE database_meta SET schema_version=2');
     db.execute('PRAGMA user_version=2');
     db.execute(
@@ -258,6 +264,61 @@ void main() {
         "SELECT name FROM sqlite_master WHERE name='media_chunk_reservation_insert'",
       ),
       isEmpty,
+    );
+  });
+
+  test('thumbnail bytes share quota and cannot survive failed staging', () {
+    migrateDatabase(db);
+    db.execute(
+      "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('a','image',1073741823,'image/png','Importing',1)",
+    );
+    db.execute("INSERT INTO media_thumbnails VALUES('a','small',X'01')");
+    expect(
+      () =>
+          db.execute("INSERT INTO media_thumbnails VALUES('a','large',X'02')"),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      () => db.execute(
+        "UPDATE media_thumbnails SET bytes=X'0102' WHERE asset_id='a'",
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      () => db.execute(
+        "INSERT OR REPLACE INTO media_thumbnails VALUES('a','small',X'0102')",
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      () => db.execute("UPDATE media_assets SET state='Failed' WHERE id='a'"),
+      throwsA(isA<SqliteException>()),
+    );
+    db.execute("DELETE FROM media_thumbnails WHERE asset_id='a'");
+    db.execute("UPDATE media_assets SET state='Failed' WHERE id='a'");
+    expect(
+      () =>
+          db.execute("INSERT INTO media_thumbnails VALUES('a','small',X'01')"),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
+  test('version 3 thumbnail inconsistency rolls back without data loss', () {
+    migrateDatabase(db);
+    db.execute('DROP TRIGGER thumbnail_quota_insert');
+    db.execute('DROP TRIGGER thumbnail_quota_update');
+    db.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+    db.execute(
+      "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('a','image',0,'image/png','Failed',1)",
+    );
+    db.execute("INSERT INTO media_thumbnails VALUES('a','small',X'01')");
+    db.execute('UPDATE database_meta SET schema_version=3');
+    db.execute('PRAGMA user_version=3');
+    expect(() => migrateDatabase(db), throwsStateError);
+    expect(db.select('PRAGMA user_version').single.values.single, 3);
+    expect(
+      db.select('SELECT length(bytes) AS n FROM media_thumbnails').single['n'],
+      1,
     );
   });
 }

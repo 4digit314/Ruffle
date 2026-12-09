@@ -264,6 +264,9 @@ void main() {
       await tx.execute(
         "CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END",
       );
+      await tx.execute('DROP TRIGGER thumbnail_quota_insert');
+      await tx.execute('DROP TRIGGER thumbnail_quota_update');
+      await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
       await tx.execute('UPDATE database_meta SET schema_version=1');
       await tx.execute('PRAGMA user_version=1');
       await tx.execute(
@@ -280,7 +283,7 @@ void main() {
           .single
           .values
           .single,
-      3,
+      4,
     );
     expect(
       (await store.write((tx) => tx.select('SELECT name FROM events')))

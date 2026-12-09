@@ -187,7 +187,7 @@ final class EncryptedDatabase {
   }) => write((db) async {
     if (bytes < 0) throw ArgumentError.value(bytes, 'bytes');
     final rows = await db.select(
-      "SELECT COALESCE(SUM(byte_length), 0) AS used FROM media_assets WHERE state IN ('Importing','Ready')",
+      "SELECT (SELECT COALESCE(SUM(byte_length), 0) FROM media_assets WHERE state IN ('Importing','Ready')) + (SELECT COALESCE(SUM(length(bytes)), 0) FROM media_thumbnails) AS used",
     );
     final used = rows.single['used'] as int;
     if (bytes > mediaQuotaBytes - used) {

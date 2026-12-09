@@ -1,0 +1,7 @@
+# WP07 Android release storage evidence
+
+On 9 December 2026, an isolated release-mode probe using the WP07 encrypted store ran on the Samsung Galaxy Tab S10+ (SM-X826B), Android 16 / API 36. The probe APK SHA-256 was `faf34da4b20f041cd6718d61068eb5057272f91f441ebceda1b716bd4a2a1cca`. Its separate `com.example.ruffle.wp07test` package and synthetic fixture did not replace the existing app installations.
+
+The probe wrote and read a synthetic media chunk through the WP07 writer and revision-pinned reader and reopened the database after process restart. While a WAL and a temporary-table/index workload were active, it checked memory-only SQLite temp configuration, scanned app-private files for the media and temp sentinels, and checked open file descriptors for SQLite temporary files. The expanded release probe also rejected simulated missing and wrong keys and a corrupted database copy without changing their bytes. Local tests cover the schema, transactional migrations, quota and reader invalidation.
+
+This is a synthetic test of the current storage foundation, using a fixed test-key adapter, not the WP08 platform key implementation. File and descriptor checks are snapshots; they cannot exclude all transient files or activity outside the inspected app-private tree. Permanent platform-key invalidation, production picker/codec and media import/playback behavior, and device backup/transfer behavior are not established by this probe. Those paths require their planned package-level validation. Physical iPad validation remains deferred under issue #4.

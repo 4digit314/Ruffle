@@ -1,7 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 3;
+const databaseSchemaVersion = 4;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
@@ -23,10 +23,13 @@ void migrateDatabase(Database db) {
       for (final statement in _initialSchema) {
         db.execute(statement);
       }
+      for (final statement in _migrationFromVersion3) {
+        db.execute(statement);
+      }
       db.execute(
-        "INSERT INTO database_meta VALUES (1, 3, 1, 'ruffle-v1', '0.1.0')",
+        "INSERT INTO database_meta VALUES (1, 4, 1, 'ruffle-v1', '0.1.0')",
       );
-      db.execute('PRAGMA user_version = 3');
+      db.execute('PRAGMA user_version = 4');
     } else {
       final rows = db.select(
         'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
@@ -52,8 +55,19 @@ void migrateDatabase(Database db) {
         for (final statement in _migrationFromVersion2) {
           db.execute(statement);
         }
-        db.execute('UPDATE database_meta SET schema_version = 3 WHERE id = 1');
-        db.execute('PRAGMA user_version = 3');
+      }
+      if (version <= 3) {
+        final inconsistent = db.select(
+          "SELECT 1 WHERE (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready')) + (SELECT COALESCE(SUM(length(bytes)),0) FROM media_thumbnails) > 1073741824 OR EXISTS (SELECT 1 FROM media_thumbnails t JOIN media_assets a ON a.id=t.asset_id WHERE a.state='Failed')",
+        );
+        if (inconsistent.isNotEmpty) {
+          throw StateError('Media thumbnail quota data requires recovery');
+        }
+        for (final statement in _migrationFromVersion3) {
+          db.execute(statement);
+        }
+        db.execute('UPDATE database_meta SET schema_version = 4 WHERE id = 1');
+        db.execute('PRAGMA user_version = 4');
       }
     }
     db.execute('COMMIT');
@@ -137,4 +151,15 @@ const _migrationFromVersion2 = <String>[
   r'''CREATE TRIGGER media_chunk_reservation_update BEFORE UPDATE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > (SELECT byte_length FROM media_assets WHERE id=NEW.asset_id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=NEW.asset_id AND NOT (asset_id=OLD.asset_id AND chunk_index=OLD.chunk_index)) BEGIN SELECT RAISE(ABORT, 'media reservation exceeded'); END;''',
   r'''CREATE TRIGGER media_reservation_not_below_chunks BEFORE UPDATE OF byte_length ON media_assets WHEN NEW.byte_length < (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'media reservation below stored bytes'); END;''',
   r'''CREATE TRIGGER failed_asset_has_no_chunks BEFORE UPDATE OF state ON media_assets WHEN NEW.state='Failed' AND EXISTS (SELECT 1 FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'remove staged chunks first'); END;''',
+];
+
+// Thumbnail payloads are additional to the reserved original-media length.
+const _migrationFromVersion3 = <String>[
+  'DROP TRIGGER media_quota_insert',
+  'DROP TRIGGER media_quota_update',
+  r'''CREATE TRIGGER media_quota_insert BEFORE INSERT ON media_assets WHEN NEW.state IN ('Importing','Ready') AND NEW.byte_length > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready')) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_thumbnails) BEGIN SELECT RAISE(ABORT, 'media quota exceeded'); END;''',
+  r'''CREATE TRIGGER media_quota_update BEFORE UPDATE OF state, byte_length ON media_assets WHEN NEW.state IN ('Importing','Ready') AND NEW.byte_length > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready') AND id != OLD.id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_thumbnails) BEGIN SELECT RAISE(ABORT, 'media quota exceeded'); END;''',
+  r'''CREATE TRIGGER thumbnail_quota_insert BEFORE INSERT ON media_thumbnails WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready')) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_thumbnails WHERE NOT (asset_id=NEW.asset_id AND variant=NEW.variant)) BEGIN SELECT RAISE(ABORT, 'thumbnail quota exceeded'); END;''',
+  r'''CREATE TRIGGER thumbnail_quota_update BEFORE UPDATE ON media_thumbnails WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready')) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_thumbnails WHERE NOT (asset_id=OLD.asset_id AND variant=OLD.variant)) BEGIN SELECT RAISE(ABORT, 'thumbnail quota exceeded'); END;''',
+  r'''CREATE TRIGGER failed_asset_has_no_thumbnails BEFORE UPDATE OF state ON media_assets WHEN NEW.state='Failed' AND EXISTS (SELECT 1 FROM media_thumbnails WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'remove staged thumbnails first'); END;''',
 ];
