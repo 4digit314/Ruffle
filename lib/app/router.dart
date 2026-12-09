@@ -134,7 +134,7 @@ class AppShell extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) {
-    Widget navigation() => ListView(
+    Widget navigation({VoidCallback? closeDrawer}) => ListView(
       shrinkWrap: true,
       children: [
         for (final item in [
@@ -143,7 +143,13 @@ class AppShell extends StatelessWidget {
           ('Events', '/events'),
           ('Settings', '/settings'),
         ])
-          ListTile(title: Text(item.$1), onTap: () => context.go(item.$2)),
+          ListTile(
+            title: Text(item.$1),
+            onTap: () {
+              closeDrawer?.call();
+              context.go(item.$2);
+            },
+          ),
       ],
     );
     return LayoutBuilder(
@@ -151,7 +157,18 @@ class AppShell extends StatelessWidget {
         final wide = constraints.maxWidth >= 840;
         return Scaffold(
           appBar: AppBar(title: const Text('Ruffle')),
-          drawer: wide ? null : Drawer(child: SafeArea(child: navigation())),
+          drawer: wide
+              ? null
+              : Drawer(
+                  child: SafeArea(
+                    child: Builder(
+                      builder: (drawerContext) => navigation(
+                        closeDrawer: () =>
+                            Scaffold.of(drawerContext).closeDrawer(),
+                      ),
+                    ),
+                  ),
+                ),
           body: Row(
             children: [
               if (wide) SizedBox(width: 240, child: navigation()),

@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruffle/app/providers.dart';
@@ -82,6 +83,20 @@ void main() {
     router.go('/admin-locked?returnTo=https%3A%2F%2Fevil.test');
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsWidgets);
+  });
+  testWidgets('selecting a drawer destination closes the drawer', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: RuffleApp()));
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play').last);
+    await tester.pumpAndSettle();
+    expect(
+      tester.state<ScaffoldState>(find.byType(Scaffold).first).isDrawerOpen,
+      isFalse,
+    );
+    expect(find.text('This feature is not available yet.'), findsOneWidget);
   });
   testWidgets('presentation is outside navigation shell', (tester) async {
     final container = ProviderContainer();
