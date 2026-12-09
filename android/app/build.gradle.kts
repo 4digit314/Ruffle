@@ -30,6 +30,11 @@ android {
     }
 
     buildTypes {
+        getByName("profile") {
+            if (providers.environmentVariable("RUFFLE_WP02_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp02test"
+            }
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
