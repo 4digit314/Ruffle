@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 2);
+    expect(db.select('PRAGMA user_version').single.values.single, 3);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 3');
+    db.execute('PRAGMA user_version = 4');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 3);
+    expect(db.select('PRAGMA user_version').single.values.single, 4);
   });
 
   test(
@@ -162,6 +162,10 @@ void main() {
     'version 1 databases migrate transactionally to the hardened schema',
     () {
       migrateDatabase(db);
+      db.execute('DROP TRIGGER media_chunk_reservation_insert');
+      db.execute('DROP TRIGGER media_chunk_reservation_update');
+      db.execute('DROP TRIGGER media_reservation_not_below_chunks');
+      db.execute('DROP TRIGGER failed_asset_has_no_chunks');
       db.execute('DROP TRIGGER run_no_delete');
       db.execute('DROP TRIGGER reveal_ack_monotonic');
       db.execute('DROP TRIGGER run_snapshot_immutable');
@@ -177,12 +181,12 @@ void main() {
         "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
       );
       migrateDatabase(db);
-      expect(db.select('PRAGMA user_version').single.values.single, 2);
+      expect(db.select('PRAGMA user_version').single.values.single, 3);
       expect(
         db
             .select('SELECT schema_version FROM database_meta')
             .single['schema_version'],
-        2,
+        3,
       );
       expect(
         () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
@@ -226,6 +230,32 @@ void main() {
     expect(
       db.select(
         "SELECT name FROM sqlite_master WHERE name='reveal_ack_monotonic'",
+      ),
+      isEmpty,
+    );
+  });
+
+  test('version 2 upgrade rejects oversized chunks without changing data', () {
+    migrateDatabase(db);
+    db.execute('DROP TRIGGER media_chunk_reservation_insert');
+    db.execute('DROP TRIGGER media_chunk_reservation_update');
+    db.execute('DROP TRIGGER media_reservation_not_below_chunks');
+    db.execute('DROP TRIGGER failed_asset_has_no_chunks');
+    db.execute('UPDATE database_meta SET schema_version=2');
+    db.execute('PRAGMA user_version=2');
+    db.execute(
+      "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('a','image',1,'image/png','Importing',1)",
+    );
+    db.execute("INSERT INTO media_chunks VALUES('a',0,X'0102')");
+    expect(() => migrateDatabase(db), throwsStateError);
+    expect(db.select('PRAGMA user_version').single.values.single, 2);
+    expect(
+      db.select('SELECT length(bytes) AS n FROM media_chunks').single['n'],
+      2,
+    );
+    expect(
+      db.select(
+        "SELECT name FROM sqlite_master WHERE name='media_chunk_reservation_insert'",
       ),
       isEmpty,
     );

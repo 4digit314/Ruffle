@@ -254,6 +254,10 @@ void main() {
   test('encrypted version 1 database upgrades without losing data', () async {
     var store = await EncryptedDatabase.open(file, keys);
     await store.write((tx) async {
+      await tx.execute('DROP TRIGGER media_chunk_reservation_insert');
+      await tx.execute('DROP TRIGGER media_chunk_reservation_update');
+      await tx.execute('DROP TRIGGER media_reservation_not_below_chunks');
+      await tx.execute('DROP TRIGGER failed_asset_has_no_chunks');
       await tx.execute('DROP TRIGGER run_no_delete');
       await tx.execute('DROP TRIGGER reveal_ack_monotonic');
       await tx.execute('DROP TRIGGER run_snapshot_immutable');
@@ -276,7 +280,7 @@ void main() {
           .single
           .values
           .single,
-      2,
+      3,
     );
     expect(
       (await store.write((tx) => tx.select('SELECT name FROM events')))
@@ -291,6 +295,85 @@ void main() {
     );
     await store.close();
   });
+
+  test(
+    'staging bytes cannot exceed their reservation or hide in failed assets',
+    () async {
+      final store = await EncryptedDatabase.open(file, keys);
+      await store.reserveMedia(
+        id: 'a',
+        kind: 'image',
+        mime: 'image/png',
+        bytes: 3,
+        createdAt: 1,
+      );
+      await store.write(
+        (tx) => tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+          'a',
+          0,
+          Uint8List.fromList([1, 2]),
+        ]),
+      );
+      await expectLater(
+        store.write(
+          (tx) => tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+            'a',
+            1,
+            Uint8List.fromList([3, 4]),
+          ]),
+        ),
+        throwsA(anything),
+      );
+      await expectLater(
+        store.write(
+          (tx) => tx.execute(
+            "UPDATE media_chunks SET bytes=? WHERE asset_id='a' AND chunk_index=0",
+            [
+              Uint8List.fromList([1, 2, 3, 4]),
+            ],
+          ),
+        ),
+        throwsA(anything),
+      );
+      await store.write(
+        (tx) =>
+            tx.execute('INSERT OR REPLACE INTO media_chunks VALUES (?,?,?)', [
+              'a',
+              0,
+              Uint8List.fromList([1, 2, 3]),
+            ]),
+      );
+      await expectLater(
+        store.write(
+          (tx) =>
+              tx.execute("UPDATE media_assets SET byte_length=1 WHERE id='a'"),
+        ),
+        throwsA(anything),
+      );
+      await expectLater(
+        store.write(
+          (tx) =>
+              tx.execute("UPDATE media_assets SET state='Failed' WHERE id='a'"),
+        ),
+        throwsA(anything),
+      );
+      await store.write((tx) async {
+        await tx.execute("DELETE FROM media_chunks WHERE asset_id='a'");
+        await tx.execute("UPDATE media_assets SET state='Failed' WHERE id='a'");
+      });
+      await expectLater(
+        store.write(
+          (tx) => tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+            'a',
+            0,
+            Uint8List.fromList([1]),
+          ]),
+        ),
+        throwsA(anything),
+      );
+      await store.close();
+    },
+  );
 
   test('corrupted encrypted data is not silently recreated', () async {
     final store = await EncryptedDatabase.open(file, keys);

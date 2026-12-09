@@ -1,7 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 2;
+const databaseSchemaVersion = 3;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
@@ -24,9 +24,9 @@ void migrateDatabase(Database db) {
         db.execute(statement);
       }
       db.execute(
-        "INSERT INTO database_meta VALUES (1, 2, 1, 'ruffle-v1', '0.1.0')",
+        "INSERT INTO database_meta VALUES (1, 3, 1, 'ruffle-v1', '0.1.0')",
       );
-      db.execute('PRAGMA user_version = 2');
+      db.execute('PRAGMA user_version = 3');
     } else {
       final rows = db.select(
         'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
@@ -41,8 +41,19 @@ void migrateDatabase(Database db) {
         for (final statement in _migrationFromVersion1) {
           db.execute(statement);
         }
-        db.execute('UPDATE database_meta SET schema_version = 2 WHERE id = 1');
-        db.execute('PRAGMA user_version = 2');
+      }
+      if (version <= 2) {
+        final inconsistent = db.select(
+          "SELECT a.id FROM media_assets a WHERE (SELECT COALESCE(SUM(length(c.bytes)),0) FROM media_chunks c WHERE c.asset_id=a.id) > a.byte_length OR (a.state='Failed' AND EXISTS (SELECT 1 FROM media_chunks c WHERE c.asset_id=a.id)) LIMIT 1",
+        );
+        if (inconsistent.isNotEmpty) {
+          throw StateError('Media quota data requires recovery');
+        }
+        for (final statement in _migrationFromVersion2) {
+          db.execute(statement);
+        }
+        db.execute('UPDATE database_meta SET schema_version = 3 WHERE id = 1');
+        db.execute('PRAGMA user_version = 3');
       }
     }
     db.execute('COMMIT');
@@ -77,6 +88,10 @@ const _initialSchema = <String>[
   r'''CREATE INDEX media_assets_hash ON media_assets(hash);''',
   r'''CREATE TABLE media_chunks (asset_id TEXT NOT NULL REFERENCES media_assets(id), chunk_index INTEGER NOT NULL CHECK(chunk_index >= 0), bytes BLOB NOT NULL CHECK(length(bytes) BETWEEN 1 AND 262144), PRIMARY KEY(asset_id,chunk_index));''',
   r'''CREATE TABLE media_thumbnails (asset_id TEXT NOT NULL REFERENCES media_assets(id), variant TEXT NOT NULL, bytes BLOB NOT NULL CHECK(length(bytes) BETWEEN 1 AND 262144), PRIMARY KEY(asset_id,variant));''',
+  r'''CREATE TRIGGER media_chunk_reservation_insert BEFORE INSERT ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > (SELECT byte_length FROM media_assets WHERE id=NEW.asset_id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=NEW.asset_id AND chunk_index!=NEW.chunk_index) BEGIN SELECT RAISE(ABORT, 'media reservation exceeded'); END;''',
+  r'''CREATE TRIGGER media_chunk_reservation_update BEFORE UPDATE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > (SELECT byte_length FROM media_assets WHERE id=NEW.asset_id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=NEW.asset_id AND NOT (asset_id=OLD.asset_id AND chunk_index=OLD.chunk_index)) BEGIN SELECT RAISE(ABORT, 'media reservation exceeded'); END;''',
+  r'''CREATE TRIGGER media_reservation_not_below_chunks BEFORE UPDATE OF byte_length ON media_assets WHEN NEW.byte_length < (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'media reservation below stored bytes'); END;''',
+  r'''CREATE TRIGGER failed_asset_has_no_chunks BEFORE UPDATE OF state ON media_assets WHEN NEW.state='Failed' AND EXISTS (SELECT 1 FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'remove staged chunks first'); END;''',
   r'''CREATE TRIGGER media_chunks_ready_insert BEFORE INSERT ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
   r'''CREATE TRIGGER media_chunks_ready_update BEFORE UPDATE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' OR (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
   r'''CREATE TRIGGER media_chunks_ready_delete BEFORE DELETE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
@@ -115,4 +130,11 @@ const _migrationFromVersion1 = <String>[
   r'''CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF id, event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END;''',
   r'''CREATE TRIGGER run_no_delete BEFORE DELETE ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run is retained'); END;''',
   r'''CREATE TRIGGER reveal_ack_monotonic BEFORE UPDATE OF reveal_ack_at ON draws WHEN OLD.reveal_ack_at IS NOT NULL AND NEW.reveal_ack_at IS NOT OLD.reveal_ack_at BEGIN SELECT RAISE(ABORT, 'reveal acknowledgement is permanent'); END;''',
+];
+
+const _migrationFromVersion2 = <String>[
+  r'''CREATE TRIGGER media_chunk_reservation_insert BEFORE INSERT ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > (SELECT byte_length FROM media_assets WHERE id=NEW.asset_id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=NEW.asset_id AND chunk_index!=NEW.chunk_index) BEGIN SELECT RAISE(ABORT, 'media reservation exceeded'); END;''',
+  r'''CREATE TRIGGER media_chunk_reservation_update BEFORE UPDATE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)!='Importing' OR length(NEW.bytes) > (SELECT byte_length FROM media_assets WHERE id=NEW.asset_id) - (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=NEW.asset_id AND NOT (asset_id=OLD.asset_id AND chunk_index=OLD.chunk_index)) BEGIN SELECT RAISE(ABORT, 'media reservation exceeded'); END;''',
+  r'''CREATE TRIGGER media_reservation_not_below_chunks BEFORE UPDATE OF byte_length ON media_assets WHEN NEW.byte_length < (SELECT COALESCE(SUM(length(bytes)),0) FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'media reservation below stored bytes'); END;''',
+  r'''CREATE TRIGGER failed_asset_has_no_chunks BEFORE UPDATE OF state ON media_assets WHEN NEW.state='Failed' AND EXISTS (SELECT 1 FROM media_chunks WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'remove staged chunks first'); END;''',
 ];
