@@ -18,6 +18,12 @@ import javax.crypto.spec.GCMParameterSpec
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // The optional control exists only in the isolated profile-test source set.
+        if (applicationContext.packageName.endsWith(".wp02test")) {
+            Class.forName("com.example.ruffle.Wp02TestControl")
+                .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
+                .invoke(null, flutterEngine, applicationContext)
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/wp02_keystore")
             .setMethodCallHandler { call, result ->
                 try {

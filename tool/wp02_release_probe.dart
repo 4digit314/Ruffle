@@ -65,6 +65,51 @@ class _ProbeAppState extends State<ProbeApp> {
           .contains('wp02-release-synthetic-sentinel')) {
         throw StateError('Database plaintext');
       }
+      // Keep the temporary table and index alive during the disk/fd inspection.
+      const tempSentinel = 'wp02-only-in-sqlite-temp-827439';
+      if (db.select('PRAGMA temp_store').single.values.single != 2) {
+        throw StateError('Temporary storage is not memory-only');
+      }
+      db.execute('CREATE TEMP TABLE temp_probe (value TEXT NOT NULL)');
+      db.execute(
+        "WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<2048) INSERT INTO temp_probe SELECT '$tempSentinel' || hex(randomblob(1024)) FROM n",
+      );
+      db.execute('CREATE INDEX temp_probe_idx ON temp_probe(value)');
+      if (db.select('SELECT count(*) AS n FROM temp_probe').single['n'] !=
+          2048) {
+        throw StateError('Temporary workload failed');
+      }
+      await for (final entry in root.parent.list(
+        recursive: true,
+        followLinks: false,
+      )) {
+        if (entry is File) {
+          final length = await entry.length();
+          if (length > 64 * 1024 * 1024) {
+            throw StateError('Uninspected large app-private file');
+          }
+          if (String.fromCharCodes(await entry.readAsBytes())
+              .contains(tempSentinel)) {
+            throw StateError('Temporary sentinel found on disk');
+          }
+        }
+      }
+      for (final entry in Directory(
+        '/proc/self/fd',
+      ).listSync(followLinks: false)) {
+        if (entry is Link) {
+          try {
+            final target = await entry.target();
+            if (target.toLowerCase().contains('etilqs')) {
+              throw StateError('SQLite temporary file descriptor found');
+            }
+          } on FileSystemException catch (error) {
+            // The directory iteration itself can close its fd before readlink.
+            if (error.osError?.errorCode != 2) rethrow;
+          }
+        }
+      }
+      db.execute('DROP TABLE temp_probe');
       db.close();
       final bytes = await file.readAsBytes();
       for (final secret in [null, '1' * 64]) {
