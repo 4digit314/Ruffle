@@ -1,0 +1,63 @@
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite;
+
+/// Drift owns the already-keyed connection. The versioned SQL schema is
+/// installed and validated before the executor is created.
+final class RuffleDriftDatabase extends GeneratedDatabase {
+  RuffleDriftDatabase(sqlite.Database connection)
+    : super(NativeDatabase.opened(connection));
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  Iterable<TableInfo> get allTables => const [];
+
+  Future<T> atomic<T>(Future<T> Function(DriftTransaction) action) =>
+      transaction(() async {
+        final context = DriftTransaction._(this);
+        try {
+          return await action(context);
+        } finally {
+          context._active = false;
+        }
+      });
+}
+
+/// A transaction-scoped SQL interface; it becomes invalid on completion.
+final class DriftTransaction {
+  DriftTransaction._(this._database);
+  final RuffleDriftDatabase _database;
+  bool _active = true;
+
+  void _check() {
+    if (!_active) throw StateError('Transaction has ended');
+  }
+
+  Future<void> execute(String sql, [List<Object?> arguments = const []]) {
+    _check();
+    return _database.customStatement(sql, arguments);
+  }
+
+  Future<List<Map<String, Object?>>> select(
+    String sql, [
+    List<Object?> arguments = const [],
+  ]) async {
+    _check();
+    final rows = await _database
+        .customSelect(sql, variables: arguments.map(_variable).toList())
+        .get();
+    return rows.map((row) => row.data).toList();
+  }
+}
+
+Variable _variable(Object? value) => switch (value) {
+  null => const Variable<String>(null),
+  String v => Variable.withString(v),
+  int v => Variable.withInt(v),
+  double v => Variable.withReal(v),
+  bool v => Variable.withBool(v),
+  Uint8List v => Variable.withBlob(v),
+  _ => throw ArgumentError('Unsupported SQL argument'),
+};

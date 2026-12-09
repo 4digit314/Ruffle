@@ -1,0 +1,101 @@
+import 'package:sqlite3/sqlite3.dart';
+
+/// Version of the application schema, independent of the cipher profile.
+const databaseSchemaVersion = 1;
+
+/// Creates the initial schema atomically on a verified encrypted connection.
+/// Existing or unknown databases are never replaced or guessed.
+void migrateDatabase(Database db) {
+  db.execute('PRAGMA foreign_keys = ON');
+  db.execute('BEGIN IMMEDIATE');
+  try {
+    final version =
+        db.select('PRAGMA user_version').single.values.single as int;
+    if (version > databaseSchemaVersion) {
+      throw StateError('Database requires a newer application version');
+    }
+    if (version == 0) {
+      final tables = db.select(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+      );
+      if (tables.isNotEmpty) throw StateError('Unknown database format');
+      for (final statement in _initialSchema) {
+        db.execute(statement);
+      }
+      db.execute(
+        "INSERT INTO database_meta VALUES (1, 1, 1, 'ruffle-v1', '0.1.0')",
+      );
+      db.execute('PRAGMA user_version = 1');
+    } else {
+      final rows = db.select(
+        'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
+      );
+      if (rows.length != 1 ||
+          rows.single['schema_version'] != version ||
+          rows.single['cipher_profile_version'] != 1 ||
+          rows.single['format_id'] != 'ruffle-v1') {
+        throw StateError('Unsupported database format');
+      }
+    }
+    db.execute('COMMIT');
+  } catch (_) {
+    db.execute('ROLLBACK');
+    rethrow;
+  }
+}
+
+const _initialSchema = <String>[
+  r'''CREATE TABLE database_meta (id INTEGER PRIMARY KEY CHECK(id = 1), schema_version INTEGER NOT NULL, cipher_profile_version INTEGER NOT NULL, format_id TEXT NOT NULL, app_created_version TEXT NOT NULL);''',
+  r'''CREATE TABLE events (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, organiser TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, start_time TEXT, zone_id TEXT NOT NULL, selected_offset INTEGER, country_code TEXT NOT NULL, city TEXT NOT NULL, guest_capacity INTEGER NOT NULL CHECK(guest_capacity BETWEEN 1 AND 100000), prize_count INTEGER NOT NULL CHECK(prize_count BETWEEN 1 AND 1000), lifecycle TEXT NOT NULL CHECK(lifecycle IN ('Open','Closed')), archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1)), locked_at INTEGER, version INTEGER NOT NULL CHECK(version >= 0), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);''',
+  r'''CREATE INDEX events_listing ON events(event_date, archived, lifecycle);''',
+  r'''CREATE TRIGGER event_lock_monotonic BEFORE UPDATE OF locked_at ON events WHEN OLD.locked_at IS NOT NULL AND NEW.locked_at IS NOT OLD.locked_at BEGIN SELECT RAISE(ABORT, 'event lock is permanent'); END;''',
+  r'''CREATE TRIGGER event_locked_core BEFORE UPDATE OF id, name, organiser, description, event_date, start_time, zone_id, selected_offset, country_code, city, guest_capacity, prize_count ON events WHEN OLD.locked_at IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER event_locked_delete BEFORE DELETE ON events WHEN OLD.locked_at IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TABLE ticket_ranges (event_id TEXT NOT NULL REFERENCES events(id), ordinal INTEGER NOT NULL CHECK(ordinal BETWEEN 0 AND 999), start_number INTEGER NOT NULL CHECK(start_number BETWEEN 1 AND 999999999), end_number INTEGER NOT NULL CHECK(end_number BETWEEN start_number AND 999999999), PRIMARY KEY(event_id,ordinal));''',
+  r'''CREATE TABLE guests (id TEXT NOT NULL PRIMARY KEY, event_id TEXT NOT NULL REFERENCES events(id), name TEXT NOT NULL, registration_token TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);''',
+  r'''CREATE INDEX guests_event ON guests(event_id);''',
+  r'''CREATE TABLE raffle_runs (id TEXT NOT NULL PRIMARY KEY, event_id TEXT NOT NULL UNIQUE REFERENCES events(id), eligible_count INTEGER NOT NULL CHECK(eligible_count BETWEEN 1 AND 100000), prize_count INTEGER NOT NULL CHECK(prize_count BETWEEN 1 AND 1000 AND prize_count <= eligible_count), draw_count INTEGER NOT NULL DEFAULT 0 CHECK(draw_count BETWEEN 0 AND prize_count), pending_draw_id TEXT, algorithm_version INTEGER NOT NULL, eligibility_hash TEXT NOT NULL, snapshot_json TEXT NOT NULL, version INTEGER NOT NULL CHECK(version >= 0), started_at INTEGER NOT NULL, FOREIGN KEY(pending_draw_id,id) REFERENCES draws(id,run_id) DEFERRABLE INITIALLY DEFERRED);''',
+  r'''CREATE TABLE remaining_tickets (run_id TEXT NOT NULL REFERENCES raffle_runs(id), position INTEGER NOT NULL CHECK(position >= 0), ticket_number INTEGER NOT NULL CHECK(ticket_number BETWEEN 1 AND 999999999), PRIMARY KEY(run_id,position), UNIQUE(run_id,ticket_number));''',
+  r'''CREATE TABLE draws (id TEXT NOT NULL PRIMARY KEY, run_id TEXT NOT NULL REFERENCES raffle_runs(id), ordinal INTEGER NOT NULL CHECK(ordinal >= 0), ticket_number INTEGER NOT NULL CHECK(ticket_number BETWEEN 1 AND 999999999), request_id TEXT NOT NULL UNIQUE, committed_at INTEGER NOT NULL, reveal_ack_at INTEGER, UNIQUE(id,run_id), UNIQUE(run_id,ordinal), UNIQUE(run_id,ticket_number));''',
+  r'''CREATE TRIGGER draws_immutable BEFORE UPDATE OF id, run_id, ordinal, ticket_number, request_id, committed_at ON draws BEGIN SELECT RAISE(ABORT, 'draw is immutable'); END;''',
+  r'''CREATE TRIGGER draws_no_delete BEFORE DELETE ON draws BEGIN SELECT RAISE(ABORT, 'draw is immutable'); END;''',
+  r'''CREATE TABLE presentation_sessions (id TEXT NOT NULL PRIMARY KEY, run_id TEXT NOT NULL REFERENCES raffle_runs(id), mode TEXT NOT NULL, is_foreground INTEGER NOT NULL DEFAULT 0 CHECK(is_foreground IN (0,1)), recovery_required INTEGER NOT NULL CHECK(recovery_required IN (0,1)), updated_at INTEGER NOT NULL);''',
+  r'''CREATE UNIQUE INDEX one_foreground_session ON presentation_sessions(is_foreground) WHERE is_foreground=1;''',
+  r'''CREATE TABLE presentation_restore (session_id TEXT NOT NULL REFERENCES presentation_sessions(id), capability TEXT NOT NULL, original_value TEXT, applied_value TEXT, phase TEXT NOT NULL, ownership_token TEXT NOT NULL, result_code TEXT, PRIMARY KEY(session_id,capability));''',
+  r'''CREATE TABLE media_assets (id TEXT NOT NULL PRIMARY KEY, hash TEXT, kind TEXT NOT NULL, byte_length INTEGER NOT NULL CHECK(byte_length >= 0), mime TEXT NOT NULL, width INTEGER, height INTEGER, duration_ms INTEGER, state TEXT NOT NULL CHECK(state IN ('Importing','Ready','Failed')), revision INTEGER NOT NULL DEFAULT 1 CHECK(revision > 0), created_at INTEGER NOT NULL);''',
+  r'''CREATE TRIGGER media_quota_insert BEFORE INSERT ON media_assets WHEN NEW.state IN ('Importing','Ready') AND NEW.byte_length > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready')) BEGIN SELECT RAISE(ABORT, 'media quota exceeded'); END;''',
+  r'''CREATE TRIGGER media_quota_update BEFORE UPDATE OF state, byte_length ON media_assets WHEN NEW.state IN ('Importing','Ready') AND NEW.byte_length > 1073741824 - (SELECT COALESCE(SUM(byte_length),0) FROM media_assets WHERE state IN ('Importing','Ready') AND id != OLD.id) BEGIN SELECT RAISE(ABORT, 'media quota exceeded'); END;''',
+  r'''CREATE TRIGGER ready_asset_no_delete BEFORE DELETE ON media_assets WHEN OLD.state='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is retained'); END;''',
+  r'''CREATE INDEX media_assets_hash ON media_assets(hash);''',
+  r'''CREATE TABLE media_chunks (asset_id TEXT NOT NULL REFERENCES media_assets(id), chunk_index INTEGER NOT NULL CHECK(chunk_index >= 0), bytes BLOB NOT NULL CHECK(length(bytes) BETWEEN 1 AND 262144), PRIMARY KEY(asset_id,chunk_index));''',
+  r'''CREATE TABLE media_thumbnails (asset_id TEXT NOT NULL REFERENCES media_assets(id), variant TEXT NOT NULL, bytes BLOB NOT NULL CHECK(length(bytes) BETWEEN 1 AND 262144), PRIMARY KEY(asset_id,variant));''',
+  r'''CREATE TRIGGER media_chunks_ready_insert BEFORE INSERT ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER media_chunks_ready_update BEFORE UPDATE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' OR (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER media_chunks_ready_delete BEFORE DELETE ON media_chunks WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER media_thumbnails_ready_insert BEFORE INSERT ON media_thumbnails WHEN (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER media_thumbnails_ready_update BEFORE UPDATE ON media_thumbnails WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' OR (SELECT state FROM media_assets WHERE id=NEW.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER media_thumbnails_ready_delete BEFORE DELETE ON media_thumbnails WHEN (SELECT state FROM media_assets WHERE id=OLD.asset_id)='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TRIGGER ready_asset_immutable BEFORE UPDATE OF id, hash, kind, byte_length, mime, width, height, duration_ms, state, revision ON media_assets WHEN OLD.state='Ready' BEGIN SELECT RAISE(ABORT, 'ready asset is immutable'); END;''',
+  r'''CREATE TABLE media_assignments (owner_type TEXT NOT NULL, owner_id TEXT NOT NULL, role TEXT NOT NULL, position INTEGER NOT NULL CHECK(position >= 0), asset_id TEXT REFERENCES media_assets(id), bundled_asset_key TEXT, dwell_ms INTEGER, CHECK((asset_id IS NULL) != (bundled_asset_key IS NULL)), PRIMARY KEY(owner_type,owner_id,role,position));''',
+  r'''CREATE INDEX media_assignments_asset ON media_assignments(asset_id);''',
+  r'''CREATE TABLE settings (scope TEXT NOT NULL, scope_id TEXT NOT NULL, version INTEGER NOT NULL CHECK(version >= 0), validated_json TEXT NOT NULL, PRIMARY KEY(scope,scope_id));''',
+  r'''CREATE TABLE audit_entries (sequence INTEGER PRIMARY KEY, event_id TEXT REFERENCES events(id), action TEXT NOT NULL, actor_mode TEXT NOT NULL, utc_ms INTEGER NOT NULL, payload_json TEXT NOT NULL);''',
+  r'''CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit_entries BEGIN SELECT RAISE(ABORT, 'audit is append only'); END;''',
+  r'''CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_entries BEGIN SELECT RAISE(ABORT, 'audit is append only'); END;''',
+  r'''CREATE TRIGGER ranges_locked_insert BEFORE INSERT ON ticket_ranges WHEN (SELECT locked_at FROM events WHERE id=NEW.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER ranges_locked_update BEFORE UPDATE ON ticket_ranges WHEN (SELECT locked_at FROM events WHERE id=OLD.event_id) IS NOT NULL OR (SELECT locked_at FROM events WHERE id=NEW.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER ranges_locked_delete BEFORE DELETE ON ticket_ranges WHEN (SELECT locked_at FROM events WHERE id=OLD.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER guests_locked_insert BEFORE INSERT ON guests WHEN (SELECT locked_at FROM events WHERE id=NEW.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER guests_locked_update BEFORE UPDATE ON guests WHEN (SELECT locked_at FROM events WHERE id=OLD.event_id) IS NOT NULL OR (SELECT locked_at FROM events WHERE id=NEW.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER guests_locked_delete BEFORE DELETE ON guests WHEN (SELECT locked_at FROM events WHERE id=OLD.event_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER assignments_ready_insert BEFORE INSERT ON media_assignments WHEN NEW.asset_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM media_assets WHERE id=NEW.asset_id AND state='Ready') BEGIN SELECT RAISE(ABORT, 'asset not ready'); END;''',
+  r'''CREATE TRIGGER assignments_ready_update BEFORE UPDATE ON media_assignments WHEN NEW.asset_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM media_assets WHERE id=NEW.asset_id AND state='Ready') BEGIN SELECT RAISE(ABORT, 'asset not ready'); END;''',
+  r'''CREATE TRIGGER assignments_locked_insert BEFORE INSERT ON media_assignments WHEN NEW.owner_type='event' AND (SELECT locked_at FROM events WHERE id=NEW.owner_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER assignments_locked_update BEFORE UPDATE ON media_assignments WHEN (OLD.owner_type='event' AND (SELECT locked_at FROM events WHERE id=OLD.owner_id) IS NOT NULL) OR (NEW.owner_type='event' AND (SELECT locked_at FROM events WHERE id=NEW.owner_id) IS NOT NULL) BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER assignments_locked_delete BEFORE DELETE ON media_assignments WHEN OLD.owner_type='event' AND (SELECT locked_at FROM events WHERE id=OLD.owner_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER settings_locked_insert BEFORE INSERT ON settings WHEN NEW.scope='event' AND (SELECT locked_at FROM events WHERE id=NEW.scope_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER settings_locked_update BEFORE UPDATE ON settings WHEN (OLD.scope='event' AND (SELECT locked_at FROM events WHERE id=OLD.scope_id) IS NOT NULL) OR (NEW.scope='event' AND (SELECT locked_at FROM events WHERE id=NEW.scope_id) IS NOT NULL) BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER settings_locked_delete BEFORE DELETE ON settings WHEN OLD.scope='event' AND (SELECT locked_at FROM events WHERE id=OLD.scope_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
+  r'''CREATE TRIGGER assigned_asset_stays_ready BEFORE UPDATE OF state ON media_assets WHEN NEW.state!='Ready' AND EXISTS (SELECT 1 FROM media_assignments WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'asset is assigned'); END;''',
+  r'''CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END;''',
+];

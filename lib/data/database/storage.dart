@@ -1,0 +1,352 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:math';
+import 'dart:typed_data';
+import 'dart:ui' show IsolateNameServer;
+
+import 'package:sqlite3/sqlite3.dart';
+
+import 'drift_connection.dart';
+import 'schema.dart';
+
+/// Supplied by the platform key service. It must persist keys before returning.
+abstract interface class DatabaseKeyStore {
+  Future<String?> read();
+  Future<void> write(String key);
+  Future<void> syncDirectory(String path);
+}
+
+enum StoreFailure {
+  keyUnavailable,
+  databaseCorrupt,
+  unsupportedFormat,
+  busy,
+  storageFull,
+}
+
+class StoreException implements Exception {
+  const StoreException(this.failure);
+  final StoreFailure failure;
+}
+
+/// The single in-process owner of an encrypted database. Writes are accepted in
+/// order and committed atomically through Drift; transaction handles must not
+/// be retained after their callback completes. Key custody and platform recovery belong to WP08.
+final class EncryptedDatabase {
+  EncryptedDatabase._(this._path, this._key, this._db, this._ownerPort);
+  final String _path;
+  final String _key;
+  final RuffleDriftDatabase _db;
+  final ReceivePort _ownerPort;
+  static final Set<String> _owners = {};
+  Future<void> _tail = Future.value();
+  final Set<Future<void>> _reads = {};
+  final Set<MediaReadHandle> _handles = {};
+  bool _closing = false;
+  final Completer<void> _closed = Completer<void>();
+
+  static Future<EncryptedDatabase> open(
+    File file,
+    DatabaseKeyStore keys,
+  ) async {
+    final parent = await file.parent.resolveSymbolicLinks();
+    final path =
+        '$parent${Platform.pathSeparator}${file.uri.pathSegments.last}';
+    if (!_owners.add(path)) throw const StoreException(StoreFailure.busy);
+    final ownerPort = ReceivePort();
+    if (!IsolateNameServer.registerPortWithName(
+      ownerPort.sendPort,
+      'ruffle.database.owner.$path',
+    )) {
+      ownerPort.close();
+      _owners.remove(path);
+      throw const StoreException(StoreFailure.busy);
+    }
+    Database? db;
+    try {
+      final target = File(path);
+      final stage = File('$path.bootstrap');
+      final exists = await target.exists();
+      final staged = await stage.exists();
+      for (final candidate in [target, stage]) {
+        for (final suffix in ['-wal', '-shm', '-journal']) {
+          if (!await candidate.exists() &&
+              await File('${candidate.path}$suffix').exists()) {
+            throw const StoreException(StoreFailure.databaseCorrupt);
+          }
+        }
+      }
+      if (exists && staged) {
+        throw const StoreException(StoreFailure.databaseCorrupt);
+      }
+      String? key;
+      try {
+        key = await keys.read();
+      } catch (_) {
+        throw const StoreException(StoreFailure.keyUnavailable);
+      }
+      if (key == null && (exists || staged)) {
+        throw const StoreException(StoreFailure.keyUnavailable);
+      }
+      if (key == null) {
+        final random = Random.secure();
+        key = List.generate(
+          32,
+          (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+        ).join();
+        try {
+          await keys.write(key);
+          if (await keys.read() != key) throw StateError('key not persisted');
+        } catch (_) {
+          throw const StoreException(StoreFailure.keyUnavailable);
+        }
+      }
+      if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(key)) {
+        throw const StoreException(StoreFailure.keyUnavailable);
+      }
+
+      if (!exists) {
+        db = _openCipher(stage.path, key, OpenMode.readWriteCreate);
+        migrateDatabase(db);
+        db.close();
+        db = null;
+        for (final suffix in ['-wal', '-shm', '-journal']) {
+          if (await File('${stage.path}$suffix').exists()) {
+            throw const StoreException(StoreFailure.databaseCorrupt);
+          }
+        }
+        if (await target.exists()) {
+          throw const StoreException(StoreFailure.busy);
+        }
+        await stage.rename(path);
+      }
+
+      await keys.syncDirectory(parent);
+      db = _openCipher(path, key, OpenMode.readWrite);
+      if (db.select('PRAGMA user_version').single.values.single == 0) {
+        throw const StoreException(StoreFailure.unsupportedFormat);
+      }
+
+      migrateDatabase(db);
+      if (db.select('PRAGMA quick_check').single.values.single != 'ok') {
+        throw const StoreException(StoreFailure.databaseCorrupt);
+      }
+      db.execute('PRAGMA synchronous = FULL');
+      db.execute('PRAGMA busy_timeout = 5000');
+      db.execute('PRAGMA temp_store = MEMORY');
+      db.select('PRAGMA journal_mode = WAL');
+
+      final drift = RuffleDriftDatabase(db);
+
+      await drift.customSelect('SELECT 1').get();
+
+      return EncryptedDatabase._(path, key, drift, ownerPort);
+    } on StoreException {
+      db?.close();
+      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
+      ownerPort.close();
+      _owners.remove(path);
+      rethrow;
+    } on StateError {
+      db?.close();
+      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
+      ownerPort.close();
+      _owners.remove(path);
+      throw const StoreException(StoreFailure.unsupportedFormat);
+    } catch (_) {
+      db?.close();
+      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
+      ownerPort.close();
+      _owners.remove(path);
+      throw const StoreException(StoreFailure.databaseCorrupt);
+    }
+  }
+
+  /// Serializes Drift transactions. The scoped transaction cannot be reused
+  /// after the callback completes.
+  Future<T> write<T>(Future<T> Function(DriftTransaction) action) {
+    if (_closing) return Future.error(const StoreException(StoreFailure.busy));
+    final result = Completer<T>();
+    _tail = _tail.then((_) async {
+      try {
+        result.complete(await _db.atomic(action));
+      } catch (error, stack) {
+        result.completeError(error, stack);
+      }
+    });
+    return result.future;
+  }
+
+  Future<void> reserveMedia({
+    required String id,
+    required String kind,
+    required String mime,
+    required int bytes,
+    required int createdAt,
+  }) => write((db) async {
+    if (bytes < 0) throw ArgumentError.value(bytes, 'bytes');
+    final rows = await db.select(
+      "SELECT COALESCE(SUM(byte_length), 0) AS used FROM media_assets WHERE state IN ('Importing','Ready')",
+    );
+    final used = rows.single['used'] as int;
+    if (bytes > mediaQuotaBytes - used) {
+      throw const StoreException(StoreFailure.storageFull);
+    }
+    await db.execute(
+      "INSERT INTO media_assets (id,kind,byte_length,mime,state,created_at) VALUES (?,?,?,?,'Importing',?)",
+      [id, kind, bytes, mime, createdAt],
+    );
+  });
+
+  /// Creates a short-lived opaque handle pinned to an immutable ready revision.
+  Future<MediaReadHandle> openMediaReader(String assetId) async {
+    final rows = await write(
+      (tx) => tx.select(
+        "SELECT revision FROM media_assets WHERE id=? AND state='Ready'",
+        [assetId],
+      ),
+    );
+    if (_closing) throw const StoreException(StoreFailure.busy);
+    if (rows.length != 1) throw StateError('Media asset unavailable');
+    final handle = MediaReadHandle._(
+      this,
+      assetId,
+      rows.single['revision'] as int,
+    );
+    _handles.add(handle);
+    return handle;
+  }
+
+  Future<Uint8List> _read(String assetId, int revision, int chunkIndex) {
+    if (_closing || _reads.length >= 4) {
+      return Future.error(const StoreException(StoreFailure.busy));
+    }
+    if (chunkIndex < 0) return Future.error(ArgumentError.value(chunkIndex));
+    final request = _spawnRead(_path, _key, assetId, revision, chunkIndex);
+    final done = request.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    _reads.add(done);
+    done.whenComplete(() => _reads.remove(done));
+    return request;
+  }
+
+  Future<void> close() async {
+    if (_closing) return _closed.future;
+    _closing = true;
+    for (final handle in _handles.toList()) {
+      handle.close();
+    }
+    await _tail;
+    await Future.wait(_reads.toList());
+    try {
+      await _db.close();
+    } finally {
+      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$_path');
+      _ownerPort.close();
+      _owners.remove(_path);
+      _closed.complete();
+    }
+  }
+}
+
+/// A seek/stop invalidates earlier requests; late results are never delivered.
+final class MediaReadHandle {
+  MediaReadHandle._(this._store, this._asset, this._revision);
+  final EncryptedDatabase _store;
+  final String _asset;
+  final int _revision;
+  int _generation = 0;
+  bool _closed = false;
+
+  int get generation => _generation;
+  int invalidate() {
+    if (_closed) throw StateError('Media handle closed');
+    return ++_generation;
+  }
+
+  Future<Uint8List> readChunk(int index, {required int generation}) async {
+    if (_closed || generation != _generation) {
+      throw const MediaReadInvalidated();
+    }
+    try {
+      final bytes = await _store._read(_asset, _revision, index);
+      if (_closed || generation != _generation) {
+        throw const MediaReadInvalidated();
+      }
+      return bytes;
+    } catch (_) {
+      if (_closed || generation != _generation) {
+        throw const MediaReadInvalidated();
+      }
+      rethrow;
+    }
+  }
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    _generation++;
+    _store._handles.remove(this);
+  }
+}
+
+final class MediaReadInvalidated implements Exception {
+  const MediaReadInvalidated();
+}
+
+const mediaQuotaBytes = 1024 * 1024 * 1024;
+
+Future<Uint8List> _spawnRead(
+  String path,
+  String key,
+  String assetId,
+  int revision,
+  int index,
+) => Isolate.run(() => _readChunk(path, key, assetId, revision, index));
+
+Database _openCipher(String path, String key, OpenMode mode) {
+  final db = sqlite3.open(path, mode: mode);
+  try {
+    db.execute("PRAGMA cipher = 'chacha20'");
+    if (db.select('PRAGMA cipher').single.values.single != 'chacha20') {
+      throw StateError('cipher unavailable');
+    }
+    db.execute('PRAGMA legacy = 0');
+    db.execute('PRAGMA hmac_check = 1');
+    db.execute('PRAGMA key = "x\'$key\'"');
+    db.select('SELECT count(*) FROM sqlite_master');
+    db.execute('PRAGMA foreign_keys = ON');
+    db.execute('PRAGMA temp_store = MEMORY');
+    db.execute('PRAGMA synchronous = FULL');
+    db.execute('PRAGMA busy_timeout = 5000');
+    return db;
+  } catch (_) {
+    db.close();
+    rethrow;
+  }
+}
+
+Uint8List _readChunk(
+  String path,
+  String key,
+  String assetId,
+  int revision,
+  int chunkIndex,
+) {
+  final db = _openCipher(path, key, OpenMode.readOnly);
+  try {
+    db.execute('PRAGMA query_only = ON');
+    db.execute('PRAGMA temp_store = MEMORY');
+    final rows = db.select(
+      "SELECT c.bytes FROM media_chunks c JOIN media_assets a ON a.id=c.asset_id WHERE a.id=? AND a.state='Ready' AND a.revision=? AND c.chunk_index=?",
+      [assetId, revision, chunkIndex],
+    );
+    if (rows.length != 1) throw StateError('Media chunk unavailable');
+    return Uint8List.fromList(rows.single['bytes'] as Uint8List);
+  } finally {
+    db.close();
+  }
+}
