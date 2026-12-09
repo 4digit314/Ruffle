@@ -182,6 +182,10 @@ if($Stage -eq 'Tracking'){
 if($Stage -eq 'Verify'){
  $projectItems=GhJson @('project','item-list',"$($state.project.number)",'--owner',$manifest.owner,'--limit','100','--format','json')
  if($projectItems.totalCount -ne 26){throw "Project item count $($projectItems.totalCount), expected 26"}
+ $projectSnapshot=Graph 'query($id:ID!){node(id:$id){... on ProjectV2{title public shortDescription readme repositories(first:100){nodes{nameWithOwner}} fields(first:100){totalCount} views(first:50){nodes{name layout number filter}} items(first:100){nodes{id content{... on Issue{number url}} fieldValues(first:30){nodes{... on ProjectV2ItemFieldTextValue{text field{... on ProjectV2FieldCommon{name}}} ... on ProjectV2ItemFieldNumberValue{number field{... on ProjectV2FieldCommon{name}}} ... on ProjectV2ItemFieldSingleSelectValue{name field{... on ProjectV2FieldCommon{name}}}}}}}}}}' @{id=$state.project.id}
+ $projectSnapshot|ConvertTo-Json -Depth 30|Set-Content -LiteralPath (Join-Path $stateDir 'verified-project.json') -Encoding utf8
+ if($repoFull -notin $projectSnapshot.data.node.repositories.nodes.nameWithOwner){throw 'Repository not linked to project'}
+ foreach($viewName in @('Delivery board','Prioritised work','Android pilot','iOS track')){if($viewName -notin $projectSnapshot.data.node.views.nodes.name){throw "Missing view $viewName"}}
  $depTotal=0
  foreach($item in $manifest.workItems){
   $issue=$issueMap[$item.workPackage]
@@ -193,6 +197,14 @@ if($Stage -eq 'Verify'){
   foreach($id in $expected){if($id -notin $deps.id){throw "Missing dependency $($item.id)"}}
   $depTotal+=$deps.Count
   if($issue.html_url -notin $projectItems.items.content.url){throw "Missing project membership $($item.id)"}
+  $node=@($projectSnapshot.data.node.items.nodes|Where-Object {$_.content.number -eq $issue.number})[0]
+  $actualFields=@{}
+  foreach($value in $node.fieldValues.nodes){
+   if(-not $value.field){continue}
+   $actualFields[$value.field.name]=if($null -ne $value.text){$value.text}elseif($null -ne $value.number){$value.number}else{$value.name}
+  }
+  $expectFields=@{'Work ID'=$item.id;Priority=$item.priority;Module=$item.module;Phase=$item.phaseLabel;Effort=$item.effort;'Estimate min (days)'=$item.estimateMin;'Estimate max (days)'=$item.estimateMax;Status=if($item.dependsOn.Count){'Backlog'}else{'Ready'};Dependencies=if($item.dependsOn.Count){($item.dependsOn|ForEach-Object {"#$($issueMap[$_].number)"})-join ', '}else{'None'}}
+  foreach($name in $expectFields.Keys){if("$($actualFields[$name])" -ne "$($expectFields[$name])"){throw "Project field mismatch $($item.id): $name"}}
  }
- Write-Output "VERIFIED: 26 issues, 7 milestone mappings, labels, 26 project memberships and $depTotal native blocking dependencies."
+ Write-Output "VERIFIED: 26 issues, 7 milestone mappings, labels, all planning field values, repository link, four configured views, 26 project memberships and $depTotal native blocking dependencies."
 }

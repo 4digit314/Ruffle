@@ -18,8 +18,8 @@ $boardFields=@('Title','Work ID','Priority','Module','Phase','Milestone','Effort
 $views=@(
  @{name='Delivery board';layout='BOARD_LAYOUT';filter='';fields=@($boardFields)},
  @{name='Prioritised work';layout='TABLE_LAYOUT';filter='';fields=@($tableFields)},
- @{name='Android pilot';layout='TABLE_LAYOUT';filter='-label:platform:ios';fields=@($tableFields)},
- @{name='iOS track';layout='TABLE_LAYOUT';filter='label:platform:ios';fields=@($tableFields)}
+ @{name='Android pilot';layout='TABLE_LAYOUT';filter='-label:platform:ios -label:phase:ios-parity';fields=@($tableFields)},
+ @{name='iOS track';layout='TABLE_LAYOUT';filter='label:platform:ios,phase:ios-parity';fields=@($tableFields)}
 )
 foreach($view in $views){
  $found=@($data.data.node.views.nodes|Where-Object name -eq $view.name)
