@@ -45,6 +45,10 @@ class _ProbeState extends State<Probe> {
       final dir = await Directory('${root.path}/wp07-synthetic')
           .create(recursive: true);
       final file = File('${dir.path}/probe.db');
+      if (await const PlatformDatabaseSpaceProbe().availableBytes(dir.path) <=
+          0) {
+        throw StateError('available space probe failed');
+      }
       final existed = await file.exists();
       final store = await EncryptedDatabase.open(file, const SyntheticKeys());
       const marker = 'wp07-synthetic-media-sentinel-8675309';

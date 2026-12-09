@@ -6,6 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruffle/data/database/drift_connection.dart';
 import 'package:ruffle/data/database/storage.dart';
 
+class TestSpace implements DatabaseSpaceProbe {
+  int available = 4 * 1024 * 1024 * 1024;
+  bool fail = false;
+  int calls = 0;
+  @override
+  Future<int> availableBytes(String directory) async {
+    calls++;
+    if (fail) throw StateError('space unavailable');
+    return available;
+  }
+}
+
 class TestKeys implements DatabaseKeyStore {
   String? value;
   @override
@@ -22,7 +34,11 @@ class TestKeys implements DatabaseKeyStore {
 Future<bool> tryOtherOwner(String path, String key) => Isolate.run(() async {
   final keys = TestKeys()..value = key;
   try {
-    final other = await EncryptedDatabase.open(File(path), keys);
+    final other = await EncryptedDatabase.open(
+      File(path),
+      keys,
+      space: TestSpace(),
+    );
     await other.close();
     return false;
   } on StoreException catch (error) {
@@ -34,10 +50,12 @@ void main() {
   late Directory directory;
   late File file;
   late TestKeys keys;
+  late TestSpace space;
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('ruffle-wp07-');
     file = File('${directory.path}/data.db');
     keys = TestKeys();
+    space = TestSpace();
   });
   tearDown(() async {
     await directory.delete(recursive: true);
@@ -46,7 +64,7 @@ void main() {
   test(
     'Drift persists encrypted data and wrong or missing keys do not replace it',
     () async {
-      var store = await EncryptedDatabase.open(file, keys);
+      var store = await EncryptedDatabase.open(file, keys, space: space);
 
       await store.write(
         (tx) => tx.execute(
@@ -61,18 +79,18 @@ void main() {
       final key = keys.value;
       keys.value = null;
       await expectLater(
-        EncryptedDatabase.open(file, keys),
+        EncryptedDatabase.open(file, keys, space: space),
         throwsA(isA<StoreException>()),
       );
       expect(await file.readAsBytes(), bytes);
       keys.value = '1' * 64;
       await expectLater(
-        EncryptedDatabase.open(file, keys),
+        EncryptedDatabase.open(file, keys, space: space),
         throwsA(isA<StoreException>()),
       );
       expect(await file.readAsBytes(), bytes);
       keys.value = key;
-      store = await EncryptedDatabase.open(file, keys);
+      store = await EncryptedDatabase.open(file, keys, space: space);
       final rows = await store.write(
         (tx) => tx.select('SELECT action FROM audit_entries'),
       );
@@ -82,14 +100,14 @@ void main() {
   );
 
   test('single owner is enforced across isolates', () async {
-    final store = await EncryptedDatabase.open(file, keys);
+    final store = await EncryptedDatabase.open(file, keys, space: space);
     expect(await tryOtherOwner(file.path, keys.value!), isTrue);
     await store.close();
     expect(await tryOtherOwner(file.path, keys.value!), isFalse);
   });
 
   test('serialized Drift transactions enforce quota and rollback', () async {
-    final store = await EncryptedDatabase.open(file, keys);
+    final store = await EncryptedDatabase.open(file, keys, space: space);
     final results = await Future.wait([
       store
           .reserveMedia(
@@ -143,7 +161,7 @@ void main() {
   test(
     'reader pins revision and discards invalidated in-flight responses',
     () async {
-      final store = await EncryptedDatabase.open(file, keys);
+      final store = await EncryptedDatabase.open(file, keys, space: space);
       await store.reserveMedia(
         id: 'a',
         kind: 'image',
@@ -201,7 +219,7 @@ void main() {
   );
 
   test('quota includes transitions from failed to importing', () async {
-    final store = await EncryptedDatabase.open(file, keys);
+    final store = await EncryptedDatabase.open(file, keys, space: space);
     await store.reserveMedia(
       id: 'full',
       kind: 'video',
@@ -232,7 +250,7 @@ void main() {
   });
 
   test('encrypted writer blocks replacement of a locked event', () async {
-    final store = await EncryptedDatabase.open(file, keys);
+    final store = await EncryptedDatabase.open(file, keys, space: space);
     const values =
         "('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,1,0,1,1)";
     await store.write((tx) => tx.execute('INSERT INTO events VALUES $values'));
@@ -252,7 +270,7 @@ void main() {
   });
 
   test('encrypted version 1 database upgrades without losing data', () async {
-    var store = await EncryptedDatabase.open(file, keys);
+    var store = await EncryptedDatabase.open(file, keys, space: space);
     await store.write((tx) async {
       await tx.execute('DROP TRIGGER media_chunk_reservation_insert');
       await tx.execute('DROP TRIGGER media_chunk_reservation_update');
@@ -277,7 +295,7 @@ void main() {
       );
     });
     await store.close();
-    store = await EncryptedDatabase.open(file, keys);
+    store = await EncryptedDatabase.open(file, keys, space: space);
     expect(
       (await store.write((tx) => tx.select('PRAGMA user_version')))
           .single
@@ -302,7 +320,7 @@ void main() {
   test(
     'staging bytes cannot exceed their reservation or hide in failed assets',
     () async {
-      final store = await EncryptedDatabase.open(file, keys);
+      final store = await EncryptedDatabase.open(file, keys, space: space);
       await store.reserveMedia(
         id: 'a',
         kind: 'image',
@@ -379,15 +397,116 @@ void main() {
   );
 
   test('corrupted encrypted data is not silently recreated', () async {
-    final store = await EncryptedDatabase.open(file, keys);
+    final store = await EncryptedDatabase.open(file, keys, space: space);
     await store.close();
     final bytes = await file.readAsBytes();
     bytes[100] ^= 0x80;
     await file.writeAsBytes(bytes, flush: true);
     await expectLater(
-      EncryptedDatabase.open(file, keys),
+      EncryptedDatabase.open(file, keys, space: space),
       throwsA(isA<StoreException>()),
     );
     expect(await file.readAsBytes(), bytes);
+  });
+
+  test(
+    'initial migration requires measurable free space before creating a stage',
+    () async {
+      space.available = migrationSpaceReserve(0) - 1;
+      await expectLater(
+        EncryptedDatabase.open(file, keys, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.storageFull,
+          ),
+        ),
+      );
+      expect(await file.exists(), isFalse);
+      expect(await File('${file.path}.bootstrap').exists(), isFalse);
+      space.fail = true;
+      await expectLater(
+        EncryptedDatabase.open(file, keys, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.storageUnavailable,
+          ),
+        ),
+      );
+      expect(await File('${file.path}.bootstrap').exists(), isFalse);
+    },
+  );
+
+  test(
+    'upgrade preflight fails closed and preserves the old database',
+    () async {
+      var store = await EncryptedDatabase.open(file, keys, space: space);
+      await store.write((tx) async {
+        await tx.execute('DROP TRIGGER thumbnail_quota_insert');
+        await tx.execute('DROP TRIGGER thumbnail_quota_update');
+        await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+        await tx.execute('UPDATE database_meta SET schema_version=3');
+        await tx.execute('PRAGMA user_version=3');
+        await tx.execute(
+          "INSERT INTO audit_entries(action,actor_mode,utc_ms,payload_json) VALUES('retained','admin',1,'{}')",
+        );
+      });
+      await store.close();
+      final original = await file.readAsBytes();
+      space.available = 0;
+      await expectLater(
+        EncryptedDatabase.open(file, keys, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.storageFull,
+          ),
+        ),
+      );
+      expect(await file.readAsBytes(), original);
+      space.fail = true;
+      await expectLater(
+        EncryptedDatabase.open(file, keys, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.storageUnavailable,
+          ),
+        ),
+      );
+      expect(await file.readAsBytes(), original);
+      space.fail = false;
+      space.available = migrationSpaceReserve(await file.length());
+      store = await EncryptedDatabase.open(file, keys, space: space);
+      expect(
+        (await store.write((tx) => tx.select('PRAGMA user_version')))
+            .single
+            .values
+            .single,
+        4,
+      );
+      expect(
+        (await store.write(
+          (tx) => tx.select('SELECT action FROM audit_entries'),
+        )).single['action'],
+        'retained',
+      );
+      await store.close();
+    },
+  );
+
+  test('current database opens without a migration space check', () async {
+    var store = await EncryptedDatabase.open(file, keys, space: space);
+    await store.close();
+    space.fail = true;
+    final calls = space.calls;
+    store = await EncryptedDatabase.open(file, keys, space: space);
+    expect(space.calls, calls);
+    await store.close();
   });
 }

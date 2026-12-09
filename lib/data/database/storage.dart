@@ -5,6 +5,7 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' show IsolateNameServer;
 
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:sqlite3/sqlite3.dart';
 
 import 'drift_connection.dart';
@@ -17,12 +18,57 @@ abstract interface class DatabaseKeyStore {
   Future<void> syncDirectory(String path);
 }
 
+/// Reports usable bytes on the filesystem that contains the database.
+abstract interface class DatabaseSpaceProbe {
+  Future<int> availableBytes(String directory);
+}
+
+final class PlatformDatabaseSpaceProbe implements DatabaseSpaceProbe {
+  const PlatformDatabaseSpaceProbe();
+  static const _channel = MethodChannel('ruffle/database_space');
+  @override
+  Future<int> availableBytes(String directory) async {
+    final value = await _channel.invokeMethod<int>('availableBytes', directory);
+    if (value == null || value < 0) throw StateError('Invalid available space');
+    return value;
+  }
+}
+
+// Leave enough headroom for a DB-sized journal and overhead. This is a
+// conservative estimate, not a guarantee against concurrent space consumption.
+int migrationSpaceReserve(int databaseBytes) =>
+    max(256 * 1024 * 1024, 2 * databaseBytes + 64 * 1024 * 1024);
+
+Future<void> _preflightMigration(
+  DatabaseSpaceProbe probe,
+  String directory,
+  File file,
+) async {
+  try {
+    final bytes = await probe.availableBytes(directory);
+    if (bytes < 0) throw StateError('Invalid available space');
+    var size = await file.exists() ? await file.length() : 0;
+    for (final suffix in ['-wal', '-journal']) {
+      final sidecar = File('${file.path}$suffix');
+      if (await sidecar.exists()) size += await sidecar.length();
+    }
+    if (bytes < migrationSpaceReserve(size)) {
+      throw const StoreException(StoreFailure.storageFull);
+    }
+  } on StoreException {
+    rethrow;
+  } catch (_) {
+    throw const StoreException(StoreFailure.storageUnavailable);
+  }
+}
+
 enum StoreFailure {
   keyUnavailable,
   databaseCorrupt,
   unsupportedFormat,
   busy,
   storageFull,
+  storageUnavailable,
 }
 
 class StoreException implements Exception {
@@ -48,8 +94,9 @@ final class EncryptedDatabase {
 
   static Future<EncryptedDatabase> open(
     File file,
-    DatabaseKeyStore keys,
-  ) async {
+    DatabaseKeyStore keys, {
+    DatabaseSpaceProbe space = const PlatformDatabaseSpaceProbe(),
+  }) async {
     final parent = await file.parent.resolveSymbolicLinks();
     final path =
         '$parent${Platform.pathSeparator}${file.uri.pathSegments.last}';
@@ -107,6 +154,7 @@ final class EncryptedDatabase {
       }
 
       if (!exists) {
+        await _preflightMigration(space, parent, stage);
         db = _openCipher(stage.path, key, OpenMode.readWriteCreate);
         migrateDatabase(db);
         db.close();
@@ -128,6 +176,11 @@ final class EncryptedDatabase {
         throw const StoreException(StoreFailure.unsupportedFormat);
       }
 
+      final version =
+          db.select('PRAGMA user_version').single.values.single as int;
+      if (version < databaseSchemaVersion) {
+        await _preflightMigration(space, parent, target);
+      }
       migrateDatabase(db);
       if (db.select('PRAGMA quick_check').single.values.single != 'ok') {
         throw const StoreException(StoreFailure.databaseCorrupt);
