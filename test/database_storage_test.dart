@@ -231,6 +231,67 @@ void main() {
     await store.close();
   });
 
+  test('encrypted writer blocks replacement of a locked event', () async {
+    final store = await EncryptedDatabase.open(file, keys);
+    const values =
+        "('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,1,0,1,1)";
+    await store.write((tx) => tx.execute('INSERT INTO events VALUES $values'));
+    await expectLater(
+      store.write(
+        (tx) => tx.execute('INSERT OR REPLACE INTO events VALUES $values'),
+      ),
+      throwsA(anything),
+    );
+    expect(
+      (await store.write(
+        (tx) => tx.select("SELECT locked_at FROM events WHERE id='e'"),
+      )).single['locked_at'],
+      1,
+    );
+    await store.close();
+  });
+
+  test('encrypted version 1 database upgrades without losing data', () async {
+    var store = await EncryptedDatabase.open(file, keys);
+    await store.write((tx) async {
+      await tx.execute('DROP TRIGGER run_no_delete');
+      await tx.execute('DROP TRIGGER reveal_ack_monotonic');
+      await tx.execute('DROP TRIGGER run_snapshot_immutable');
+      await tx.execute(
+        "CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END",
+      );
+      await tx.execute('UPDATE database_meta SET schema_version=1');
+      await tx.execute('PRAGMA user_version=1');
+      await tx.execute(
+        "INSERT INTO events VALUES ('e','synthetic','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,NULL,0,1,1)",
+      );
+      await tx.execute(
+        "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
+      );
+    });
+    await store.close();
+    store = await EncryptedDatabase.open(file, keys);
+    expect(
+      (await store.write((tx) => tx.select('PRAGMA user_version')))
+          .single
+          .values
+          .single,
+      2,
+    );
+    expect(
+      (await store.write((tx) => tx.select('SELECT name FROM events')))
+          .single['name'],
+      'synthetic',
+    );
+    await expectLater(
+      store.write(
+        (tx) => tx.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
+      ),
+      throwsA(anything),
+    );
+    await store.close();
+  });
+
   test('corrupted encrypted data is not silently recreated', () async {
     final store = await EncryptedDatabase.open(file, keys);
     await store.close();

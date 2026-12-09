@@ -1,12 +1,13 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 1;
+const databaseSchemaVersion = 2;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
 void migrateDatabase(Database db) {
   db.execute('PRAGMA foreign_keys = ON');
+  db.execute('PRAGMA recursive_triggers = ON');
   db.execute('BEGIN IMMEDIATE');
   try {
     final version =
@@ -23,9 +24,9 @@ void migrateDatabase(Database db) {
         db.execute(statement);
       }
       db.execute(
-        "INSERT INTO database_meta VALUES (1, 1, 1, 'ruffle-v1', '0.1.0')",
+        "INSERT INTO database_meta VALUES (1, 2, 1, 'ruffle-v1', '0.1.0')",
       );
-      db.execute('PRAGMA user_version = 1');
+      db.execute('PRAGMA user_version = 2');
     } else {
       final rows = db.select(
         'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
@@ -35,6 +36,13 @@ void migrateDatabase(Database db) {
           rows.single['cipher_profile_version'] != 1 ||
           rows.single['format_id'] != 'ruffle-v1') {
         throw StateError('Unsupported database format');
+      }
+      if (version == 1) {
+        for (final statement in _migrationFromVersion1) {
+          db.execute(statement);
+        }
+        db.execute('UPDATE database_meta SET schema_version = 2 WHERE id = 1');
+        db.execute('PRAGMA user_version = 2');
       }
     }
     db.execute('COMMIT');
@@ -97,5 +105,14 @@ const _initialSchema = <String>[
   r'''CREATE TRIGGER settings_locked_update BEFORE UPDATE ON settings WHEN (OLD.scope='event' AND (SELECT locked_at FROM events WHERE id=OLD.scope_id) IS NOT NULL) OR (NEW.scope='event' AND (SELECT locked_at FROM events WHERE id=NEW.scope_id) IS NOT NULL) BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
   r'''CREATE TRIGGER settings_locked_delete BEFORE DELETE ON settings WHEN OLD.scope='event' AND (SELECT locked_at FROM events WHERE id=OLD.scope_id) IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',
   r'''CREATE TRIGGER assigned_asset_stays_ready BEFORE UPDATE OF state ON media_assets WHEN NEW.state!='Ready' AND EXISTS (SELECT 1 FROM media_assignments WHERE asset_id=OLD.id) BEGIN SELECT RAISE(ABORT, 'asset is assigned'); END;''',
-  r'''CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END;''',
+  r'''CREATE TRIGGER run_no_delete BEFORE DELETE ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run is retained'); END;''',
+  r'''CREATE TRIGGER reveal_ack_monotonic BEFORE UPDATE OF reveal_ack_at ON draws WHEN OLD.reveal_ack_at IS NOT NULL AND NEW.reveal_ack_at IS NOT OLD.reveal_ack_at BEGIN SELECT RAISE(ABORT, 'reveal acknowledgement is permanent'); END;''',
+  r'''CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF id, event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END;''',
+];
+
+const _migrationFromVersion1 = <String>[
+  'DROP TRIGGER run_snapshot_immutable',
+  r'''CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF id, event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END;''',
+  r'''CREATE TRIGGER run_no_delete BEFORE DELETE ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run is retained'); END;''',
+  r'''CREATE TRIGGER reveal_ack_monotonic BEFORE UPDATE OF reveal_ack_at ON draws WHEN OLD.reveal_ack_at IS NOT NULL AND NEW.reveal_ack_at IS NOT OLD.reveal_ack_at BEGIN SELECT RAISE(ABORT, 'reveal acknowledgement is permanent'); END;''',
 ];

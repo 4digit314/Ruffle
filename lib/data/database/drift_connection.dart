@@ -2,6 +2,8 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
+import 'schema.dart';
+
 /// Drift owns the already-keyed connection. The versioned SQL schema is
 /// installed and validated before the executor is created.
 final class RuffleDriftDatabase extends GeneratedDatabase {
@@ -9,7 +11,7 @@ final class RuffleDriftDatabase extends GeneratedDatabase {
     : super(NativeDatabase.opened(connection));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => databaseSchemaVersion;
 
   @override
   Iterable<TableInfo> get allTables => const [];

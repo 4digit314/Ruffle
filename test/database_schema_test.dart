@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 1);
+    expect(db.select('PRAGMA user_version').single.values.single, 2);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 2');
+    db.execute('PRAGMA user_version = 3');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 2);
+    expect(db.select('PRAGMA user_version').single.values.single, 3);
   });
 
   test(
@@ -100,5 +100,134 @@ void main() {
       throwsA(isA<SqliteException>()),
     );
     db.execute("UPDATE raffle_runs SET pending_draw_id='d' WHERE id='ra'");
+  });
+
+  test('replacement cannot bypass locked events or append-only audit', () {
+    migrateDatabase(db);
+    const event =
+        "INSERT INTO events VALUES ('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,1,0,1,1)";
+    db.execute(event);
+    expect(
+      () => db.execute(
+        event.replaceFirst('INSERT INTO', 'INSERT OR REPLACE INTO'),
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      db
+          .select("SELECT locked_at FROM events WHERE id='e'")
+          .single['locked_at'],
+      1,
+    );
+    db.execute(
+      "INSERT INTO audit_entries VALUES (1,'e','original','admin',1,'{}')",
+    );
+    expect(
+      () => db.execute(
+        "INSERT OR REPLACE INTO audit_entries VALUES (1,'e','changed','admin',2,'{}')",
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      db.select('SELECT action FROM audit_entries').single['action'],
+      'original',
+    );
+  });
+
+  test('run identity and reveal acknowledgement are immutable', () {
+    migrateDatabase(db);
+    db.execute(
+      "INSERT INTO events VALUES ('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,NULL,0,1,1)",
+    );
+    db.execute(
+      "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
+    );
+    expect(
+      () => db.execute("UPDATE raffle_runs SET id='other' WHERE id='r'"),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      () => db.execute("DELETE FROM raffle_runs WHERE id='r'"),
+      throwsA(isA<SqliteException>()),
+    );
+    db.execute("INSERT INTO draws VALUES ('d','r',0,1,'req',1,NULL)");
+    db.execute("UPDATE draws SET reveal_ack_at=2 WHERE id='d'");
+    expect(
+      () => db.execute("UPDATE draws SET reveal_ack_at=NULL WHERE id='d'"),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
+  test(
+    'version 1 databases migrate transactionally to the hardened schema',
+    () {
+      migrateDatabase(db);
+      db.execute('DROP TRIGGER run_no_delete');
+      db.execute('DROP TRIGGER reveal_ack_monotonic');
+      db.execute('DROP TRIGGER run_snapshot_immutable');
+      db.execute(
+        "CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id, eligible_count, prize_count, algorithm_version, eligibility_hash, snapshot_json, started_at ON raffle_runs BEGIN SELECT RAISE(ABORT, 'run snapshot is immutable'); END",
+      );
+      db.execute('UPDATE database_meta SET schema_version=1');
+      db.execute('PRAGMA user_version=1');
+      db.execute(
+        "INSERT INTO events VALUES ('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',10,1,'Open',0,NULL,0,1,1)",
+      );
+      db.execute(
+        "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
+      );
+      migrateDatabase(db);
+      expect(db.select('PRAGMA user_version').single.values.single, 2);
+      expect(
+        db
+            .select('SELECT schema_version FROM database_meta')
+            .single['schema_version'],
+        2,
+      );
+      expect(
+        () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
+        throwsA(isA<SqliteException>()),
+      );
+      expect(
+        () => db.execute("DELETE FROM raffle_runs WHERE id='r'"),
+        throwsA(isA<SqliteException>()),
+      );
+      expect(db.select("SELECT id FROM raffle_runs").single['id'], 'r');
+    },
+  );
+
+  test('failed version 1 upgrade restores the original schema and version', () {
+    migrateDatabase(db);
+    db.execute('DROP TRIGGER reveal_ack_monotonic');
+    db.execute('DROP TRIGGER run_snapshot_immutable');
+    db.execute(
+      "CREATE TRIGGER run_snapshot_immutable BEFORE UPDATE OF event_id ON raffle_runs BEGIN SELECT RAISE(ABORT, 'old trigger'); END",
+    );
+    db.execute('UPDATE database_meta SET schema_version=1');
+    db.execute('PRAGMA user_version=1');
+    // The existing trigger deliberately conflicts after the migration has
+    // replaced run_snapshot_immutable, forcing the transaction to roll back.
+    expect(() => migrateDatabase(db), throwsA(isA<SqliteException>()));
+    expect(db.select('PRAGMA user_version').single.values.single, 1);
+    expect(
+      db
+          .select('SELECT schema_version FROM database_meta')
+          .single['schema_version'],
+      1,
+    );
+    expect(
+      db
+          .select(
+            "SELECT sql FROM sqlite_master WHERE type='trigger' AND name='run_snapshot_immutable'",
+          )
+          .single['sql'],
+      contains('old trigger'),
+    );
+    expect(
+      db.select(
+        "SELECT name FROM sqlite_master WHERE name='reveal_ack_monotonic'",
+      ),
+      isEmpty,
+    );
   });
 }

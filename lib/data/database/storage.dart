@@ -319,6 +319,7 @@ Database _openCipher(String path, String key, OpenMode mode) {
     db.execute('PRAGMA key = "x\'$key\'"');
     db.select('SELECT count(*) FROM sqlite_master');
     db.execute('PRAGMA foreign_keys = ON');
+    db.execute('PRAGMA recursive_triggers = ON');
     db.execute('PRAGMA temp_store = MEMORY');
     db.execute('PRAGMA synchronous = FULL');
     db.execute('PRAGMA busy_timeout = 5000');
