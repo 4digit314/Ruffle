@@ -36,6 +36,9 @@ android {
             }
         }
         release {
+            if (providers.environmentVariable("RUFFLE_WP08_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp08test"
+            }
             if (providers.environmentVariable("RUFFLE_WP07_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp07test"
             }

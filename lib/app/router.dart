@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart' show KeyDownEvent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,10 +39,16 @@ String? safeAdminDestination(String? value) {
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(adminAuthorizationProvider, (_, _) => refresh.value++);
+  ref.listen(adminSessionProvider, (_, _) => refresh.value++);
   final router = GoRouter(
     initialLocation: '/home',
     refreshListenable: refresh,
     redirect: (context, state) {
+      if (state.uri.path == '/play' ||
+          state.uri.path.startsWith('/play/') ||
+          state.uri.path.startsWith('/presentation/')) {
+        ref.read(adminSessionProvider).lock();
+      }
       final destination = safeAdminDestination(state.uri.path);
       final authorized = ref.read(adminAuthorizationProvider).isAuthorized;
       if (destination != null && !authorized) {
@@ -58,7 +65,27 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ShellRoute(
-        builder: (context, state, child) => AppShell(child: child),
+        builder: (context, state, child) {
+          final isAdminPage = safeAdminDestination(state.uri.path) != null;
+          return AppShell(
+            child: isAdminPage
+                ? Focus(
+                    canRequestFocus: false,
+                    onKeyEvent: (_, event) {
+                      if (event is KeyDownEvent) {
+                        ref.read(adminSessionProvider).recordAdminActivity();
+                      }
+                      return KeyEventResult.ignored;
+                    },
+                    child: Listener(
+                      onPointerDown: (_) =>
+                          ref.read(adminSessionProvider).recordAdminActivity(),
+                      child: child,
+                    ),
+                  )
+                : child,
+          );
+        },
         routes: [
           GoRoute(path: '/', redirect: (_, _) => '/home'),
           GoRoute(
@@ -107,8 +134,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/admin-locked',
-            builder: (_, _) =>
-                const PlaceholderPage('Admin access unavailable'),
+            builder: (_, _) => const AdminLockedPage(),
           ),
         ],
       ),
@@ -129,11 +155,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({required this.child, super.key});
   final Widget child;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     Widget navigation({VoidCallback? closeDrawer}) => ListView(
       shrinkWrap: true,
       children: [
@@ -156,7 +182,17 @@ class AppShell extends StatelessWidget {
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 840;
         return Scaffold(
-          appBar: AppBar(title: const Text('Ruffle')),
+          appBar: AppBar(
+            title: const Text('Ruffle'),
+            actions: [
+              if (ref.watch(adminAuthorizationProvider).isAuthorized)
+                IconButton(
+                  tooltip: 'Lock admin',
+                  onPressed: () => ref.read(adminSessionProvider).lock(),
+                  icon: const Icon(Icons.lock_outline),
+                ),
+            ],
+          ),
           drawer: wide
               ? null
               : Drawer(
@@ -191,6 +227,46 @@ class PlaceholderPage extends StatelessWidget {
       children: [
         Text(title, style: Theme.of(context).textTheme.headlineMedium),
         const Text('This feature is not available yet.'),
+      ],
+    ),
+  );
+}
+
+class AdminLockedPage extends ConsumerStatefulWidget {
+  const AdminLockedPage({super.key});
+  @override
+  ConsumerState<AdminLockedPage> createState() => _AdminLockedPageState();
+}
+
+class _AdminLockedPageState extends ConsumerState<AdminLockedPage> {
+  bool busy = false;
+  String message = 'Confirm your device credential to continue.';
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'Admin access unavailable',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        Text(message),
+        FilledButton(
+          onPressed: busy
+              ? null
+              : () async {
+                  setState(() => busy = true);
+                  await ref.read(adminSessionProvider).authenticate();
+                  if (mounted) {
+                    setState(() {
+                      busy = false;
+                      message =
+                          'Device authentication did not complete. Try again.';
+                    });
+                  }
+                },
+          child: const Text('Unlock admin'),
+        ),
       ],
     ),
   );
