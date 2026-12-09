@@ -7,14 +7,24 @@ environment:
   sdk: ^3.14.2
 
 dependencies:
+  drift: ^2.35.4
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  path_provider: ^2.1.6
+  sqlite3: ^3.9.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
 
 flutter:
   uses-material-design: true
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
