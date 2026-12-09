@@ -36,6 +36,53 @@ void main() {
     expect(find.text('Events'), findsWidgets);
     expect(find.text('Admin access unavailable'), findsNothing);
   });
+  test('only local known admin destinations can be restored', () {
+    expect(safeAdminDestination('/events/123/edit'), '/events/123/edit');
+    for (final value in [
+      'https://evil.test/events',
+      '//evil.test/events',
+      '/events?save=1',
+      '/events/123/delete',
+      '/play',
+    ]) {
+      expect(safeAdminDestination(value), isNull);
+    }
+  });
+  testWidgets('unlock restores the safe admin destination', (tester) async {
+    final state = StateProvider<bool>((ref) => false);
+    final container = ProviderContainer(
+      overrides: [
+        adminAuthorizationProvider.overrideWith(
+          (ref) =>
+              ref.watch(state) ? Allowed() : const LockedAdminAuthorization(),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final router = container.read(routerProvider);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const RuffleApp()),
+    );
+    router.go('/events/123/edit');
+    await tester.pumpAndSettle();
+    expect(find.text('Admin access unavailable'), findsOneWidget);
+    container.read(state.notifier).state = true;
+    await tester.pumpAndSettle();
+    expect(find.text('Edit event'), findsOneWidget);
+  });
+  testWidgets('unsafe return destination falls back home', (tester) async {
+    final container = ProviderContainer(
+      overrides: [adminAuthorizationProvider.overrideWithValue(Allowed())],
+    );
+    addTearDown(container.dispose);
+    final router = container.read(routerProvider);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(container: container, child: const RuffleApp()),
+    );
+    router.go('/admin-locked?returnTo=https%3A%2F%2Fevil.test');
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsWidgets);
+  });
   testWidgets('presentation is outside navigation shell', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);

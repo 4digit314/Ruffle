@@ -4,18 +4,56 @@ import 'package:go_router/go_router.dart';
 
 import 'providers.dart';
 
+// Only known admin routes can be restored after authentication. Query strings,
+// fragments, authorities and unrelated paths are never accepted as destinations.
+String? safeAdminDestination(String? value) {
+  if (value == null) return null;
+  final uri = Uri.tryParse(value);
+  if (uri == null ||
+      uri.hasScheme ||
+      uri.hasAuthority ||
+      uri.hasQuery ||
+      uri.hasFragment ||
+      uri.path != value) {
+    return null;
+  }
+  final parts = uri.pathSegments;
+  if (uri.path == '/events' ||
+      uri.path == '/events/new' ||
+      uri.path == '/settings') {
+    return uri.path;
+  }
+  if (parts.length == 2 && parts[0] == 'events' && parts[1].isNotEmpty) {
+    return uri.path;
+  }
+  if (parts.length == 3 &&
+      parts[0] == 'events' &&
+      parts[1].isNotEmpty &&
+      parts[2] == 'edit') {
+    return uri.path;
+  }
+  return null;
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
-  final authorization = ref.watch(adminAuthorizationProvider);
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(adminAuthorizationProvider, (_, _) => refresh.value++);
   final router = GoRouter(
     initialLocation: '/home',
+    refreshListenable: refresh,
     redirect: (context, state) {
-      final path = state.uri.path;
-      final admin =
-          path == '/events' ||
-          path.startsWith('/events/') ||
-          path == '/settings' ||
-          path.startsWith('/settings/');
-      if (admin && !authorization.isAuthorized) return '/admin-locked';
+      final destination = safeAdminDestination(state.uri.path);
+      final authorized = ref.read(adminAuthorizationProvider).isAuthorized;
+      if (destination != null && !authorized) {
+        return Uri(
+          path: '/admin-locked',
+          queryParameters: {'returnTo': destination},
+        ).toString();
+      }
+      if (state.uri.path == '/admin-locked' && authorized) {
+        return safeAdminDestination(state.uri.queryParameters['returnTo']) ??
+            '/home';
+      }
       return null;
     },
     routes: [
@@ -32,12 +70,34 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, _) => const PlaceholderPage('Play'),
           ),
           GoRoute(
+            path: '/play/:id/prepare',
+            builder: (_, _) => const PlaceholderPage('Prepare'),
+          ),
+          GoRoute(
+            path: '/register/:id',
+            builder: (_, _) => const PlaceholderPage('Register'),
+          ),
+          GoRoute(
+            path: '/results/:runId',
+            builder: (_, _) => const PlaceholderPage('Results'),
+          ),
+          GoRoute(
             path: '/events',
             builder: (_, _) => const PlaceholderPage('Events'),
             routes: [
               GoRoute(
-                path: ':rest',
-                builder: (_, _) => const PlaceholderPage('Events'),
+                path: 'new',
+                builder: (_, _) => const PlaceholderPage('New event'),
+              ),
+              GoRoute(
+                path: ':id',
+                builder: (_, _) => const PlaceholderPage('Event detail'),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (_, _) => const PlaceholderPage('Edit event'),
+                  ),
+                ],
               ),
             ],
           ),
@@ -62,7 +122,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
   return router;
 });
 

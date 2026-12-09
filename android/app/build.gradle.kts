@@ -64,3 +64,8 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.11.1")
     testImplementation("junit:junit:4.13.2")
 }
+
+// Lock the resolved application dependency graph for repeatable Android builds.
+dependencyLocking {
+    lockAllConfigurations()
+}
