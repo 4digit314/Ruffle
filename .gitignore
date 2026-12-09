@@ -8,6 +8,7 @@
 build/
 coverage/
 android/.gradle/
+android/.kotlin/
 android/local.properties
 ios/Pods/
 ios/.symlinks/

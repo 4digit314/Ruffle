@@ -18,7 +18,7 @@ try {
     Write-Output 'Changed paths:'
     $changed | ForEach-Object { Write-Output "  $_" }
     if (@($changed | Where-Object { $_ -match '^(lib/|android/|test/|integration_test/|test_driver/|tool/|pubspec\.(yaml|lock)$|analysis_options\.yaml$|\.github/workflows/android-baseline\.yml$)' }).Count) {
-        Write-Output 'Recommended: one Android baseline run (dependency lock, formatting, analysis, encryption tests, release APK build).'
+        Write-Output 'Recommended: one Android baseline run (dependency lock, formatting, analysis, unit tests, release APK build).'
     } else {
         Write-Output 'Recommended: no Android baseline run based on the changed paths.'
     }
