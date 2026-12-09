@@ -151,7 +151,44 @@ class EncryptedStore {
     }
   }
 
-  Database _openCipher(File target, String key, OpenMode mode) {
+  /// Open the existing WP02 database for an isolated media reader only.
+  static Database openMediaReader(File target, String key) {
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(key)) {
+      throw const BootstrapFailure('Invalid secure key');
+    }
+    final db = _openCipher(target, key, OpenMode.readOnly);
+    try {
+      _verifyMarker(db);
+      db.execute('PRAGMA query_only = ON');
+      db.execute('PRAGMA temp_store = MEMORY');
+      return db;
+    } catch (_) {
+      db.close();
+      rethrow;
+    }
+  }
+
+  /// Import worker connection; the caller must serialize writers for this spike.
+  static Database openMediaWriter(File target, String key) {
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(key)) {
+      throw const BootstrapFailure('Invalid secure key');
+    }
+    final db = _openCipher(target, key, OpenMode.readWrite);
+    try {
+      _verifyMarker(db);
+      db.execute('PRAGMA foreign_keys = ON');
+      db.execute('PRAGMA synchronous = FULL');
+      db.execute('PRAGMA busy_timeout = 5000');
+      db.execute('PRAGMA temp_store = MEMORY');
+      db.select('PRAGMA journal_mode = WAL');
+      return db;
+    } catch (_) {
+      db.close();
+      rethrow;
+    }
+  }
+
+  static Database _openCipher(File target, String key, OpenMode mode) {
     final db = sqlite3.open(target.path, mode: mode);
     try {
       db.execute("PRAGMA cipher = 'chacha20'");
@@ -170,7 +207,7 @@ class EncryptedStore {
     }
   }
 
-  void _verifyMarker(Database db) {
+  static void _verifyMarker(Database db) {
     final marker = db.select('SELECT profile FROM wp02_metadata WHERE id = 1');
     if (marker.length != 1 || marker.first['profile'] != 'chacha20-v1') {
       throw const BootstrapFailure('Unknown database profile');

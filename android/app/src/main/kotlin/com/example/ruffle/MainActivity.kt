@@ -5,6 +5,8 @@ import android.security.keystore.KeyProperties
 import android.system.Os
 import android.system.OsConstants
 import android.util.AtomicFile
+import android.app.Activity
+import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -16,8 +18,91 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
+    private var wp03Selection: MethodChannel.Result? = null
+    private val wp03Input = java.util.concurrent.atomic.AtomicReference<java.io.InputStream?>()
+    private val wp03Pending = java.util.concurrent.atomic.AtomicReference<MethodChannel.Result?>()
+    private val wp03Epoch = java.util.concurrent.atomic.AtomicLong()
+    private val wp03Io = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private val wp03Closer = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private var wp03Dispose: (() -> Unit)? = null
+    private var wp03InspectionDispose: (() -> Unit)? = null
+
+    private fun cancelWp03Input() {
+        wp03Epoch.incrementAndGet()
+        wp03Pending.getAndSet(null)?.error("CANCELLED", "Media import cancelled", null)
+        val stream = wp03Input.getAndSet(null)
+        if (stream != null) wp03Closer.execute { try { stream.close() } catch (_: Exception) { } }
+    }
+
+    override fun onDestroy() {
+        cancelWp03Input()
+        wp03Dispose?.invoke()
+        wp03InspectionDispose?.invoke()
+        wp03Io.shutdownNow()
+        wp03Closer.shutdown()
+        super.onDestroy()
+    }
+
+    @Deprecated("Android activity result callback used by this feasibility probe")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 9303) {
+            val result = wp03Selection
+            wp03Selection = null
+            if (resultCode != Activity.RESULT_OK || data?.data == null) { result?.success(false); return }
+            if (result == null) return
+            val uri = data.data!!
+            val epoch = wp03Epoch.get()
+            wp03Pending.set(result)
+            wp03Io.execute {
+                try {
+                    val stream = contentResolver.openInputStream(uri) ?: throw IllegalStateException()
+                    runOnUiThread {
+                        if (epoch == wp03Epoch.get() && wp03Pending.compareAndSet(result, null)) {
+                            wp03Input.set(stream)
+                            result.success(true)
+                        } else {
+                            try { wp03Closer.execute { try { stream.close() } catch (_: Exception) { } } }
+                            catch (_: java.util.concurrent.RejectedExecutionException) { Thread { try { stream.close() } catch (_: Exception) { } }.start() }
+                        }
+                    }
+                } catch (_: Exception) {
+                    runOnUiThread { if (wp03Pending.compareAndSet(result, null)) result.error("IMPORT_ERROR", "Cannot open selected local media", null) }
+                }
+            }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        wp03Dispose = Wp03Player.install(flutterEngine, this)
+        if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/wp03_import")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "choose" -> {
+                        if (wp03Selection != null) { result.error("BUSY", "Picker already open", null) }
+                        else {
+                            wp03Selection = result
+                            try {
+                                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/mp4").putExtra(Intent.EXTRA_LOCAL_ONLY, true), 9303)
+                            } catch (_: Exception) { wp03Selection = null; result.error("PICKER_ERROR", "Picker unavailable", null) }
+                        }
+                    }
+                    "next" -> {
+                        if (!wp03Pending.compareAndSet(null, result)) { result.error("BUSY", "Media source busy", null); return@setMethodCallHandler }
+                        wp03Io.execute {
+                            try {
+                                val buffer = ByteArray(256 * 1024)
+                                val count = (wp03Input.get() ?: throw IllegalStateException()).read(buffer)
+                                runOnUiThread { if (wp03Pending.compareAndSet(result, null)) result.success(if (count < 0) null else buffer.copyOf(count)) }
+                            } catch (_: Exception) { runOnUiThread { if (wp03Pending.compareAndSet(result, null)) result.error("IMPORT_ERROR", "Media read failed", null) } }
+                        }
+                    }
+                    "close", "cancel" -> { cancelWp03Input(); result.success(null) }
+                    else -> result.notImplemented()
+                }
+            }
         // The optional control exists only in the isolated profile-test source set.
         if (applicationContext.packageName.endsWith(".wp02test")) {
             Class.forName("com.example.ruffle.Wp02TestControl")
