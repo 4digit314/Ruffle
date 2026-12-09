@@ -29,5 +29,6 @@ key.properties
 
 # Editor/OS files.
 .idea/
+*.iml
 .DS_Store
 Thumbs.db
