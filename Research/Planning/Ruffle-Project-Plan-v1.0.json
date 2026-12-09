@@ -1,0 +1,1185 @@
+{
+  "version": "1.0",
+  "approvedOn": "2026-12-09",
+  "owner": "4digit314",
+  "repository": "Ruffle",
+  "project": "Ruffle-Project",
+  "milestones": [
+    {
+      "id": "RUFLE-M1",
+      "number": 1,
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "title": "RUFLE-M1 - Feasibility and platform validation",
+      "description": "Android encryption, encrypted byte-source playback and capability evidence pass. Physical iOS feasibility remains an explicit separate gate if hardware is unavailable; Android progress does not imply iOS acceptance."
+    },
+    {
+      "id": "RUFLE-M2",
+      "number": 2,
+      "phase": "P1",
+      "phaseLabel": "foundation",
+      "title": "RUFLE-M2 - Secure application foundation",
+      "description": "Versioned encrypted schema, secure bootstrap/admin authorisation, typed application shell and restoration lifecycle pass their targeted tests."
+    },
+    {
+      "id": "RUFLE-M3",
+      "number": 3,
+      "phase": "P2",
+      "phaseLabel": "events",
+      "title": "RUFLE-M3 - Events and guest registration",
+      "description": "Offline create/edit/manage/clone/close/re-open/archive workflows and restricted guest registration pass validation, authorisation and adaptive UI scenarios."
+    },
+    {
+      "id": "RUFLE-M4",
+      "number": 4,
+      "phase": "P3",
+      "phaseLabel": "raffle",
+      "title": "RUFLE-M4 - Durable raffle and recovery",
+      "description": "Atomic first Play, secure no-replacement sampling, idempotent draw commit and crash/reveal recovery prove ticket/prize conservation."
+    },
+    {
+      "id": "RUFLE-M5",
+      "number": 5,
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "title": "RUFLE-M5 - Media and full-screen presentation",
+      "description": "Encrypted imported and bundled media, settings, accessible wheel/counter and operator controls preserve committed results under interruptions."
+    },
+    {
+      "id": "RUFLE-M6",
+      "number": 6,
+      "phase": "P5",
+      "phaseLabel": "pilot",
+      "title": "RUFLE-M6 - Android local pilot",
+      "description": "Samsung Galaxy Tab S10+ installed release APK passes offline/security/recovery/accessibility/performance checks and installation/update rehearsal; signed artifact and pilot guide delivered."
+    },
+    {
+      "id": "RUFLE-M7",
+      "number": 7,
+      "phase": "P6",
+      "phaseLabel": "ios-parity",
+      "title": "RUFLE-M7 - iOS parity and v1 handover",
+      "description": "Physical iPad equivalents pass applicable security/media/recovery/accessibility criteria; both platform evidence sets, licences, build manifests and v1 handover are complete."
+    }
+  ],
+  "workItems": [
+    {
+      "workPackage": "WP01",
+      "id": "RUFFLE-RE-M1-01",
+      "title": "RUFFLE-RE-M1-01 - Establish toolchains and Galaxy Tab S10+ acceptance baseline",
+      "summary": "Establish SDK/toolchain manifest, Android runner and Tab S10+ connection; record firmware and clean minimal release build; document Mac/iPad availability.",
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "milestoneId": "RUFLE-M1",
+      "milestoneNumber": 1,
+      "module": "release",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "android",
+      "type": "spike",
+      "labels": [
+        "module:release",
+        "phase:feasibility",
+        "priority:P0",
+        "effort:M",
+        "type:spike",
+        "platform:android"
+      ],
+      "dependsOn": [],
+      "acceptance": []
+    },
+    {
+      "workPackage": "WP02",
+      "id": "RUFFLE-SE-M1-02",
+      "title": "RUFFLE-SE-M1-02 - Prove encrypted database and key bootstrap on Android",
+      "summary": "Prove encrypted DB on Android: explicit cipher, correct/wrong keys, altered page, WAL/temp inspection, secure-store bootstrap and reopen.",
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "milestoneId": "RUFLE-M1",
+      "milestoneNumber": 1,
+      "module": "security",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 4,
+      "platform": "android",
+      "type": "spike",
+      "labels": [
+        "module:security",
+        "phase:feasibility",
+        "priority:P0",
+        "effort:M",
+        "type:spike",
+        "platform:android",
+        "module:data"
+      ],
+      "dependsOn": [
+        "WP01"
+      ],
+      "acceptance": [
+        {
+          "id": "AC10",
+          "text": "Wrong key, missing/invalidated secure key and corrupted page never produce a silently empty replacement DB; encrypted sidecars/temp files and no app-owned persistent plaintext media verified in release builds.",
+          "owners": [
+            "WP02",
+            "WP07",
+            "WP08",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP03",
+      "id": "RUFFLE-ME-M1-03",
+      "title": "RUFFLE-ME-M1-03 - Prove Android playback from encrypted database chunks",
+      "summary": "Prove DB-chunk MP4 import/read/seek with native Android playback and Flutter overlay; measure I/O, memory and plaintext temp behaviour.",
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "milestoneId": "RUFLE-M1",
+      "milestoneNumber": 1,
+      "module": "media",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "android",
+      "type": "spike",
+      "labels": [
+        "module:media",
+        "phase:feasibility",
+        "priority:P0",
+        "effort:L",
+        "type:spike",
+        "platform:android"
+      ],
+      "dependsOn": [
+        "WP02"
+      ],
+      "acceptance": []
+    },
+    {
+      "workPackage": "WP04",
+      "id": "RUFFLE-PL-M1-04",
+      "title": "RUFFLE-PL-M1-04 - Validate encrypted database and media feasibility on iPad",
+      "summary": "Prove same cipher/key profile and encrypted byte-source playback on physical iPad; record native lifecycle constraints and build evidence.",
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "milestoneId": "RUFLE-M1",
+      "milestoneNumber": 1,
+      "module": "platform",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "ios",
+      "type": "spike",
+      "labels": [
+        "module:platform",
+        "phase:feasibility",
+        "priority:P0",
+        "effort:L",
+        "type:spike",
+        "platform:ios"
+      ],
+      "dependsOn": [
+        "WP01",
+        "WP02"
+      ],
+      "acceptance": [
+        {
+          "id": "AC18",
+          "text": "iPad passes applicable AC01–AC16; manual-only controls are labelled honestly; iOS evidence is not inferred from Android results.",
+          "owners": [
+            "WP04",
+            "WP24",
+            "WP25"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP05",
+      "id": "RUFFLE-PL-M1-05",
+      "title": "RUFFLE-PL-M1-05 - Measure Galaxy Tab S10+ presentation capabilities and restoration",
+      "summary": "Probe Tab S10+ brightness, immersive UI, sound, DND grant/denial, rotation/windowing and Stop restoration; publish capability matrix.",
+      "phase": "P0",
+      "phaseLabel": "feasibility",
+      "milestoneId": "RUFLE-M1",
+      "milestoneNumber": 1,
+      "module": "platform",
+      "priority": "P0",
+      "effort": "S",
+      "estimateMin": 1,
+      "estimateMax": 2,
+      "platform": "android",
+      "type": "spike",
+      "labels": [
+        "module:platform",
+        "phase:feasibility",
+        "priority:P0",
+        "effort:S",
+        "type:spike",
+        "platform:android"
+      ],
+      "dependsOn": [
+        "WP01"
+      ],
+      "acceptance": []
+    },
+    {
+      "workPackage": "WP06",
+      "id": "RUFFLE-AP-M2-01",
+      "title": "RUFFLE-AP-M2-01 - Create modular application shell and typed contracts",
+      "summary": "Create production shell, module interfaces, typed error vocabulary, routing and provider wiring; lock the proven dependency/native build set.",
+      "phase": "P1",
+      "phaseLabel": "foundation",
+      "milestoneId": "RUFLE-M2",
+      "milestoneNumber": 2,
+      "module": "app",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:app",
+        "phase:foundation",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP02",
+        "WP03",
+        "WP05"
+      ],
+      "acceptance": []
+    },
+    {
+      "workPackage": "WP07",
+      "id": "RUFFLE-DA-M2-02",
+      "title": "RUFFLE-DA-M2-02 - Implement encrypted schema, migrations and database workers",
+      "summary": "Implement versioned encrypted schema, constraints/lock triggers, indexes, single writer, read worker protocol, transactional migration fixtures and quota accounting.",
+      "phase": "P1",
+      "phaseLabel": "foundation",
+      "milestoneId": "RUFLE-M2",
+      "milestoneNumber": 2,
+      "module": "data",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:data",
+        "phase:foundation",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP06"
+      ],
+      "acceptance": [
+        {
+          "id": "AC10",
+          "text": "Wrong key, missing/invalidated secure key and corrupted page never produce a silently empty replacement DB; encrypted sidecars/temp files and no app-owned persistent plaintext media verified in release builds.",
+          "owners": [
+            "WP02",
+            "WP07",
+            "WP08",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP08",
+      "id": "RUFFLE-SE-M2-03",
+      "title": "RUFFLE-SE-M2-03 - Implement key vault and device-authenticated admin sessions",
+      "summary": "Implement key-vault bootstrap/invalidation handling and admin auth/timeout/lock; verify direct service calls cannot bypass admin checks.",
+      "phase": "P1",
+      "phaseLabel": "foundation",
+      "milestoneId": "RUFLE-M2",
+      "milestoneNumber": 2,
+      "module": "security",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:security",
+        "phase:foundation",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP06",
+        "WP02"
+      ],
+      "acceptance": [
+        {
+          "id": "AC01",
+          "text": "Unauthenticated create/edit/settings/re-open service calls fail; OS credential success grants only the scoped timed admin session; background/Play invalidates it.",
+          "owners": [
+            "WP08",
+            "WP09"
+          ]
+        },
+        {
+          "id": "AC10",
+          "text": "Wrong key, missing/invalidated secure key and corrupted page never produce a silently empty replacement DB; encrypted sidecars/temp files and no app-owned persistent plaintext media verified in release builds.",
+          "owners": [
+            "WP02",
+            "WP07",
+            "WP08",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP09",
+      "id": "RUFFLE-PL-M2-04",
+      "title": "RUFFLE-PL-M2-04 - Implement lifecycle coordination and presentation restoration",
+      "summary": "Implement lifecycle coordinator, presentation leases and persisted restoration saga; background/force-stop recovery scenarios have defined outcomes.",
+      "phase": "P1",
+      "phaseLabel": "foundation",
+      "milestoneId": "RUFLE-M2",
+      "milestoneNumber": 2,
+      "module": "platform",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:platform",
+        "phase:foundation",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP07",
+        "WP08",
+        "WP05"
+      ],
+      "acceptance": [
+        {
+          "id": "AC01",
+          "text": "Unauthenticated create/edit/settings/re-open service calls fail; OS credential success grants only the scoped timed admin session; background/Play invalidates it.",
+          "owners": [
+            "WP08",
+            "WP09"
+          ]
+        },
+        {
+          "id": "AC13",
+          "text": "Pause/Resume/Stop/Back, device rotation, split-screen, background, screen lock, audio/Bluetooth disconnect and denied DND preserve winners and restore only supported owned changes.",
+          "owners": [
+            "WP09",
+            "WP20",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP10",
+      "id": "RUFFLE-EV-M3-01",
+      "title": "RUFFLE-EV-M3-01 - Implement event editor, ticket ranges and offline date/location inputs",
+      "summary": "Implement event value types, count/range validation, offline zone/location inputs and create/edit form; test overlap/overflow/DST and event version conflicts.",
+      "phase": "P2",
+      "phaseLabel": "events",
+      "milestoneId": "RUFLE-M3",
+      "milestoneNumber": 3,
+      "module": "events",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:events",
+        "phase:events",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP07",
+        "WP08"
+      ],
+      "acceptance": [
+        {
+          "id": "AC02",
+          "text": "Count 100 starting 101 yields 101–200; ranges 101–200 and 301–350 yield 150 unique eligible tickets; overlaps/overflow/negative/zero/too-large values reject clearly.",
+          "owners": [
+            "WP10"
+          ]
+        },
+        {
+          "id": "AC04",
+          "text": "Saving and updating all event fields works offline; stale versions and invalid selected batches apply no partial writes.",
+          "owners": [
+            "WP10",
+            "WP11"
+          ]
+        },
+        {
+          "id": "AC14",
+          "text": "Event-local date works across zones/DST; current start time ignored; unstarted past event excluded; existing unfinished run has separate permitted Resume entry.",
+          "owners": [
+            "WP10",
+            "WP13",
+            "WP15"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP11",
+      "id": "RUFFLE-EV-M3-02",
+      "title": "RUFFLE-EV-M3-02 - Implement adaptive event management and lifecycle operations",
+      "summary": "Implement adaptive event list/detail, selection toolbar, filters, clone/close/re-open/archive/unarchive and atomic batch failures.",
+      "phase": "P2",
+      "phaseLabel": "events",
+      "milestoneId": "RUFLE-M3",
+      "milestoneNumber": 3,
+      "module": "events",
+      "priority": "P1",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:events",
+        "phase:events",
+        "priority:P1",
+        "effort:M",
+        "type:feature",
+        "platform:shared",
+        "module:ux"
+      ],
+      "dependsOn": [
+        "WP10"
+      ],
+      "acceptance": [
+        {
+          "id": "AC04",
+          "text": "Saving and updating all event fields works offline; stale versions and invalid selected batches apply no partial writes.",
+          "owners": [
+            "WP10",
+            "WP11"
+          ]
+        },
+        {
+          "id": "AC05",
+          "text": "Clone copies configuration/media references but clears date/time/roster/history/status; Archive hides without deleting; Re-open preserves permanent lock and winners.",
+          "owners": [
+            "WP11",
+            "WP15"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP12",
+      "id": "RUFFLE-GU-M3-03",
+      "title": "RUFFLE-GU-M3-03 - Implement restricted guest registration and capacity rules",
+      "summary": "Implement append-only guest entry, capacity/dedup tokens, restricted roster views and authenticated pre-lock correction.",
+      "phase": "P2",
+      "phaseLabel": "events",
+      "milestoneId": "RUFLE-M3",
+      "milestoneNumber": 3,
+      "module": "registration",
+      "priority": "P0",
+      "effort": "S",
+      "estimateMin": 1,
+      "estimateMax": 2,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:registration",
+        "phase:events",
+        "priority:P0",
+        "effort:S",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP10"
+      ],
+      "acceptance": [
+        {
+          "id": "AC03",
+          "text": "Guest retry with same token produces one row; same name with different token can be another guest; capacity cannot be exceeded; participant never reads full roster.",
+          "owners": [
+            "WP12"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP13",
+      "id": "RUFFLE-RA-M4-01",
+      "title": "RUFFLE-RA-M4-01 - Implement atomic first Play and immutable raffle snapshot",
+      "summary": "Implement first-Play snapshot and atomic 100k-ticket initialisation, event freeze and run/date resume policy.",
+      "phase": "P3",
+      "phaseLabel": "raffle",
+      "milestoneId": "RUFLE-M4",
+      "milestoneNumber": 4,
+      "module": "raffle",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:raffle",
+        "phase:raffle",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP07",
+        "WP10",
+        "WP12"
+      ],
+      "acceptance": [
+        {
+          "id": "AC06",
+          "text": "First Start creates exactly one run, pool and snapshot atomically; subsequent Stop/Resume cannot regenerate the pool; changed global settings do not affect locked event media/settings.",
+          "owners": [
+            "WP13",
+            "WP18"
+          ]
+        },
+        {
+          "id": "AC14",
+          "text": "Event-local date works across zones/DST; current start time ignored; unstarted past event excluded; existing unfinished run has separate permitted Resume entry.",
+          "owners": [
+            "WP10",
+            "WP13",
+            "WP15"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP14",
+      "id": "RUFFLE-RA-M4-02",
+      "title": "RUFFLE-RA-M4-02 - Implement secure sampling and idempotent draw transactions",
+      "summary": "Implement secure sampling, safe swap-delete, uniqueness, request idempotency and pending reveal with deterministic exhaustive/property tests.",
+      "phase": "P3",
+      "phaseLabel": "raffle",
+      "milestoneId": "RUFLE-M4",
+      "milestoneNumber": 4,
+      "module": "raffle",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:raffle",
+        "phase:raffle",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP13"
+      ],
+      "acceptance": [
+        {
+          "id": "AC07",
+          "text": "For small pools, exhaustive deterministic index sequences maintain dense positions/count conservation and no duplicate winners; production source is secure; exhausted/completed state blocks Spin.",
+          "owners": [
+            "WP14"
+          ]
+        },
+        {
+          "id": "AC08",
+          "text": "Rapid tap, held Space, duplicate callback and retry cannot commit two logical draws; duplicate request returns original winner even if expected version is now stale.",
+          "owners": [
+            "WP14",
+            "WP20"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP15",
+      "id": "RUFFLE-RA-M4-03",
+      "title": "RUFFLE-RA-M4-03 - Implement draw recovery and persistent results",
+      "summary": "Implement recovery/results and failure injection around commit/reveal/ack; prove no result loss, duplicate winner or prize reset after Stop/crash.",
+      "phase": "P3",
+      "phaseLabel": "raffle",
+      "milestoneId": "RUFLE-M4",
+      "milestoneNumber": 4,
+      "module": "raffle",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:raffle",
+        "phase:raffle",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared",
+        "module:data"
+      ],
+      "dependsOn": [
+        "WP14",
+        "WP09"
+      ],
+      "acceptance": [
+        {
+          "id": "AC05",
+          "text": "Clone copies configuration/media references but clears date/time/roster/history/status; Archive hides without deleting; Re-open preserves permanent lock and winners.",
+          "owners": [
+            "WP11",
+            "WP15"
+          ]
+        },
+        {
+          "id": "AC09",
+          "text": "Fail before transaction, during writes, after commit/before reply, during reveal and before acknowledgement; recover one committed ticket/ordinal, no redraw and correct prize count.",
+          "owners": [
+            "WP15"
+          ]
+        },
+        {
+          "id": "AC14",
+          "text": "Event-local date works across zones/DST; current start time ignored; unstarted past event excluded; existing unfinished run has separate permitted Resume entry.",
+          "owners": [
+            "WP10",
+            "WP13",
+            "WP15"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP16",
+      "id": "RUFFLE-ME-M5-01",
+      "title": "RUFFLE-ME-M5-01 - Implement bounded encrypted media import and staging",
+      "summary": "Productionise bounded imports, encrypted chunks/thumbnails, staging cleanup, hash dedup, shared references, quotas and format rejection.",
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "milestoneId": "RUFLE-M5",
+      "milestoneNumber": 5,
+      "module": "media",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:media",
+        "phase:presentation",
+        "priority:P0",
+        "effort:L",
+        "type:feature",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP03",
+        "WP07",
+        "WP08"
+      ],
+      "acceptance": [
+        {
+          "id": "AC11",
+          "text": "Import/seek/cancel unsupported/max-size media under low storage; old Ready assets remain valid; interrupted Importing rows cleaned; locked references cannot be removed.",
+          "owners": [
+            "WP16",
+            "WP17"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP17",
+      "id": "RUFFLE-ME-M5-02",
+      "title": "RUFFLE-ME-M5-02 - Implement Android media byte-range bridge and native player",
+      "summary": "Productionise Android byte-range bridge/player surface, cancellation, seek, generation checks, bounded cache and error fallback; priority under draw load.",
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "milestoneId": "RUFLE-M5",
+      "milestoneNumber": 5,
+      "module": "media",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "android",
+      "type": "feature",
+      "labels": [
+        "module:media",
+        "phase:presentation",
+        "priority:P0",
+        "effort:L",
+        "type:feature",
+        "platform:android",
+        "module:platform"
+      ],
+      "dependsOn": [
+        "WP16",
+        "WP03",
+        "WP09"
+      ],
+      "acceptance": [
+        {
+          "id": "AC11",
+          "text": "Import/seek/cancel unsupported/max-size media under low storage; old Ready assets remain valid; interrupted Importing rows cleaned; locked references cannot be removed.",
+          "owners": [
+            "WP16",
+            "WP17"
+          ]
+        },
+        {
+          "id": "AC12",
+          "text": "Wheel/video/celebration run together with bounded memory and measured target latency; media failure falls back without affecting draw identity.",
+          "owners": [
+            "WP17",
+            "WP19",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP18",
+      "id": "RUFFLE-ME-M5-03",
+      "title": "RUFFLE-ME-M5-03 - Implement background playlists, settings and bundled assets",
+      "summary": "Add home/event media assignments, single/ordered/random modes, dwell/crop, settings groups, bundled licensed assets and immutable event snapshots.",
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "milestoneId": "RUFLE-M5",
+      "milestoneNumber": 5,
+      "module": "media",
+      "priority": "P1",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:media",
+        "phase:presentation",
+        "priority:P1",
+        "effort:M",
+        "type:feature",
+        "platform:shared",
+        "module:settings"
+      ],
+      "dependsOn": [
+        "WP17",
+        "WP10"
+      ],
+      "acceptance": [
+        {
+          "id": "AC06",
+          "text": "First Start creates exactly one run, pool and snapshot atomically; subsequent Stop/Resume cannot regenerate the pool; changed global settings do not affect locked event media/settings.",
+          "owners": [
+            "WP13",
+            "WP18"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP19",
+      "id": "RUFFLE-UX-M5-04",
+      "title": "RUFFLE-UX-M5-04 - Implement adaptive half-wheel and committed winner presentation",
+      "summary": "Build adaptive half-wheel, readable winner/counter, visual sample segments, reduced-motion path and sound cue from committed results only.",
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "milestoneId": "RUFLE-M5",
+      "milestoneNumber": 5,
+      "module": "ux",
+      "priority": "P1",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:ux",
+        "phase:presentation",
+        "priority:P1",
+        "effort:L",
+        "type:feature",
+        "platform:shared",
+        "module:raffle"
+      ],
+      "dependsOn": [
+        "WP14",
+        "WP15",
+        "WP17",
+        "WP18"
+      ],
+      "acceptance": [
+        {
+          "id": "AC12",
+          "text": "Wheel/video/celebration run together with bounded memory and measured target latency; media failure falls back without affecting draw identity.",
+          "owners": [
+            "WP17",
+            "WP19",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP20",
+      "id": "RUFFLE-PL-M5-05",
+      "title": "RUFFLE-PL-M5-05 - Integrate preparation, operator controls and interruptions",
+      "summary": "Integrate preparation, Play/Pause/Resume/Stop, toolbar gesture plus accessible controls, interruption handling, audio routing and restoration.",
+      "phase": "P4",
+      "phaseLabel": "presentation",
+      "milestoneId": "RUFLE-M5",
+      "milestoneNumber": 5,
+      "module": "platform",
+      "priority": "P0",
+      "effort": "M",
+      "estimateMin": 3,
+      "estimateMax": 4,
+      "platform": "shared",
+      "type": "feature",
+      "labels": [
+        "module:platform",
+        "phase:presentation",
+        "priority:P0",
+        "effort:M",
+        "type:feature",
+        "platform:shared",
+        "module:ux"
+      ],
+      "dependsOn": [
+        "WP19",
+        "WP09"
+      ],
+      "acceptance": [
+        {
+          "id": "AC08",
+          "text": "Rapid tap, held Space, duplicate callback and retry cannot commit two logical draws; duplicate request returns original winner even if expected version is now stale.",
+          "owners": [
+            "WP14",
+            "WP20"
+          ]
+        },
+        {
+          "id": "AC13",
+          "text": "Pause/Resume/Stop/Back, device rotation, split-screen, background, screen lock, audio/Bluetooth disconnect and denied DND preserve winners and restore only supported owned changes.",
+          "owners": [
+            "WP09",
+            "WP20",
+            "WP22"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP21",
+      "id": "RUFFLE-UX-M6-01",
+      "title": "RUFFLE-UX-M6-01 - Verify adaptive layouts, accessibility and operator rehearsal",
+      "summary": "Verify/fix phone/tablet resizing, 200% text, TalkBack, focus/keyboard, contrast, error/empty states and rehearsal UX on Tab S10+.",
+      "phase": "P5",
+      "phaseLabel": "pilot",
+      "milestoneId": "RUFLE-M6",
+      "milestoneNumber": 6,
+      "module": "ux",
+      "priority": "P1",
+      "effort": "M",
+      "estimateMin": 2,
+      "estimateMax": 3,
+      "platform": "android",
+      "type": "test",
+      "labels": [
+        "module:ux",
+        "phase:pilot",
+        "priority:P1",
+        "effort:M",
+        "type:test",
+        "platform:android"
+      ],
+      "dependsOn": [
+        "WP11",
+        "WP12",
+        "WP20"
+      ],
+      "acceptance": [
+        {
+          "id": "AC15",
+          "text": "TalkBack/VoiceOver, 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled.",
+          "owners": [
+            "WP21",
+            "WP25"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP22",
+      "id": "RUFFLE-QA-M6-02",
+      "title": "RUFFLE-QA-M6-02 - Verify Android security, recovery, performance and offline operation",
+      "summary": "Run encrypted integration/recovery/offline/security matrix, maximum-size load and 30-minute thermal/frame/memory session; resolve acceptance defects.",
+      "phase": "P5",
+      "phaseLabel": "pilot",
+      "milestoneId": "RUFLE-M6",
+      "milestoneNumber": 6,
+      "module": "quality",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 4,
+      "estimateMax": 6,
+      "platform": "android",
+      "type": "test",
+      "labels": [
+        "module:quality",
+        "phase:pilot",
+        "priority:P0",
+        "effort:L",
+        "type:test",
+        "platform:android"
+      ],
+      "dependsOn": [
+        "WP21",
+        "WP15"
+      ],
+      "acceptance": [
+        {
+          "id": "AC10",
+          "text": "Wrong key, missing/invalidated secure key and corrupted page never produce a silently empty replacement DB; encrypted sidecars/temp files and no app-owned persistent plaintext media verified in release builds.",
+          "owners": [
+            "WP02",
+            "WP07",
+            "WP08",
+            "WP22"
+          ]
+        },
+        {
+          "id": "AC12",
+          "text": "Wheel/video/celebration run together with bounded memory and measured target latency; media failure falls back without affecting draw identity.",
+          "owners": [
+            "WP17",
+            "WP19",
+            "WP22"
+          ]
+        },
+        {
+          "id": "AC13",
+          "text": "Pause/Resume/Stop/Back, device rotation, split-screen, background, screen lock, audio/Bluetooth disconnect and denied DND preserve winners and restore only supported owned changes.",
+          "owners": [
+            "WP09",
+            "WP20",
+            "WP22"
+          ]
+        },
+        {
+          "id": "AC16",
+          "text": "Cold/warm timings, draw p95, 100k initialisation and 30-minute frame/memory/thermal results are captured with exact build/device settings; failures are resolved or specifically reviewed.",
+          "owners": [
+            "WP22",
+            "WP25"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP23",
+      "id": "RUFFLE-RE-M6-03",
+      "title": "RUFFLE-RE-M6-03 - Deliver signed local Android pilot and installation runbook",
+      "summary": "Deliver signed local APK, checksum/version, synthetic rehearsal data guidance, install/update smoke evidence and pilot runbook; user acceptance on Tab S10+.",
+      "phase": "P5",
+      "phaseLabel": "pilot",
+      "milestoneId": "RUFLE-M6",
+      "milestoneNumber": 6,
+      "module": "release",
+      "priority": "P0",
+      "effort": "S",
+      "estimateMin": 1,
+      "estimateMax": 2,
+      "platform": "android",
+      "type": "feature",
+      "labels": [
+        "module:release",
+        "phase:pilot",
+        "priority:P0",
+        "effort:S",
+        "type:feature",
+        "platform:android"
+      ],
+      "dependsOn": [
+        "WP22"
+      ],
+      "acceptance": [
+        {
+          "id": "AC17",
+          "text": "APK installs locally and updates over prior same-ID/same-signature build without erasing test events; data remains offline and unbacked-up under tested routes; recorded checksum matches installed artifact.",
+          "owners": [
+            "WP23"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP24",
+      "id": "RUFFLE-PL-M7-01",
+      "title": "RUFFLE-PL-M7-01 - Implement production iOS security, media and platform adapters",
+      "summary": "Productionise iOS key/media/device adapters, UI surface, permission strings, interruption/background handling and signing/build reproducibility.",
+      "phase": "P6",
+      "phaseLabel": "ios-parity",
+      "milestoneId": "RUFLE-M7",
+      "milestoneNumber": 7,
+      "module": "platform",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 4,
+      "estimateMax": 6,
+      "platform": "ios",
+      "type": "feature",
+      "labels": [
+        "module:platform",
+        "phase:ios-parity",
+        "priority:P0",
+        "effort:L",
+        "type:feature",
+        "platform:ios",
+        "module:security",
+        "module:media"
+      ],
+      "dependsOn": [
+        "WP04",
+        "WP20"
+      ],
+      "acceptance": [
+        {
+          "id": "AC18",
+          "text": "iPad passes applicable AC01–AC16; manual-only controls are labelled honestly; iOS evidence is not inferred from Android results.",
+          "owners": [
+            "WP04",
+            "WP24",
+            "WP25"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP25",
+      "id": "RUFFLE-QA-M7-02",
+      "title": "RUFFLE-QA-M7-02 - Verify physical iPad parity and platform acceptance",
+      "summary": "Run physical iPad encrypted/recovery/media/adaptive/accessibility parity matrix and fix platform defects; record supported/limited controls.",
+      "phase": "P6",
+      "phaseLabel": "ios-parity",
+      "milestoneId": "RUFLE-M7",
+      "milestoneNumber": 7,
+      "module": "quality",
+      "priority": "P0",
+      "effort": "L",
+      "estimateMin": 3,
+      "estimateMax": 5,
+      "platform": "ios",
+      "type": "test",
+      "labels": [
+        "module:quality",
+        "phase:ios-parity",
+        "priority:P0",
+        "effort:L",
+        "type:test",
+        "platform:ios"
+      ],
+      "dependsOn": [
+        "WP24",
+        "WP21"
+      ],
+      "acceptance": [
+        {
+          "id": "AC15",
+          "text": "TalkBack/VoiceOver, 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled.",
+          "owners": [
+            "WP21",
+            "WP25"
+          ]
+        },
+        {
+          "id": "AC16",
+          "text": "Cold/warm timings, draw p95, 100k initialisation and 30-minute frame/memory/thermal results are captured with exact build/device settings; failures are resolved or specifically reviewed.",
+          "owners": [
+            "WP22",
+            "WP25"
+          ]
+        },
+        {
+          "id": "AC18",
+          "text": "iPad passes applicable AC01–AC16; manual-only controls are labelled honestly; iOS evidence is not inferred from Android results.",
+          "owners": [
+            "WP04",
+            "WP24",
+            "WP25"
+          ]
+        }
+      ]
+    },
+    {
+      "workPackage": "WP26",
+      "id": "RUFFLE-RE-M7-03",
+      "title": "RUFFLE-RE-M7-03 - Complete cross-platform release documentation and v1 handover",
+      "summary": "Consolidate ADRs, licences, schema/build/device manifests and cross-platform acceptance evidence; record v1 limitations and release handover.",
+      "phase": "P6",
+      "phaseLabel": "ios-parity",
+      "milestoneId": "RUFLE-M7",
+      "milestoneNumber": 7,
+      "module": "release",
+      "priority": "P1",
+      "effort": "S",
+      "estimateMin": 1,
+      "estimateMax": 2,
+      "platform": "shared",
+      "type": "docs",
+      "labels": [
+        "module:release",
+        "phase:ios-parity",
+        "priority:P1",
+        "effort:S",
+        "type:docs",
+        "platform:shared"
+      ],
+      "dependsOn": [
+        "WP23",
+        "WP25"
+      ],
+      "acceptance": []
+    }
+  ]
+}
