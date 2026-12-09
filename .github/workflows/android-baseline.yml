@@ -28,3 +28,5 @@ jobs:
       - run: flutter analyze
       - run: flutter test test
       - run: flutter build apk --release
+      - run: ./gradlew :app:testDebugUnitTest
+        working-directory: android

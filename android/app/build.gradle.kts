@@ -39,6 +39,9 @@ android {
             if (providers.environmentVariable("RUFFLE_WP03_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp03test"
             }
+            if (providers.environmentVariable("RUFFLE_WP05_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp05test"
+            }
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
@@ -59,4 +62,5 @@ flutter {
 dependencies {
     implementation("androidx.media3:media3-exoplayer:1.11.1")
     implementation("androidx.media3:media3-ui:1.11.1")
+    testImplementation("junit:junit:4.13.2")
 }
