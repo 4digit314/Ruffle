@@ -301,7 +301,7 @@ void main() {
           .single
           .values
           .single,
-      4,
+      5,
     );
     expect(
       (await store.write((tx) => tx.select('SELECT name FROM events')))
@@ -488,7 +488,7 @@ void main() {
             .single
             .values
             .single,
-        4,
+        5,
       );
       expect(
         (await store.write(

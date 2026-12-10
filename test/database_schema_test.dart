@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 4);
+    expect(db.select('PRAGMA user_version').single.values.single, 5);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 5');
+    db.execute('PRAGMA user_version = 6');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 5);
+    expect(db.select('PRAGMA user_version').single.values.single, 6);
   });
 
   test(
@@ -184,12 +184,12 @@ void main() {
         "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
       );
       migrateDatabase(db);
-      expect(db.select('PRAGMA user_version').single.values.single, 4);
+      expect(db.select('PRAGMA user_version').single.values.single, 5);
       expect(
         db
             .select('SELECT schema_version FROM database_meta')
             .single['schema_version'],
-        4,
+        5,
       );
       expect(
         () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),

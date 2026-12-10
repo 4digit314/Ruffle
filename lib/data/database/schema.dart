@@ -1,13 +1,16 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 4;
+const databaseSchemaVersion = 5;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
 void migrateDatabase(Database db) {
-  db.execute('PRAGMA foreign_keys = ON');
+  // Rebuilding the parent events table requires foreign keys to be disabled
+  // outside the transaction. Integrity is checked before committing.
+  db.execute('PRAGMA foreign_keys = OFF');
   db.execute('PRAGMA recursive_triggers = ON');
+  db.execute('PRAGMA legacy_alter_table = ON');
   db.execute('BEGIN IMMEDIATE');
   try {
     final version =
@@ -27,9 +30,9 @@ void migrateDatabase(Database db) {
         db.execute(statement);
       }
       db.execute(
-        "INSERT INTO database_meta VALUES (1, 4, 1, 'ruffle-v1', '0.1.0')",
+        "INSERT INTO database_meta VALUES (1, 5, 1, 'ruffle-v1', '0.1.0')",
       );
-      db.execute('PRAGMA user_version = 4');
+      db.execute('PRAGMA user_version = 5');
     } else {
       final rows = db.select(
         'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
@@ -69,17 +72,57 @@ void migrateDatabase(Database db) {
         db.execute('UPDATE database_meta SET schema_version = 4 WHERE id = 1');
         db.execute('PRAGMA user_version = 4');
       }
+      if (version <= 4) {
+        _migrateEventCapacity(db);
+        db.execute('UPDATE database_meta SET schema_version = 5 WHERE id = 1');
+        db.execute('PRAGMA user_version = 5');
+      }
+    }
+    if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+      throw StateError('Database has invalid foreign keys');
     }
     db.execute('COMMIT');
   } catch (_) {
     db.execute('ROLLBACK');
     rethrow;
+  } finally {
+    db.execute('PRAGMA legacy_alter_table = OFF');
+    db.execute('PRAGMA foreign_keys = ON');
+  }
+}
+
+void _migrateEventCapacity(Database db) {
+  if (db
+      .select('SELECT 1 FROM events WHERE guest_capacity > 1000 LIMIT 1')
+      .isNotEmpty) {
+    throw StateError('Event capacity exceeds the supported limit');
+  }
+  final triggerSql = db
+      .select(
+        "SELECT sql FROM sqlite_master WHERE type='trigger' AND tbl_name='events'",
+      )
+      .map((row) => row['sql'] as String)
+      .toList();
+  final eventTable = _initialSchema.firstWhere(
+    (s) => s.startsWith('CREATE TABLE events '),
+  );
+  db.execute(
+    eventTable.replaceFirst('CREATE TABLE events ', 'CREATE TABLE events_new '),
+  );
+  db.execute('INSERT INTO events_new SELECT * FROM events');
+  db.execute('DROP TABLE events');
+  db.execute('ALTER TABLE events_new RENAME TO events');
+  db.execute(
+    'CREATE INDEX events_listing ON events(event_date, archived, lifecycle)',
+  );
+  for (final sql in triggerSql) {
+    db.execute(sql);
   }
 }
 
 const _initialSchema = <String>[
   r'''CREATE TABLE database_meta (id INTEGER PRIMARY KEY CHECK(id = 1), schema_version INTEGER NOT NULL, cipher_profile_version INTEGER NOT NULL, format_id TEXT NOT NULL, app_created_version TEXT NOT NULL);''',
-  r'''CREATE TABLE events (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, organiser TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, start_time TEXT, zone_id TEXT NOT NULL, selected_offset INTEGER, country_code TEXT NOT NULL, city TEXT NOT NULL, guest_capacity INTEGER NOT NULL CHECK(guest_capacity BETWEEN 1 AND 100000), prize_count INTEGER NOT NULL CHECK(prize_count BETWEEN 1 AND 1000), lifecycle TEXT NOT NULL CHECK(lifecycle IN ('Open','Closed')), archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1)), locked_at INTEGER, version INTEGER NOT NULL CHECK(version >= 0), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);''',
+  r'''CREATE TABLE events (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, organiser TEXT NOT NULL, description TEXT NOT NULL, event_date TEXT NOT NULL, start_time TEXT, zone_id TEXT NOT NULL, selected_offset INTEGER, country_code TEXT NOT NULL, city TEXT NOT NULL, guest_capacity INTEGER NOT NULL CHECK(guest_capacity BETWEEN 0 AND 1000), prize_count INTEGER NOT NULL CHECK(prize_count BETWEEN 1 AND 1000), lifecycle TEXT NOT NULL CHECK(lifecycle IN ('Open','Closed')), archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1)), locked_at INTEGER, version INTEGER NOT NULL CHECK(version >= 0), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);''',
   r'''CREATE INDEX events_listing ON events(event_date, archived, lifecycle);''',
   r'''CREATE TRIGGER event_lock_monotonic BEFORE UPDATE OF locked_at ON events WHEN OLD.locked_at IS NOT NULL AND NEW.locked_at IS NOT OLD.locked_at BEGIN SELECT RAISE(ABORT, 'event lock is permanent'); END;''',
   r'''CREATE TRIGGER event_locked_core BEFORE UPDATE OF id, name, organiser, description, event_date, start_time, zone_id, selected_offset, country_code, city, guest_capacity, prize_count ON events WHEN OLD.locked_at IS NOT NULL BEGIN SELECT RAISE(ABORT, 'event is locked'); END;''',

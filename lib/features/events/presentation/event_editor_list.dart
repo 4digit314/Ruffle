@@ -1,0 +1,97 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/database_provider.dart';
+import '../../../app/application_database.dart';
+
+/// Minimal editor entry point; the full management view is delivered by WP11.
+class EventEditorList extends ConsumerStatefulWidget {
+  const EventEditorList({super.key});
+  @override
+  ConsumerState<EventEditorList> createState() => _EventEditorListState();
+}
+
+class _EventEditorListState extends ConsumerState<EventEditorList> {
+  int page = 0;
+  int? loadedPage;
+  ApplicationDatabase? loadedDatabase;
+  Future<List<({String id, String name})>>? loadedEvents;
+
+  Future<List<({String id, String name})>> _events(
+    ApplicationDatabase database,
+  ) {
+    if (loadedDatabase != database || loadedPage != page) {
+      loadedDatabase = database;
+      loadedPage = page;
+      loadedEvents = Future.sync(
+        () => database.events.listEditable(offset: page * 50),
+      );
+    }
+    return loadedEvents!;
+  }
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(24),
+    children: [
+      Text('Events', style: Theme.of(context).textTheme.headlineMedium),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton(
+          onPressed: () => context.go('/events/new'),
+          child: const Text('Create event'),
+        ),
+      ),
+      ref
+          .watch(applicationDatabaseProvider)
+          .when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) => const Text('Events are unavailable.'),
+            data: (database) => FutureBuilder(
+              future: _events(database),
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return const Text('Events are unavailable.');
+                }
+                if (snapshot.connectionState != ConnectionState.done ||
+                    !snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return Column(
+                  children: [
+                    if (snapshot.data!.isEmpty)
+                      const Text('No editable events on this page.'),
+                    for (final event in snapshot.data!)
+                      ListTile(
+                        title: Text(event.name),
+                        trailing: const Icon(Icons.edit),
+                        onTap: () => context.go(
+                          '/events/${Uri.encodeComponent(event.id)}/edit',
+                        ),
+                      ),
+                    Row(
+                      children: [
+                        TextButton(
+                          onPressed: page == 0
+                              ? null
+                              : () => setState(() => page--),
+                          child: const Text('Previous'),
+                        ),
+                        Text('Page ${page + 1}'),
+                        TextButton(
+                          onPressed: snapshot.data!.length < 50
+                              ? null
+                              : () => setState(() => page++),
+                          child: const Text('Next'),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+    ],
+  );
+}
