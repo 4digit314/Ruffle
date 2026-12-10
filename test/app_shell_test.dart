@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruffle/app/providers.dart';
 import 'package:ruffle/app/router.dart';
 import 'package:ruffle/app/ruffle_app.dart';
+import 'package:ruffle/app/storage_bootstrap_gate.dart';
 import 'package:ruffle/core/authorization.dart';
 
 class Allowed implements AdminAuthorization {
@@ -13,7 +14,9 @@ class Allowed implements AdminAuthorization {
 
 void main() {
   testWidgets('admin deep link is denied by default', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [storageBootstrapProvider.overrideWith((ref) async {})],
+    );
     addTearDown(container.dispose);
     final router = container.read(routerProvider);
     await tester.pumpWidget(
@@ -25,7 +28,10 @@ void main() {
   });
   testWidgets('authorization contract can be replaced', (tester) async {
     final container = ProviderContainer(
-      overrides: [adminAuthorizationProvider.overrideWithValue(Allowed())],
+      overrides: [
+        storageBootstrapProvider.overrideWith((ref) async {}),
+        adminAuthorizationProvider.overrideWithValue(Allowed()),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(routerProvider);
@@ -53,6 +59,7 @@ void main() {
     final state = StateProvider<bool>((ref) => false);
     final container = ProviderContainer(
       overrides: [
+        storageBootstrapProvider.overrideWith((ref) async {}),
         adminAuthorizationProvider.overrideWith(
           (ref) =>
               ref.watch(state) ? Allowed() : const LockedAdminAuthorization(),
@@ -73,7 +80,10 @@ void main() {
   });
   testWidgets('unsafe return destination falls back home', (tester) async {
     final container = ProviderContainer(
-      overrides: [adminAuthorizationProvider.overrideWithValue(Allowed())],
+      overrides: [
+        storageBootstrapProvider.overrideWith((ref) async {}),
+        adminAuthorizationProvider.overrideWithValue(Allowed()),
+      ],
     );
     addTearDown(container.dispose);
     final router = container.read(routerProvider);
@@ -87,7 +97,13 @@ void main() {
   testWidgets('selecting a drawer destination closes the drawer', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: RuffleApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [storageBootstrapProvider.overrideWith((ref) async {})],
+        child: const RuffleApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Play').last);
@@ -99,7 +115,9 @@ void main() {
     expect(find.text('This feature is not available yet.'), findsOneWidget);
   });
   testWidgets('presentation is outside navigation shell', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [storageBootstrapProvider.overrideWith((ref) async {})],
+    );
     addTearDown(container.dispose);
     final router = container.read(routerProvider);
     await tester.pumpWidget(

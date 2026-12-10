@@ -19,6 +19,8 @@ import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
     private var wp05: Wp05Probe? = null
+    private var adminCredentialResult: MethodChannel.Result? = null
+    private var adminCredentialCancellation: android.os.CancellationSignal? = null
 
     override fun onResume() {
         super.onResume()
@@ -46,6 +48,10 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        adminCredentialCancellation?.cancel()
+        adminCredentialCancellation = null
+        adminCredentialResult?.success("cancelled")
+        adminCredentialResult = null
         cancelWp03Input()
         wp03Dispose?.invoke()
         wp03InspectionDispose?.invoke()
@@ -94,6 +100,35 @@ class MainActivity : FlutterActivity() {
                     result.success(android.os.StatFs(path).availableBytes)
                 } catch (_: Exception) { result.error("STORAGE_UNAVAILABLE", "Cannot inspect available storage", null) }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/admin_credential")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "authenticate") { result.notImplemented(); return@setMethodCallHandler }
+                if (adminCredentialResult != null) { result.success("unavailable"); return@setMethodCallHandler }
+                try {
+                    val manager = getSystemService(android.app.KeyguardManager::class.java)
+                    if (!manager.isDeviceSecure) { result.success("unavailable"); return@setMethodCallHandler }
+                    val builder = android.hardware.biometrics.BiometricPrompt.Builder(this).setTitle("Unlock admin")
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        builder.setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        builder.setDeviceCredentialAllowed(true)
+                    }
+                    val cancellation = android.os.CancellationSignal()
+                    adminCredentialResult = result
+                    adminCredentialCancellation = cancellation
+                    builder.build().authenticate(cancellation, mainExecutor, object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(authResult: android.hardware.biometrics.BiometricPrompt.AuthenticationResult) {
+                            val pending = adminCredentialResult; adminCredentialResult = null; adminCredentialCancellation = null
+                            pending?.success("success")
+                        }
+                        override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                            val pending = adminCredentialResult; adminCredentialResult = null; adminCredentialCancellation = null
+                            pending?.success("cancelled")
+                        }
+                    })
+                } catch (_: Exception) { adminCredentialResult = null; adminCredentialCancellation = null; result.success("unavailable") }
+            }
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
@@ -123,6 +158,11 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        if (packageName == "com.example.ruffle.wp08vault" || packageName == "com.example.ruffle.wp08invalid") {
+            Class.forName("com.example.ruffle.Wp08VaultTestControl")
+                .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
+                .invoke(null, flutterEngine, applicationContext)
+        }
         // The optional control exists only in the isolated profile-test source set.
         if (applicationContext.packageName.endsWith(".wp02test")) {
             Class.forName("com.example.ruffle.Wp02TestControl")
@@ -135,6 +175,76 @@ class MainActivity : FlutterActivity() {
                     val envelope = AtomicFile(File(filesDir, "wp02-key-envelope"))
                     val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
                     val alias = "ruffle.wp02.envelope.v1"
+                    when (call.method) {
+                        "syncDirectory" -> {
+                            val directory = File(call.arguments as? String ?: throw IllegalArgumentException()).canonicalFile
+                            val appRoot = applicationInfo.dataDir.let { File(it).canonicalFile }
+                            require(directory.path.startsWith(appRoot.path + File.separator))
+                            val fd = Os.open(directory.path, OsConstants.O_RDONLY, 0)
+                            try { Os.fsync(fd) } finally { Os.close(fd) }
+                            result.success(null)
+                        }
+                        "read" -> {
+                            val bytes = try { envelope.openRead().use { it.fd.sync(); it.readBytes() } }
+                                catch (_: java.io.FileNotFoundException) { null }
+                            if (bytes == null) {
+                                result.success(null)
+                            } else {
+                                val directoryFd = Os.open(filesDir.absolutePath, OsConstants.O_RDONLY, 0)
+                                try { Os.fsync(directoryFd) } finally { Os.close(directoryFd) }
+                                require(bytes.size >= 30 && bytes[0] == 1.toByte())
+                                val key = keyStore.getKey(alias, null) as? SecretKey
+                                    ?: throw IllegalStateException("Keystore key unavailable")
+                                val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+                                cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, bytes.copyOfRange(1, 13)))
+                                result.success(String(cipher.doFinal(bytes.copyOfRange(13, bytes.size)), Charsets.UTF_8))
+                            }
+                        }
+                        "write" -> {
+                            val secret = call.arguments as? String ?: throw IllegalArgumentException()
+                            require(secret.matches(Regex("[0-9a-f]{64}")))
+                            try {
+                                envelope.openRead().use { }
+                                throw IllegalStateException("Envelope already exists")
+                            } catch (_: java.io.FileNotFoundException) { }
+                            val key = (keyStore.getKey(alias, null) as? SecretKey) ?: run {
+                                val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+                                generator.init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                                    .setKeySize(256).build())
+                                generator.generateKey()
+                            }
+                            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+                            cipher.init(Cipher.ENCRYPT_MODE, key)
+                            require(cipher.iv.size == 12)
+                            val bytes = byteArrayOf(1) + cipher.iv + cipher.doFinal(secret.toByteArray(Charsets.UTF_8))
+                            val output = envelope.startWrite()
+                            try {
+                                output.write(bytes)
+                                output.fd.sync()
+                                envelope.finishWrite(output)
+                            } catch (error: Exception) {
+                                envelope.failWrite(output)
+                                throw error
+                            }
+                            check(envelope.openRead().use { it.readBytes() }.contentEquals(bytes))
+                            val directoryFd = Os.open(filesDir.absolutePath, OsConstants.O_RDONLY, 0)
+                            try { Os.fsync(directoryFd) } finally { Os.close(directoryFd) }
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (_: Exception) {
+                    result.error("KEY_UNAVAILABLE", "Secure key is unavailable", null)
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_key")
+            .setMethodCallHandler { call, result ->
+                try {
+                    val envelope = AtomicFile(File(filesDir, "database-key-envelope-v1"))
+                    val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+                    val alias = "ruffle.database.envelope.v1"
                     when (call.method) {
                         "syncDirectory" -> {
                             val directory = File(call.arguments as? String ?: throw IllegalArgumentException()).canonicalFile

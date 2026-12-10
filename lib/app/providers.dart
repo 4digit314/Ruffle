@@ -1,8 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/authorization.dart';
+import '../security/admin_session.dart';
+import '../security/platform_credential.dart';
 
-/// Composition boundary: future infrastructure implementations are supplied here.
+final adminSessionProvider = ChangeNotifierProvider<AdminSession>(
+  (ref) => AdminSession(const PlatformDeviceCredential()),
+);
+
 final adminAuthorizationProvider = Provider<AdminAuthorization>(
-  (ref) => const LockedAdminAuthorization(),
+  (ref) => ref.watch(adminSessionProvider),
 );

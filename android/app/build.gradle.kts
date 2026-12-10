@@ -31,11 +31,26 @@ android {
 
     buildTypes {
         getByName("profile") {
+            if (providers.environmentVariable("RUFFLE_WP08_INVALIDATION_PROFILE").orNull == "1") {
+                check(providers.environmentVariable("RUFFLE_WP08_VAULT_PROFILE").orNull != "1")
+                check(providers.environmentVariable("RUFFLE_WP02_ISOLATED").orNull != "1")
+                applicationIdSuffix = ".wp08invalid"
+            }
+            if (providers.environmentVariable("RUFFLE_WP08_VAULT_PROFILE").orNull == "1") {
+                check(providers.environmentVariable("RUFFLE_WP02_ISOLATED").orNull != "1")
+                applicationIdSuffix = ".wp08vault"
+            }
             if (providers.environmentVariable("RUFFLE_WP02_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp02test"
             }
         }
         release {
+            if (providers.environmentVariable("RUFFLE_WP08_STARTUP_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp08startup"
+            }
+            if (providers.environmentVariable("RUFFLE_WP08_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp08test"
+            }
             if (providers.environmentVariable("RUFFLE_WP07_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp07test"
             }
