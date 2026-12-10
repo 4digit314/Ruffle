@@ -178,4 +178,34 @@ void main() {
       await coordinator.stop('one');
     },
   );
+  test('pause and resume preserve committed pending winner and hold the lease', () async {
+    await db.write((tx) async {
+      await tx.execute(
+        "INSERT INTO draws VALUES ('d','r',0,1,'request',1,NULL)",
+      );
+      await tx.execute(
+        "UPDATE raffle_runs SET draw_count=1,pending_draw_id='d' WHERE id='r'",
+      );
+    });
+    await coordinator.acquire('one', 'r', 1);
+    await coordinator.apply('one', 'brightness', 'override', 'token');
+    await coordinator.pause('one');
+    expect(device.current, 'original');
+    await expectLater(coordinator.acquire('two', 'r', 2), throwsStateError);
+    await expectLater(
+      coordinator.apply('one', 'brightness', 'override', 'token2'),
+      throwsStateError,
+    );
+    await coordinator.resume('one');
+    await coordinator.apply('one', 'brightness', 'override', 'token2');
+    await coordinator.stop('one');
+    final rows = await db.write(
+      (tx) => tx.select(
+        "SELECT draw_count,pending_draw_id FROM raffle_runs WHERE id='r'",
+      ),
+    );
+    expect(rows.single['draw_count'], 1);
+    expect(rows.single['pending_draw_id'], 'd');
+    expect(device.current, 'original');
+  });
 }

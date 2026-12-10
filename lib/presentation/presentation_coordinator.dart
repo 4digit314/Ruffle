@@ -180,12 +180,30 @@ final class PresentationCoordinator {
     });
   }
 
+  /// Pause retains the lease and restores owned changes before explicit resume.
+  Future<void> pause(String sessionId) => _serial(() async {
+    if (!_foreground) throw StateError('Application is not foreground');
+    await _database.write((tx) async {
+      final rows = await tx.select(
+        'SELECT id FROM presentation_sessions WHERE id=? AND is_foreground=1',
+        [sessionId],
+      );
+      if (rows.isEmpty) throw StateError('Presentation lease is not held');
+      await tx.execute(
+        "UPDATE presentation_sessions SET is_foreground=0, mode='Paused' WHERE id=?",
+        [sessionId],
+      );
+    });
+    await _platform.releaseTransientResources();
+    await _restore(sessionId);
+  });
+
   /// Resume is explicit and retains the same session and original baselines.
   Future<void> resume(String sessionId) => _serial(() async {
     if (!_foreground) throw StateError('Application is not foreground');
     await _database.write((tx) async {
       final rows = await tx.select(
-        "SELECT id FROM presentation_sessions WHERE id=? AND mode='Recovery' AND recovery_required=0",
+        "SELECT id FROM presentation_sessions WHERE id=? AND mode IN ('Recovery','Paused') AND recovery_required=0",
         [sessionId],
       );
       if (rows.isEmpty) throw StateError('Session is not ready to resume');
