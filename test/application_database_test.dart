@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ruffle/app/database_provider.dart';
+import 'package:ruffle/app/storage_bootstrap_gate.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/security/admin_session.dart';
@@ -34,6 +37,58 @@ class Credential implements DeviceCredential {
 }
 
 void main() {
+  test(
+    'startup retries a failed key read without replacing the database',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('ruffle-app-startup-');
+      final keys = Keys();
+      final session = AdminSession(Credential());
+      var db = await ApplicationDatabase.open(
+        directory: dir,
+        keys: keys,
+        session: session,
+        space: Space(),
+      );
+      await db.close();
+      final file = File('${dir.path}${Platform.pathSeparator}ruffle.db');
+      final original = await file.readAsBytes();
+      keys.unavailable = true;
+      final container = ProviderContainer(
+        overrides: [
+          applicationDatabaseProvider.overrideWith(
+            (ref) => ApplicationDatabase.open(
+              directory: dir,
+              keys: keys,
+              session: session,
+              space: Space(),
+            ),
+          ),
+        ],
+      );
+      addTearDown(() async {
+        container.dispose();
+        session.dispose();
+        await dir.delete(recursive: true);
+      });
+      await expectLater(
+        container.read(storageBootstrapProvider.future),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.keyUnavailable,
+          ),
+        ),
+      );
+      expect(await file.readAsBytes(), original);
+      keys.unavailable = false;
+      container.invalidate(applicationDatabaseProvider);
+      container.invalidate(storageBootstrapProvider);
+      await container.read(storageBootstrapProvider.future);
+      db = await container.read(applicationDatabaseProvider.future);
+      await db.close();
+    },
+  );
   test('application database requires admin and preserves data when key is unavailable', () async {
     final dir = await Directory.systemTemp.createTemp('ruffle-app-db-');
     final keys = Keys();

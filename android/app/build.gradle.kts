@@ -40,6 +40,9 @@ android {
             }
         }
         release {
+            if (providers.environmentVariable("RUFFLE_WP08_STARTUP_ISOLATED").orNull == "1") {
+                applicationIdSuffix = ".wp08startup"
+            }
             if (providers.environmentVariable("RUFFLE_WP08_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp08test"
             }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'router.dart';
 import 'providers.dart';
+import 'storage_bootstrap_gate.dart';
 
 class RuffleApp extends ConsumerStatefulWidget {
   const RuffleApp({super.key});
@@ -38,5 +39,7 @@ class _RuffleAppState extends ConsumerState<RuffleApp>
     title: 'Ruffle',
     theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
     routerConfig: ref.watch(routerProvider),
+    builder: (context, child) =>
+        StorageBootstrapGate(child: child ?? const SizedBox.shrink()),
   );
 }

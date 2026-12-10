@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruffle/app/providers.dart';
 import 'package:ruffle/app/router.dart';
 import 'package:ruffle/app/ruffle_app.dart';
+import 'package:ruffle/app/storage_bootstrap_gate.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 class Credential implements DeviceCredential {
@@ -22,6 +23,7 @@ void main() {
       final credential = Credential();
       final container = ProviderContainer(
         overrides: [
+          storageBootstrapProvider.overrideWith((ref) async {}),
           adminSessionProvider.overrideWith((ref) => AdminSession(credential)),
         ],
       );
@@ -61,6 +63,7 @@ void main() {
     final credential = Credential();
     final container = ProviderContainer(
       overrides: [
+        storageBootstrapProvider.overrideWith((ref) async {}),
         adminSessionProvider.overrideWith((ref) => AdminSession(credential)),
       ],
     );
