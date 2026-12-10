@@ -10,6 +10,7 @@ Future<void> main() async {
     brightness = await platform.capture('brightness');
     awake = await platform.capture('keepAwake');
     if (brightness == null || awake == null) throw StateError('capture');
+    debugPrint('WP09 BASELINE $brightness');
     if (await platform.apply('brightness', '0.75', 'wp09-b') != 'applied') {
       throw StateError('brightness apply');
     }
@@ -19,8 +20,10 @@ Future<void> main() async {
     if (await platform.apply('keepAwake', 'true', 'wp09-a') != 'applied') {
       throw StateError('awake apply');
     }
+    debugPrint('WP09 ACTIVE');
+    await Future<void>.delayed(const Duration(seconds: 15));
     if (await platform.restore('brightness', brightness, '0.75', 'wrong') !=
-        'unchanged') {
+        'ownership_conflict') {
       throw StateError('token');
     }
     if (await platform.capture('brightness') != '0.75') {

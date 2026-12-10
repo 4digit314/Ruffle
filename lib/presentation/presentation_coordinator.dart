@@ -117,12 +117,18 @@ final class PresentationCoordinator {
           ['restore_pending', sessionId, capability],
         ),
       );
-      final result = await _platform.restore(
-        capability,
-        row['original_value'] as String?,
-        row['applied_value'] as String?,
-        row['ownership_token'] as String,
-      );
+      String result;
+      try {
+        result = await _platform.restore(
+          capability,
+          row['original_value'] as String?,
+          row['applied_value'] as String?,
+          row['ownership_token'] as String,
+        );
+      } catch (_) {
+        // Keep this capability pending, but still attempt the others.
+        result = 'failed';
+      }
       // Adapters return restored or unchanged only after safe inspection. Other
       // outcomes remain pending so denied access can be retried later.
       if (result == 'restored' || result == 'unchanged') {

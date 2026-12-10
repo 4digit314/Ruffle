@@ -26,6 +26,7 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
             "brightness" -> {
                 val brightness = value.toFloat()
                 require(brightness == -1f || brightness in 0f..1f)
+                require(brightness.toString() == value)
                 activity.window.attributes = activity.window.attributes.apply { screenBrightness = brightness }
             }
             "keepAwake" -> when (value) {
@@ -61,7 +62,8 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                         val original = requireNotNull(call.argument<String>("original"))
                         val applied = requireNotNull(call.argument<String>("applied"))
                         // A new Activity has a new window; old window state died with it.
-                        if (owned[kind] != token) result.success("unchanged")
+                        if (owned[kind] == null) result.success("unchanged")
+                        else if (owned[kind] != token) result.success("ownership_conflict")
                         else if (capture(kind) != applied) { owned.remove(kind); result.success("unchanged") }
                         else { set(kind, original); owned.remove(kind); result.success("restored") }
                     }

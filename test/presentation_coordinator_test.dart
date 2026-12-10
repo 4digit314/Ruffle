@@ -26,6 +26,8 @@ class Device implements PresentationPlatform {
   String? current = 'original';
   bool crashApply = false;
   bool denied = false;
+  String? failureCapability;
+  final restoreCalls = <String>[];
   int releases = 0;
   @override
   Future<String?> capture(String capability) async => current;
@@ -43,6 +45,10 @@ class Device implements PresentationPlatform {
     String? applied,
     String token,
   ) async {
+    restoreCalls.add(capability);
+    if (capability == failureCapability) {
+      throw StateError('restore unavailable');
+    }
     if (denied) return 'denied';
     if (current != applied) return 'unchanged';
     current = original;
@@ -150,4 +156,26 @@ void main() {
     await coordinator.stop('one');
     expect(device.current, 'user changed');
   });
+  test(
+    'one failed restore does not prevent restoring other capabilities',
+    () async {
+      await coordinator.acquire('one', 'r', 1);
+      await coordinator.apply('one', 'a', 'override', 'token-a');
+      await coordinator.apply('one', 'b', 'override', 'token-b');
+      device.failureCapability = 'a';
+      await expectLater(coordinator.stop('one'), throwsStateError);
+      expect(device.restoreCalls, containsAll(['a', 'b']));
+      final rows = await db.write(
+        (tx) => tx.select(
+          'SELECT capability,phase,result_code FROM presentation_restore WHERE session_id=? ORDER BY capability',
+          ['one'],
+        ),
+      );
+      expect(rows[0]['phase'], 'restore_pending');
+      expect(rows[0]['result_code'], 'failed');
+      expect(rows[1]['phase'], 'complete');
+      device.failureCapability = null;
+      await coordinator.stop('one');
+    },
+  );
 }
