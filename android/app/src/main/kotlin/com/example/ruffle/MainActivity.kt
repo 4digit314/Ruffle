@@ -159,7 +159,7 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
-        if (packageName == "com.example.ruffle.wp08vault") {
+        if (packageName == "com.example.ruffle.wp08vault" || packageName == "com.example.ruffle.wp08invalid") {
             Class.forName("com.example.ruffle.Wp08VaultTestControl")
                 .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
                 .invoke(null, flutterEngine, applicationContext)
