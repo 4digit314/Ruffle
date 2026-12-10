@@ -76,28 +76,43 @@ class _EventEditorListState extends ConsumerState<EventEditorList> {
                           '/events/${Uri.encodeComponent(event.id)}/edit',
                         ),
                       ),
-                    Row(
-                      children: [
-                        TextButton(
-                          onPressed: page == 0
-                              ? null
-                              : () => setState(() => page--),
-                          child: const Text('Previous'),
-                        ),
-                        Text('Page ${page + 1}'),
-                        TextButton(
-                          onPressed: snapshot.data!.length < 50
-                              ? null
-                              : () => setState(() => page++),
-                          child: const Text('Next'),
-                        ),
-                      ],
+                    EventEditorPagination(
+                      page: page,
+                      onPrevious: page == 0
+                          ? null
+                          : () => setState(() => page--),
+                      onNext: snapshot.data!.length < 50
+                          ? null
+                          : () => setState(() => page++),
                     ),
                   ],
                 );
               },
             ),
           ),
+    ],
+  );
+}
+
+class EventEditorPagination extends StatelessWidget {
+  const EventEditorPagination({
+    required this.page,
+    required this.onPrevious,
+    required this.onNext,
+    super.key,
+  });
+
+  final int page;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      TextButton(onPressed: onPrevious, child: const Text('Previous')),
+      Text('Page ${page + 1}'),
+      TextButton(onPressed: onNext, child: const Text('Next')),
     ],
   );
 }

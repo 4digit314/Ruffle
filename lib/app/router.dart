@@ -161,8 +161,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'edit',
-                    builder: (_, state) =>
-                        EventEditor(eventId: state.pathParameters['id']),
+                    builder: (_, state) => EventEditor(
+                      key: ValueKey(state.pathParameters['id']),
+                      eventId: state.pathParameters['id'],
+                    ),
                     onExit: confirmDiscard,
                   ),
                 ],

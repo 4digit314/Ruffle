@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruffle/features/events/presentation/event_editor.dart';
+import 'package:ruffle/features/events/presentation/event_editor_list.dart';
 import 'package:ruffle/app/providers.dart';
+import 'package:ruffle/app/application_database.dart';
+import 'package:ruffle/app/database_provider.dart';
 import 'package:ruffle/app/router.dart';
 import 'package:ruffle/core/authorization.dart';
 
@@ -12,6 +17,120 @@ class _Authorized implements AdminAuthorization {
 }
 
 void main() {
+  testWidgets('pagination fits narrow windows at enlarged text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(24),
+              child: EventEditorPagination(
+                page: 0,
+                onPrevious: null,
+                onNext: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Page 1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getBottomRight(find.byType(EventEditorPagination)).dx,
+      lessThanOrEqualTo(296),
+    );
+  });
+  testWidgets('changing event route discards and recreates editor state', (
+    tester,
+  ) async {
+    final database = Completer<ApplicationDatabase>();
+    final container = ProviderContainer(
+      overrides: [
+        adminAuthorizationProvider.overrideWithValue(_Authorized()),
+        applicationDatabaseProvider.overrideWith((ref) => database.future),
+      ],
+    );
+    addTearDown(container.dispose);
+    final router = container.read(routerProvider);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    router.go('/events/a/edit');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    final original = tester.state(find.byType(EventEditor));
+    container.read(eventDraftDirtyProvider.notifier).state = true;
+    router.go('/events/b/edit');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Discard unsaved changes?'), findsOneWidget);
+    await tester.tap(find.text('Discard'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    final editor = tester.widget<EventEditor>(find.byType(EventEditor));
+    expect(editor.eventId, 'b');
+    expect(tester.state(find.byType(EventEditor)), isNot(same(original)));
+  });
+  testWidgets('saving removes focus and prevents keyboard edits', (
+    tester,
+  ) async {
+    final database = Completer<ApplicationDatabase>();
+    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          applicationDatabaseProvider.overrideWith((ref) => database.future),
+        ],
+        child: const MaterialApp(home: Scaffold(body: EventEditor())),
+      ),
+    );
+    for (final entry in {
+      'Event name': 'Original',
+      'Organiser': 'Organiser',
+      'Date (YYYY-MM-DD)': '2027-01-01',
+      'Start time (HH:mm)': '12:00',
+      'IANA time zone, e.g. Europe/London': 'Europe/London',
+      'Country code': 'GB',
+      'City': 'London',
+      'First ticket number': '1',
+      'Ticket count': '10',
+    }.entries) {
+      await tester.enterText(
+        find.widgetWithText(TextFormField, entry.key),
+        entry.value,
+      );
+    }
+    final name = find.widgetWithText(TextFormField, 'Event name');
+    await tester.showKeyboard(name);
+    await tester.tap(find.text('Save event'));
+    await tester.pump();
+    expect(find.text('Saving…'), findsOneWidget);
+    final editable = find.descendant(
+      of: name,
+      matching: find.byType(EditableText),
+    );
+    expect(tester.widget<EditableText>(editable).readOnly, isTrue);
+    expect(tester.widget<EditableText>(editable).focusNode.hasFocus, isFalse);
+    expect(tester.testTextInput.hasAnyClients, isFalse);
+    database.completeError(StateError('simulated failure'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextFormField>(name).controller!.text, 'Original');
+    expect(tester.widget<EditableText>(editable).readOnly, isFalse);
+  });
   testWidgets(
     'editor offers both DST offsets and converts ticket count to range',
     (tester) async {

@@ -197,6 +197,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
 
   Future<void> _save() async {
     if (saving || !form.currentState!.validate()) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       saving = true;
       error = null;
@@ -283,6 +284,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
       padding: const EdgeInsets.only(bottom: 12),
       child: TextFormField(
         controller: fields[key],
+        readOnly: saving,
         maxLines: lines,
         decoration: InputDecoration(
           labelText: label,
@@ -315,108 +317,111 @@ class _EventEditorState extends ConsumerState<EventEditor> {
     } catch (_) {}
     return AbsorbPointer(
       absorbing: saving,
-      child: Form(
-        key: form,
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(
-              widget.eventId == null ? 'New event' : 'Edit event',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            if (error != null)
+      child: ExcludeFocus(
+        excluding: saving,
+        child: Form(
+          key: form,
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
               Text(
-                error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                widget.eventId == null ? 'New event' : 'Edit event',
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
-            input('name', 'Event name'),
-            input('organiser', 'Organiser'),
-            input('description', 'Description', required: false),
-            input('date', 'Date (YYYY-MM-DD)'),
-            input('time', 'Start time (HH:mm)'),
-            input('zone', 'IANA time zone, e.g. Europe/London'),
-            if (offsets.length > 1)
-              DropdownButtonFormField<int>(
-                initialValue: offsets.contains(offset) ? offset : null,
-                decoration: const InputDecoration(
-                  labelText: 'Choose occurrence (UTC offset)',
+              if (error != null)
+                Text(
+                  error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-                items: [
-                  for (final value in offsets)
-                    DropdownMenuItem(
-                      value: value,
-                      child: Text(
-                        'UTC ${value >= 0 ? '+' : '-'}${(value.abs() ~/ 3600000).toString().padLeft(2, '0')}:${((value.abs() % 3600000) ~/ 60000).toString().padLeft(2, '0')}',
+              input('name', 'Event name'),
+              input('organiser', 'Organiser'),
+              input('description', 'Description', required: false),
+              input('date', 'Date (YYYY-MM-DD)'),
+              input('time', 'Start time (HH:mm)'),
+              input('zone', 'IANA time zone, e.g. Europe/London'),
+              if (offsets.length > 1)
+                DropdownButtonFormField<int>(
+                  initialValue: offsets.contains(offset) ? offset : null,
+                  decoration: const InputDecoration(
+                    labelText: 'Choose occurrence (UTC offset)',
+                  ),
+                  items: [
+                    for (final value in offsets)
+                      DropdownMenuItem(
+                        value: value,
+                        child: Text(
+                          'UTC ${value >= 0 ? '+' : '-'}${(value.abs() ~/ 3600000).toString().padLeft(2, '0')}:${((value.abs() % 3600000) ~/ 60000).toString().padLeft(2, '0')}',
+                        ),
                       ),
-                    ),
-                ],
-                onChanged: (value) {
-                  ref.read(eventDraftDirtyProvider.notifier).state = true;
-                  setState(() => offset = value);
-                },
-              ),
-            input('country', 'Country code'),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () => showCountryPicker(
-                  context: context,
-                  showSearch: true,
-                  onSelect: (country) {
-                    if (!mounted) return;
+                  ],
+                  onChanged: (value) {
                     ref.read(eventDraftDirtyProvider.notifier).state = true;
-                    setState(
-                      () => fields['country']!.text = country.countryCode,
-                    );
+                    setState(() => offset = value);
                   },
                 ),
-                child: const Text('Search countries'),
-              ),
-            ),
-            input('city', 'City'),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () async {
-                  final city = await showSearch<String?>(
+              input('country', 'Country code'),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => showCountryPicker(
                     context: context,
-                    delegate: _CitySearch(),
-                  );
-                  if (city != null && mounted) {
-                    ref.read(eventDraftDirtyProvider.notifier).state = true;
-                    setState(() => fields['city']!.text = city);
-                  }
+                    showSearch: true,
+                    onSelect: (country) {
+                      if (!mounted) return;
+                      ref.read(eventDraftDirtyProvider.notifier).state = true;
+                      setState(
+                        () => fields['country']!.text = country.countryCode,
+                      );
+                    },
+                  ),
+                  child: const Text('Search countries'),
+                ),
+              ),
+              input('city', 'City'),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () async {
+                    final city = await showSearch<String?>(
+                      context: context,
+                      delegate: _CitySearch(),
+                    );
+                    if (city != null && mounted) {
+                      ref.read(eventDraftDirtyProvider.notifier).state = true;
+                      setState(() => fields['city']!.text = city);
+                    }
+                  },
+                  child: const Text('Search city suggestions'),
+                ),
+              ),
+              input('capacity', 'Guest capacity (0–1000)'),
+              input('prizes', 'Number of prizes'),
+              SwitchListTile(
+                title: const Text('Enter ticket ranges'),
+                value: rangeMode,
+                onChanged: (value) {
+                  ref.read(eventDraftDirtyProvider.notifier).state = true;
+                  _changeMode(value);
                 },
-                child: const Text('Search city suggestions'),
               ),
-            ),
-            input('capacity', 'Guest capacity (0–1000)'),
-            input('prizes', 'Number of prizes'),
-            SwitchListTile(
-              title: const Text('Enter ticket ranges'),
-              value: rangeMode,
-              onChanged: (value) {
-                ref.read(eventDraftDirtyProvider.notifier).state = true;
-                _changeMode(value);
-              },
-            ),
-            if (rangeMode)
-              input('ranges', 'Ranges, one start-end per line', lines: 4)
-            else ...[
-              input('start', 'First ticket number'),
-              input('count', 'Ticket count'),
+              if (rangeMode)
+                input('ranges', 'Ranges, one start-end per line', lines: 4)
+              else ...[
+                input('start', 'First ticket number'),
+                input('count', 'Ticket count'),
+              ],
+              if (preview != null)
+                Text(
+                  '${preview.ranges.map((r) => '${r.start}–${r.end}').join(', ')} · ${preview.count} eligible tickets',
+                ),
+              FilledButton(
+                onPressed: saving || (widget.eventId != null && version == null)
+                    ? null
+                    : _save,
+                child: Text(saving ? 'Saving…' : 'Save event'),
+              ),
             ],
-            if (preview != null)
-              Text(
-                '${preview.ranges.map((r) => '${r.start}–${r.end}').join(', ')} · ${preview.count} eligible tickets',
-              ),
-            FilledButton(
-              onPressed: saving || (widget.eventId != null && version == null)
-                  ? null
-                  : _save,
-              child: Text(saving ? 'Saving…' : 'Save event'),
-            ),
-          ],
+          ),
         ),
       ),
     );
