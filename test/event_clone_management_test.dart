@@ -31,7 +31,7 @@ void main() {
     await session.authenticate();
     await db.write((tx) async {
       await tx.execute(
-        "INSERT INTO events VALUES ('source','100% Sale','Organiser','','2026-01-01','12:00','UTC',0,'GB','London',10,1,'Open',0,NULL,0,1,1)",
+        "INSERT INTO events VALUES ('source','100% ÉCOLE Sale','Organiser','','2026-01-01','12:00','UTC',0,'GB','London',10,1,'Open',0,NULL,0,1,1)",
       );
       await tx.execute("INSERT INTO ticket_ranges VALUES ('source',0,1,10)");
       await tx.execute(
@@ -55,7 +55,7 @@ void main() {
       now: () => DateTime.utc(2026, 1, 1),
     );
     final template = await service.cloneTemplate('source');
-    expect(template.fields['name'], '100% Sale');
+    expect(template.fields['name'], '100% ÉCOLE Sale');
     expect(template.ranges.single.end, 10);
     expect(template.media.single.bundledAssetKey, 'bundled');
     expect(
@@ -63,6 +63,18 @@ void main() {
       hasLength(1),
     );
     expect(await service.listManagement(search: '%'), isEmpty);
+    expect(
+      await service.listManagement(search: 'école', includeArchived: true),
+      hasLength(1),
+    );
+    expect(
+      await service.listManagement(search: '%', includeArchived: true),
+      hasLength(1),
+    );
+    expect(
+      await service.listManagement(search: '_', includeArchived: true),
+      isEmpty,
+    );
     expect(
       await service.listManagement(search: '%', includeArchived: true),
       hasLength(1),

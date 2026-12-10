@@ -23,3 +23,5 @@ WP11 worktree based on main merge `f5e5c8e` (uncommitted at the time of this rec
 
 - Flutter analysis, repository-wide Dart formatting, and all 111 local tests passed after the final changes. A queued-write regression verifies that clone media and its retry receipt retain the same invocation-time values if the caller changes its list while the transaction is waiting.
 - No tablet was connected for this follow-up because its connection was reported to crash Windows. The outstanding Galaxy create/edit and TalkBack-label checks, and iOS validation, remain open.
+
+- A subsequent local search fix uses Unicode lowercase matching for event names and organisers while treating wildcard characters literally. Flutter analysis and all 111 local tests passed with the fix; the earlier Android baseline predates it.

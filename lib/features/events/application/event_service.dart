@@ -117,8 +117,7 @@ final class EventService {
         !['All', 'Upcoming', 'Today', 'Past'].contains(dateFilter)) {
       throw ArgumentError('Invalid event filter');
     }
-    final term =
-        '%${search.trim().toLowerCase().replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_')}%';
+    final term = search.trim().toLowerCase();
     final today = now().toLocal();
     final day =
         '${today.year.toString().padLeft(4, '0')}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
@@ -129,7 +128,7 @@ final class EventService {
       _ => '',
     };
     final rows = await tx.select(
-      "SELECT e.id,e.name,e.organiser,e.event_date,e.start_time,e.zone_id,e.lifecycle,e.archived,e.locked_at,e.version,e.prize_count,COALESCE(r.draw_count,0) AS draw_count FROM events e LEFT JOIN raffle_runs r ON r.event_id=e.id WHERE (?=1 OR e.archived=0) AND (?='All' OR e.lifecycle=?) AND (lower(e.name) LIKE ? ESCAPE '\\' OR lower(e.organiser) LIKE ? ESCAPE '\\')$condition ORDER BY CASE WHEN e.event_date >= ? THEN 0 ELSE 1 END, CASE WHEN e.event_date >= ? THEN e.event_date END ASC, CASE WHEN e.event_date < ? THEN e.event_date END DESC, e.name,e.id LIMIT 50 OFFSET ?",
+      "SELECT e.id,e.name,e.organiser,e.event_date,e.start_time,e.zone_id,e.lifecycle,e.archived,e.locked_at,e.version,e.prize_count,COALESCE(r.draw_count,0) AS draw_count FROM events e LEFT JOIN raffle_runs r ON r.event_id=e.id WHERE (?=1 OR e.archived=0) AND (?='All' OR e.lifecycle=?) AND (ruffle_contains_lowercase(e.name, ?) OR ruffle_contains_lowercase(e.organiser, ?))$condition ORDER BY CASE WHEN e.event_date >= ? THEN 0 ELSE 1 END, CASE WHEN e.event_date >= ? THEN e.event_date END ASC, CASE WHEN e.event_date < ? THEN e.event_date END DESC, e.name,e.id LIMIT 50 OFFSET ?",
       [
         includeArchived ? 1 : 0,
         lifecycle,
