@@ -42,12 +42,17 @@ final routerProvider = Provider<GoRouter>((ref) {
   Future<bool> confirmDiscard(BuildContext context, GoRouterState state) async {
     if (!ref.read(adminAuthorizationProvider).isAuthorized) {
       ref.read(eventDraftDirtyProvider.notifier).state = false;
+      ref.read(eventSaveInProgressProvider.notifier).state = false;
       return true;
+    }
+    if (ref.read(eventSaveInProgressProvider)) {
+      return false;
     }
     if (!ref.read(eventDraftDirtyProvider)) return true;
     final discard = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: const Text('Discard unsaved changes?'),
         content: const Text(
           'This draft is only kept while the editor is open.',

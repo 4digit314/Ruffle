@@ -167,6 +167,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
+          scrollable: true,
           title: const Text('Switch ticket input?'),
           content: const Text(
             'The current tickets cannot be converted exactly. The other input will need to be checked before saving.',
@@ -184,6 +185,12 @@ class _EventEditorState extends ConsumerState<EventEditor> {
         ),
       );
       if (proceed != true || !mounted) return;
+      if (next) {
+        fields['ranges']!.clear();
+      } else {
+        fields['start']!.clear();
+        fields['count']!.clear();
+      }
     }
     if (mounted) setState(() => rangeMode = next);
   }
@@ -194,6 +201,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
       saving = true;
       error = null;
     });
+    ref.read(eventSaveInProgressProvider.notifier).state = true;
     try {
       final wall = _wall();
       final validOffsets = zones.offsets(fields['zone']!.text.trim(), wall);
@@ -230,7 +238,9 @@ class _EventEditorState extends ConsumerState<EventEditor> {
         await db.events.update(widget.eventId!, version!, draft);
       }
       if (mounted) {
+        ref.read(eventSaveInProgressProvider.notifier).state = false;
         ref.read(eventDraftDirtyProvider.notifier).state = false;
+        ref.read(eventListRevisionProvider.notifier).state++;
         context.go('/events');
       }
     } on EventWriteException catch (e) {
@@ -251,7 +261,14 @@ class _EventEditorState extends ConsumerState<EventEditor> {
     } catch (_) {
       error = 'Could not save this event. Check your entries and admin access, then try again.';
     }
-    if (mounted) setState(() => saving = false);
+    if (mounted) {
+      ref.read(eventSaveInProgressProvider.notifier).state = false;
+      setState(() => saving = false);
+      if (error != null) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error!)));
+      }
+    }
   }
 
   @override
@@ -296,106 +313,111 @@ class _EventEditorState extends ConsumerState<EventEditor> {
     try {
       preview = _tickets();
     } catch (_) {}
-    return Form(
-      key: form,
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          Text(
-            widget.eventId == null ? 'New event' : 'Edit event',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          if (error != null)
+    return AbsorbPointer(
+      absorbing: saving,
+      child: Form(
+        key: form,
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
             Text(
-              error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              widget.eventId == null ? 'New event' : 'Edit event',
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
-          input('name', 'Event name'),
-          input('organiser', 'Organiser'),
-          input('description', 'Description', required: false),
-          input('date', 'Date (YYYY-MM-DD)'),
-          input('time', 'Start time (HH:mm)'),
-          input('zone', 'IANA time zone, e.g. Europe/London'),
-          if (offsets.length > 1)
-            DropdownButtonFormField<int>(
-              initialValue: offsets.contains(offset) ? offset : null,
-              decoration: const InputDecoration(
-                labelText: 'Choose occurrence (UTC offset)',
+            if (error != null)
+              Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-              items: [
-                for (final value in offsets)
-                  DropdownMenuItem(
-                    value: value,
-                    child: Text(
-                      'UTC ${value >= 0 ? '+' : '-'}${(value.abs() ~/ 3600000).toString().padLeft(2, '0')}:${((value.abs() % 3600000) ~/ 60000).toString().padLeft(2, '0')}',
+            input('name', 'Event name'),
+            input('organiser', 'Organiser'),
+            input('description', 'Description', required: false),
+            input('date', 'Date (YYYY-MM-DD)'),
+            input('time', 'Start time (HH:mm)'),
+            input('zone', 'IANA time zone, e.g. Europe/London'),
+            if (offsets.length > 1)
+              DropdownButtonFormField<int>(
+                initialValue: offsets.contains(offset) ? offset : null,
+                decoration: const InputDecoration(
+                  labelText: 'Choose occurrence (UTC offset)',
+                ),
+                items: [
+                  for (final value in offsets)
+                    DropdownMenuItem(
+                      value: value,
+                      child: Text(
+                        'UTC ${value >= 0 ? '+' : '-'}${(value.abs() ~/ 3600000).toString().padLeft(2, '0')}:${((value.abs() % 3600000) ~/ 60000).toString().padLeft(2, '0')}',
+                      ),
                     ),
-                  ),
-              ],
-              onChanged: (value) {
-                ref.read(eventDraftDirtyProvider.notifier).state = true;
-                setState(() => offset = value);
-              },
-            ),
-          input('country', 'Country code'),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => showCountryPicker(
-                context: context,
-                showSearch: true,
-                onSelect: (country) {
-                  if (!mounted) return;
+                ],
+                onChanged: (value) {
                   ref.read(eventDraftDirtyProvider.notifier).state = true;
-                  setState(() => fields['country']!.text = country.countryCode);
+                  setState(() => offset = value);
                 },
               ),
-              child: const Text('Search countries'),
-            ),
-          ),
-          input('city', 'City'),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () async {
-                final city = await showSearch<String?>(
+            input('country', 'Country code'),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => showCountryPicker(
                   context: context,
-                  delegate: _CitySearch(),
-                );
-                if (city != null && mounted) {
-                  ref.read(eventDraftDirtyProvider.notifier).state = true;
-                  setState(() => fields['city']!.text = city);
-                }
+                  showSearch: true,
+                  onSelect: (country) {
+                    if (!mounted) return;
+                    ref.read(eventDraftDirtyProvider.notifier).state = true;
+                    setState(
+                      () => fields['country']!.text = country.countryCode,
+                    );
+                  },
+                ),
+                child: const Text('Search countries'),
+              ),
+            ),
+            input('city', 'City'),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () async {
+                  final city = await showSearch<String?>(
+                    context: context,
+                    delegate: _CitySearch(),
+                  );
+                  if (city != null && mounted) {
+                    ref.read(eventDraftDirtyProvider.notifier).state = true;
+                    setState(() => fields['city']!.text = city);
+                  }
+                },
+                child: const Text('Search city suggestions'),
+              ),
+            ),
+            input('capacity', 'Guest capacity (0–1000)'),
+            input('prizes', 'Number of prizes'),
+            SwitchListTile(
+              title: const Text('Enter ticket ranges'),
+              value: rangeMode,
+              onChanged: (value) {
+                ref.read(eventDraftDirtyProvider.notifier).state = true;
+                _changeMode(value);
               },
-              child: const Text('Search city suggestions'),
             ),
-          ),
-          input('capacity', 'Guest capacity (0–1000)'),
-          input('prizes', 'Number of prizes'),
-          SwitchListTile(
-            title: const Text('Enter ticket ranges'),
-            value: rangeMode,
-            onChanged: (value) {
-              ref.read(eventDraftDirtyProvider.notifier).state = true;
-              _changeMode(value);
-            },
-          ),
-          if (rangeMode)
-            input('ranges', 'Ranges, one start-end per line', lines: 4)
-          else ...[
-            input('start', 'First ticket number'),
-            input('count', 'Ticket count'),
+            if (rangeMode)
+              input('ranges', 'Ranges, one start-end per line', lines: 4)
+            else ...[
+              input('start', 'First ticket number'),
+              input('count', 'Ticket count'),
+            ],
+            if (preview != null)
+              Text(
+                '${preview.ranges.map((r) => '${r.start}–${r.end}').join(', ')} · ${preview.count} eligible tickets',
+              ),
+            FilledButton(
+              onPressed: saving || (widget.eventId != null && version == null)
+                  ? null
+                  : _save,
+              child: Text(saving ? 'Saving…' : 'Save event'),
+            ),
           ],
-          if (preview != null)
-            Text(
-              '${preview.ranges.map((r) => '${r.start}–${r.end}').join(', ')} · ${preview.count} eligible tickets',
-            ),
-          FilledButton(
-            onPressed: saving || (widget.eventId != null && version == null)
-                ? null
-                : _save,
-            child: Text(saving ? 'Saving…' : 'Save event'),
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -13,3 +13,5 @@ final adminAuthorizationProvider = Provider<AdminAuthorization>(
 );
 
 final eventDraftDirtyProvider = StateProvider<bool>((ref) => false);
+final eventSaveInProgressProvider = StateProvider<bool>((ref) => false);
+final eventListRevisionProvider = StateProvider<int>((ref) => 0);

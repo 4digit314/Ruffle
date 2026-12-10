@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/database_provider.dart';
 import '../../../app/application_database.dart';
+import '../../../app/providers.dart';
 
 /// Minimal editor entry point; the full management view is delivered by WP11.
 class EventEditorList extends ConsumerStatefulWidget {
@@ -15,15 +16,20 @@ class EventEditorList extends ConsumerStatefulWidget {
 class _EventEditorListState extends ConsumerState<EventEditorList> {
   int page = 0;
   int? loadedPage;
+  int? loadedRevision;
   ApplicationDatabase? loadedDatabase;
   Future<List<({String id, String name})>>? loadedEvents;
 
   Future<List<({String id, String name})>> _events(
     ApplicationDatabase database,
+    int revision,
   ) {
-    if (loadedDatabase != database || loadedPage != page) {
+    if (loadedDatabase != database ||
+        loadedPage != page ||
+        loadedRevision != revision) {
       loadedDatabase = database;
       loadedPage = page;
+      loadedRevision = revision;
       loadedEvents = Future.sync(
         () => database.events.listEditable(offset: page * 50),
       );
@@ -49,7 +55,7 @@ class _EventEditorListState extends ConsumerState<EventEditorList> {
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, _) => const Text('Events are unavailable.'),
             data: (database) => FutureBuilder(
-              future: _events(database),
+              future: _events(database, ref.watch(eventListRevisionProvider)),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return const Text('Events are unavailable.');
