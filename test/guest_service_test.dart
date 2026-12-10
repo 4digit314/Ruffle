@@ -88,6 +88,7 @@ void main() {
         ),
       ),
     );
+    await service.acknowledgeConfirmation(a);
     await service.append('e', 'Alice', b);
     expect((await service.summary('e')).remaining, 0);
     expect(
@@ -284,10 +285,73 @@ void main() {
     );
   });
 
+  test('v6 migration preserves guests and rolls back on schema conflict', () {
+    final legacy = sqlite3.openInMemory();
+    addTearDown(legacy.close);
+    migrateDatabase(legacy);
+    legacy.execute('DROP TABLE pending_guest_confirmation');
+    legacy.execute('UPDATE database_meta SET schema_version=6');
+    legacy.execute('PRAGMA user_version=6');
+    legacy.execute(
+      "INSERT INTO events VALUES ('e','Event','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',2,1,'Open',0,NULL,0,1,1)",
+    );
+    legacy.execute(
+      "INSERT INTO guests VALUES ('g','e','Original','legacy',1,1)",
+    );
+    legacy.execute(
+      "INSERT INTO guest_receipts VALUES ('legacy','e','Original')",
+    );
+    legacy.execute('CREATE TABLE pending_guest_confirmation (invalid INTEGER)');
+    expect(() => migrateDatabase(legacy), throwsA(isA<SqliteException>()));
+    expect(legacy.select('PRAGMA user_version').single.values.single, 6);
+    expect(legacy.select('SELECT name FROM guests').single['name'], 'Original');
+    legacy.execute('DROP TABLE pending_guest_confirmation');
+    migrateDatabase(legacy);
+    expect(legacy.select('PRAGMA user_version').single.values.single, 7);
+    expect(legacy.select('SELECT * FROM pending_guest_confirmation'), isEmpty);
+    expect(
+      legacy
+          .select('SELECT original_name FROM guest_receipts')
+          .single['original_name'],
+      'Original',
+    );
+  });
+
+  test('wrong confirmation token cannot clear another saved entry', () async {
+    await service.append('e', 'Synthetic guest', a);
+    await service.acknowledgeConfirmation(b);
+    expect(await service.pendingConfirmation(), a);
+    await expectLater(
+      service.append('e', 'Other guest', b),
+      throwsA(
+        isA<GuestException>().having(
+          (e) => e.failure,
+          'failure',
+          GuestFailure.pending,
+        ),
+      ),
+    );
+    await service.acknowledgeConfirmation(a);
+    await service.append('e', 'Other guest', b);
+    expect(await service.pendingConfirmation(), b);
+    await service.acknowledgeConfirmation(b);
+    await expectLater(
+      service.append('e', 'Third guest', c),
+      throwsA(
+        isA<GuestException>().having(
+          (e) => e.failure,
+          'failure',
+          GuestFailure.capacity,
+        ),
+      ),
+    );
+  });
+
   test('v5 migration backfills immutable receipts for legacy rows', () {
     final legacy = sqlite3.openInMemory();
     addTearDown(legacy.close);
     migrateDatabase(legacy);
+    legacy.execute('DROP TABLE pending_guest_confirmation');
     legacy.execute('DROP TABLE guest_receipts');
     legacy.execute('DROP TABLE guest_correction_receipts');
     legacy.execute('UPDATE database_meta SET schema_version=5');

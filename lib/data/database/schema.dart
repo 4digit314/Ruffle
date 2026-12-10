@@ -1,7 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 6;
+const databaseSchemaVersion = 7;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
@@ -82,6 +82,9 @@ void migrateDatabase(Database db) {
     if (version > 0 && version <= 5) {
       _migrateGuestReceipts(db);
     }
+    if (version <= 6) {
+      _migratePendingGuest(db);
+    }
     if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
       throw StateError('Database has invalid foreign keys');
     }
@@ -93,6 +96,14 @@ void migrateDatabase(Database db) {
     db.execute('PRAGMA legacy_alter_table = OFF');
     db.execute('PRAGMA foreign_keys = ON');
   }
+}
+
+void _migratePendingGuest(Database db) {
+  db.execute(
+    'CREATE TABLE pending_guest_confirmation (id INTEGER PRIMARY KEY CHECK(id=1), registration_token TEXT NOT NULL UNIQUE REFERENCES guest_receipts(registration_token))',
+  );
+  db.execute('UPDATE database_meta SET schema_version = 7 WHERE id = 1');
+  db.execute('PRAGMA user_version = 7');
 }
 
 void _migrateGuestReceipts(Database db) {

@@ -19,6 +19,7 @@ void main() {
       "UPDATE sqlite_master SET sql=replace(sql, 'guest_capacity BETWEEN 0 AND 1000', 'guest_capacity BETWEEN 1 AND 100000') WHERE type='table' AND name='events'",
     );
     db.execute('PRAGMA writable_schema=OFF');
+    db.execute('DROP TABLE pending_guest_confirmation');
     db.execute('DROP TABLE guest_receipts');
     db.execute('DROP TABLE guest_correction_receipts');
     db.execute('UPDATE database_meta SET schema_version=4');

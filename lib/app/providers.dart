@@ -21,3 +21,6 @@ final registrationPendingProvider =
     StateProvider<({String eventId, String name, String token})?>(
       (ref) => null,
     );
+
+/// Refreshes the durable saved-entry confirmation after a write.
+final registrationConfirmationRevisionProvider = StateProvider<int>((ref) => 0);

@@ -14,6 +14,7 @@ enum GuestFailure {
   capacity,
   conflict,
   stale,
+  pending,
 }
 
 final class GuestException implements Exception {
@@ -95,49 +96,77 @@ final class GuestService {
       });
 
   /// A receipt is committed with the guest, and survives later corrections.
-  Future<void> append(String eventId, String value, String token) =>
+  Future<void> append(
+    String eventId,
+    String value,
+    String token,
+  ) => _database.write((tx) async {
+    _token(token);
+    final name = _name(value);
+    final receipts = await tx.select(
+      'SELECT event_id,original_name FROM guest_receipts WHERE registration_token=?',
+      [token],
+    );
+    if (receipts.isNotEmpty) {
+      if (receipts.single['event_id'] != eventId ||
+          receipts.single['original_name'] != name) {
+        throw const GuestException(GuestFailure.conflict);
+      }
+      return;
+    }
+    final pending = await tx.select(
+      'SELECT registration_token FROM pending_guest_confirmation WHERE id=1',
+    );
+    if (pending.isNotEmpty) throw const GuestException(GuestFailure.pending);
+    final rows = await tx.select(
+      'SELECT guest_capacity,lifecycle,archived,locked_at FROM events WHERE id=?',
+      [eventId],
+    );
+    if (rows.isEmpty) throw const GuestException(GuestFailure.missing);
+    final event = rows.single;
+    _editable(event);
+    final count =
+        (await tx.select('SELECT COUNT(*) AS n FROM guests WHERE event_id=?', [
+              eventId,
+            ])).single['n']
+            as int;
+    if (count >= (event['guest_capacity'] as int)) {
+      throw const GuestException(GuestFailure.capacity);
+    }
+    final time = now().toUtc().millisecondsSinceEpoch;
+    await tx.execute(
+      'INSERT INTO guests(id,event_id,name,registration_token,created_at,updated_at) VALUES (?,?,?,?,?,?)',
+      [token, eventId, name, token, time, time],
+    );
+    await tx.execute(
+      'INSERT INTO guest_receipts(registration_token,event_id,original_name) VALUES (?,?,?)',
+      [token, eventId, name],
+    );
+    await tx.execute(
+      'INSERT INTO pending_guest_confirmation(id,registration_token) VALUES (1,?)',
+      [token],
+    );
+    await tx.execute(
+      "INSERT INTO audit_entries(event_id,action,actor_mode,utc_ms,payload_json) VALUES (?,'guest_append','participant',?,'{}')",
+      [eventId, time],
+    );
+  });
+
+  /// Contains only an opaque token: never exposes a guest name to a participant.
+  Future<String?> pendingConfirmation() => _database.write((tx) async {
+    final rows = await tx.select(
+      'SELECT registration_token FROM pending_guest_confirmation WHERE id=1',
+    );
+    return rows.isEmpty ? null : rows.single['registration_token'] as String;
+  });
+
+  /// Called only after the saved-entry confirmation has been presented.
+  Future<void> acknowledgeConfirmation(String token) =>
       _database.write((tx) async {
         _token(token);
-        final name = _name(value);
-        final receipts = await tx.select(
-          'SELECT event_id,original_name FROM guest_receipts WHERE registration_token=?',
+        await tx.execute(
+          'DELETE FROM pending_guest_confirmation WHERE id=1 AND registration_token=?',
           [token],
-        );
-        if (receipts.isNotEmpty) {
-          if (receipts.single['event_id'] != eventId ||
-              receipts.single['original_name'] != name) {
-            throw const GuestException(GuestFailure.conflict);
-          }
-          return;
-        }
-        final rows = await tx.select(
-          'SELECT guest_capacity,lifecycle,archived,locked_at FROM events WHERE id=?',
-          [eventId],
-        );
-        if (rows.isEmpty) throw const GuestException(GuestFailure.missing);
-        final event = rows.single;
-        _editable(event);
-        final count =
-            (await tx.select(
-                  'SELECT COUNT(*) AS n FROM guests WHERE event_id=?',
-                  [eventId],
-                )).single['n']
-                as int;
-        if (count >= (event['guest_capacity'] as int)) {
-          throw const GuestException(GuestFailure.capacity);
-        }
-        final time = now().toUtc().millisecondsSinceEpoch;
-        await tx.execute(
-          'INSERT INTO guests(id,event_id,name,registration_token,created_at,updated_at) VALUES (?,?,?,?,?,?)',
-          [token, eventId, name, token, time, time],
-        );
-        await tx.execute(
-          'INSERT INTO guest_receipts(registration_token,event_id,original_name) VALUES (?,?,?)',
-          [token, eventId, name],
-        );
-        await tx.execute(
-          "INSERT INTO audit_entries(event_id,action,actor_mode,utc_ms,payload_json) VALUES (?,'guest_append','participant',?,'{}')",
-          [eventId, time],
         );
       });
 

@@ -17,6 +17,117 @@ String newGuestRequestId() {
   return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
 }
 
+/// Displays only a generic confirmation, including after process restart.
+class GuestConfirmationGate extends ConsumerStatefulWidget {
+  const GuestConfirmationGate({
+    required this.child,
+    this.onAcknowledged,
+    super.key,
+  });
+  final Widget child;
+  final void Function(String token)? onAcknowledged;
+  @override
+  ConsumerState<GuestConfirmationGate> createState() =>
+      _GuestConfirmationGateState();
+}
+
+class _GuestConfirmationGateState extends ConsumerState<GuestConfirmationGate> {
+  Future<String?>? pending;
+  int? revision;
+  bool busy = false;
+  String? error;
+  @override
+  Widget build(BuildContext context) => ref
+      .watch(applicationDatabaseProvider)
+      .when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) =>
+            const Center(child: Text('Registration is unavailable.')),
+        data: (db) {
+          final current = ref.watch(registrationConfirmationRevisionProvider);
+          if (pending == null || revision != current) {
+            revision = current;
+            pending = db.guests.pendingConfirmation();
+          }
+          return FutureBuilder<String?>(
+            future: pending,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Center(
+                  child: Text('Registration is unavailable.'),
+                );
+              }
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final token = snapshot.data;
+              if (token == null) return widget.child;
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('A guest entry was saved.'),
+                      const Text(
+                        'Continue when you have seen this confirmation.',
+                      ),
+                      if (error != null) Text(error!),
+                      FilledButton(
+                        onPressed: busy
+                            ? null
+                            : () async {
+                                setState(() {
+                                  busy = true;
+                                  error = null;
+                                });
+                                try {
+                                  await db.guests.acknowledgeConfirmation(
+                                    token,
+                                  );
+                                  if (!mounted) return;
+                                  if (ref
+                                          .read(registrationPendingProvider)
+                                          ?.token ==
+                                      token) {
+                                    ref
+                                            .read(
+                                              registrationPendingProvider
+                                                  .notifier,
+                                            )
+                                            .state =
+                                        null;
+                                  }
+                                  widget.onAcknowledged?.call(token);
+                                  ref
+                                      .read(
+                                        registrationConfirmationRevisionProvider
+                                            .notifier,
+                                      )
+                                      .state++;
+                                } catch (_) {
+                                  if (mounted) {
+                                    setState(
+                                      () => error =
+                                          'Unable to continue. Try again.',
+                                    );
+                                  }
+                                } finally {
+                                  if (mounted) setState(() => busy = false);
+                                }
+                              },
+                        child: const Text('Continue'),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      );
+}
+
 class RegistrationEvents extends ConsumerStatefulWidget {
   const RegistrationEvents({super.key});
   @override
@@ -26,60 +137,64 @@ class RegistrationEvents extends ConsumerStatefulWidget {
 class _RegistrationEventsState extends ConsumerState<RegistrationEvents> {
   int page = 0;
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
-    children: [
-      Text(
-        'Register guests',
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      ref
-          .watch(applicationDatabaseProvider)
-          .when(
-            loading: () => const CircularProgressIndicator(),
-            error: (_, _) => const Text('Registration is unavailable.'),
-            data: (db) => FutureBuilder(
-              future: db.guests.listEvents(offset: page * 50),
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return const Text('Events are unavailable.');
-                }
-                if (!snapshot.hasData) return const CircularProgressIndicator();
-                final events = snapshot.data!;
-                return Column(
-                  children: [
-                    if (events.isEmpty)
-                      const Text('No open events on this page.'),
-                    for (final event in events)
-                      ListTile(
-                        title: Text(event.name),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.go(
-                          '/register/${Uri.encodeComponent(event.id)}',
+  Widget build(BuildContext context) => GuestConfirmationGate(
+    child: ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        Text(
+          'Register guests',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        ref
+            .watch(applicationDatabaseProvider)
+            .when(
+              loading: () => const CircularProgressIndicator(),
+              error: (_, _) => const Text('Registration is unavailable.'),
+              data: (db) => FutureBuilder(
+                future: db.guests.listEvents(offset: page * 50),
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    return const Text('Events are unavailable.');
+                  }
+                  if (!snapshot.hasData) {
+                    return const CircularProgressIndicator();
+                  }
+                  final events = snapshot.data!;
+                  return Column(
+                    children: [
+                      if (events.isEmpty)
+                        const Text('No open events on this page.'),
+                      for (final event in events)
+                        ListTile(
+                          title: Text(event.name),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context.go(
+                            '/register/${Uri.encodeComponent(event.id)}',
+                          ),
                         ),
+                      Row(
+                        children: [
+                          TextButton(
+                            onPressed: page == 0
+                                ? null
+                                : () => setState(() => page--),
+                            child: const Text('Previous'),
+                          ),
+                          TextButton(
+                            onPressed: events.length < 50
+                                ? null
+                                : () => setState(() => page++),
+                            child: const Text('Next'),
+                          ),
+                        ],
                       ),
-                    Row(
-                      children: [
-                        TextButton(
-                          onPressed: page == 0
-                              ? null
-                              : () => setState(() => page--),
-                          child: const Text('Previous'),
-                        ),
-                        TextButton(
-                          onPressed: events.length < 50
-                              ? null
-                              : () => setState(() => page++),
-                          child: const Text('Next'),
-                        ),
-                      ],
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -135,6 +250,7 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
       if (!mounted) return;
       setState(() {
         ref.read(registrationPendingProvider.notifier).state = null;
+        ref.read(registrationConfirmationRevisionProvider.notifier).state++;
         token = null;
         pendingName = null;
         uncertain = false;
@@ -165,9 +281,13 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
           GuestFailure.archived => 'This event is archived.',
           GuestFailure.conflict =>
             'This request conflicts with an earlier entry.',
+          GuestFailure.pending => 'A previous entry is awaiting confirmation.',
           _ => 'Registration is unavailable.',
         };
         summary = db.guests.summary(widget.eventId);
+        if (error.failure == GuestFailure.pending) {
+          ref.read(registrationConfirmationRevisionProvider.notifier).state++;
+        }
       });
     } catch (_) {
       if (!mounted) return;
@@ -181,64 +301,79 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
   }
 
   @override
-  Widget build(BuildContext context) => ref
-      .watch(applicationDatabaseProvider)
-      .when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            const Center(child: Text('Registration is unavailable.')),
-        data: (db) {
-          summary ??= db.guests.summary(widget.eventId);
-          return FutureBuilder(
-            future: summary,
-            builder: (context, snapshot) {
-              if (snapshot.hasError && !uncertain) {
-                return const Center(
-                  child: Text('Registration is unavailable for this event.'),
-                );
-              }
-              if (!snapshot.hasData && !uncertain) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              final info = snapshot.data;
-              return ListView(
-                padding: const EdgeInsets.all(24),
-                children: [
-                  Text(
-                    info?.name ?? 'Register guest',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  if (info != null)
+  Widget build(BuildContext context) => GuestConfirmationGate(
+    onAcknowledged: (acknowledged) {
+      if (token == acknowledged) {
+        setState(() {
+          token = null;
+          pendingName = null;
+          uncertain = false;
+          name.clear();
+          notice = null;
+        });
+      }
+    },
+    child: ref
+        .watch(applicationDatabaseProvider)
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) =>
+              const Center(child: Text('Registration is unavailable.')),
+          data: (db) {
+            summary ??= db.guests.summary(widget.eventId);
+            return FutureBuilder(
+              future: summary,
+              builder: (context, snapshot) {
+                if (snapshot.hasError && !uncertain) {
+                  return const Center(
+                    child: Text('Registration is unavailable for this event.'),
+                  );
+                }
+                if (!snapshot.hasData && !uncertain) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final info = snapshot.data;
+                return ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
                     Text(
-                      '${info.remaining} ${info.remaining == 1 ? 'place' : 'places'} remaining',
+                      info?.name ?? 'Register guest',
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: name,
-                    enabled: !busy && !uncertain,
-                    maxLength: 128,
-                    decoration: const InputDecoration(labelText: 'Guest name'),
-                  ),
-                  if (notice != null) Text(notice!),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: FilledButton(
-                      onPressed: busy || (!uncertain && info?.remaining == 0)
+                    if (info != null)
+                      Text(
+                        '${info.remaining} ${info.remaining == 1 ? 'place' : 'places'} remaining',
+                      ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: name,
+                      enabled: !busy && !uncertain,
+                      maxLength: 128,
+                      decoration: const InputDecoration(
+                        labelText: 'Guest name',
+                      ),
+                    ),
+                    if (notice != null) Text(notice!),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: FilledButton(
+                        onPressed: busy || (!uncertain && info?.remaining == 0)
+                            ? null
+                            : submit,
+                        child: Text(uncertain ? 'Retry entry' : 'Add guest'),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: busy || uncertain
                           ? null
-                          : submit,
-                      child: Text(uncertain ? 'Retry entry' : 'Add guest'),
+                          : () => context.go('/register'),
+                      child: const Text('Done'),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: busy || uncertain
-                        ? null
-                        : () => context.go('/register'),
-                    child: const Text('Done'),
-                  ),
-                ],
-              );
-            },
-          );
-        },
-      );
+                  ],
+                );
+              },
+            );
+          },
+        ),
+  );
 }

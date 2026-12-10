@@ -86,12 +86,15 @@ void main() {
       await db.guests.summary('event');
       for (
         var i = 0;
-        i < 30 && find.text('Guest added.').evaluate().isEmpty;
+        i < 30 && find.text('A guest entry was saved.').evaluate().isEmpty;
         i++
       ) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Guest added.'), findsOneWidget);
+      expect(find.text('A guest entry was saved.'), findsOneWidget);
+      expect(find.text('Synthetic Alice'), findsNothing);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
       expect(find.text('1 place remaining'), findsOneWidget);
       expect(find.text('Synthetic Alice'), findsNothing);
       router.go('/events/event/guests');

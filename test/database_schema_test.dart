@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 6);
+    expect(db.select('PRAGMA user_version').single.values.single, 7);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 7');
+    db.execute('PRAGMA user_version = 8');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 7);
+    expect(db.select('PRAGMA user_version').single.values.single, 8);
   });
 
   test(
@@ -175,6 +175,7 @@ void main() {
       db.execute('DROP TRIGGER thumbnail_quota_insert');
       db.execute('DROP TRIGGER thumbnail_quota_update');
       db.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+      db.execute('DROP TABLE pending_guest_confirmation');
       db.execute('DROP TABLE guest_receipts');
       db.execute('DROP TABLE guest_correction_receipts');
       db.execute('UPDATE database_meta SET schema_version=1');
@@ -186,12 +187,12 @@ void main() {
         "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
       );
       migrateDatabase(db);
-      expect(db.select('PRAGMA user_version').single.values.single, 6);
+      expect(db.select('PRAGMA user_version').single.values.single, 7);
       expect(
         db
             .select('SELECT schema_version FROM database_meta')
             .single['schema_version'],
-        6,
+        7,
       );
       expect(
         () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
