@@ -43,6 +43,12 @@ void main() {
       await tx.execute(
         "UPDATE events SET lifecycle='Closed', archived=1, locked_at=123 WHERE id='source'",
       );
+      await tx.execute(
+        "INSERT INTO raffle_runs VALUES ('source-run','source',1,1,1,NULL,1,'hash','{}',1,1)",
+      );
+      await tx.execute(
+        "INSERT INTO draws VALUES ('source-draw','source-run',0,7,'source-request',2,3)",
+      );
     });
     final service = EventService(
       AdminMutationExecutor(db, session),
@@ -129,6 +135,21 @@ void main() {
           "SELECT * FROM media_assignments WHERE owner_type='event' AND owner_id=?",
           [id],
         ),
+      ),
+      hasLength(1),
+    );
+    expect(
+      await db.write(
+        (tx) => tx.select(
+          'SELECT d.id FROM draws d JOIN raffle_runs r ON r.id=d.run_id WHERE r.event_id=?',
+          [id],
+        ),
+      ),
+      isEmpty,
+    );
+    expect(
+      await db.write(
+        (tx) => tx.select('SELECT id FROM draws WHERE id=?', ['source-draw']),
       ),
       hasLength(1),
     );

@@ -57,6 +57,12 @@ void main() {
         );
       }
       await tx.execute("UPDATE events SET locked_at=1 WHERE id='b'");
+      await tx.execute(
+        "INSERT INTO raffle_runs VALUES ('run','b',1,1,1,NULL,1,'hash','{}',1,1)",
+      );
+      await tx.execute(
+        "INSERT INTO draws VALUES ('draw','run',0,7,'request',2,3)",
+      );
     });
     final service = EventLifecycleService(
       AdminMutationExecutor(db, session),
@@ -107,6 +113,13 @@ void main() {
     expect(b['locked_at'], 1);
     expect(b['lifecycle'], 'Open');
     expect(b['version'], 4);
+    final draws = await db.write((tx) => tx.select('SELECT * FROM draws'));
+    expect(draws, hasLength(1));
+    expect(draws.single['ticket_number'], 7);
+    expect(draws.single['reveal_ack_at'], 3);
+    final runs = await db.write((tx) => tx.select('SELECT * FROM raffle_runs'));
+    expect(runs.single['draw_count'], 1);
+    expect(runs.single['version'], 1);
     await db.write(
       (tx) => tx.execute(
         "CREATE TRIGGER fail_second_audit BEFORE INSERT ON audit_entries WHEN NEW.event_id='b' BEGIN SELECT RAISE(ABORT, 'synthetic failure'); END",
@@ -123,9 +136,6 @@ void main() {
     expect(afterFailure.map((e) => e['archived']), [0, 0]);
     expect(afterFailure.map((e) => e['version']), [1, 4]);
     await db.write((tx) async {
-      await tx.execute(
-        "INSERT INTO raffle_runs VALUES ('run','b',1,1,0,NULL,1,'hash','{}',0,1)",
-      );
       await tx.execute(
         "INSERT INTO presentation_sessions VALUES ('session','run','Paused',0,0,1)",
       );
