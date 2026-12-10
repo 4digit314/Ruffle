@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,8 +25,13 @@ class Space implements DatabaseSpaceProbe {
 }
 
 class Credential implements DeviceCredential {
+  CredentialResult result = CredentialResult.success;
+  int calls = 0;
   @override
-  Future<CredentialResult> authenticate() async => CredentialResult.success;
+  Future<CredentialResult> authenticate() async {
+    calls++;
+    return result;
+  }
 }
 
 void main() {
@@ -38,7 +44,9 @@ void main() {
         Keys(),
         space: Space(),
       );
-      final session = AdminSession(Credential());
+      var now = Duration.zero;
+      final credential = Credential();
+      final session = AdminSession(credential, now: () => now);
       addTearDown(() async {
         session.dispose();
         await db.close();
@@ -71,6 +79,62 @@ void main() {
         await db.write((tx) => tx.select('SELECT action FROM audit_entries')),
         hasLength(1),
       );
+      // Reauthentication creates a different grant; work from the prior
+      // session must roll back even when the new session is already active.
+      await expectLater(
+        executor.execute((tx) async {
+          await insert(tx);
+          session.lock();
+          await session.authenticate();
+        }),
+        throwsA(isA<AdminAuthenticationRequired>()),
+      );
+      expect(
+        await db.write((tx) => tx.select('SELECT action FROM audit_entries')),
+        hasLength(1),
+      );
+      final started = Completer<void>();
+      final release = Completer<void>();
+      final blocker = db.write((tx) async {
+        started.complete();
+        await release.future;
+      });
+      await started.future;
+      final queued = expectLater(
+        executor.execute(insert),
+        throwsA(isA<AdminAuthenticationRequired>()),
+      );
+      session.lock();
+      await session.authenticate();
+      release.complete();
+      await blocker;
+      await queued;
+      now = const Duration(seconds: 119);
+      await executor.execute(insert);
+      now = const Duration(seconds: 120);
+      expect(session.isAuthorized, isFalse);
+      expect(
+        () => executor.execute(insert),
+        throwsA(isA<AdminAuthenticationRequired>()),
+      );
+      await session.authenticate();
+      expect(session.isAuthorized, isTrue);
+      var called = false;
+      credential.result = CredentialResult.cancelled;
+      await expectLater(
+        executor.executeWithFreshAuthentication((tx) async {
+          called = true;
+        }),
+        throwsA(isA<AdminAuthenticationRequired>()),
+      );
+      expect(called, isFalse);
+      expect(session.isAuthorized, isFalse);
+      credential.result = CredentialResult.success;
+      final previousCalls = credential.calls;
+      await executor.executeWithFreshAuthentication(insert);
+      expect(credential.calls, previousCalls + 1);
+      await executor.executeWithFreshAuthentication(insert);
+      expect(credential.calls, previousCalls + 2);
     },
   );
 }

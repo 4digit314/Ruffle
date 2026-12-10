@@ -79,6 +79,19 @@ final class AdminSession extends ChangeNotifier implements AdminAuthorization {
     return result;
   }
 
+  /// Capture the current session identity for a protected operation.
+  int captureGrant() {
+    requireAdmin(this);
+    return _generation;
+  }
+
+  /// Reject work accepted under a session that has since been invalidated.
+  void requireGrant(int grant) {
+    if (!isAuthorized || grant != _generation) {
+      throw const AdminAuthenticationRequired();
+    }
+  }
+
   /// Only explicit admin interaction may extend a live session.
   void recordAdminActivity() {
     if (!isAuthorized) return;

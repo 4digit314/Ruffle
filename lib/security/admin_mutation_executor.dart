@@ -9,30 +9,39 @@ final class AdminMutationExecutor {
   final EncryptedDatabase _database;
   final AdminSession _session;
 
+  /// Use for operations such as reopening an event that require a new
+  /// device-credential confirmation even when an admin session already exists.
+  Future<T> executeWithFreshAuthentication<T>(
+    Future<T> Function(AuthorizedTransaction) mutation,
+  ) async {
+    final result = await _session.authenticate();
+    if (result != CredentialResult.success) {
+      throw const AdminAuthenticationRequired();
+    }
+    return execute(mutation);
+  }
+
   Future<T> execute<T>(Future<T> Function(AuthorizedTransaction) mutation) {
-    requireAdmin(_session);
+    final grant = _session.captureGrant();
     return _database.write((transaction) async {
-      requireAdmin(_session);
-      _session.recordAdminActivity();
-      requireAdmin(_session);
+      _session.requireGrant(grant);
       final result = await mutation(
-        AuthorizedTransaction._(transaction, _session),
+        AuthorizedTransaction._(transaction, _session, grant),
       );
-      requireAdmin(_session);
+      _session.requireGrant(grant);
       return result;
     });
   }
 }
 
 final class AuthorizedTransaction {
-  AuthorizedTransaction._(this._transaction, this._session);
+  AuthorizedTransaction._(this._transaction, this._session, this._grant);
   final DriftTransaction _transaction;
   final AdminSession _session;
+  final int _grant;
 
   Future<void> execute(String sql, [List<Object?> arguments = const []]) {
-    requireAdmin(_session);
-    _session.recordAdminActivity();
-    requireAdmin(_session);
+    _session.requireGrant(_grant);
     return _transaction.execute(sql, arguments);
   }
 
@@ -40,7 +49,7 @@ final class AuthorizedTransaction {
     String sql, [
     List<Object?> arguments = const [],
   ]) {
-    requireAdmin(_session);
+    _session.requireGrant(_grant);
     return _transaction.select(sql, arguments);
   }
 }
