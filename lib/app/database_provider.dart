@@ -7,6 +7,8 @@ import '../security/android_key_store.dart';
 import 'application_database.dart';
 import 'providers.dart';
 
+final applicationForegroundProvider = StateProvider<bool>((ref) => true);
+
 /// Lazily opens the Android store; unsupported platforms fail closed.
 final applicationDatabaseProvider = FutureProvider<ApplicationDatabase>((
   ref,
@@ -33,6 +35,16 @@ final applicationDatabaseProvider = FutureProvider<ApplicationDatabase>((
   if (disposed) {
     await database.close();
     throw StateError('Database provider disposed while opening');
+  }
+  try {
+    await database.presentation.recover();
+  } catch (_) {
+    await database.close();
+    rethrow;
+  }
+  if (disposed) {
+    await database.close();
+    throw StateError('Database provider disposed during recovery');
   }
   opened = database;
   return database;

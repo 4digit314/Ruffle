@@ -6,6 +6,9 @@ import 'database_provider.dart';
 
 /// The application cannot use its routes until the encrypted store is open.
 final storageBootstrapProvider = FutureProvider<void>((ref) async {
+  if (!ref.watch(applicationForegroundProvider)) {
+    throw StateError('Application is in the background');
+  }
   await ref.watch(applicationDatabaseProvider.future);
 });
 

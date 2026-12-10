@@ -1,0 +1,76 @@
+package com.example.ruffle
+
+import android.view.View
+import android.view.WindowManager
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+/** Window-scoped presentation settings. No global system settings are changed. */
+class PresentationPlatform(private val activity: MainActivity, engine: FlutterEngine) {
+    private val owned = mutableMapOf<String, String>()
+    private val mask = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+
+    @Suppress("DEPRECATION")
+    private fun capture(capability: String): String = when (capability) {
+        "brightness" -> activity.window.attributes.screenBrightness.toString()
+        "keepAwake" -> ((activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0).toString()
+        "immersive" -> activity.window.decorView.systemUiVisibility.toString()
+        else -> throw IllegalArgumentException("Unsupported capability")
+    }
+
+    @Suppress("DEPRECATION")
+    private fun set(capability: String, value: String) {
+        when (capability) {
+            "brightness" -> {
+                val brightness = value.toFloat()
+                require(brightness == -1f || brightness in 0f..1f)
+                require(brightness.toString() == value)
+                activity.window.attributes = activity.window.attributes.apply { screenBrightness = brightness }
+            }
+            "keepAwake" -> when (value) {
+                "true" -> activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                "false" -> activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else -> throw IllegalArgumentException("Invalid keep-awake value")
+            }
+            "immersive" -> activity.window.decorView.systemUiVisibility = value.toInt()
+            else -> throw IllegalArgumentException("Unsupported capability")
+        }
+    }
+
+    init {
+        MethodChannel(engine.dartExecutor.binaryMessenger, "ruffle/presentation").setMethodCallHandler { call, result ->
+            try {
+                val capability = call.argument<String>("capability")
+                when (call.method) {
+                    "capture" -> result.success(capture(requireNotNull(capability)))
+                    "apply" -> {
+                        val kind = requireNotNull(capability)
+                        val token = requireNotNull(call.argument<String>("token"))
+                        val requested = requireNotNull(call.argument<String>("value"))
+                        val actual = if (kind == "immersive") (capture(kind).toInt() or mask).toString() else requested
+                        // Only allow a requested value that exactly identifies the applied state.
+                        require(kind != "immersive" || requested == actual)
+                        owned[kind] = token
+                        set(kind, actual)
+                        result.success("applied")
+                    }
+                    "restore" -> {
+                        val kind = requireNotNull(capability)
+                        val token = requireNotNull(call.argument<String>("token"))
+                        val original = requireNotNull(call.argument<String>("original"))
+                        val applied = requireNotNull(call.argument<String>("applied"))
+                        // A new Activity has a new window; old window state died with it.
+                        if (owned[kind] == null) result.success("unchanged")
+                        else if (owned[kind] != token) result.success("ownership_conflict")
+                        else if (capture(kind) != applied) { owned.remove(kind); result.success("unchanged") }
+                        else { set(kind, original); owned.remove(kind); result.success("restored") }
+                    }
+                    "release" -> result.success(null)
+                    else -> result.notImplemented()
+                }
+            } catch (_: Exception) { result.error("PRESENTATION_UNAVAILABLE", "Presentation control unavailable", null) }
+        }
+    }
+}
