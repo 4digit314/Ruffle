@@ -3,15 +3,22 @@ import 'dart:io';
 import '../data/database/storage.dart';
 import '../security/admin_mutation_executor.dart';
 import '../security/admin_session.dart';
+import '../presentation/presentation_coordinator.dart';
+import '../presentation/android_presentation_platform.dart';
 
 /// Owns one encrypted store and exposes administrator writes through a guard.
 /// Lifecycle coordination and participant-facing operations are separate work.
 final class ApplicationDatabase {
   ApplicationDatabase._(this._database, AdminSession session)
-    : adminMutations = AdminMutationExecutor(_database, session);
+    : adminMutations = AdminMutationExecutor(_database, session),
+      presentation = PresentationCoordinator(
+        _database,
+        const AndroidPresentationPlatform(),
+      );
 
   final EncryptedDatabase _database;
   final AdminMutationExecutor adminMutations;
+  final PresentationCoordinator presentation;
 
   static Future<ApplicationDatabase> open({
     required Directory directory,

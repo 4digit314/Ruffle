@@ -129,6 +129,7 @@ class MainActivity : FlutterActivity() {
                     })
                 } catch (_: Exception) { adminCredentialResult = null; adminCredentialCancellation = null; result.success("unavailable") }
             }
+        PresentationPlatform(this, flutterEngine)
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
