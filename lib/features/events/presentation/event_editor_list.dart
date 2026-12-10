@@ -71,7 +71,13 @@ class _EventEditorListState extends ConsumerState<EventEditorList> {
                     for (final event in snapshot.data!)
                       ListTile(
                         title: Text(event.name),
-                        trailing: const Icon(Icons.edit),
+                        trailing: IconButton(
+                          tooltip: 'Guest roster',
+                          icon: const Icon(Icons.people_outline),
+                          onPressed: () => context.go(
+                            '/events/${Uri.encodeComponent(event.id)}/guests',
+                          ),
+                        ),
                         onTap: () => context.go(
                           '/events/${Uri.encodeComponent(event.id)}/edit',
                         ),

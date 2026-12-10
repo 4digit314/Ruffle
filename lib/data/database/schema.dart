@@ -1,7 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 5;
+const databaseSchemaVersion = 6;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
@@ -33,6 +33,7 @@ void migrateDatabase(Database db) {
         "INSERT INTO database_meta VALUES (1, 5, 1, 'ruffle-v1', '0.1.0')",
       );
       db.execute('PRAGMA user_version = 5');
+      _migrateGuestReceipts(db);
     } else {
       final rows = db.select(
         'SELECT schema_version, cipher_profile_version, format_id FROM database_meta WHERE id = 1',
@@ -78,6 +79,9 @@ void migrateDatabase(Database db) {
         db.execute('PRAGMA user_version = 5');
       }
     }
+    if (version > 0 && version <= 5) {
+      _migrateGuestReceipts(db);
+    }
     if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
       throw StateError('Database has invalid foreign keys');
     }
@@ -89,6 +93,32 @@ void migrateDatabase(Database db) {
     db.execute('PRAGMA legacy_alter_table = OFF');
     db.execute('PRAGMA foreign_keys = ON');
   }
+}
+
+void _migrateGuestReceipts(Database db) {
+  db.execute(
+    'CREATE TABLE guest_receipts (registration_token TEXT PRIMARY KEY NOT NULL, event_id TEXT NOT NULL REFERENCES events(id), original_name TEXT NOT NULL)',
+  );
+  db.execute(
+    'INSERT INTO guest_receipts SELECT registration_token,event_id,name FROM guests',
+  );
+  db.execute(
+    "CREATE TRIGGER guest_receipts_no_update BEFORE UPDATE ON guest_receipts BEGIN SELECT RAISE(ABORT, 'receipt is immutable'); END",
+  );
+  db.execute(
+    "CREATE TRIGGER guest_receipts_no_delete BEFORE DELETE ON guest_receipts BEGIN SELECT RAISE(ABORT, 'receipt is immutable'); END",
+  );
+  db.execute(
+    'CREATE TABLE guest_correction_receipts (request_id TEXT PRIMARY KEY NOT NULL, payload_hash TEXT NOT NULL)',
+  );
+  db.execute(
+    "CREATE TRIGGER guest_correction_receipts_no_update BEFORE UPDATE ON guest_correction_receipts BEGIN SELECT RAISE(ABORT, 'receipt is immutable'); END",
+  );
+  db.execute(
+    "CREATE TRIGGER guest_correction_receipts_no_delete BEFORE DELETE ON guest_correction_receipts BEGIN SELECT RAISE(ABORT, 'receipt is immutable'); END",
+  );
+  db.execute('UPDATE database_meta SET schema_version = 6 WHERE id = 1');
+  db.execute('PRAGMA user_version = 6');
 }
 
 void _migrateEventCapacity(Database db) {
