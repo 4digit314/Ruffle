@@ -27,6 +27,7 @@ final class AdminSession extends ChangeNotifier implements AdminAuthorization {
   Timer? _timer;
   int _generation = 0;
   bool _pending = false;
+  int? _authenticationGeneration;
   bool _disposed = false;
 
   static MonotonicNow _stopwatchNow() {
@@ -52,12 +53,18 @@ final class AdminSession extends ChangeNotifier implements AdminAuthorization {
     return _deadline != null;
   }
 
+  /// True while the platform credential prompt is in progress.
+  bool get isAuthenticating =>
+      _pending && _generation == _authenticationGeneration;
+
   /// A fresh credential check always invalidates the previous session first.
   Future<CredentialResult> authenticate() async {
     if (_disposed || _pending) return CredentialResult.unavailable;
-    lock();
     _pending = true;
+    _authenticationGeneration = _generation + 1;
+    lock();
     final generation = ++_generation;
+    _authenticationGeneration = generation;
     CredentialResult result;
     try {
       result = await _credential.authenticate();
@@ -67,6 +74,7 @@ final class AdminSession extends ChangeNotifier implements AdminAuthorization {
       _pending = false;
     }
     if (_disposed || generation != _generation) {
+      if (!_disposed) notifyListeners();
       return CredentialResult.cancelled;
     }
     if (result == CredentialResult.success) {
@@ -76,6 +84,7 @@ final class AdminSession extends ChangeNotifier implements AdminAuthorization {
       _schedule();
       notifyListeners();
     }
+    if (result != CredentialResult.success) notifyListeners();
     return result;
   }
 

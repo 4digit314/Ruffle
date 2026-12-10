@@ -15,8 +15,9 @@ import '../domain/ticket_ranges.dart';
 
 /// Draft state is kept locally until the user saves an authenticated change.
 class EventEditor extends ConsumerStatefulWidget {
-  const EventEditor({this.eventId, super.key});
+  const EventEditor({this.eventId, this.cloneSource, super.key});
   final String? eventId;
+  final String? cloneSource;
   @override
   ConsumerState<EventEditor> createState() => _EventEditorState();
 }
@@ -46,6 +47,8 @@ class _EventEditorState extends ConsumerState<EventEditor> {
   bool loading = true, saving = false, rangeMode = false;
   int? version, offset;
   String? error;
+  List<EventMediaReference> cloneMedia = const [];
+  bool cloneLoaded = false;
 
   static String _uuid() {
     final random = Random.secure();
@@ -61,11 +64,41 @@ class _EventEditorState extends ConsumerState<EventEditor> {
     super.initState();
     fields['capacity']!.text = '0';
     fields['prizes']!.text = '1';
-    if (widget.eventId == null) {
+    if (widget.cloneSource != null) {
+      _loadClone();
+    } else if (widget.eventId == null) {
       loading = false;
     } else {
       _load();
     }
+  }
+
+  Future<void> _loadClone() async {
+    try {
+      final database = await ref.read(applicationDatabaseProvider.future);
+      final template = await database.events.cloneTemplate(widget.cloneSource!);
+      if (!mounted) return;
+      final source = template.fields;
+      final name = (source['name'] as String).characters.take(123).toString();
+      fields['name']!.text = '$name copy';
+      fields['organiser']!.text = source['organiser'] as String;
+      fields['description']!.text = source['description'] as String;
+      fields['zone']!.text = source['zone_id'] as String;
+      fields['country']!.text = source['country_code'] as String;
+      fields['city']!.text = source['city'] as String;
+      fields['capacity']!.text = '${source['guest_capacity']}';
+      fields['prizes']!.text = '${source['prize_count']}';
+      fields['ranges']!.text = template.ranges
+          .map((r) => '${r.start}-${r.end}')
+          .join('\n');
+      cloneMedia = template.media;
+      rangeMode = true;
+      cloneLoaded = true;
+      ref.read(eventDraftDirtyProvider.notifier).state = true;
+    } catch (_) {
+      error = 'This event cannot be cloned. Return to Events and try again.';
+    }
+    if (mounted) setState(() => loading = false);
   }
 
   Future<void> _load() async {
@@ -234,7 +267,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
       );
       final db = await ref.read(applicationDatabaseProvider.future);
       if (widget.eventId == null) {
-        await db.events.create(requestId, draft);
+        await db.events.create(requestId, draft, media: cloneMedia);
       } else {
         await db.events.update(widget.eventId!, version!, draft);
       }
@@ -325,7 +358,11 @@ class _EventEditorState extends ConsumerState<EventEditor> {
             padding: const EdgeInsets.all(24),
             children: [
               Text(
-                widget.eventId == null ? 'New event' : 'Edit event',
+                widget.cloneSource != null
+                    ? 'Clone event'
+                    : widget.eventId == null
+                    ? 'New event'
+                    : 'Edit event',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               if (error != null)
@@ -415,7 +452,13 @@ class _EventEditorState extends ConsumerState<EventEditor> {
                   '${preview.ranges.map((r) => '${r.start}–${r.end}').join(', ')} · ${preview.count} eligible tickets',
                 ),
               FilledButton(
-                onPressed: saving || (widget.eventId != null && version == null)
+                onPressed:
+                    saving ||
+                        (widget.eventId != null && version == null) ||
+                        (widget.cloneSource != null &&
+                            (!cloneLoaded ||
+                                fields['date']!.text.trim().isEmpty ||
+                                fields['time']!.text.trim().isEmpty))
                     ? null
                     : _save,
                 child: Text(saving ? 'Saving…' : 'Save event'),

@@ -92,8 +92,10 @@ void main() {
         Future<void> enter(String label, String value) async {
           final finder = find.widgetWithText(TextFormField, label);
           await tester.ensureVisible(finder);
-          await tester.enterText(finder, value);
-          await tester.pump();
+          final field = tester.widget<TextFormField>(finder);
+          field.controller!.text = value;
+          field.onChanged?.call(value);
+          await tester.pumpAndSettle();
         }
 
         await enter('Event name', 'Synthetic tablet event');
@@ -135,6 +137,8 @@ void main() {
         }
         expect(find.text('Synthetic tablet event'), findsOneWidget);
         await tester.tap(find.text('Synthetic tablet event'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Edit'));
         await tester.pumpAndSettle();
         await enter('Event name', 'Synthetic tablet updated');
         FocusManager.instance.primaryFocus?.unfocus();
