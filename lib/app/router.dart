@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'providers.dart';
+import '../features/events/presentation/event_editor.dart';
+import '../features/events/presentation/event_editor_list.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -37,6 +39,42 @@ String? safeAdminDestination(String? value) {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
+  Future<bool> confirmDiscard(BuildContext context, GoRouterState state) async {
+    if (!ref.read(adminAuthorizationProvider).isAuthorized) {
+      ref.read(eventDraftDirtyProvider.notifier).state = false;
+      ref.read(eventSaveInProgressProvider.notifier).state = false;
+      return true;
+    }
+    if (ref.read(eventSaveInProgressProvider)) {
+      return false;
+    }
+    if (!ref.read(eventDraftDirtyProvider)) return true;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: const Text('Discard unsaved changes?'),
+        content: const Text(
+          'This draft is only kept while the editor is open.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Keep editing'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Discard'),
+          ),
+        ],
+      ),
+    );
+    if (discard == true) {
+      ref.read(eventDraftDirtyProvider.notifier).state = false;
+    }
+    return discard == true;
+  }
+
   final refresh = ValueNotifier<int>(0);
   ref.listen(adminAuthorizationProvider, (_, _) => refresh.value++);
   ref.listen(adminSessionProvider, (_, _) => refresh.value++);
@@ -110,11 +148,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/events',
-            builder: (_, _) => const PlaceholderPage('Events'),
+            builder: (_, _) => const EventEditorList(),
             routes: [
               GoRoute(
                 path: 'new',
-                builder: (_, _) => const PlaceholderPage('New event'),
+                builder: (_, _) => const EventEditor(),
+                onExit: confirmDiscard,
               ),
               GoRoute(
                 path: ':id',
@@ -122,7 +161,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'edit',
-                    builder: (_, _) => const PlaceholderPage('Edit event'),
+                    builder: (_, state) => EventEditor(
+                      key: ValueKey(state.pathParameters['id']),
+                      eventId: state.pathParameters['id'],
+                    ),
+                    onExit: confirmDiscard,
                   ),
                 ],
               ),

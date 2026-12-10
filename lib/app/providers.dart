@@ -11,3 +11,7 @@ final adminSessionProvider = ChangeNotifierProvider<AdminSession>(
 final adminAuthorizationProvider = Provider<AdminAuthorization>(
   (ref) => ref.watch(adminSessionProvider),
 );
+
+final eventDraftDirtyProvider = StateProvider<bool>((ref) => false);
+final eventSaveInProgressProvider = StateProvider<bool>((ref) => false);
+final eventListRevisionProvider = StateProvider<int>((ref) => 0);

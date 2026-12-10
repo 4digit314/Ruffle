@@ -43,9 +43,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('New event'), findsWidgets);
       expect(container.read(adminSessionProvider).isAuthorized, isTrue);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Event name'),
+        'Unsaved',
+      );
       await tester.tap(find.byTooltip('Lock admin'));
       await tester.pumpAndSettle();
       expect(container.read(adminSessionProvider).isAuthorized, isFalse);
+      expect(find.text('Discard unsaved changes?'), findsNothing);
+      expect(find.text('Unsaved'), findsNothing);
       await tester.tap(find.text('Unlock admin'));
       await tester.pump();
       credential.pending!.complete(CredentialResult.success);
