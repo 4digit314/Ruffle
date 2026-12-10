@@ -208,4 +208,39 @@ void main() {
     expect(rows.single['pending_draw_id'], 'd');
     expect(device.current, 'original');
   });
+  test(
+    'closed and archived events cannot acquire or resume a presentation',
+    () async {
+      await db.write(
+        (tx) => tx.execute("UPDATE events SET lifecycle='Closed' WHERE id='e'"),
+      );
+      await expectLater(coordinator.acquire('one', 'r', 1), throwsStateError);
+      await db.write(
+        (tx) => tx.execute(
+          "UPDATE events SET lifecycle='Open',archived=1 WHERE id='e'",
+        ),
+      );
+      await expectLater(coordinator.acquire('one', 'r', 1), throwsStateError);
+      await db.write(
+        (tx) => tx.execute("UPDATE events SET archived=0 WHERE id='e'"),
+      );
+      await coordinator.acquire('one', 'r', 1);
+      await coordinator.pause('one');
+      await db.write(
+        (tx) => tx.execute("UPDATE events SET lifecycle='Closed' WHERE id='e'"),
+      );
+      await expectLater(coordinator.resume('one'), throwsStateError);
+      await db.write(
+        (tx) => tx.execute(
+          "UPDATE events SET lifecycle='Open',archived=1 WHERE id='e'",
+        ),
+      );
+      await expectLater(coordinator.resume('one'), throwsStateError);
+      await db.write(
+        (tx) => tx.execute("UPDATE events SET archived=0 WHERE id='e'"),
+      );
+      await coordinator.resume('one');
+      await coordinator.stop('one');
+    },
+  );
 }

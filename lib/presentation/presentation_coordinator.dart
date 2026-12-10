@@ -43,6 +43,13 @@ final class PresentationCoordinator {
           if (existing.isNotEmpty) {
             throw StateError('Presentation lease already held');
           }
+          final eligible = await tx.select(
+            "SELECT r.id FROM raffle_runs r JOIN events e ON e.id=r.event_id WHERE r.id=? AND e.lifecycle='Open' AND e.archived=0",
+            [runId],
+          );
+          if (eligible.isEmpty) {
+            throw StateError('Run is not available for presentation');
+          }
           await tx.execute(
             'INSERT INTO presentation_sessions(id,run_id,mode,is_foreground,recovery_required,updated_at) VALUES(?,?,?,1,0,?)',
             [sessionId, runId, 'Preparing', now],
@@ -203,7 +210,7 @@ final class PresentationCoordinator {
     if (!_foreground) throw StateError('Application is not foreground');
     await _database.write((tx) async {
       final rows = await tx.select(
-        "SELECT id FROM presentation_sessions WHERE id=? AND mode IN ('Recovery','Paused') AND recovery_required=0",
+        "SELECT s.id FROM presentation_sessions s JOIN raffle_runs r ON r.id=s.run_id JOIN events e ON e.id=r.event_id WHERE s.id=? AND s.mode IN ('Recovery','Paused') AND s.recovery_required=0 AND e.lifecycle='Open' AND e.archived=0",
         [sessionId],
       );
       if (rows.isEmpty) throw StateError('Session is not ready to resume');
