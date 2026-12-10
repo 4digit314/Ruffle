@@ -158,6 +158,11 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        if (packageName == "com.example.ruffle.wp08vault") {
+            Class.forName("com.example.ruffle.Wp08VaultTestControl")
+                .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
+                .invoke(null, flutterEngine, applicationContext)
+        }
         // The optional control exists only in the isolated profile-test source set.
         if (applicationContext.packageName.endsWith(".wp02test")) {
             Class.forName("com.example.ruffle.Wp02TestControl")
