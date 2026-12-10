@@ -31,6 +31,10 @@ android {
 
     buildTypes {
         getByName("profile") {
+            if (providers.environmentVariable("RUFFLE_WP12_ISOLATED").orNull == "1") {
+                check(listOf("RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
+                applicationIdSuffix = ".wp12test"
+            }
             if (providers.environmentVariable("RUFFLE_WP09_RECOVERY_ISOLATED").orNull == "1") {
                 check(providers.environmentVariable("RUFFLE_WP09_FIX_ISOLATED").orNull != "1")
                 check(providers.environmentVariable("RUFFLE_WP09_ISOLATED").orNull != "1")

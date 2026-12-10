@@ -285,6 +285,9 @@ void main() {
       await tx.execute('DROP TRIGGER thumbnail_quota_insert');
       await tx.execute('DROP TRIGGER thumbnail_quota_update');
       await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+      await tx.execute('DROP TABLE pending_guest_confirmation');
+      await tx.execute('DROP TABLE guest_receipts');
+      await tx.execute('DROP TABLE guest_correction_receipts');
       await tx.execute('UPDATE database_meta SET schema_version=1');
       await tx.execute('PRAGMA user_version=1');
       await tx.execute(
@@ -301,7 +304,7 @@ void main() {
           .single
           .values
           .single,
-      5,
+      7,
     );
     expect(
       (await store.write((tx) => tx.select('SELECT name FROM events')))
@@ -448,6 +451,9 @@ void main() {
         await tx.execute('DROP TRIGGER thumbnail_quota_insert');
         await tx.execute('DROP TRIGGER thumbnail_quota_update');
         await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+        await tx.execute('DROP TABLE pending_guest_confirmation');
+        await tx.execute('DROP TABLE guest_receipts');
+        await tx.execute('DROP TABLE guest_correction_receipts');
         await tx.execute('UPDATE database_meta SET schema_version=3');
         await tx.execute('PRAGMA user_version=3');
         await tx.execute(
@@ -488,7 +494,7 @@ void main() {
             .single
             .values
             .single,
-        5,
+        7,
       );
       expect(
         (await store.write(

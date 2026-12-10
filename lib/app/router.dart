@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'providers.dart';
 import '../features/events/presentation/event_editor.dart';
 import '../features/events/presentation/event_editor_list.dart';
+import '../features/registration/presentation/registration.dart';
+import '../features/registration/presentation/guest_roster.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -32,7 +34,7 @@ String? safeAdminDestination(String? value) {
   if (parts.length == 3 &&
       parts[0] == 'events' &&
       parts[1].isNotEmpty &&
-      parts[2] == 'edit') {
+      (parts[2] == 'edit' || parts[2] == 'guests')) {
     return uri.path;
   }
   return null;
@@ -78,10 +80,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(adminAuthorizationProvider, (_, _) => refresh.value++);
   ref.listen(adminSessionProvider, (_, _) => refresh.value++);
+  ref.listen(registrationPendingProvider, (_, _) => refresh.value++);
   final router = GoRouter(
     initialLocation: '/home',
     refreshListenable: refresh,
     redirect: (context, state) {
+      final pending = ref.read(registrationPendingProvider);
+      if (pending != null) {
+        final destination = '/register/${Uri.encodeComponent(pending.eventId)}';
+        if (state.uri.path != destination) return destination;
+      }
       if (state.uri.path == '/play' ||
           state.uri.path.startsWith('/play/') ||
           state.uri.path.startsWith('/presentation/')) {
@@ -139,8 +147,16 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, _) => const PlaceholderPage('Prepare'),
           ),
           GoRoute(
+            path: '/register',
+            builder: (_, _) => const RegistrationEvents(),
+          ),
+          GoRoute(
             path: '/register/:id',
-            builder: (_, _) => const PlaceholderPage('Register'),
+            onExit: (_, _) => ref.read(registrationPendingProvider) == null,
+            builder: (_, state) => RegistrationPage(
+              key: ValueKey(state.pathParameters['id']),
+              eventId: state.pathParameters['id']!,
+            ),
           ),
           GoRoute(
             path: '/results/:runId',
@@ -159,6 +175,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: ':id',
                 builder: (_, _) => const PlaceholderPage('Event detail'),
                 routes: [
+                  GoRoute(
+                    path: 'guests',
+                    builder: (_, state) => GuestRoster(
+                      key: ValueKey(state.pathParameters['id']),
+                      eventId: state.pathParameters['id']!,
+                    ),
+                  ),
                   GoRoute(
                     path: 'edit',
                     builder: (_, state) => EventEditor(
@@ -209,6 +232,7 @@ class AppShell extends ConsumerWidget {
         for (final item in [
           ('Home', '/home'),
           ('Play', '/play'),
+          ('Register guests', '/register'),
           ('Events', '/events'),
           ('Settings', '/settings'),
         ])
