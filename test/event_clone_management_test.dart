@@ -193,6 +193,45 @@ void main() {
       hasLength(1),
     );
 
+    // Failure after the event and ranges are inserted must roll back the whole
+    // clone, and the same request can be retried after the failure is removed.
+    const failedId = '12345678-1234-4abc-8def-123456789abe';
+    await db.write(
+      (tx) => tx.execute(
+        "CREATE TRIGGER reject_clone_media BEFORE INSERT ON media_assignments WHEN NEW.owner_id='$failedId' BEGIN SELECT RAISE(ABORT, 'synthetic media failure'); END",
+      ),
+    );
+    await expectLater(
+      service.create(failedId, draft, media: template.media),
+      throwsA(anything),
+    );
+    for (final query in [
+      'SELECT id FROM events WHERE id=?',
+      'SELECT event_id FROM ticket_ranges WHERE event_id=?',
+      'SELECT owner_id FROM media_assignments WHERE owner_id=?',
+      'SELECT event_id FROM audit_entries WHERE event_id=?',
+    ]) {
+      expect(await db.write((tx) => tx.select(query, [failedId])), isEmpty);
+    }
+    await db.write((tx) => tx.execute('DROP TRIGGER reject_clone_media'));
+    await service.create(failedId, draft, media: template.media);
+    await service.create(failedId, draft, media: template.media);
+    expect(
+      await db.write(
+        (tx) => tx.select('SELECT id FROM events WHERE id=?', [failedId]),
+      ),
+      hasLength(1),
+    );
+    expect(
+      await db.write(
+        (tx) => tx.select(
+          'SELECT owner_id FROM media_assignments WHERE owner_id=?',
+          [failedId],
+        ),
+      ),
+      hasLength(1),
+    );
+
     session.lock();
     expect(
       () => service.cloneTemplate('source'),
