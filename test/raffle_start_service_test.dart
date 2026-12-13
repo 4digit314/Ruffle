@@ -161,6 +161,25 @@ void main() {
     );
   });
 
+  test('future unstarted events cannot start early', () async {
+    instant = DateTime.utc(2025, 12, 31, 23, 59);
+    await expectLater(
+      service.start('e', 0, request),
+      throwsA(
+        isA<StartException>().having(
+          (e) => e.failure,
+          'failure',
+          StartFailure.dateIneligible,
+        ),
+      ),
+    );
+    expect(
+      (await db.write((tx) => tx.select('SELECT locked_at FROM events')))
+          .single['locked_at'],
+      isNull,
+    );
+  });
+
   test('simultaneous starts create one run and reject reused tokens', () async {
     final results = await Future.wait([
       service.start('e', 0, request),
@@ -318,6 +337,76 @@ void main() {
       );
     },
   );
+
+  test('invalid effective presentation levels roll back first Play', () async {
+    await db.write(
+      (tx) => tx.execute(
+        "UPDATE settings SET validated_json='{\"brightness\":101}' WHERE scope='global'",
+      ),
+    );
+    await expectLater(
+      service.start('e', 0, request),
+      throwsA(
+        isA<StartException>().having(
+          (e) => e.failure,
+          'failure',
+          StartFailure.invalidConfiguration,
+        ),
+      ),
+    );
+    final state = (await db.write(
+      (tx) => tx.select(
+        'SELECT locked_at,(SELECT count(*) FROM raffle_runs) AS runs FROM events WHERE id=?',
+        ['e'],
+      ),
+    )).single;
+    expect(state['locked_at'], isNull);
+    expect(state['runs'], 0);
+  });
+
+  test('resume rejects damaged frozen media references', () async {
+    await service.start('e', 0, request);
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER assignments_locked_delete');
+      await tx.execute(
+        "DELETE FROM media_assignments WHERE owner_type='event' AND owner_id='e'",
+      );
+    });
+    await expectLater(
+      service.start('e', 0, request),
+      throwsA(
+        isA<StartException>().having(
+          (e) => e.failure,
+          'failure',
+          StartFailure.corrupt,
+        ),
+      ),
+    );
+  });
+
+  test('recovery handles the maximum number of disjoint ranges', () async {
+    await db.write((tx) async {
+      await tx.execute("DELETE FROM ticket_ranges WHERE event_id='e'");
+      for (var i = 0; i < 1000; i++) {
+        final start = i * 101 + 1;
+        await tx.execute('INSERT INTO ticket_ranges VALUES (?, ?, ?, ?)', [
+          'e',
+          i,
+          start,
+          start + 99,
+        ]);
+      }
+    });
+    await service.start('e', 0, request);
+    final clock = Stopwatch()..start();
+    expect((await service.start('e', 0, request)).resumed, isTrue);
+    clock.stop();
+    // Host-only observation; this does not establish device performance.
+    // ignore: avoid_print
+    print(
+      'WP13 synthetic 1000-range recovery: ${clock.elapsedMilliseconds} ms',
+    );
+  });
 
   test('initialises the maximum pool without losing tickets', () async {
     await db.write(

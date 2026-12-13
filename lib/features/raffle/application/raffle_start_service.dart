@@ -115,7 +115,13 @@ final class RaffleStartService {
             'SELECT start_number,end_number FROM ticket_ranges WHERE event_id=? ORDER BY ordinal',
             [eventId],
           );
+          final media = await tx.select(
+            "SELECT role,position,asset_id,bundled_asset_key,dwell_ms FROM media_assignments WHERE owner_type='event' AND owner_id=? ORDER BY role,position",
+            [eventId],
+          );
           if (snapshot['schemaVersion'] != 1 ||
+              snapshot['settings'] is! Map<String, dynamic> ||
+              jsonEncode(snapshot['media']) != jsonEncode(media) ||
               snapshot['prizeCount'] != run['prize_count'] ||
               eligibility.count != run['eligible_count'] ||
               jsonEncode(canonical) != jsonEncode(frozen) ||
@@ -131,11 +137,14 @@ final class RaffleStartService {
         } catch (_) {
           throw const StartException(StartFailure.corrupt);
         }
-        final invalidTicket = await tx.select(
-          'SELECT ticket_number FROM (SELECT ticket_number FROM remaining_tickets WHERE run_id=? UNION ALL SELECT ticket_number FROM draws WHERE run_id=?) AS tickets WHERE NOT EXISTS (SELECT 1 FROM ticket_ranges r WHERE r.event_id=? AND tickets.ticket_number BETWEEN r.start_number AND r.end_number) LIMIT 1',
+        // Probe the indexed ticket sets once per disjoint range, instead of
+        // comparing every ticket against up to 1000 ranges. Together with the
+        // count and uniqueness checks below this proves set membership.
+        final matching = (await tx.select(
+          'SELECT COALESCE(SUM((SELECT COUNT(*) FROM remaining_tickets t WHERE t.run_id=? AND t.ticket_number BETWEEN r.start_number AND r.end_number) + (SELECT COUNT(*) FROM draws d WHERE d.run_id=? AND d.ticket_number BETWEEN r.start_number AND r.end_number)),0) AS n FROM ticket_ranges r WHERE r.event_id=?',
           [run['id'], run['id'], eventId],
-        );
-        if (invalidTicket.isNotEmpty) {
+        )).single;
+        if (matching['n'] != run['eligible_count']) {
           throw const StartException(StartFailure.corrupt);
         }
         final counts = (await tx.select(
@@ -188,11 +197,7 @@ final class RaffleStartService {
       final instant = now().toUtc();
       try {
         final date = DateTime.parse('${event['event_date']}T00:00:00Z');
-        if (!_zones.isCurrentOrFutureDate(
-          event['zone_id'] as String,
-          date,
-          instant,
-        )) {
+        if (!_zones.isCurrentDate(event['zone_id'] as String, date, instant)) {
           throw const StartException(StartFailure.dateIneligible);
         }
       } on StartException {
@@ -258,6 +263,12 @@ final class RaffleStartService {
             throw const FormatException('Invalid settings');
           }
           effectiveSettings.addAll(value);
+        }
+        for (final name in ['brightness', 'audio']) {
+          final value = effectiveSettings[name];
+          if (value is! num || !value.isFinite || value < 0 || value > 100) {
+            throw const FormatException('Invalid presentation level');
+          }
         }
       } catch (_) {
         throw const StartException(StartFailure.invalidConfiguration);

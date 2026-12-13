@@ -36,6 +36,14 @@ final class EventTimeZones {
     return matches.toList()..sort();
   }
 
+  /// True only on the event's calendar day in its own time zone.
+  bool isCurrentDate(String zoneId, DateTime date, DateTime now) {
+    final localNow = tz.TZDateTime.from(now.toUtc(), tz.getLocation(zoneId));
+    return date.year == localNow.year &&
+        date.month == localNow.month &&
+        date.day == localNow.day;
+  }
+
   /// Eligibility is by calendar date in the event's zone, ignoring start time.
   bool isCurrentOrFutureDate(String zoneId, DateTime date, DateTime now) {
     final localNow = tz.TZDateTime.from(now.toUtc(), tz.getLocation(zoneId));
