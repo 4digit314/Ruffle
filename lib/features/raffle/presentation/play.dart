@@ -133,13 +133,13 @@ class PlayPreparationLoader extends ConsumerStatefulWidget {
 class _PlayPreparationLoaderState extends ConsumerState<PlayPreparationLoader> {
   ApplicationDatabase? previous;
   String? previousId;
-  Future<PlayEvent?>? request;
+  Future<PlayPreview?>? request;
 
-  Future<PlayEvent?> load(ApplicationDatabase db) {
+  Future<PlayPreview?> load(ApplicationDatabase db) {
     if (previous != db || previousId != widget.eventId || request == null) {
       previous = db;
       previousId = widget.eventId;
-      request = db.playCatalog.lookup(widget.eventId);
+      request = db.playCatalog.preview(widget.eventId);
     }
     return request!;
   }
@@ -150,25 +150,23 @@ class _PlayPreparationLoaderState extends ConsumerState<PlayPreparationLoader> {
       .when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => const PlayPreparation(event: null),
-        data: (db) => FutureBuilder<PlayEvent?>(
+        data: (db) => FutureBuilder<PlayPreview?>(
           future: load(db),
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
               return const Center(child: CircularProgressIndicator());
             }
-            final event =
-                snapshot.hasError || snapshot.data?.kind == PlayKind.results
-                ? null
-                : snapshot.data;
-            return PlayPreparation(event: event);
+            final preview = snapshot.hasError ? null : snapshot.data;
+            return PlayPreparation(event: preview?.event, preview: preview);
           },
         ),
       );
 }
 
 class PlayPreparation extends ConsumerStatefulWidget {
-  const PlayPreparation({required this.event, super.key});
+  const PlayPreparation({required this.event, this.preview, super.key});
   final PlayEvent? event;
+  final PlayPreview? preview;
   @override
   ConsumerState<PlayPreparation> createState() => _PlayPreparationState();
 }
@@ -248,6 +246,11 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
         children: [
           Text(event.name, style: Theme.of(context).textTheme.headlineMedium),
           Text('Event date: ${event.date}'),
+          if (widget.preview case final preview?) ...[
+            Text('Eligible tickets: ${preview.ticketCount}'),
+            Text('Prizes: ${preview.prizeCount}'),
+            Text('Event media assignments: ${preview.media.length}'),
+          ],
           if (event.kind == PlayKind.resume)
             const Text('Existing raffles can resume after the event date.'),
           const Text(

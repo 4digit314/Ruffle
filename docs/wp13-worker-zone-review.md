@@ -1,0 +1,7 @@
+# WP13 writer scheduling review
+
+The encrypted store serializes accepted transactions and schedules their callbacks in `Zone.root`. SQLite statements run on the Drift writer isolate; the public future delivers values or errors to the caller's zone. This avoids a deadlock observed in Flutter widget tests when isolate messages were scheduled under a fake asynchronous caller zone.
+
+This is a material API constraint: transaction callbacks do not inherit caller zone values, scheduling overrides, or zone-specific diagnostics. Do not rely on zone-local authorization, tracing, locale, or request metadata inside a transaction. The present admin boundary captures a session grant explicitly and checks it before and after the mutation; a repository search found no production use of zone-local context. If future code needs caller context, pass it explicitly or redesign and revalidate the scheduler. A regression test records the present behavior.
+
+The local suite covers transaction serialization and rollback, guest privacy, lifecycle closure, process termination and caller event-loop responsiveness. It does not establish fairness under sustained load, iOS isolate/native-library behavior, or physical-device performance. The queue retains accepted writes through normal close; an operating-system termination can still interrupt work and must be handled through the durable transaction/retry contracts.

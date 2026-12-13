@@ -34,6 +34,9 @@ void main() {
       await tx.execute(
         "INSERT INTO guests VALUES ('guest','today','Private person','token',1,1)",
       );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('event','today','background',0,NULL,'synthetic-bundled',10000)",
+      );
     });
     var instant = DateTime.utc(2026, 1, 1);
     final service = RaffleStartService(db, now: () => instant);
@@ -50,6 +53,38 @@ void main() {
     );
     expect(page.events.singleWhere((e) => e.id == 'run').kind, PlayKind.resume);
     expect(page.events.map((e) => e.name), isNot(contains('Private person')));
+    final preview = await catalog.preview('today');
+    expect(preview?.ticketCount, 1);
+    expect(preview?.prizeCount, 1);
+    expect(preview?.media.single.bundledKey, 'synthetic-bundled');
+    await db.write((tx) async {
+      await tx.execute(
+        "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('asset','image',0,'image/png','Ready',1)",
+      );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('event','today','celebration',0,'asset',NULL,NULL)",
+      );
+    });
+    final withAsset = await catalog.preview('today');
+    expect(
+      withAsset?.media.singleWhere((item) => item.assetId == 'asset').mime,
+      'image/png',
+    );
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER ready_asset_immutable');
+      await tx.execute('DROP TRIGGER assigned_asset_stays_ready');
+      await tx.execute(
+        "UPDATE media_assets SET state='Failed' WHERE id='asset'",
+      );
+    });
+    expect(await catalog.preview('today'), isNull);
+    expect(
+      (await db.write(
+        (tx) => tx.select("SELECT locked_at FROM events WHERE id='today'"),
+      )).single['locked_at'],
+      isNull,
+    );
+    expect(await catalog.preview('past'), isNull);
     expect((await catalog.lookup('today'))?.kind, PlayKind.start);
     expect((await catalog.lookup('run'))?.kind, PlayKind.resume);
     expect(await catalog.lookup('past'), isNull);

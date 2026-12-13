@@ -1,5 +1,6 @@
 import '../../../data/database/storage.dart';
 import '../../events/domain/event_time.dart';
+import '../../events/domain/ticket_ranges.dart';
 
 enum PlayKind { start, resume, results }
 
@@ -22,6 +23,30 @@ final class PlayPage {
   const PlayPage(this.events, this.hasNext);
   final List<PlayEvent> events;
   final bool hasNext;
+}
+
+/// A participant-safe, non-mutating preparation summary.
+final class PlayMediaReference {
+  const PlayMediaReference(
+    this.role,
+    this.position,
+    this.assetId,
+    this.bundledKey,
+    this.mime,
+  );
+  final String role;
+  final int position;
+  final String? assetId;
+  final String? bundledKey;
+  final String? mime;
+}
+
+final class PlayPreview {
+  const PlayPreview(this.event, this.ticketCount, this.prizeCount, this.media);
+  final PlayEvent event;
+  final int ticketCount;
+  final int prizeCount;
+  final List<PlayMediaReference> media;
 }
 
 /// Public-safe projection: no guest roster, settings or media content.
@@ -50,6 +75,56 @@ final class PlayCatalog {
       [eventId],
     );
     return rows.isEmpty ? null : _project(rows.single, now().toUtc());
+  });
+
+  /// Reads only public configuration; this never creates a run or locks an event.
+  Future<PlayPreview?> preview(String eventId) => _database.write((tx) async {
+    final rows = await tx.select(
+      "SELECT e.id,e.name,e.event_date,e.zone_id,e.locked_at,e.version,e.prize_count AS event_prizes,r.id AS run_id,r.draw_count,r.prize_count,r.pending_draw_id FROM events e LEFT JOIN raffle_runs r ON r.event_id=e.id WHERE e.id=? AND e.lifecycle='Open' AND e.archived=0",
+      [eventId],
+    );
+    if (rows.isEmpty) return null;
+    final row = rows.single;
+    final event = _project(row, now().toUtc());
+    if (event == null || event.kind == PlayKind.results) return null;
+    final rangeRows = await tx.select(
+      'SELECT start_number,end_number FROM ticket_ranges WHERE event_id=? ORDER BY ordinal',
+      [eventId],
+    );
+    try {
+      final ranges = TicketRanges.fromRanges([
+        for (final range in rangeRows)
+          TicketRange(range['start_number'] as int, range['end_number'] as int),
+      ]);
+      final prizes = row['event_prizes'] as int;
+      if (prizes < 1 || prizes > ranges.count) return null;
+      final mediaRows = await tx.select(
+        "SELECT m.role,m.position,m.asset_id,m.bundled_asset_key,a.state,a.mime FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=? ORDER BY m.role,m.position",
+        [eventId],
+      );
+      final media = <PlayMediaReference>[];
+      for (final item in mediaRows) {
+        final asset = item['asset_id'] as String?;
+        final bundled = item['bundled_asset_key'] as String?;
+        if ((asset == null) == (bundled == null) ||
+            (asset != null && item['state'] != 'Ready') ||
+            (bundled != null && bundled.isEmpty)) {
+          return null;
+        }
+        media.add(
+          PlayMediaReference(
+            item['role'] as String,
+            item['position'] as int,
+            asset,
+            bundled,
+            item['mime'] as String?,
+          ),
+        );
+      }
+      return PlayPreview(event, ranges.count, prizes, List.unmodifiable(media));
+    } catch (_) {
+      return null;
+    }
   });
 
   PlayEvent? _project(Map<String, Object?> row, DateTime instant) {

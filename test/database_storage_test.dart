@@ -62,6 +62,26 @@ void main() {
     await directory.delete(recursive: true);
   });
 
+  test(
+    'writer callback and returned future have documented zone behavior',
+    () async {
+      final store = await EncryptedDatabase.open(file, keys, space: space);
+      addTearDown(store.close);
+      final key = Object();
+      Object? actionValue;
+      Object? continuationValue;
+      await runZoned(() async {
+        await store.write((tx) async {
+          actionValue = Zone.current[key];
+          await tx.select('SELECT 1');
+        });
+        continuationValue = Zone.current[key];
+      }, zoneValues: {key: 'caller context'});
+      expect(actionValue, isNull);
+      expect(continuationValue, 'caller context');
+    },
+  );
+
   test('long database work does not block the caller event loop', () async {
     final store = await EncryptedDatabase.open(file, keys, space: space);
     addTearDown(store.close);
