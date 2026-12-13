@@ -39,10 +39,7 @@ final class PlayCatalog {
       [offset],
     );
     final instant = now().toUtc();
-    final events = [
-      for (final row in rows)
-        if (_project(row, instant) case final event?) event,
-    ];
+    final events = [for (final row in rows) ?_project(row, instant)];
     return PlayPage(List.unmodifiable(events), rows.length == 50);
   });
 
