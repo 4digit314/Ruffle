@@ -12,7 +12,7 @@ final class RuffleDriftDatabase extends GeneratedDatabase {
 
   /// Runs SQL through a single isolated executor while retaining transaction
   /// sequencing at the owning database instance.
-  RuffleDriftDatabase.worker(QueryExecutor executor) : super(executor);
+  RuffleDriftDatabase.worker(super.executor);
 
   @override
   int get schemaVersion => databaseSchemaVersion;
