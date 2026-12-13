@@ -243,12 +243,16 @@ final class EncryptedDatabase {
   Future<T> write<T>(Future<T> Function(DriftTransaction) action) {
     if (_closing) return Future.error(const StoreException(StoreFailure.busy));
     final result = Completer<T>();
-    _tail = _tail.then((_) async {
-      try {
-        result.complete(await _db.atomic(action));
-      } catch (error, stack) {
-        result.completeError(error, stack);
-      }
+    // Keep isolate response handling independent of the caller's scheduling
+    // zone. The returned future still delivers success/errors to the caller.
+    Zone.root.run(() {
+      _tail = _tail.then((_) async {
+        try {
+          result.complete(await _db.atomic(action));
+        } catch (error, stack) {
+          result.completeError(error, stack);
+        }
+      });
     });
     return result.future;
   }
