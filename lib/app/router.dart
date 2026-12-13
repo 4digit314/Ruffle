@@ -8,6 +8,8 @@ import '../features/events/presentation/event_editor.dart';
 import '../features/events/presentation/event_editor_list.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
+import '../features/raffle/application/play_catalog.dart';
+import '../features/raffle/presentation/play.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -138,13 +140,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/home',
             builder: (_, _) => const PlaceholderPage('Home'),
           ),
-          GoRoute(
-            path: '/play',
-            builder: (_, _) => const PlaceholderPage('Play'),
-          ),
+          GoRoute(path: '/play', builder: (_, _) => const PlayEvents()),
           GoRoute(
             path: '/play/:id/prepare',
-            builder: (_, _) => const PlaceholderPage('Prepare'),
+            builder: (_, state) => PlayPreparation(
+              event:
+                  state.extra is PlayEvent &&
+                      (state.extra as PlayEvent).id ==
+                          state.pathParameters['id']
+                  ? state.extra as PlayEvent
+                  : null,
+            ),
           ),
           GoRoute(
             path: '/register',
@@ -206,9 +212,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/presentation/:runId',
-        builder: (_, _) => const Scaffold(
+        builder: (context, _) => Scaffold(
           body: SafeArea(
-            child: Center(child: Text('Presentation is not available yet.')),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    'Presentation is not available yet. Your raffle remains saved.',
+                  ),
+                  TextButton(
+                    onPressed: () => context.go('/play'),
+                    child: const Text('Back to Play'),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

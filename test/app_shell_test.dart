@@ -112,7 +112,10 @@ void main() {
       tester.state<ScaffoldState>(find.byType(Scaffold).first).isDrawerOpen,
       isFalse,
     );
-    expect(find.text('This feature is not available yet.'), findsOneWidget);
+    expect(
+      find.text('Events today and existing raffle sessions'),
+      findsOneWidget,
+    );
   });
   testWidgets('presentation is outside navigation shell', (tester) async {
     final container = ProviderContainer(

@@ -7,6 +7,8 @@ import '../presentation/presentation_coordinator.dart';
 import '../presentation/android_presentation_platform.dart';
 import '../features/events/application/event_service.dart';
 import '../features/registration/application/guest_service.dart';
+import '../features/raffle/application/play_catalog.dart';
+import '../features/raffle/application/raffle_start_service.dart';
 
 /// Owns one encrypted store and exposes administrator writes through a guard.
 /// Lifecycle coordination and participant-facing operations are separate work.
@@ -22,6 +24,8 @@ final class ApplicationDatabase {
         AdminMutationExecutor(_database, session),
         now: DateTime.now,
       ),
+      playCatalog = PlayCatalog(_database, now: DateTime.now),
+      raffleStart = RaffleStartService(_database, now: DateTime.now),
       presentation = PresentationCoordinator(
         _database,
         const AndroidPresentationPlatform(),
@@ -31,6 +35,8 @@ final class ApplicationDatabase {
   final AdminMutationExecutor adminMutations;
   final EventService events;
   final GuestService guests;
+  final PlayCatalog playCatalog;
+  final RaffleStartService raffleStart;
   final PresentationCoordinator presentation;
 
   static Future<ApplicationDatabase> open({

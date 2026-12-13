@@ -59,11 +59,21 @@ final class RaffleStartService {
         [requestId],
       );
       if (reused.isNotEmpty) {
-        final receipt = jsonDecode(
-          reused.single['snapshot_json'] as String,
-        ) as Map<String, dynamic>;
-        if (reused.single['event_id'] != eventId ||
-            receipt['initialEventVersion'] != expectedVersion) {
+        if (reused.single['event_id'] != eventId) {
+          throw const StartException(StartFailure.requestConflict);
+        }
+        late final Map<String, dynamic> receipt;
+        try {
+          receipt = jsonDecode(
+            reused.single['snapshot_json'] as String,
+          ) as Map<String, dynamic>;
+          if (receipt['initialEventVersion'] is! int) {
+            throw const FormatException('Invalid initial event version');
+          }
+        } catch (_) {
+          throw const StartException(StartFailure.corrupt);
+        }
+        if (receipt['initialEventVersion'] != expectedVersion) {
           throw const StartException(StartFailure.requestConflict);
         }
       }
@@ -79,12 +89,53 @@ final class RaffleStartService {
         throw const StartException(StartFailure.archived);
       }
       final existing = await tx.select(
-        'SELECT id,eligible_count,prize_count,draw_count,pending_draw_id FROM raffle_runs WHERE event_id=?',
+        'SELECT id,eligible_count,prize_count,draw_count,pending_draw_id,snapshot_json,eligibility_hash FROM raffle_runs WHERE event_id=?',
         [eventId],
       );
       if (existing.isNotEmpty) {
         final run = existing.single;
         if (event['locked_at'] == null) {
+          throw const StartException(StartFailure.corrupt);
+        }
+        // The permanent event ranges and frozen snapshot must still describe
+        // the same eligibility set before an existing run is returned.
+        try {
+          final snapshot = jsonDecode(
+            run['snapshot_json'] as String,
+          ) as Map<String, dynamic>;
+          final frozen = snapshot['ranges'] as List<dynamic>;
+          final eligibility = TicketRanges.fromRanges([
+            for (final item in frozen)
+              TicketRange((item as List<dynamic>)[0] as int, item[1] as int),
+          ]);
+          final canonical = [
+            for (final range in eligibility.ranges) [range.start, range.end],
+          ];
+          final current = await tx.select(
+            'SELECT start_number,end_number FROM ticket_ranges WHERE event_id=? ORDER BY ordinal',
+            [eventId],
+          );
+          if (snapshot['schemaVersion'] != 1 ||
+              snapshot['prizeCount'] != run['prize_count'] ||
+              eligibility.count != run['eligible_count'] ||
+              jsonEncode(canonical) != jsonEncode(frozen) ||
+              jsonEncode(canonical) !=
+                  jsonEncode([
+                    for (final row in current)
+                      [row['start_number'], row['end_number']],
+                  ]) ||
+              sha256.convert(utf8.encode(jsonEncode(canonical))).toString() !=
+                  run['eligibility_hash']) {
+            throw const FormatException('Eligibility snapshot mismatch');
+          }
+        } catch (_) {
+          throw const StartException(StartFailure.corrupt);
+        }
+        final invalidTicket = await tx.select(
+          'SELECT ticket_number FROM (SELECT ticket_number FROM remaining_tickets WHERE run_id=? UNION ALL SELECT ticket_number FROM draws WHERE run_id=?) AS tickets WHERE NOT EXISTS (SELECT 1 FROM ticket_ranges r WHERE r.event_id=? AND tickets.ticket_number BETWEEN r.start_number AND r.end_number) LIMIT 1',
+          [run['id'], run['id'], eventId],
+        );
+        if (invalidTicket.isNotEmpty) {
           throw const StartException(StartFailure.corrupt);
         }
         final counts = (await tx.select(
@@ -112,11 +163,15 @@ final class RaffleStartService {
           throw const StartException(StartFailure.corrupt);
         }
         final pending = run['pending_draw_id'];
-        if (pending != null &&
-            (await tx.select('SELECT id FROM draws WHERE id=? AND run_id=?', [
-              pending,
-              run['id'],
-            ])).isEmpty) {
+        final unacknowledged = await tx.select(
+          'SELECT id,ordinal FROM draws WHERE run_id=? AND reveal_ack_at IS NULL',
+          [run['id']],
+        );
+        if ((pending == null && unacknowledged.isNotEmpty) ||
+            (pending != null &&
+                (unacknowledged.length != 1 ||
+                    unacknowledged.single['id'] != pending ||
+                    unacknowledged.single['ordinal'] != drawn - 1))) {
           throw const StartException(StartFailure.corrupt);
         }
         if (drawn == run['prize_count'] && pending == null) {
@@ -181,6 +236,32 @@ final class RaffleStartService {
         "SELECT scope,scope_id,version,validated_json FROM settings WHERE scope='global' OR (scope='event' AND scope_id=?) ORDER BY scope,scope_id",
         [eventId],
       );
+      // Resolve inherited values before locking. There is one global document
+      // and one optional per-event document in this initial snapshot contract.
+      final effectiveSettings = <String, Object?>{
+        'brightness': 75,
+        'audio': 75,
+      };
+      try {
+        final globals = settings
+            .where((row) => row['scope'] == 'global')
+            .toList();
+        final overrides = settings
+            .where((row) => row['scope'] == 'event')
+            .toList();
+        if (globals.length > 1 || overrides.length > 1) {
+          throw const FormatException('Ambiguous settings');
+        }
+        for (final row in [...globals, ...overrides]) {
+          final value = jsonDecode(row['validated_json'] as String);
+          if (value is! Map<String, dynamic>) {
+            throw const FormatException('Invalid settings');
+          }
+          effectiveSettings.addAll(value);
+        }
+      } catch (_) {
+        throw const StartException(StartFailure.invalidConfiguration);
+      }
       final encodedRanges = [
         for (final range in ranges.ranges) [range.start, range.end],
       ];
@@ -190,7 +271,7 @@ final class RaffleStartService {
         'ranges': encodedRanges,
         'prizeCount': prizes,
         'media': media,
-        'settings': settings,
+        'settings': effectiveSettings,
       });
       final hash = sha256
           .convert(utf8.encode(jsonEncode(encodedRanges)))

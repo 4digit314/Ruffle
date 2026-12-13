@@ -60,7 +60,7 @@ void main() {
         [101, 103],
       ]);
       expect(snapshot['media'], hasLength(1));
-      expect(snapshot['settings'], hasLength(1));
+      expect(snapshot['settings'], {'brightness': 75, 'audio': 75});
       expect(jsonEncode(snapshot), isNot(contains('Private synthetic name')));
       final pool = await db.write(
         (tx) => tx.select(
@@ -215,6 +215,109 @@ void main() {
       ),
     );
   });
+
+  test(
+    'effective settings and media remain frozen when global defaults change',
+    () async {
+      await db.write(
+        (tx) => tx.execute(
+          "INSERT INTO settings VALUES ('event','e',0,'{\"brightness\":50}')",
+        ),
+      );
+      await service.start('e', 0, request);
+      final before = (await db.write(
+        (tx) => tx.select('SELECT snapshot_json FROM raffle_runs'),
+      )).single['snapshot_json'];
+      final snapshot = jsonDecode(before as String) as Map<String, dynamic>;
+      expect(snapshot['settings'], {'brightness': 50, 'audio': 75});
+      await db.write(
+        (tx) => tx.execute(
+          "UPDATE settings SET validated_json='{\"brightness\":20}' WHERE scope='global'",
+        ),
+      );
+      expect(
+        (await db.write(
+          (tx) => tx.select('SELECT snapshot_json FROM raffle_runs'),
+        )).single['snapshot_json'],
+        before,
+      );
+      expect((await service.start('e', 0, request)).resumed, isTrue);
+    },
+  );
+
+  test(
+    'resume rejects out-of-range ticket even when pool remains dense',
+    () async {
+      await service.start('e', 0, request);
+      await db.write(
+        (tx) => tx.execute(
+          'UPDATE remaining_tickets SET ticket_number=999 WHERE run_id=? AND position=1',
+          [request],
+        ),
+      );
+      await expectLater(
+        service.start('e', 0, request),
+        throwsA(
+          isA<StartException>().having(
+            (e) => e.failure,
+            'failure',
+            StartFailure.corrupt,
+          ),
+        ),
+      );
+    },
+  );
+
+  test('retry reports a damaged receipt as corruption', () async {
+    await service.start('e', 0, request);
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER run_snapshot_immutable');
+      await tx.execute(
+        "UPDATE raffle_runs SET snapshot_json='broken' WHERE id=?",
+        [request],
+      );
+    });
+    await expectLater(
+      service.start('e', 0, request),
+      throwsA(
+        isA<StartException>().having(
+          (e) => e.failure,
+          'failure',
+          StartFailure.corrupt,
+        ),
+      ),
+    );
+  });
+
+  test(
+    'resume rejects an unacknowledged draw without a pending pointer',
+    () async {
+      await service.start('e', 0, request);
+      await db.write((tx) async {
+        await tx.execute(
+          'DELETE FROM remaining_tickets WHERE run_id=? AND position=2',
+          [request],
+        );
+        await tx.execute(
+          "INSERT INTO draws VALUES ('draw',?,0,103,'draw-request',1,NULL)",
+          [request],
+        );
+        await tx.execute('UPDATE raffle_runs SET draw_count=1 WHERE id=?', [
+          request,
+        ]);
+      });
+      await expectLater(
+        service.start('e', 0, request),
+        throwsA(
+          isA<StartException>().having(
+            (e) => e.failure,
+            'failure',
+            StartFailure.corrupt,
+          ),
+        ),
+      );
+    },
+  );
 
   test('initialises the maximum pool without losing tickets', () async {
     await db.write(
