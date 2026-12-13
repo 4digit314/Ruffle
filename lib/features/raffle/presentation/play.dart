@@ -120,6 +120,52 @@ class _PlayEventsState extends ConsumerState<PlayEvents> {
   );
 }
 
+/// Rebuilds preparation from the database after a deep link or process restart.
+class PlayPreparationLoader extends ConsumerStatefulWidget {
+  const PlayPreparationLoader({required this.eventId, super.key});
+  final String eventId;
+
+  @override
+  ConsumerState<PlayPreparationLoader> createState() =>
+      _PlayPreparationLoaderState();
+}
+
+class _PlayPreparationLoaderState extends ConsumerState<PlayPreparationLoader> {
+  ApplicationDatabase? previous;
+  String? previousId;
+  Future<PlayEvent?>? request;
+
+  Future<PlayEvent?> load(ApplicationDatabase db) {
+    if (previous != db || previousId != widget.eventId || request == null) {
+      previous = db;
+      previousId = widget.eventId;
+      request = db.playCatalog.lookup(widget.eventId);
+    }
+    return request!;
+  }
+
+  @override
+  Widget build(BuildContext context) => ref
+      .watch(applicationDatabaseProvider)
+      .when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => const PlayPreparation(event: null),
+        data: (db) => FutureBuilder<PlayEvent?>(
+          future: load(db),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final event =
+                snapshot.hasError || snapshot.data?.kind == PlayKind.results
+                ? null
+                : snapshot.data;
+            return PlayPreparation(event: event);
+          },
+        ),
+      );
+}
+
 class PlayPreparation extends ConsumerStatefulWidget {
   const PlayPreparation({required this.event, super.key});
   final PlayEvent? event;

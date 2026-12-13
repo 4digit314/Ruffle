@@ -50,5 +50,12 @@ void main() {
     );
     expect(page.events.singleWhere((e) => e.id == 'run').kind, PlayKind.resume);
     expect(page.events.map((e) => e.name), isNot(contains('Private person')));
+    expect((await catalog.lookup('today'))?.kind, PlayKind.start);
+    expect((await catalog.lookup('run'))?.kind, PlayKind.resume);
+    expect(await catalog.lookup('past'), isNull);
+    expect(await catalog.lookup('closed'), isNull);
+    instant = DateTime.utc(2026, 1, 3);
+    expect(await catalog.lookup('today'), isNull);
+    expect((await catalog.lookup('run'))?.kind, PlayKind.resume);
   });
 }

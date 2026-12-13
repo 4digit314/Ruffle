@@ -8,7 +8,6 @@ import '../features/events/presentation/event_editor.dart';
 import '../features/events/presentation/event_editor_list.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
-import '../features/raffle/application/play_catalog.dart';
 import '../features/raffle/presentation/play.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
@@ -143,13 +142,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/play', builder: (_, _) => const PlayEvents()),
           GoRoute(
             path: '/play/:id/prepare',
-            builder: (_, state) => PlayPreparation(
-              event:
-                  state.extra is PlayEvent &&
-                      (state.extra as PlayEvent).id ==
-                          state.pathParameters['id']
-                  ? state.extra as PlayEvent
-                  : null,
+            builder: (_, state) => PlayPreparationLoader(
+              key: ValueKey(state.pathParameters['id']),
+              eventId: state.pathParameters['id']!,
             ),
           ),
           GoRoute(
