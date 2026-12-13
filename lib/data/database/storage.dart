@@ -5,6 +5,8 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' show IsolateNameServer;
 
+import 'package:drift/isolate.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:sqlite3/sqlite3.dart';
 
@@ -190,11 +192,31 @@ final class EncryptedDatabase {
       db.execute('PRAGMA temp_store = MEMORY');
       db.select('PRAGMA journal_mode = WAL');
 
-      final drift = RuffleDriftDatabase(db);
-
-      await drift.customSelect('SELECT 1').get();
-
-      return EncryptedDatabase._(path, key, drift, ownerPort);
+      // Close the verified bootstrap connection before opening the one writer
+      // on a worker isolate. Never send an open native database across isolates.
+      db.close();
+      db = null;
+      final workerPath = path;
+      final workerKey = key;
+      final worker = await DriftIsolate.spawn(
+        () => NativeDatabase.opened(
+          _openCipher(workerPath, workerKey, OpenMode.readWrite),
+        ),
+      );
+      RuffleDriftDatabase? drift;
+      try {
+        final connection = await worker.connect(singleClientMode: true);
+        drift = RuffleDriftDatabase.worker(connection.executor);
+        await drift.customSelect('SELECT 1').get();
+        return EncryptedDatabase._(path, key, drift, ownerPort);
+      } catch (_) {
+        if (drift != null) {
+          await drift.close();
+        } else {
+          await worker.shutdownAll();
+        }
+        rethrow;
+      }
     } on StoreException {
       db?.close();
       IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');

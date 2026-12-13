@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
@@ -59,6 +60,26 @@ void main() {
   });
   tearDown(() async {
     await directory.delete(recursive: true);
+  });
+
+  test('long database work does not block the caller event loop', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    final entered = Completer<void>();
+    var finished = false;
+    final work = store.write((tx) async {
+      entered.complete();
+      await tx.select(
+        'WITH RECURSIVE n(x) AS (VALUES(0) UNION ALL SELECT x+1 FROM n WHERE x<1000000) SELECT sum(x) FROM n',
+      );
+      finished = true;
+    });
+    await entered.future;
+    final tick = Completer<bool>();
+    Timer.run(() => tick.complete(finished));
+    expect(await tick.future, isFalse);
+    await work;
+    expect(finished, isTrue);
   });
 
   test(

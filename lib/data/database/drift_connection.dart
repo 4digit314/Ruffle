@@ -10,6 +10,10 @@ final class RuffleDriftDatabase extends GeneratedDatabase {
   RuffleDriftDatabase(sqlite.Database connection)
     : super(NativeDatabase.opened(connection));
 
+  /// Runs SQL through a single isolated executor while retaining transaction
+  /// sequencing at the owning database instance.
+  RuffleDriftDatabase.worker(QueryExecutor executor) : super(executor);
+
   @override
   int get schemaVersion => databaseSchemaVersion;
 
