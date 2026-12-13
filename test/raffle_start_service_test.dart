@@ -408,6 +408,85 @@ void main() {
     );
   });
 
+  test(
+    'inherits global event media by role and freezes all inherited entries',
+    () async {
+      await db.write((tx) async {
+        await tx.execute(
+          "DELETE FROM media_assignments WHERE owner_type='event' AND owner_id='e'",
+        );
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('global','event-default','background',0,NULL,'first',10000)",
+        );
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('global','event-default','background',1,NULL,'second',10000)",
+        );
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('global','event-default','celebration',0,NULL,'global-sound',NULL)",
+        );
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('event','e','celebration',0,NULL,'event-sound',NULL)",
+        );
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('global','home','background',0,NULL,'home-only',10000)",
+        );
+      });
+      await service.start('e', 0, request);
+      final before =
+          (await db.write(
+                (tx) => tx.select('SELECT snapshot_json FROM raffle_runs'),
+              )).single['snapshot_json']
+              as String;
+      final media =
+          (jsonDecode(before) as Map<String, dynamic>)['media']
+              as List<dynamic>;
+      expect(media.map((item) => item['bundled_asset_key']), [
+        'first',
+        'second',
+        'event-sound',
+      ]);
+      await db.write(
+        (tx) => tx.execute(
+          "UPDATE media_assignments SET bundled_asset_key='changed' WHERE owner_type='global' AND owner_id='event-default'",
+        ),
+      );
+      expect(
+        (await db.write(
+          (tx) => tx.select('SELECT snapshot_json FROM raffle_runs'),
+        )).single['snapshot_json'],
+        before,
+      );
+      expect((await service.start('e', 0, request)).resumed, isTrue);
+    },
+  );
+
+  test(
+    'failure after inheritance rolls back copied assignments and lock',
+    () async {
+      await db.write((tx) async {
+        await tx.execute(
+          "INSERT INTO media_assignments VALUES ('global','event-default','celebration',0,NULL,'global-sound',NULL)",
+        );
+        await tx.execute(
+          "CREATE TRIGGER reject_inherited_start BEFORE INSERT ON raffle_runs BEGIN SELECT RAISE(ABORT,'synthetic failure'); END",
+        );
+      });
+      await expectLater(service.start('e', 0, request), throwsA(anything));
+      final rows = await db.write(
+        (tx) => tx.select(
+          "SELECT role FROM media_assignments WHERE owner_type='event' AND owner_id='e' ORDER BY role",
+        ),
+      );
+      expect(rows.map((row) => row['role']), ['background']);
+      expect(
+        (await db.write(
+          (tx) => tx.select("SELECT locked_at FROM events WHERE id='e'"),
+        )).single['locked_at'],
+        isNull,
+      );
+    },
+  );
+
   test('initialises the maximum pool without losing tickets', () async {
     await db.write(
       (tx) => tx.execute(

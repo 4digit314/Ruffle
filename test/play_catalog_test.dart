@@ -37,6 +37,15 @@ void main() {
       await tx.execute(
         "INSERT INTO media_assignments VALUES ('event','today','background',0,NULL,'synthetic-bundled',10000)",
       );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('global','event-default','background',0,NULL,'overridden',10000)",
+      );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('global','event-default','sound',0,NULL,'default-sound',NULL)",
+      );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('global','home','sound',0,NULL,'home-only',NULL)",
+      );
     });
     var instant = DateTime.utc(2026, 1, 1);
     final service = RaffleStartService(db, now: () => instant);
@@ -56,7 +65,10 @@ void main() {
     final preview = await catalog.preview('today');
     expect(preview?.ticketCount, 1);
     expect(preview?.prizeCount, 1);
-    expect(preview?.media.single.bundledKey, 'synthetic-bundled');
+    expect(preview?.media.map((item) => item.bundledKey), [
+      'synthetic-bundled',
+      'default-sound',
+    ]);
     await db.write((tx) async {
       await tx.execute(
         "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('asset','image',0,'image/png','Ready',1)",

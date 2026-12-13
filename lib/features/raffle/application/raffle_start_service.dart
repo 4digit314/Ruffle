@@ -233,6 +233,13 @@ final class RaffleStartService {
       if (prizes > ranges.count) {
         throw const StartException(StartFailure.invalidConfiguration);
       }
+      // Freeze inherited event defaults as event-owned references before the
+      // lock. A role explicitly assigned to the event replaces that role's
+      // entire global playlist. Home media has a separate owner and is ignored.
+      await tx.execute(
+        "INSERT INTO media_assignments(owner_type,owner_id,role,position,asset_id,bundled_asset_key,dwell_ms) SELECT 'event',?,g.role,g.position,g.asset_id,g.bundled_asset_key,g.dwell_ms FROM media_assignments g WHERE g.owner_type='global' AND g.owner_id='event-default' AND NOT EXISTS (SELECT 1 FROM media_assignments e WHERE e.owner_type='event' AND e.owner_id=? AND e.role=g.role)",
+        [eventId, eventId],
+      );
       final media = await tx.select(
         "SELECT role,position,asset_id,bundled_asset_key,dwell_ms FROM media_assignments WHERE owner_type='event' AND owner_id=? ORDER BY role,position",
         [eventId],

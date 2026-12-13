@@ -99,8 +99,8 @@ final class PlayCatalog {
       final prizes = row['event_prizes'] as int;
       if (prizes < 1 || prizes > ranges.count) return null;
       final mediaRows = await tx.select(
-        "SELECT m.role,m.position,m.asset_id,m.bundled_asset_key,a.state,a.mime FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=? ORDER BY m.role,m.position",
-        [eventId],
+        "SELECT m.role,m.position,m.asset_id,m.bundled_asset_key,a.state,a.mime FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE (m.owner_type='event' AND m.owner_id=?) OR (m.owner_type='global' AND m.owner_id='event-default' AND NOT EXISTS (SELECT 1 FROM media_assignments e WHERE e.owner_type='event' AND e.owner_id=? AND e.role=m.role)) ORDER BY m.role,m.position",
+        [eventId, eventId],
       );
       final media = <PlayMediaReference>[];
       for (final item in mediaRows) {
