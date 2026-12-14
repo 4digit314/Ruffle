@@ -9,6 +9,7 @@ import '../features/events/application/event_service.dart';
 import '../features/registration/application/guest_service.dart';
 import '../features/raffle/application/play_catalog.dart';
 import '../features/raffle/application/media_defaults_service.dart';
+import '../features/raffle/application/presentation_defaults_service.dart';
 import '../features/raffle/application/raffle_start_service.dart';
 
 /// Owns one encrypted store and exposes administrator writes through a guard.
@@ -29,6 +30,10 @@ final class ApplicationDatabase {
         AdminMutationExecutor(_database, session),
         now: DateTime.now,
       ),
+      presentationDefaults = PresentationDefaultsService(
+        AdminMutationExecutor(_database, session),
+        now: DateTime.now,
+      ),
       playCatalog = PlayCatalog(_database, now: DateTime.now),
       raffleStart = RaffleStartService(_database, now: DateTime.now),
       presentation = PresentationCoordinator(
@@ -41,6 +46,7 @@ final class ApplicationDatabase {
   final EventService events;
   final GuestService guests;
   final MediaDefaultsService mediaDefaults;
+  final PresentationDefaultsService presentationDefaults;
   final PlayCatalog playCatalog;
   final RaffleStartService raffleStart;
   final PresentationCoordinator presentation;

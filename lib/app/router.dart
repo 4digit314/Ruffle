@@ -9,6 +9,7 @@ import '../features/events/presentation/event_editor_list.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
 import '../features/raffle/presentation/play.dart';
+import '../features/raffle/presentation/presentation_settings.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -197,7 +198,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/settings',
-            builder: (_, _) => const PlaceholderPage('Settings'),
+            builder: (_, _) => const PresentationSettings(),
           ),
           GoRoute(
             path: '/admin-locked',
