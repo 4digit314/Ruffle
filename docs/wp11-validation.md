@@ -1,5 +1,13 @@
 # WP11 validation record
 
+## Current Android evidence — 14 December 2026
+
+The create/edit acceptance rerun now passes on Galaxy Tab S10+ (SM-X826B), Android 16 / API 36, in landscape and portrait at 200% Flutter text scaling. Both runs created and saved a synthetic event, selected Edit from management, updated its name, saved and verified the encrypted record and route. Input was supplied through controllers; the earlier hands-on keyboard and real-credential checks remain separate evidence. These reruns did not disable networking and are not new offline or IME acceptance runs. The isolated `com.example.ruffle.wp11test` app was removed, and automatic rotation and user rotation were restored to their original values (1 and 0).
+
+Flutter analysis and all 112 local tests pass on implementation `121cb4a`. The last Android baseline passed on `af28445`; subsequent implementation-branch changes added tests only. No new CI was dispatched in this batch. The earlier pending-create/edit notes below are superseded by these passing reruns.
+
+The user has deferred TalkBack/accessibility validation and iOS validation for this batch. The remaining TalkBack-label audit belongs to the M6 accessibility gate; iOS remains the separate M7 parity gate. This records scoped Android evidence and does not claim those gates passed.
+
 WP11 worktree based on main merge `f5e5c8e` (uncommitted at the time of this record).
 
 - Flutter analysis passed. The full Flutter suite passed 111 tests; subsequent listing-filter assertions passed in their targeted test.
