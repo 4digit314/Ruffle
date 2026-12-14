@@ -89,4 +89,39 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
   });
+  testWidgets(
+    'fresh authentication conceals admin content and cancellation locks route',
+    (tester) async {
+      final credential = Credential();
+      final container = ProviderContainer(
+        overrides: [
+          storageBootstrapProvider.overrideWith((ref) async {}),
+          adminSessionProvider.overrideWith((ref) => AdminSession(credential)),
+        ],
+      );
+      addTearDown(container.dispose);
+      final router = container.read(routerProvider);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const RuffleApp(),
+        ),
+      );
+      router.go('/events/new');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Unlock admin'));
+      await tester.pump();
+      credential.pending!.complete(CredentialResult.success);
+      await tester.pumpAndSettle();
+      final session = container.read(adminSessionProvider);
+      final pending = session.authenticate();
+      await tester.pumpAndSettle();
+      expect(find.text('Confirm admin access'), findsOneWidget);
+      expect(router.routeInformationProvider.value.uri.path, '/events/new');
+      credential.pending!.complete(CredentialResult.cancelled);
+      await pending;
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, '/admin-locked');
+    },
+  );
 }

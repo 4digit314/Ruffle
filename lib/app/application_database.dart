@@ -6,6 +6,7 @@ import '../security/admin_session.dart';
 import '../presentation/presentation_coordinator.dart';
 import '../presentation/android_presentation_platform.dart';
 import '../features/events/application/event_service.dart';
+import '../features/events/application/event_lifecycle_service.dart';
 import '../features/registration/application/guest_service.dart';
 import '../features/raffle/application/play_catalog.dart';
 import '../features/raffle/application/playback_sources.dart';
@@ -27,6 +28,10 @@ final class ApplicationDatabase {
     this._space,
   ) : adminMutations = AdminMutationExecutor(_database, session),
       events = EventService(
+        AdminMutationExecutor(_database, session),
+        now: DateTime.now,
+      ),
+      lifecycle = EventLifecycleService(
         AdminMutationExecutor(_database, session),
         now: DateTime.now,
       ),
@@ -68,6 +73,7 @@ final class ApplicationDatabase {
   final DatabaseSpaceProbe _space;
   final AdminMutationExecutor adminMutations;
   final EventService events;
+  final EventLifecycleService lifecycle;
   final GuestService guests;
   final MediaDefaultsService mediaDefaults;
   final PresentationDefaultsService presentationDefaults;

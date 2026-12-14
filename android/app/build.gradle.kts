@@ -32,8 +32,12 @@ android {
     buildTypes {
         getByName("profile") {
             if (providers.environmentVariable("RUFFLE_WP13_ISOLATED").orNull == "1") {
-                check(listOf("RUFFLE_WP12_ISOLATED", "RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
+                check(listOf("RUFFLE_WP11_ISOLATED", "RUFFLE_WP12_ISOLATED", "RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
                 applicationIdSuffix = ".wp13test"
+            }
+            if (providers.environmentVariable("RUFFLE_WP11_ISOLATED").orNull == "1") {
+                check(listOf("RUFFLE_WP13_ISOLATED", "RUFFLE_WP12_ISOLATED", "RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
+                applicationIdSuffix = ".wp11test"
             }
             if (providers.environmentVariable("RUFFLE_WP12_ISOLATED").orNull == "1") {
                 check(listOf("RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
