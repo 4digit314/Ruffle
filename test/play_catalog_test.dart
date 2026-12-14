@@ -71,6 +71,20 @@ void main() {
     ]);
     await db.write((tx) async {
       await tx.execute(
+        "INSERT INTO media_assignments VALUES ('global','event-default','new-role',0,NULL,'added-after-start',NULL)",
+      );
+    });
+    final resumed = await catalog.preview('run');
+    expect(resumed?.media.map((item) => item.bundledKey), [
+      'overridden',
+      'default-sound',
+    ]);
+    expect(
+      (await catalog.preview('today'))?.media.map((item) => item.bundledKey),
+      contains('added-after-start'),
+    );
+    await db.write((tx) async {
+      await tx.execute(
         "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('asset','image',0,'image/png','Ready',1)",
       );
       await tx.execute(
