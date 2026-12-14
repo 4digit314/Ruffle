@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
@@ -59,6 +60,46 @@ void main() {
   });
   tearDown(() async {
     await directory.delete(recursive: true);
+  });
+
+  test(
+    'writer callback and returned future have documented zone behavior',
+    () async {
+      final store = await EncryptedDatabase.open(file, keys, space: space);
+      addTearDown(store.close);
+      final key = Object();
+      Object? actionValue;
+      Object? continuationValue;
+      await runZoned(() async {
+        await store.write((tx) async {
+          actionValue = Zone.current[key];
+          await tx.select('SELECT 1');
+        });
+        continuationValue = Zone.current[key];
+      }, zoneValues: {key: 'caller context'});
+      expect(actionValue, isNull);
+      expect(continuationValue, 'caller context');
+    },
+  );
+
+  test('long database work does not block the caller event loop', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    final entered = Completer<void>();
+    var finished = false;
+    final work = store.write((tx) async {
+      entered.complete();
+      await tx.select(
+        'WITH RECURSIVE n(x) AS (VALUES(0) UNION ALL SELECT x+1 FROM n WHERE x<1000000) SELECT sum(x) FROM n',
+      );
+      finished = true;
+    });
+    await entered.future;
+    final tick = Completer<bool>();
+    Timer.run(() => tick.complete(finished));
+    expect(await tick.future, isFalse);
+    await work;
+    expect(finished, isTrue);
   });
 
   test(
@@ -218,6 +259,106 @@ void main() {
     },
   );
 
+  test('bounded media ranges cross chunks and invalidate on seek', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    final input = Uint8List.fromList(
+      List.generate(MediaReadHandle.chunkSize + 17, (i) => i % 251),
+    );
+    await store.reserveMedia(
+      id: 'range',
+      kind: 'video',
+      mime: 'video/mp4',
+      bytes: input.length,
+      createdAt: 1,
+    );
+    await store.write((tx) async {
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'range',
+        0,
+        input.sublist(0, MediaReadHandle.chunkSize),
+      ]);
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'range',
+        1,
+        input.sublist(MediaReadHandle.chunkSize),
+      ]);
+      await tx.execute(
+        "UPDATE media_assets SET state='Ready' WHERE id='range'",
+      );
+    });
+    final handle = await store.openMediaReader('range');
+    expect(handle.byteLength, input.length);
+    expect(handle.mime, 'video/mp4');
+    final generation = handle.generation;
+    expect(
+      await handle.readRange(
+        MediaReadHandle.chunkSize - 4,
+        10,
+        generation: generation,
+      ),
+      input.sublist(
+        MediaReadHandle.chunkSize - 4,
+        MediaReadHandle.chunkSize + 6,
+      ),
+    );
+    expect(
+      await handle.readRange(input.length - 3, 10, generation: generation),
+      input.sublist(input.length - 3),
+    );
+    expect(
+      await handle.readRange(input.length, 10, generation: generation),
+      isEmpty,
+    );
+    await expectLater(
+      handle.readRange(-1, 1, generation: generation),
+      throwsRangeError,
+    );
+    await expectLater(
+      handle.readRange(
+        0,
+        MediaReadHandle.chunkSize + 1,
+        generation: generation,
+      ),
+      throwsRangeError,
+    );
+    final pending = handle.readRange(0, 1, generation: generation);
+    handle.invalidate();
+    await expectLater(pending, throwsA(isA<MediaReadInvalidated>()));
+    handle.close();
+    await expectLater(
+      handle.readRange(0, 0, generation: handle.generation),
+      throwsA(isA<MediaReadInvalidated>()),
+    );
+  });
+
+  test('bounded media ranges reject truncated ready chunks', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    await store.reserveMedia(
+      id: 'short',
+      kind: 'video',
+      mime: 'video/mp4',
+      bytes: 10,
+      createdAt: 1,
+    );
+    await store.write((tx) async {
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'short',
+        0,
+        Uint8List.fromList([1, 2]),
+      ]);
+      await tx.execute(
+        "UPDATE media_assets SET state='Ready' WHERE id='short'",
+      );
+    });
+    final handle = await store.openMediaReader('short');
+    await expectLater(
+      handle.readRange(0, 1, generation: handle.generation),
+      throwsStateError,
+    );
+  });
+
   test('quota includes transitions from failed to importing', () async {
     final store = await EncryptedDatabase.open(file, keys, space: space);
     await store.reserveMedia(
@@ -285,6 +426,7 @@ void main() {
       await tx.execute('DROP TRIGGER thumbnail_quota_insert');
       await tx.execute('DROP TRIGGER thumbnail_quota_update');
       await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+      await tx.execute('DROP TABLE IF EXISTS draw_intents');
       await tx.execute('DROP TABLE pending_guest_confirmation');
       await tx.execute('DROP TABLE guest_receipts');
       await tx.execute('DROP TABLE guest_correction_receipts');
@@ -304,7 +446,7 @@ void main() {
           .single
           .values
           .single,
-      7,
+      8,
     );
     expect(
       (await store.write((tx) => tx.select('SELECT name FROM events')))
@@ -451,6 +593,7 @@ void main() {
         await tx.execute('DROP TRIGGER thumbnail_quota_insert');
         await tx.execute('DROP TRIGGER thumbnail_quota_update');
         await tx.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+        await tx.execute('DROP TABLE IF EXISTS draw_intents');
         await tx.execute('DROP TABLE pending_guest_confirmation');
         await tx.execute('DROP TABLE guest_receipts');
         await tx.execute('DROP TABLE guest_correction_receipts');
@@ -494,7 +637,7 @@ void main() {
             .single
             .values
             .single,
-        7,
+        8,
       );
       expect(
         (await store.write(

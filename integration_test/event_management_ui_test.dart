@@ -54,13 +54,14 @@ void main() {
       space: Space(),
     );
     const id = '12345678-1234-4abc-8def-123456789abc';
+    final today = DateTime.now().toUtc();
     await db.events.create(
       id,
       EventDraft(
         name: 'Synthetic event',
         organiser: 'Synthetic organiser',
         description: '',
-        wallTime: DateTime.utc(2027, 1, 1, 12),
+        wallTime: DateTime.utc(today.year, today.month, today.day, 12),
         zoneId: 'UTC',
         selectedOffset: 0,
         countryCode: 'GB',
@@ -71,6 +72,18 @@ void main() {
         zones: EventTimeZones(),
       ),
     );
+    const run = '00000000-0000-4000-8000-000000000011';
+    const drawRequest = '00000000-0000-4000-8000-000000000012';
+    await db.raffleStart.start(id, 0, run);
+    await db.presentation.acquire('management-session', run, 1);
+    await db.presentation.begin('management-session');
+    final savedDraw = await db.draws.draw(
+      runId: run,
+      sessionId: 'management-session',
+      expectedVersion: 0,
+      requestId: drawRequest,
+    );
+    await db.presentation.stop('management-session');
     final container = ProviderContainer(
       overrides: [
         adminSessionProvider.overrideWith((ref) => session),
@@ -91,6 +104,27 @@ void main() {
             ),
           ),
         ),
+      );
+      router.go('/events/$id');
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 100 && find.text('Results').evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.ensureVisible(find.text('Results'));
+      await tester.tap(find.text('Results'));
+      await tester.pumpAndSettle();
+      for (
+        var i = 0;
+        i < 100 &&
+            find.text('Draw 1: ticket ${savedDraw.ticket}').evaluate().isEmpty;
+        i++
+      ) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Draw 1: ticket ${savedDraw.ticket}'), findsOneWidget);
+      expect(
+        find.text('Saved result — awaiting acknowledgement'),
+        findsOneWidget,
       );
       router.go('/events');
       await tester.pumpAndSettle();
@@ -236,6 +270,19 @@ void main() {
         events.map((e) => e.name),
         containsAll(['Synthetic event', 'Synthetic event copy']),
       );
+      final originalResults = (await db.results.read(run))!;
+      expect(originalResults.draws.single.id, drawRequest);
+      expect(originalResults.draws.single.acknowledged, isFalse);
+      expect(originalResults.remainingPrizes, 0);
+      expect(originalResults.canResume, isFalse);
+      final clone = events.singleWhere(
+        (event) => event.name == 'Synthetic event copy',
+      );
+      final cloneDetail = await db.events.detail(clone.id);
+      expect(cloneDetail.drawCount, 0);
+      expect(cloneDetail.guestCount, 0);
+      expect(cloneDetail.fields['run_id'], isNull);
+      expect(cloneDetail.fields['locked_at'], isNull);
       expect(tester.takeException(), isNull);
     } catch (error, stack) {
       debugPrint('WP11_FAILURE $error\n$stack');

@@ -9,6 +9,10 @@ import '../features/events/presentation/event_editor_list.dart';
 import '../features/events/presentation/event_detail.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
+import '../features/raffle/presentation/play.dart';
+import '../features/raffle/presentation/presentation_settings.dart';
+import '../features/raffle/presentation/presentation_screen.dart';
+import '../features/raffle/presentation/results_screen.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -169,13 +173,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/home',
             builder: (_, _) => const PlaceholderPage('Home'),
           ),
-          GoRoute(
-            path: '/play',
-            builder: (_, _) => const PlaceholderPage('Play'),
-          ),
+          GoRoute(path: '/play', builder: (_, _) => const PlayEvents()),
           GoRoute(
             path: '/play/:id/prepare',
-            builder: (_, _) => const PlaceholderPage('Prepare'),
+            builder: (_, state) => PlayPreparationLoader(
+              key: ValueKey(state.pathParameters['id']),
+              eventId: state.pathParameters['id']!,
+            ),
           ),
           GoRoute(
             path: '/register',
@@ -191,7 +195,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/results/:runId',
-            builder: (_, _) => const PlaceholderPage('Results'),
+            builder: (_, state) => ResultsScreen(
+              key: ValueKey(state.pathParameters['runId']),
+              runId: state.pathParameters['runId']!,
+            ),
           ),
           GoRoute(
             path: '/events',
@@ -238,7 +245,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/settings',
-            builder: (_, _) => const PlaceholderPage('Settings'),
+            builder: (_, _) => const PresentationSettings(),
           ),
           GoRoute(
             path: '/admin-locked',
@@ -248,10 +255,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/presentation/:runId',
-        builder: (_, _) => const Scaffold(
-          body: SafeArea(
-            child: Center(child: Text('Presentation is not available yet.')),
-          ),
+        builder: (_, state) => PresentationScreen(
+          key: ValueKey(state.pathParameters['runId']),
+          runId: state.pathParameters['runId']!,
         ),
       ),
     ],

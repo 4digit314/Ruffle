@@ -163,7 +163,7 @@ final class EventService {
 
   Future<EventDetail> detail(String id) => _admin.execute((tx) async {
     final rows = await tx.select(
-      "SELECT e.*, COALESCE(r.draw_count,0) AS draw_count, (SELECT count(*) FROM guests g WHERE g.event_id=e.id) AS guest_count FROM events e LEFT JOIN raffle_runs r ON r.event_id=e.id WHERE e.id=?",
+      "SELECT e.*, r.id AS run_id, COALESCE(r.draw_count,0) AS draw_count, (SELECT count(*) FROM guests g WHERE g.event_id=e.id) AS guest_count FROM events e LEFT JOIN raffle_runs r ON r.event_id=e.id WHERE e.id=?",
       [id],
     );
     if (rows.isEmpty) {

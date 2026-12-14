@@ -289,6 +289,7 @@ void main() {
     final legacy = sqlite3.openInMemory();
     addTearDown(legacy.close);
     migrateDatabase(legacy);
+    legacy.execute('DROP TABLE IF EXISTS draw_intents');
     legacy.execute('DROP TABLE pending_guest_confirmation');
     legacy.execute('UPDATE database_meta SET schema_version=6');
     legacy.execute('PRAGMA user_version=6');
@@ -305,9 +306,10 @@ void main() {
     expect(() => migrateDatabase(legacy), throwsA(isA<SqliteException>()));
     expect(legacy.select('PRAGMA user_version').single.values.single, 6);
     expect(legacy.select('SELECT name FROM guests').single['name'], 'Original');
+    legacy.execute('DROP TABLE IF EXISTS draw_intents');
     legacy.execute('DROP TABLE pending_guest_confirmation');
     migrateDatabase(legacy);
-    expect(legacy.select('PRAGMA user_version').single.values.single, 7);
+    expect(legacy.select('PRAGMA user_version').single.values.single, 8);
     expect(legacy.select('SELECT * FROM pending_guest_confirmation'), isEmpty);
     expect(
       legacy
@@ -351,6 +353,7 @@ void main() {
     final legacy = sqlite3.openInMemory();
     addTearDown(legacy.close);
     migrateDatabase(legacy);
+    legacy.execute('DROP TABLE IF EXISTS draw_intents');
     legacy.execute('DROP TABLE pending_guest_confirmation');
     legacy.execute('DROP TABLE guest_receipts');
     legacy.execute('DROP TABLE guest_correction_receipts');

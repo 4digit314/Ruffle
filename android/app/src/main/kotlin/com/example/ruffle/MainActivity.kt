@@ -19,6 +19,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
     private var wp05: Wp05Probe? = null
+    private var mediaPlayerBridge: MediaPlayerBridge? = null
     private var adminCredentialResult: MethodChannel.Result? = null
     private var adminCredentialCancellation: android.os.CancellationSignal? = null
 
@@ -28,6 +29,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onPause() {
+        mediaPlayerBridge?.stop()
         wp05?.pause()
         super.onPause()
     }
@@ -48,6 +50,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        mediaPlayerBridge?.dispose()
+        mediaPlayerBridge = null
         adminCredentialCancellation?.cancel()
         adminCredentialCancellation = null
         adminCredentialResult?.success("cancelled")
@@ -130,6 +134,7 @@ class MainActivity : FlutterActivity() {
                 } catch (_: Exception) { adminCredentialResult = null; adminCredentialCancellation = null; result.success("unavailable") }
             }
         PresentationPlatform(this, flutterEngine)
+        mediaPlayerBridge = MediaPlayerBridge(flutterEngine, this)
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)

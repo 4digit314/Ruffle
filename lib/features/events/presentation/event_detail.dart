@@ -58,6 +58,13 @@ class _EventDetailPageState extends ConsumerState<EventDetailPage> {
                 Wrap(
                   spacing: 8,
                   children: [
+                    if (f['run_id'] case final String runId)
+                      TextButton(
+                        onPressed: () => context.go(
+                          '/results/${Uri.encodeComponent(runId)}',
+                        ),
+                        child: const Text('Results'),
+                      ),
                     TextButton(
                       onPressed: () => context.go(
                         '/events/${Uri.encodeComponent(widget.id)}/guests',
