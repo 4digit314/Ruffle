@@ -14,7 +14,9 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
   String? _handle;
   bool _disposed = false;
   String _state = 'idle';
+  bool _hasRenderedFrame = false;
   String get playbackState => _state;
+  bool get hasRenderedFrame => _hasRenderedFrame;
 
   Future<void> play(PlaybackSource source) async {
     if (_disposed || _source != null) {
@@ -25,6 +27,7 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
     _source = source;
     _handle = handle;
     _state = 'loading';
+    _hasRenderedFrame = false;
     notifyListeners();
     try {
       await _host.play(handle, source.byteLength, source.generation);
@@ -33,6 +36,7 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
       if (_handle == handle) {
         _source = null;
         _handle = null;
+        _hasRenderedFrame = false;
         source.close();
         if (!_disposed) {
           _state = 'error';
@@ -62,6 +66,7 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
     final source = _source;
     _source = null;
     _handle = null;
+    _hasRenderedFrame = false;
     source?.close();
     try {
       await _host.stop();
@@ -95,13 +100,19 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
   Future<void> state(String handle, String state) async {
     if (_disposed ||
         handle != _handle ||
-        !{'ready', 'ended', 'error'}.contains(state)) {
+        !{'ready', 'ended', 'error', 'frame'}.contains(state)) {
+      return;
+    }
+    if (state == 'frame') {
+      _hasRenderedFrame = true;
+      notifyListeners();
       return;
     }
     if (state == 'error') {
       final source = _source;
       _source = null;
       _handle = null;
+      _hasRenderedFrame = false;
       source?.close();
       _host.stop().catchError((Object _) {});
     }

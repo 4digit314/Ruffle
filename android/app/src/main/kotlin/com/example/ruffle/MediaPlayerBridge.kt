@@ -70,6 +70,9 @@ class MediaPlayerBridge(private val engine: FlutterEngine, private val context: 
                     val event = when (state) { Player.STATE_READY -> "ready"; Player.STATE_ENDED -> "ended"; else -> return }
                     bytes.state(handle, event) { }
                 }
+                override fun onRenderedFirstFrame() {
+                    if (!token.get()) bytes.state(handle, "frame") { }
+                }
                 override fun onPlayerError(error: PlaybackException) {
                     if (!token.get()) bytes.state(handle, "error") { }
                 }

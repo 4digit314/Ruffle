@@ -178,8 +178,13 @@ void main() {
     final playback = MediaPlayback(host: host);
     await playback.play(resumed);
     await playback.state(host.handle!, 'ready');
+    await playback.state('stale-handle', 'frame');
+    expect(playback.hasRenderedFrame, isFalse);
+    await playback.state(host.handle!, 'frame');
+    expect(playback.hasRenderedFrame, isTrue);
     await expectLater(playback.seek(1), throwsStateError);
     expect(playback.playbackState, 'error');
+    expect(playback.hasRenderedFrame, isFalse);
     expect(host.stops, 1);
     await expectLater(
       playback.read(host.handle!, resumed.generation, 0, 1),

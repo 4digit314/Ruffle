@@ -17,7 +17,7 @@ Remove-Item -LiteralPath $video, $defines -Force
 Remove-Item -LiteralPath $fixtureDir -Force
 ```
 
-The video must exceed the encrypted media chunk size. The test verifies playback readiness, an explicit read spanning two encrypted chunks, a native seek with a reported playback position, and the raffle controls. The direct read does not prove that the Android decoder itself crossed that boundary. Profile-mode test results do not replace release-device, lifecycle-interruption, long-duration, or representative-media validation.
+The video must exceed the encrypted media chunk size. The test verifies playback readiness and the native first-rendered-frame callback, an explicit read spanning two encrypted chunks, a native seek with a reported playback position, and the raffle controls. The direct read does not prove that the Android decoder itself crossed that boundary. Profile-mode test results do not replace release-device, lifecycle-interruption, long-duration, or representative-media validation.
 
 For the OS lifecycle variant, include "RUFFLE_OS_LIFECYCLE": "true" in the Dart defines file. When the test prints `RUFFLE_READY_FOR_OS_BACKGROUND`, use ADB to send the device to Home and restore the isolated `com.example.ruffle.wp13test` launcher. The test observes the background transition, waits for storage recovery, and requires explicit Resume. This uses synthetic data and a test key store; it is not a force-stop test.
 

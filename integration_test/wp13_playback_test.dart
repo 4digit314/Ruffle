@@ -205,6 +205,10 @@ void main() {
       source.close();
       final dynamic surface = tester.state(find.byType(MediaSurface));
       final playback = surface.player as MediaPlayback;
+      for (var i = 0; i < 50 && !playback.hasRenderedFrame; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(playback.hasRenderedFrame, isTrue);
       await playback.seek(4000);
       var position = 0;
       for (var i = 0; i < 50 && position < 3500; i++) {
