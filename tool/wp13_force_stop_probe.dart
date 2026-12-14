@@ -12,6 +12,7 @@ import 'package:ruffle/security/android_key_store.dart';
 
 const _run = '00000000-0000-4000-8000-000000000001';
 const _request = '00000000-0000-4000-8000-000000000002';
+const _maximumPool = bool.fromEnvironment('RUFFLE_MAXIMUM_POOL');
 
 class _Space implements DatabaseSpaceProbe {
   @override
@@ -43,8 +44,12 @@ Future<void> main() async {
         await tx.execute(
           "INSERT INTO events VALUES ('e','Synthetic','org','','2026-01-01',NULL,'UTC',0,'GB','city',0,2,'Open',0,NULL,0,1,1)",
         );
-        await tx.execute("INSERT INTO ticket_ranges VALUES ('e',0,101,102)");
+        await tx.execute(
+          "INSERT INTO ticket_ranges VALUES ('e',0,?,?)",
+          _maximumPool ? [1, 100000] : [101, 102],
+        );
       });
+      final clock = Stopwatch()..start();
       await RaffleStartService(
         db,
         now: () => DateTime.utc(2026),
@@ -66,7 +71,9 @@ Future<void> main() async {
         expectedVersion: 0,
         requestId: _request,
       );
-      debugPrint('RUFFLE_FORCE_STOP_COMMITTED');
+      debugPrint(
+        'RUFFLE_FORCE_STOP_COMMITTED elapsed_ms=${clock.elapsedMilliseconds}',
+      );
     } else {
       final coordinator = PresentationCoordinator(
         db,
@@ -88,7 +95,7 @@ Future<void> main() async {
       final state = await db.write(
         (tx) async => (
           await tx.select(
-            'SELECT ticket_number FROM remaining_tickets WHERE run_id=?',
+            'SELECT COUNT(*) AS n,MIN(ticket_number) AS lo,MAX(ticket_number) AS hi FROM remaining_tickets WHERE run_id=?',
             [_run],
           ),
           await tx.select('SELECT id FROM draws WHERE run_id=?', [_run]),
@@ -97,11 +104,13 @@ Future<void> main() async {
       if (snapshot == null ||
           snapshot.sessionMode != 'Recovery' ||
           snapshot.pendingDrawId != _request ||
-          snapshot.pendingTicket != 101 ||
-          retry.ticket != 101 ||
+          snapshot.pendingTicket != (_maximumPool ? 1 : 101) ||
+          retry.ticket != (_maximumPool ? 1 : 101) ||
           retry.acknowledged ||
           state.$1.length != 1 ||
-          state.$1.single['ticket_number'] != 102 ||
+          state.$1.single['n'] != (_maximumPool ? 99999 : 1) ||
+          state.$1.single['lo'] != (_maximumPool ? 2 : 102) ||
+          state.$1.single['hi'] != (_maximumPool ? 100000 : 102) ||
           state.$2.length != 1) {
         throw StateError('Synthetic recovery verification failed');
       }
