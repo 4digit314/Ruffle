@@ -7,6 +7,7 @@ import '../../../app/database_provider.dart';
 import '../application/presentation_commands.dart';
 import '../application/presentation_snapshot.dart';
 import '../application/request_id.dart';
+import 'media_surface.dart';
 
 /// Controls are available only for a validated, already-acquired lease.
 class PresentationScreen extends ConsumerStatefulWidget {
@@ -111,7 +112,8 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen> {
             data: (db) => FutureBuilder<PresentationSnapshot?>(
               future: load(db),
               builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done) {
+                if (snapshot.connectionState != ConnectionState.done &&
+                    !snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
                 return _content(
@@ -143,88 +145,120 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && controller != null && !busy) confirmStop(controller);
       },
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (snapshot == null)
-                const Text('This saved raffle is unavailable.')
-              else ...[
-                Text(
-                  snapshot.eventName,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (running &&
+              db != null &&
+              sessionId != null &&
+              snapshot?.backgroundVideoPosition != null)
+            MediaSurface(
+              key: ValueKey(
+                '$sessionId:${snapshot!.backgroundVideoPosition}:${identityHashCode(db)}',
+              ),
+              db: db,
+              runId: widget.runId,
+              sessionId: sessionId,
+              position: snapshot.backgroundVideoPosition!,
+            ),
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (snapshot == null)
+                        const Text('This saved raffle is unavailable.')
+                      else ...[
+                        Text(
+                          snapshot.eventName,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        Text(
+                          'Draws: ${snapshot.drawCount} of ${snapshot.prizeCount}',
+                        ),
+                        if (snapshot.pendingTicket case final ticket?) ...[
+                          const Text('Recovered or pending result'),
+                          Text(
+                            '$ticket',
+                            style: Theme.of(context).textTheme.displayLarge,
+                          ),
+                        ],
+                        if (message != null) Text(message!),
+                        if (controller != null) ...[
+                          if (controller.hasUnresolvedDraw)
+                            FilledButton(
+                              onPressed: busy
+                                  ? null
+                                  : () => perform(() async {
+                                      await controller.spin();
+                                    }),
+                              child: const Text('Retry draw'),
+                            )
+                          else if (running && snapshot.pendingDrawId != null)
+                            FilledButton(
+                              onPressed: busy
+                                  ? null
+                                  : () => perform(controller.acknowledge),
+                              child: const Text('Acknowledge result'),
+                            )
+                          else if (running)
+                            FilledButton(
+                              onPressed:
+                                  busy ||
+                                      snapshot.drawCount >= snapshot.prizeCount
+                                  ? null
+                                  : () => perform(() async {
+                                      await controller.spin();
+                                    }),
+                              child: const Text('Spin'),
+                            ),
+                          if (running)
+                            TextButton(
+                              onPressed: busy
+                                  ? null
+                                  : () => perform(controller.pause),
+                              child: const Text('Pause'),
+                            ),
+                          if (resumable)
+                            TextButton(
+                              onPressed: busy
+                                  ? null
+                                  : () => perform(controller.resume),
+                              child: const Text('Resume'),
+                            ),
+                          TextButton(
+                            onPressed: busy
+                                ? null
+                                : () => confirmStop(controller),
+                            child: const Text('Stop'),
+                          ),
+                        ] else ...[
+                          const Text(
+                            'Presentation is not active. The raffle remains saved.',
+                          ),
+                          TextButton(
+                            onPressed: busy ? null : () => context.go('/play'),
+                            child: const Text('Back to Play'),
+                          ),
+                        ],
+                      ],
+                      if (snapshot == null)
+                        TextButton(
+                          onPressed: busy ? null : () => context.go('/play'),
+                          child: const Text('Back to Play'),
+                        ),
+                    ],
+                  ),
                 ),
-                Text('Draws: ${snapshot.drawCount} of ${snapshot.prizeCount}'),
-                if (snapshot.pendingTicket case final ticket?) ...[
-                  const Text('Recovered or pending result'),
-                  Text(
-                    '$ticket',
-                    style: Theme.of(context).textTheme.displayLarge,
-                  ),
-                ],
-                if (message != null) Text(message!),
-                if (controller != null) ...[
-                  if (controller.hasUnresolvedDraw)
-                    FilledButton(
-                      onPressed: busy
-                          ? null
-                          : () => perform(() async {
-                              await controller.spin();
-                            }),
-                      child: const Text('Retry draw'),
-                    )
-                  else if (running && snapshot.pendingDrawId != null)
-                    FilledButton(
-                      onPressed: busy
-                          ? null
-                          : () => perform(controller.acknowledge),
-                      child: const Text('Acknowledge result'),
-                    )
-                  else if (running)
-                    FilledButton(
-                      onPressed:
-                          busy || snapshot.drawCount >= snapshot.prizeCount
-                          ? null
-                          : () => perform(() async {
-                              await controller.spin();
-                            }),
-                      child: const Text('Spin'),
-                    ),
-                  if (running)
-                    TextButton(
-                      onPressed: busy ? null : () => perform(controller.pause),
-                      child: const Text('Pause'),
-                    ),
-                  if (resumable)
-                    TextButton(
-                      onPressed: busy ? null : () => perform(controller.resume),
-                      child: const Text('Resume'),
-                    ),
-                  TextButton(
-                    onPressed: busy ? null : () => confirmStop(controller),
-                    child: const Text('Stop'),
-                  ),
-                ] else ...[
-                  const Text(
-                    'Presentation is not active. The raffle remains saved.',
-                  ),
-                  TextButton(
-                    onPressed: busy ? null : () => context.go('/play'),
-                    child: const Text('Back to Play'),
-                  ),
-                ],
-              ],
-              if (snapshot == null)
-                TextButton(
-                  onPressed: busy ? null : () => context.go('/play'),
-                  child: const Text('Back to Play'),
-                ),
-            ],
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

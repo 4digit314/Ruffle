@@ -46,6 +46,40 @@ void main() {
   });
 
   test(
+    'Android readiness rejects unsupported media without locking the event',
+    () async {
+      await expectLater(
+        service.start('e', 0, request, requireAndroidPlayback: true),
+        throwsA(
+          isA<StartException>().having(
+            (e) => e.failure,
+            'failure',
+            StartFailure.invalidConfiguration,
+          ),
+        ),
+      );
+      final state = await db.write(
+        (tx) => tx.select("SELECT locked_at,version FROM events WHERE id='e'"),
+      );
+      expect(state.single['locked_at'], isNull);
+      expect(state.single['version'], 0);
+      expect(
+        await db.write((tx) => tx.select('SELECT id FROM raffle_runs')),
+        isEmpty,
+      );
+      await db.write(
+        (tx) => tx.execute(
+          "DELETE FROM media_assignments WHERE owner_type='event' AND owner_id='e'",
+        ),
+      );
+      expect(
+        (await service.start('e', 0, request, requireAndroidPlayback: true)).id,
+        request,
+      );
+    },
+  );
+
+  test(
     'start freezes configuration and retries preserve the same run and pool',
     () async {
       final first = await service.start('e', 0, request);

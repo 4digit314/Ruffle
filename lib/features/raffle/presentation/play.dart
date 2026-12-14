@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,7 @@ import '../../../app/application_database.dart';
 import '../../../app/database_provider.dart';
 import '../application/play_catalog.dart';
 import '../application/request_id.dart';
+import '../../../platform/media_api.g.dart';
 
 class PlayEvents extends ConsumerStatefulWidget {
   const PlayEvents({super.key});
@@ -163,22 +166,40 @@ class PlayPreparation extends ConsumerStatefulWidget {
 
 class _PlayPreparationState extends ConsumerState<PlayPreparation> {
   bool busy = false;
-  // Drawing and readiness preflight are not wired yet. Do not permanently
-  // lock a real event while this build cannot complete the raffle.
-  bool get drawingReady => false;
+  bool playerAvailable = false;
+  bool get drawingReady =>
+      playerAvailable &&
+      widget.preview != null &&
+      supportsAndroidPlayback(widget.preview!);
+
+  @override
+  void initState() {
+    super.initState();
+    if (Platform.isAndroid) _inspectPlayer();
+  }
+
+  Future<void> _inspectPlayer() async {
+    try {
+      final available = await MediaHostApi().available();
+      if (mounted) setState(() => playerAvailable = available);
+    } catch (_) {
+      if (mounted) setState(() => playerAvailable = false);
+    }
+  }
+
   final requestId = newRequestId();
   String? error;
 
   Future<void> start() async {
     final event = widget.event;
-    if (event == null || busy) return;
+    if (event == null || busy || !drawingReady) return;
     if (event.kind == PlayKind.start) {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Start raffle?'),
           content: const Text(
-            'Starting permanently locks event details, guests, tickets and prizes. Drawing is not available in this build yet.',
+            'Starting permanently locks event details, guests, tickets and prizes. Check the device display and sound before continuing.',
           ),
           actions: [
             TextButton(
@@ -200,11 +221,7 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
     });
     try {
       final db = await ref.read(applicationDatabaseProvider.future);
-      final result = await db.raffleStart.start(
-        event.id,
-        event.version,
-        requestId,
-      );
+      final result = await db.enterPlay(event, requestId);
       if (!mounted) return;
       setState(() => busy = false);
       context.go('/presentation/${Uri.encodeComponent(result.id)}');
@@ -212,8 +229,7 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
       if (!mounted) return;
       setState(() {
         busy = false;
-        error =
-            'Unable to start or resume. Return to Play and check the event.';
+        error = 'Unable to start or resume. Check storage, media and other active presentations. If the raffle started, return to Play to resume it.';
       });
     }
   }
@@ -244,8 +260,15 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
           if (event.kind == PlayKind.resume)
             const Text('Existing raffles can resume after the event date.'),
           const Text(
-            'Drawing and device readiness checks are not available in this build yet.',
+            'Background video is muted. Adjust the display, sound and speaker routing on the device.',
           ),
+          if (!playerAvailable)
+            const Text('Android playback is not available.'),
+          if (widget.preview != null &&
+              !supportsAndroidPlayback(widget.preview!))
+            const Text(
+              'This build supports one MP4 background or no media. Remove other media before starting.',
+            ),
           if (error != null) Text(error!),
           if (busy) const Text('Starting…'),
           FilledButton(

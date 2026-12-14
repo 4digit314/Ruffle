@@ -37,6 +37,19 @@ final class PresentationCoordinator {
     return result;
   }
 
+  /// Check for a competing lease before the irreversible first-Play lock.
+  Future<void> ensureAvailableForRun(String? runId) => _serial(() async {
+    if (!_foreground) throw StateError('Application is not foreground');
+    final active = await _database.write(
+      (tx) => tx.select(
+        "SELECT run_id FROM presentation_sessions WHERE mode != 'Stopped' OR recovery_required=1",
+      ),
+    );
+    if (!_foreground || active.any((row) => row['run_id'] != runId)) {
+      throw StateError('Another presentation needs to stop first');
+    }
+  });
+
   /// A run must already exist; its durable draw data is never modified here.
   Future<void> acquire(String sessionId, String runId, int now) =>
       _serial(() async {

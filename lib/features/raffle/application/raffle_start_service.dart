@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 
 import '../../../data/database/storage.dart';
+import '../../../data/database/drift_connection.dart';
 import '../../events/domain/event_time.dart';
 import '../../events/domain/ticket_ranges.dart';
 
@@ -42,8 +43,9 @@ final class RaffleStartService {
   Future<StartedRun> start(
     String eventId,
     int expectedVersion,
-    String requestId,
-  ) {
+    String requestId, {
+    bool requireAndroidPlayback = false,
+  }) {
     if (!RegExp(
       r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
     ).hasMatch(requestId)) {
@@ -137,6 +139,7 @@ final class RaffleStartService {
         } catch (_) {
           throw const StartException(StartFailure.corrupt);
         }
+        if (requireAndroidPlayback) await _checkAndroidMedia(tx, eventId);
         // Probe the indexed ticket sets once per disjoint range, instead of
         // comparing every ticket against up to 1000 ranges. Together with the
         // count and uniqueness checks below this proves set membership.
@@ -244,6 +247,7 @@ final class RaffleStartService {
         "SELECT role,position,asset_id,bundled_asset_key,dwell_ms FROM media_assignments WHERE owner_type='event' AND owner_id=? ORDER BY role,position",
         [eventId],
       );
+      if (requireAndroidPlayback) await _checkAndroidMedia(tx, eventId);
       final settings = await tx.select(
         "SELECT scope,scope_id,version,validated_json FROM settings WHERE scope='global' OR (scope='event' AND scope_id=?) ORDER BY scope,scope_id",
         [eventId],
@@ -335,5 +339,25 @@ final class RaffleStartService {
       );
       return StartedRun(requestId, resumed: false);
     });
+  }
+}
+
+/// The current Android player supports one muted MP4 background. Reject other
+/// assignments inside the start transaction, before the event can be locked.
+Future<void> _checkAndroidMedia(DriftTransaction tx, String eventId) async {
+  final rows = await tx.select(
+    "SELECT m.role,m.asset_id,a.kind,a.mime,a.state FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=?",
+    [eventId],
+  );
+  if (rows.length > 1 ||
+      rows.any(
+        (row) =>
+            row['role'] != 'background' ||
+            row['asset_id'] == null ||
+            row['kind'] != 'video' ||
+            row['mime'] != 'video/mp4' ||
+            row['state'] != 'Ready',
+      )) {
+    throw const StartException(StartFailure.invalidConfiguration);
   }
 }

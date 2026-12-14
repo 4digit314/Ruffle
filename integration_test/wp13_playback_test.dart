@@ -1,0 +1,178 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:ruffle/app/application_database.dart';
+import 'package:ruffle/app/database_provider.dart';
+import 'package:ruffle/data/database/storage.dart';
+import 'package:ruffle/features/raffle/presentation/play.dart';
+import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
+import 'package:ruffle/security/admin_session.dart';
+
+class _Keys implements DatabaseKeyStore {
+  String? key;
+  @override
+  Future<String?> read() async => key;
+  @override
+  Future<void> write(String value) async {
+    key = value;
+  }
+
+  @override
+  Future<void> syncDirectory(String path) async {}
+}
+
+class _Space implements DatabaseSpaceProbe {
+  @override
+  Future<int> availableBytes(String path) async => 4000000000;
+}
+
+class _Credential implements DeviceCredential {
+  @override
+  Future<CredentialResult> authenticate() async => CredentialResult.success;
+}
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('synthetic encrypted video plays while a raffle is drawn', (
+    tester,
+  ) async {
+    const encoded = String.fromEnvironment('RUFFLE_SYNTHETIC_MP4');
+    expect(
+      encoded,
+      isNotEmpty,
+      reason: 'A generated synthetic MP4 fixture is required',
+    );
+    final bytes = base64Decode(encoded);
+    final directory = await (await getTemporaryDirectory()).createTemp(
+      'ruffle-wp13-player-',
+    );
+    final admin = AdminSession(_Credential());
+    await admin.authenticate();
+    final db = await ApplicationDatabase.open(
+      directory: directory,
+      keys: _Keys(),
+      session: admin,
+      space: _Space(),
+    );
+    final date = DateTime.now().toUtc().toIso8601String().substring(0, 10);
+    await db.adminMutations.execute((tx) async {
+      await tx.execute(
+        "INSERT INTO events VALUES ('synthetic','Synthetic playback','org','',?,NULL,'UTC',0,'GB','city',0,1,'Open',0,NULL,0,1,1)",
+        [date],
+      );
+      await tx.execute(
+        "INSERT INTO ticket_ranges VALUES ('synthetic',0,101,101)",
+      );
+      await tx.execute(
+        "INSERT INTO media_assets(id,kind,byte_length,mime,state,created_at) VALUES('video','video',?,'video/mp4','Importing',1)",
+        [bytes.length],
+      );
+      for (var i = 0; i * MediaReadHandle.chunkSize < bytes.length; i++) {
+        final start = i * MediaReadHandle.chunkSize;
+        final end = (start + MediaReadHandle.chunkSize).clamp(0, bytes.length);
+        await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+          'video',
+          i,
+          Uint8List.sublistView(bytes, start, end),
+        ]);
+      }
+      await tx.execute(
+        "UPDATE media_assets SET state='Ready' WHERE id='video'",
+      );
+      await tx.execute(
+        "INSERT INTO media_assignments VALUES ('event','synthetic','background',0,'video',NULL,1000)",
+      );
+    });
+    final container = ProviderContainer(
+      overrides: [applicationDatabaseProvider.overrideWith((ref) async => db)],
+    );
+    final router = GoRouter(
+      initialLocation: '/play/synthetic/prepare',
+      routes: [
+        GoRoute(
+          path: '/play/:id/prepare',
+          builder: (_, state) =>
+              PlayPreparationLoader(eventId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/presentation/:id',
+          builder: (_, state) =>
+              PresentationScreen(runId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/play',
+          builder: (_, _) => const Scaffold(body: Text('Play list')),
+        ),
+      ],
+    );
+    Future<void> waitFor(Finder finder) async {
+      for (var i = 0; i < 150 && finder.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(finder, findsOneWidget);
+    }
+
+    try {
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await waitFor(find.text('Start raffle'));
+      for (var i = 0; i < 50; i++) {
+        final button = tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'Start raffle'),
+        );
+        if (button.onPressed != null) break;
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Start raffle'),
+            )
+            .onPressed,
+        isNotNull,
+      );
+      await tester.tap(find.text('Start raffle'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start raffle').last);
+      await waitFor(find.text('Spin'));
+      await waitFor(find.bySemanticsLabel('Background video playing'));
+      await tester.tap(find.text('Pause'));
+      await waitFor(find.text('Resume'));
+      await tester.tap(find.text('Resume'));
+      await waitFor(find.bySemanticsLabel('Background video playing'));
+      await waitFor(find.text('Spin'));
+      await tester.tap(find.text('Spin'));
+      await waitFor(find.text('Acknowledge result'));
+      expect(find.text('101'), findsOneWidget);
+      await tester.tap(find.text('Acknowledge result'));
+      await waitFor(find.text('Spin'));
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Spin'))
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(find.text('Stop'));
+      await waitFor(find.text('Stop presentation'));
+      await tester.tap(find.text('Stop presentation'));
+      await waitFor(find.text('Play list'));
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+      container.dispose();
+      await db.close();
+      admin.dispose();
+      await directory.delete(recursive: true);
+    }
+  });
+}

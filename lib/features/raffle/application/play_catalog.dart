@@ -49,6 +49,14 @@ final class PlayPreview {
   final List<PlayMediaReference> media;
 }
 
+/// Media formats currently supported by the Android presentation player.
+bool supportsAndroidPlayback(PlayPreview preview) =>
+    preview.media.isEmpty ||
+    (preview.media.length == 1 &&
+        preview.media.single.role == 'background' &&
+        preview.media.single.assetId != null &&
+        preview.media.single.mime == 'video/mp4');
+
 /// Public-safe projection: no guest roster, settings or media content.
 final class PlayCatalog {
   PlayCatalog(this._database, {required this.now}) : _zones = EventTimeZones();

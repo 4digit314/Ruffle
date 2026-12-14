@@ -58,104 +58,103 @@ class _Platform implements PresentationPlatform {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets(
-    'synthetic settings and guarded Play preparation at enlarged text',
-    (tester) async {
-      WidgetController.hitTestWarningShouldBeFatal = true;
-      final directory = await (await getTemporaryDirectory()).createTemp(
-        'ruffle-wp13-device-',
-      );
-      final session = AdminSession(_Credential());
-      await session.authenticate();
-      final database = await ApplicationDatabase.open(
-        directory: directory,
-        keys: _Keys(),
-        session: session,
-        space: _Space(),
-      );
-      final container = ProviderContainer(
-        overrides: [
-          applicationDatabaseProvider.overrideWith((ref) async => database),
-        ],
-      );
-      try {
-        final logicalSize =
-            tester.view.physicalSize / tester.view.devicePixelRatio;
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: MaterialApp(
-              home: MediaQuery(
-                data: MediaQueryData(
-                  textScaler: const TextScaler.linear(2),
-                  size: logicalSize,
-                ),
-                child: const Scaffold(body: PresentationSettings()),
+  testWidgets('synthetic settings and Play readiness at enlarged text', (
+    tester,
+  ) async {
+    WidgetController.hitTestWarningShouldBeFatal = true;
+    final directory = await (await getTemporaryDirectory()).createTemp(
+      'ruffle-wp13-device-',
+    );
+    final session = AdminSession(_Credential());
+    await session.authenticate();
+    final database = await ApplicationDatabase.open(
+      directory: directory,
+      keys: _Keys(),
+      session: session,
+      space: _Space(),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        applicationDatabaseProvider.overrideWith((ref) async => database),
+      ],
+    );
+    try {
+      final logicalSize =
+          tester.view.physicalSize / tester.view.devicePixelRatio;
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(
+                textScaler: const TextScaler.linear(2),
+                size: logicalSize,
               ),
+              child: const Scaffold(body: PresentationSettings()),
             ),
           ),
-        );
-        for (
-          var attempt = 0;
-          attempt < 100 && find.text('Brightness: 75%').evaluate().isEmpty;
-          attempt++
-        ) {
-          await tester.pump(const Duration(milliseconds: 50));
-        }
-        expect(find.text('Brightness: 75%'), findsOneWidget);
-        final slider = find.byType(Slider).first;
-        await tester.ensureVisible(slider);
-        await tester.tapAt(tester.getCenter(slider));
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Save defaults'));
-        await tester.tap(find.text('Save defaults'));
-        await tester.pumpAndSettle();
-        final saved = await database.presentationDefaults.read();
-        expect(saved.version, 1);
-        expect(saved.brightness, inInclusiveRange(40, 60));
-        const event = PlayEvent(
-          'synthetic',
-          'Synthetic raffle',
-          '2026-12-14',
-          0,
-          PlayKind.start,
-          null,
-        );
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: MaterialApp(
-              home: MediaQuery(
-                data: MediaQueryData(
-                  textScaler: const TextScaler.linear(2),
-                  size: logicalSize,
-                ),
-                child: const Scaffold(
-                  body: PlayPreparation(
-                    event: event,
-                    preview: PlayPreview(event, 100, 2, []),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('Eligible tickets: 100'), findsOneWidget);
-        final start = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, 'Start raffle'),
-        );
-        expect(start.onPressed, isNull);
-      } finally {
-        await tester.pumpWidget(const SizedBox.shrink());
-        container.dispose();
-        session.dispose();
-        await database.close();
-        await directory.delete(recursive: true);
-        WidgetController.hitTestWarningShouldBeFatal = false;
+        ),
+      );
+      for (
+        var attempt = 0;
+        attempt < 100 && find.text('Brightness: 75%').evaluate().isEmpty;
+        attempt++
+      ) {
+        await tester.pump(const Duration(milliseconds: 50));
       }
-    },
-  );
+      expect(find.text('Brightness: 75%'), findsOneWidget);
+      final slider = find.byType(Slider).first;
+      await tester.ensureVisible(slider);
+      await tester.tapAt(tester.getCenter(slider));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Save defaults'));
+      await tester.tap(find.text('Save defaults'));
+      await tester.pumpAndSettle();
+      final saved = await database.presentationDefaults.read();
+      expect(saved.version, 1);
+      expect(saved.brightness, inInclusiveRange(40, 60));
+      const event = PlayEvent(
+        'synthetic',
+        'Synthetic raffle',
+        '2026-12-14',
+        0,
+        PlayKind.start,
+        null,
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(
+                textScaler: const TextScaler.linear(2),
+                size: logicalSize,
+              ),
+              child: const Scaffold(
+                body: PlayPreparation(
+                  event: event,
+                  preview: PlayPreview(event, 100, 2, []),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Eligible tickets: 100'), findsOneWidget);
+      final start = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Start raffle'),
+      );
+      expect(start.onPressed, isNotNull);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      container.dispose();
+      session.dispose();
+      await database.close();
+      await directory.delete(recursive: true);
+      WidgetController.hitTestWarningShouldBeFatal = false;
+    }
+  });
   testWidgets('synthetic draw retries survive reopening and explicit resume', (
     tester,
   ) async {

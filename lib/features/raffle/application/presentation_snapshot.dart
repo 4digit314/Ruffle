@@ -12,6 +12,7 @@ final class PresentationSnapshot {
     required this.version,
     required this.sessionId,
     required this.sessionMode,
+    required this.backgroundVideoPosition,
   });
   final String eventName;
   final int drawCount;
@@ -21,6 +22,7 @@ final class PresentationSnapshot {
   final int version;
   final String? sessionId;
   final String? sessionMode;
+  final int? backgroundVideoPosition;
 }
 
 final class PresentationSnapshotService {
@@ -94,6 +96,10 @@ final class PresentationSnapshotService {
       [runId],
     );
     if (sessions.length > 1) return null;
+    final background = await tx.select(
+      "SELECT m.position FROM media_assignments m JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=? AND m.role='background' AND a.state='Ready' AND a.kind='video' AND a.mime='video/mp4' ORDER BY m.position LIMIT 1",
+      [row['event_id']],
+    );
     return PresentationSnapshot(
       eventName: row['name'] as String,
       drawCount: count,
@@ -101,6 +107,9 @@ final class PresentationSnapshotService {
       pendingTicket: row['ticket_number'] as int?,
       pendingDrawId: pendingId as String?,
       version: row['version'] as int,
+      backgroundVideoPosition: background.isEmpty
+          ? null
+          : background.single['position'] as int,
       sessionId: sessions.isEmpty ? null : sessions.single['id'] as String,
       sessionMode: sessions.isEmpty ? null : sessions.single['mode'] as String,
     );

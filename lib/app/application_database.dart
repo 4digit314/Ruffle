@@ -14,12 +14,17 @@ import '../features/raffle/application/media_defaults_service.dart';
 import '../features/raffle/application/presentation_defaults_service.dart';
 import '../features/raffle/application/presentation_snapshot.dart';
 import '../features/raffle/application/raffle_start_service.dart';
+import '../features/raffle/application/request_id.dart';
 
 /// Owns one encrypted store and exposes administrator writes through a guard.
 /// Lifecycle coordination and participant-facing operations are separate work.
 final class ApplicationDatabase {
-  ApplicationDatabase._(this._database, AdminSession session)
-    : adminMutations = AdminMutationExecutor(_database, session),
+  ApplicationDatabase._(
+    this._database,
+    AdminSession session,
+    this._directory,
+    this._space,
+  ) : adminMutations = AdminMutationExecutor(_database, session),
       events = EventService(
         AdminMutationExecutor(_database, session),
         now: DateTime.now,
@@ -57,6 +62,8 @@ final class ApplicationDatabase {
   }
 
   final EncryptedDatabase _database;
+  final Directory _directory;
+  final DatabaseSpaceProbe _space;
   final AdminMutationExecutor adminMutations;
   final EventService events;
   final GuestService guests;
@@ -68,6 +75,7 @@ final class ApplicationDatabase {
   final PresentationCoordinator presentation;
   late final DrawService draws;
   late final PlaybackSources playbackSources;
+  Future<void> _admissionTail = Future.value();
 
   static Future<ApplicationDatabase> open({
     required Directory directory,
@@ -80,7 +88,65 @@ final class ApplicationDatabase {
       keys,
       space: space,
     );
-    return ApplicationDatabase._(db, session);
+    return ApplicationDatabase._(db, session, directory, space);
+  }
+
+  /// Serialize admission through lease acquisition so competing starts cannot
+  /// lock two events after observing the same empty presentation lease.
+  Future<StartedRun> enterPlay(PlayEvent event, String requestId) {
+    final result = _admissionTail.then((_) async {
+      await ensurePlaySpace();
+      await presentation.ensureAvailableForRun(event.runId);
+      final current = await playCatalog.preview(event.id);
+      if (current == null ||
+          current.event.version != event.version ||
+          current.event.runId != event.runId ||
+          !supportsAndroidPlayback(current)) {
+        throw StateError('Event or media is no longer ready');
+      }
+      final run = await raffleStart.start(
+        event.id,
+        event.version,
+        requestId,
+        requireAndroidPlayback: true,
+      );
+      final saved = await presentationSnapshots.read(run.id);
+      if (saved == null) {
+        throw StateError('Saved raffle failed integrity checks');
+      }
+      var session = saved.sessionId;
+      if (session == null) {
+        session = newRequestId();
+        await presentation.acquire(
+          session,
+          run.id,
+          DateTime.now().toUtc().millisecondsSinceEpoch,
+        );
+        await presentation.begin(session);
+      } else if (saved.sessionMode == 'Paused' ||
+          saved.sessionMode == 'Recovery') {
+        await presentation.resume(session);
+        await presentation.begin(session);
+      } else if (saved.sessionMode == 'Preparing') {
+        await presentation.begin(session);
+      } else if (saved.sessionMode != 'Running') {
+        throw StateError('Presentation is unavailable');
+      }
+      return run;
+    });
+    _admissionTail = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  /// Conservative preflight; the draw transaction still handles write errors.
+  Future<void> ensurePlaySpace() async {
+    final available = await _space.availableBytes(_directory.path);
+    if (available < 256 * 1024 * 1024) {
+      throw const StoreException(StoreFailure.storageFull);
+    }
   }
 
   Future<void> close() => _database.close();
