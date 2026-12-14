@@ -8,7 +8,7 @@ The combined profile check passed on the Samsung Galaxy Tab S10+ (SM-X826B), And
 
 ## Durable draws and results
 
-Final combined local checks: Flutter analysis passed with no issues; formatting checked 122 files with no changes; all 171 Flutter tests passed, including the existing management/Unicode-search tests and the actual-service crash fixtures. The child-process tests use the local `RUFFLE_FLUTTER_COMMAND` toolchain override.
+Final combined local checks at `7a455bd`: Flutter analysis passed with no issues; formatting checked 122 files with no changes; all 171 Flutter tests passed, including the existing management/Unicode-search tests and the actual-service crash fixtures. `flutter build apk --release` passed and produced a 61.1 MB APK. Android `:app:testDebugUnitTest` passed all seven tests with no failures, errors or skips. The child-process tests use the local `RUFFLE_FLUTTER_COMMAND` toolchain override. The subsequent merge of main at `2ffd293` brought only documentation; the tested application, Android, fixture and dependency files are unchanged.
 
 The release build emits a missing `packages/cupertino_icons/CupertinoIcons` font warning. This batch does not claim Cupertino icon rendering or iOS validation; no icon/dependency change was made as part of the raffle work.
 
