@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,7 +49,8 @@ void main() {
       isNotEmpty,
       reason: 'A generated synthetic MP4 fixture is required',
     );
-    final bytes = base64Decode(encoded);
+    final bytes = Uint8List.fromList(zlib.decode(base64Decode(encoded)));
+    expect(bytes.length, greaterThan(MediaReadHandle.chunkSize));
     final directory = await (await getTemporaryDirectory()).createTemp(
       'ruffle-wp13-player-',
     );
@@ -146,6 +148,27 @@ void main() {
       await tester.tap(find.text('Start raffle').last);
       await waitFor(find.text('Spin'));
       await waitFor(find.bySemanticsLabel('Background video playing'));
+      final event = (await db.playCatalog.lookup('synthetic'))!;
+      final snapshot = (await db.presentationSnapshots.read(event.runId!))!;
+      final source = await db.playbackSources.openVideo(
+        runId: event.runId!,
+        sessionId: snapshot.sessionId!,
+        role: 'background',
+        position: 0,
+      );
+      final crossing = await source.read(
+        MediaReadHandle.chunkSize - 8,
+        16,
+        generation: source.generation,
+      );
+      expect(
+        crossing,
+        bytes.sublist(
+          MediaReadHandle.chunkSize - 8,
+          MediaReadHandle.chunkSize + 8,
+        ),
+      );
+      source.close();
       await tester.tap(find.text('Pause'));
       await waitFor(find.text('Resume'));
       await tester.tap(find.text('Resume'));
