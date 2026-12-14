@@ -36,7 +36,15 @@ The final run used a 60 Hz baseline. Battery at start was 85%, USB charging, 22.
 
 Cleanup succeeded: only the isolated test application and the explicitly named synthetic Downloads fixture were removed, and both prior refresh preferences were restored (unset). The accessibility service setting remained unset. No accessibility settings or system sound volume were changed. Raw device details stay in ignored local logs.
 
-For a future attended rerun, `integration_test/m5_operator_test.dart` runs just the same normal-touch/speaker and real document-picker/background/unlock checks, without repeating the automated load test. Use the isolated profile package and `--keep-app-running`; provide the generated `still.png` as the explicitly named synthetic Downloads fixture, then remove that fixture and only the isolated package afterward. This standalone entry point has been analysed, but its physical checks have not passed yet.
+### Attended normal-touch, speaker and picker rerun
+
+The attended standalone profile rerun on 14 December 2026 used `integration_test/m5_operator_test.dart`, without repeating the load test. The operator confirmed that normal taps on Spin, Acknowledge result, Controls, Pause, Resume, Stop and Stop presentation all worked, and that the short cue was audible through the tablet speaker. A local screenshot independently showed Results with exactly one draw, ticket 101, Acknowledged and Complete.
+
+The operator then used Settings → Media library → Choose local media, selected the explicitly named generated PNG from Downloads in Android's real document picker, returned to Ruffle and confirmed Import selected media. The operator confirmed success. A local screenshot independently showed “Media imported and ready” and one image entry at 1280 × 720. This verifies the attended picker/return/import flow; the isolated fixture uses synthetic administrator authentication and does not establish real device-credential prompt acceptance. The screenshot remains local because it also contains device UI outside the test application.
+
+The observer logged committed and paused states but did not advance to its picker phase after the completed touch sequence. Its waits for brief Resume/Stop-related widgets could miss a human completing the sequence between observation frames. The picker check therefore continued manually through the production Settings route. After the successful manual observations, only the isolated Flutter runner was stopped to let the wrapper clean up; this command is not reported as a green automated integration run. The observer now waits for the stable Results screen after Pause, while retaining saved-ticket/stopped-session assertions. This observer adjustment passed local analysis/formatting but has not been rerun on-device.
+
+Cleanup was verified again: the isolated application and the named synthetic Downloads fixture were absent, both refresh preferences were restored to unset, and TalkBack remained disabled. No system volume or accessibility setting was changed. Normal touch, tablet-speaker audibility and the attended picker import are now recorded as manually verified; the other acceptance boundaries below remain open.
 
 ## Codec observations
 
