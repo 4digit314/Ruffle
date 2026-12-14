@@ -11,8 +11,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
 import 'package:ruffle/data/database/storage.dart';
+import 'package:ruffle/features/raffle/presentation/media_surface.dart';
 import 'package:ruffle/features/raffle/presentation/play.dart';
 import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
+import 'package:ruffle/platform/media_api.g.dart';
+import 'package:ruffle/platform/media_playback.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 class _Keys implements DatabaseKeyStore {
@@ -169,6 +172,17 @@ void main() {
         ),
       );
       source.close();
+      final dynamic surface = tester.state(find.byType(MediaSurface));
+      final playback = surface.player as MediaPlayback;
+      await playback.seek(4000);
+      var position = 0;
+      for (var i = 0; i < 50 && position < 3500; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        position = await MediaHostApi().position();
+      }
+      expect(position, greaterThanOrEqualTo(3500));
+      await tester.pump(const Duration(seconds: 1));
+      expect(playback.playbackState, 'ready');
       await tester.tap(find.text('Pause'));
       await waitFor(find.text('Resume'));
       await tester.tap(find.text('Resume'));

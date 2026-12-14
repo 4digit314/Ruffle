@@ -142,6 +142,24 @@ class MediaHostApi {
     );
   }
 
+  Future<int> position() async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.ruffle.MediaHostApi.position$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
+    return pigeonVar_replyValue! as int;
+  }
+
   Future<void> pause() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.ruffle.MediaHostApi.pause$pigeonVar_messageChannelSuffix';

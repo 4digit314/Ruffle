@@ -12,6 +12,7 @@ abstract class MediaHostApi {
   bool available();
   void play(String handle, int length, int generation);
   void seek(int positionMs, int generation);
+  int position();
   void pause();
   void resume();
   void stop();

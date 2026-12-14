@@ -17,4 +17,4 @@ Remove-Item -LiteralPath $video, $defines -Force
 Remove-Item -LiteralPath $fixtureDir -Force
 ```
 
-The video must exceed the encrypted media chunk size. The test verifies playback readiness, an explicit read spanning two encrypted chunks, and the raffle controls. The direct read does not prove that the Android decoder itself crossed that boundary. Profile-mode test results do not replace release-device, lifecycle-interruption, long-duration, or representative-media validation.
+The video must exceed the encrypted media chunk size. The test verifies playback readiness, an explicit read spanning two encrypted chunks, a native seek with a reported playback position, and the raffle controls. The direct read does not prove that the Android decoder itself crossed that boundary. Profile-mode test results do not replace release-device, lifecycle-interruption, long-duration, or representative-media validation.

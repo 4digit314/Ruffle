@@ -48,8 +48,14 @@ final class MediaPlayback extends ChangeNotifier implements MediaBytesApi {
     if (_disposed || source == null || positionMs < 0) {
       throw StateError('Media player unavailable');
     }
+    final handle = _handle!;
     final generation = source.invalidate();
-    await _host.seek(positionMs, generation);
+    try {
+      await _host.seek(positionMs, generation);
+    } catch (_) {
+      await state(handle, 'error');
+      rethrow;
+    }
   }
 
   Future<void> stop() async {

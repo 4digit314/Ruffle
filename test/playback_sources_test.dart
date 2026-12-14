@@ -6,11 +6,34 @@ import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/application/playback_sources.dart';
 import 'package:ruffle/features/raffle/application/raffle_start_service.dart';
 import 'package:ruffle/presentation/presentation_coordinator.dart';
+import 'package:ruffle/platform/media_api.g.dart';
+import 'package:ruffle/platform/media_playback.dart';
 
 import 'guest_service_test.dart' as fixtures;
 import 'presentation_coordinator_test.dart' as platform_fixture;
 
+class _SeekFailureHost extends MediaHostApi {
+  String? handle;
+  int stops = 0;
+
+  @override
+  Future<void> play(String handle, int length, int generation) async {
+    this.handle = handle;
+  }
+
+  @override
+  Future<void> seek(int positionMs, int generation) async {
+    throw StateError('Synthetic native failure');
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+  }
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('frozen video reads are bounded to a live presentation lease', () async {
     final dir = await Directory.systemTemp.createTemp(
       'ruffle-playback-source-',
@@ -151,6 +174,18 @@ void main() {
       await resumed.read(0, 3, generation: resumed.generation),
       bytes.sublist(0, 3),
     );
+    final host = _SeekFailureHost();
+    final playback = MediaPlayback(host: host);
+    await playback.play(resumed);
+    await playback.state(host.handle!, 'ready');
+    await expectLater(playback.seek(1), throwsStateError);
+    expect(playback.playbackState, 'error');
+    expect(host.stops, 1);
+    await expectLater(
+      playback.read(host.handle!, resumed.generation, 0, 1),
+      throwsStateError,
+    );
+    playback.dispose();
     resumed.close();
     await expectLater(
       resumed.read(0, 1, generation: resumed.generation),

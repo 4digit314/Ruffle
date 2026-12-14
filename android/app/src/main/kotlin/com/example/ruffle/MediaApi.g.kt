@@ -64,6 +64,7 @@ interface MediaHostApi {
   fun available(): Boolean
   fun play(handle: String, length: Long, generation: Long)
   fun seek(positionMs: Long, generation: Long)
+  fun position(): Long
   fun pause()
   fun resume()
   fun stop()
@@ -122,6 +123,21 @@ interface MediaHostApi {
             val wrapped: List<Any?> = try {
               api.seek(positionMsArg, generationArg)
               listOf(null)
+            } catch (exception: Throwable) {
+              MediaApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ruffle.MediaHostApi.position$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            val wrapped: List<Any?> = try {
+              listOf(api.position())
             } catch (exception: Throwable) {
               MediaApiPigeonUtils.wrapError(exception)
             }

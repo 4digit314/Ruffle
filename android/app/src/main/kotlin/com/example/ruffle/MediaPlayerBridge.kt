@@ -86,6 +86,7 @@ class MediaPlayerBridge(private val engine: FlutterEngine, private val context: 
         this.generation.set(generation)
         (player ?: throw IllegalStateException()).seekTo(positionMs)
     }
+    override fun position(): Long = (player ?: throw IllegalStateException()).currentPosition
     override fun pause() { player?.pause() }
     override fun resume() { (player ?: throw IllegalStateException()).play() }
     override fun stop() {
