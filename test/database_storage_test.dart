@@ -259,6 +259,106 @@ void main() {
     },
   );
 
+  test('bounded media ranges cross chunks and invalidate on seek', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    final input = Uint8List.fromList(
+      List.generate(MediaReadHandle.chunkSize + 17, (i) => i % 251),
+    );
+    await store.reserveMedia(
+      id: 'range',
+      kind: 'video',
+      mime: 'video/mp4',
+      bytes: input.length,
+      createdAt: 1,
+    );
+    await store.write((tx) async {
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'range',
+        0,
+        input.sublist(0, MediaReadHandle.chunkSize),
+      ]);
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'range',
+        1,
+        input.sublist(MediaReadHandle.chunkSize),
+      ]);
+      await tx.execute(
+        "UPDATE media_assets SET state='Ready' WHERE id='range'",
+      );
+    });
+    final handle = await store.openMediaReader('range');
+    expect(handle.byteLength, input.length);
+    expect(handle.mime, 'video/mp4');
+    final generation = handle.generation;
+    expect(
+      await handle.readRange(
+        MediaReadHandle.chunkSize - 4,
+        10,
+        generation: generation,
+      ),
+      input.sublist(
+        MediaReadHandle.chunkSize - 4,
+        MediaReadHandle.chunkSize + 6,
+      ),
+    );
+    expect(
+      await handle.readRange(input.length - 3, 10, generation: generation),
+      input.sublist(input.length - 3),
+    );
+    expect(
+      await handle.readRange(input.length, 10, generation: generation),
+      isEmpty,
+    );
+    await expectLater(
+      handle.readRange(-1, 1, generation: generation),
+      throwsRangeError,
+    );
+    await expectLater(
+      handle.readRange(
+        0,
+        MediaReadHandle.chunkSize + 1,
+        generation: generation,
+      ),
+      throwsRangeError,
+    );
+    final pending = handle.readRange(0, 1, generation: generation);
+    handle.invalidate();
+    await expectLater(pending, throwsA(isA<MediaReadInvalidated>()));
+    handle.close();
+    await expectLater(
+      handle.readRange(0, 0, generation: handle.generation),
+      throwsA(isA<MediaReadInvalidated>()),
+    );
+  });
+
+  test('bounded media ranges reject truncated ready chunks', () async {
+    final store = await EncryptedDatabase.open(file, keys, space: space);
+    addTearDown(store.close);
+    await store.reserveMedia(
+      id: 'short',
+      kind: 'video',
+      mime: 'video/mp4',
+      bytes: 10,
+      createdAt: 1,
+    );
+    await store.write((tx) async {
+      await tx.execute('INSERT INTO media_chunks VALUES (?,?,?)', [
+        'short',
+        0,
+        Uint8List.fromList([1, 2]),
+      ]);
+      await tx.execute(
+        "UPDATE media_assets SET state='Ready' WHERE id='short'",
+      );
+    });
+    final handle = await store.openMediaReader('short');
+    await expectLater(
+      handle.readRange(0, 1, generation: handle.generation),
+      throwsStateError,
+    );
+  });
+
   test('quota includes transitions from failed to importing', () async {
     final store = await EncryptedDatabase.open(file, keys, space: space);
     await store.reserveMedia(

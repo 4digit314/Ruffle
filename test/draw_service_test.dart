@@ -473,6 +473,57 @@ void main() {
     );
     expect(rows.single['n'], 1);
   });
+  test('unselected corrupt ticket blocks drawing and presentation', () async {
+    await db.write(
+      (tx) => tx.execute(
+        'UPDATE remaining_tickets SET ticket_number=999 WHERE run_id=? AND position=2',
+        [runId],
+      ),
+    );
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.corrupt,
+        ),
+      ),
+    );
+    expect(await PresentationSnapshotService(db).read(runId), isNull);
+  });
+
+  test('damaged frozen eligibility blocks drawing and presentation', () async {
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER run_snapshot_immutable');
+      await tx.execute(
+        "UPDATE raffle_runs SET eligibility_hash='damaged' WHERE id=?",
+        [runId],
+      );
+    });
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.corrupt,
+        ),
+      ),
+    );
+    expect(await PresentationSnapshotService(db).read(runId), isNull);
+  });
+
   test('out-of-range ticket in a dense pool is rejected before draw', () async {
     await db.write(
       (tx) => tx.execute(

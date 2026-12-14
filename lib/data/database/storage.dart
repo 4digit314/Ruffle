@@ -282,7 +282,7 @@ final class EncryptedDatabase {
   Future<MediaReadHandle> openMediaReader(String assetId) async {
     final rows = await write(
       (tx) => tx.select(
-        "SELECT revision FROM media_assets WHERE id=? AND state='Ready'",
+        "SELECT revision,byte_length,mime FROM media_assets WHERE id=? AND state='Ready'",
         [assetId],
       ),
     );
@@ -292,6 +292,8 @@ final class EncryptedDatabase {
       this,
       assetId,
       rows.single['revision'] as int,
+      rows.single['byte_length'] as int,
+      rows.single['mime'] as String,
     );
     _handles.add(handle);
     return handle;
@@ -333,10 +335,19 @@ final class EncryptedDatabase {
 
 /// A seek/stop invalidates earlier requests; late results are never delivered.
 final class MediaReadHandle {
-  MediaReadHandle._(this._store, this._asset, this._revision);
+  MediaReadHandle._(
+    this._store,
+    this._asset,
+    this._revision,
+    this.byteLength,
+    this.mime,
+  );
   final EncryptedDatabase _store;
   final String _asset;
   final int _revision;
+  final int byteLength;
+  final String mime;
+  static const int chunkSize = 256 * 1024;
   int _generation = 0;
   bool _closed = false;
 
@@ -362,6 +373,47 @@ final class MediaReadHandle {
       }
       rethrow;
     }
+  }
+
+  /// Reads at most one chunk of output, spanning two stored chunks if needed.
+  /// Callers must advance the generation when seeking or stopping playback.
+  Future<Uint8List> readRange(
+    int offset,
+    int length, {
+    required int generation,
+  }) async {
+    if (_closed || generation != _generation) {
+      throw const MediaReadInvalidated();
+    }
+    if (offset < 0 || length < 0 || length > chunkSize) {
+      throw RangeError('Invalid media byte range');
+    }
+    if (offset >= byteLength || length == 0) return Uint8List(0);
+    final end = (offset + length).clamp(0, byteLength);
+    final output = BytesBuilder(copy: false);
+    for (
+      var index = offset ~/ chunkSize;
+      index <= (end - 1) ~/ chunkSize;
+      index++
+    ) {
+      final bytes = await readChunk(index, generation: generation);
+      final expectedLength = (byteLength - index * chunkSize).clamp(
+        0,
+        chunkSize,
+      );
+      if (bytes.length != expectedLength) {
+        throw StateError('Invalid media chunk length');
+      }
+      final start = index == offset ~/ chunkSize ? offset % chunkSize : 0;
+      final stop = index == (end - 1) ~/ chunkSize
+          ? (end - 1) % chunkSize + 1
+          : bytes.length;
+      output.add(Uint8List.sublistView(bytes, start, stop));
+    }
+    if (_closed || generation != _generation) {
+      throw const MediaReadInvalidated();
+    }
+    return output.takeBytes();
   }
 
   void close() {

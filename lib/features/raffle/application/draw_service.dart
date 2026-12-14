@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import '../../../data/database/storage.dart';
+import 'raffle_integrity.dart';
 
 /// Failure classes are deliberately independent of guest or media data.
 enum DrawFailure {
@@ -132,6 +133,9 @@ final class DrawService {
                   history.single['hi'] != count - 1 ||
                   history.single['unacknowledged'] != 0 ||
                   history.single['missing_intents'] != 0))) {
+        throw const DrawException(DrawFailure.corrupt);
+      }
+      if (!await raffleIntegrityValid(tx, runId)) {
         throw const DrawException(DrawFailure.corrupt);
       }
       final index = _sample(remaining);

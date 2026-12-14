@@ -1,4 +1,5 @@
 import '../../../data/database/storage.dart';
+import 'raffle_integrity.dart';
 
 /// Public-safe durable state for presenting an existing raffle.
 final class PresentationSnapshot {
@@ -57,6 +58,7 @@ final class PresentationSnapshotService {
                 history.single['missing_intents'] != 0))) {
       return null;
     }
+    if (!await raffleIntegrityValid(tx, runId)) return null;
     final pendingId = row['pending_draw_id'];
     if (pendingId == null) {
       if (count > 0 && history.single['pending'] != 0) return null;
