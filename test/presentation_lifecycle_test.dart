@@ -78,13 +78,15 @@ void main() {
     await tester.pump();
     expect(container.read(applicationForegroundProvider), isFalse);
     ApplicationDatabase? second;
-    for (var attempt = 0; attempt < 50 && second == null; attempt++) {
+    // pump advances fake time; the database worker needs real time to close.
+    for (var attempt = 0; attempt < 100 && second == null; attempt++) {
       await tester.pump(const Duration(milliseconds: 20));
       second = await tester.runAsync<ApplicationDatabase?>(() async {
         try {
           return await open();
         } on StoreException catch (error) {
           if (error.failure != StoreFailure.busy) rethrow;
+          await Future<void>.delayed(const Duration(milliseconds: 100));
           return null;
         }
       });
