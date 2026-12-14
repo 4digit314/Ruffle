@@ -12,6 +12,7 @@ The architecture and implementation plan were approved on 9 December 2026. A min
 - [Milestone project plan](Research/Planning/Ruffle-Milestone-Project-Plan-v1.0.md)
 - [GitHub publication and verification record](Research/Planning/Ruffle-GitHub-Publication-v1.0.md)
 - [M1 toolchain baseline](docs/m1-toolchain-baseline.md)
+- [WP13 handoff and current validation](docs/wp13-handoff.md)
 
 ## Project tracking
 
