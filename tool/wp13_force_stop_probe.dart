@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,9 @@ import 'package:ruffle/security/android_key_store.dart';
 const _run = '00000000-0000-4000-8000-000000000001';
 const _request = '00000000-0000-4000-8000-000000000002';
 const _maximumPool = bool.fromEnvironment('RUFFLE_MAXIMUM_POOL');
+const _interruptTransaction = bool.fromEnvironment(
+  'RUFFLE_INTERRUPT_TRANSACTION',
+);
 
 class _Space implements DatabaseSpaceProbe {
   @override
@@ -74,6 +78,16 @@ Future<void> main() async {
       debugPrint(
         'RUFFLE_FORCE_STOP_COMMITTED elapsed_ms=${clock.elapsedMilliseconds}',
       );
+      if (_interruptTransaction) {
+        await db.write((tx) async {
+          await tx.execute(
+            'DELETE FROM remaining_tickets WHERE run_id=? AND position=0',
+            [_run],
+          );
+          debugPrint('RUFFLE_TRANSACTION_OPEN');
+          await Completer<void>().future;
+        });
+      }
     } else {
       final coordinator = PresentationCoordinator(
         db,
