@@ -54,7 +54,22 @@ A separate native interruption test reproduced the failure: brightness, keep-awa
 
 The Android adapter now reports legacy immersive control unavailable on Android 16+, where this API-36 Flutter target uses enforced edge-to-edge. It does not try to own visibility flags that the embedding also updates. Brightness, keep-awake and supported orientation remain owned controls. Older Android handling masks changes to the owned visibility bits so unrelated bar styling is retained. See [Flutter's system-UI mode contract](https://api.flutter.dev/flutter/services/SystemChrome/setEnabledSystemUIMode.html); this is an adapter capability limit, not a claim that native Android offers no other presentation APIs.
 
-The fixed native run passed an explicit Pause/two-second wait/Resume with the pending winner unchanged, portrait and landscape rotation, and real Home/background/return with database closure/reopen, no automatic presentation resume and an unchanged pending draw. The isolated application had no DND policy grant and still entered Play; the test does not request that grant or change DND. Its split-screen checkpoint expired without multi-window entry and is not passed. A separate continuation is checking screen-lock/unlock and Back, with results to be recorded when complete.
+The fixed native run passed an explicit Pause/two-second wait/Resume with the pending winner unchanged, portrait and landscape rotation, and real Home/background/return with database closure/reopen, no automatic presentation resume and an unchanged pending draw. The isolated application had no DND policy grant and still entered Play; the test does not request that grant or change DND. Its split-screen checkpoint expired without multi-window entry and is not passed.
+
+A separate continuation again passed Resume, both rotations and Home/background/return. It reached the real keyguard screen after sleep/wake; local policy inspection reported the keyguard showing and input restricted. No unlock/return was observed before the waiting run was stopped for cleanup. Screen-lock recovery and the following Back checkpoint were not passed, and that command is not a green integration run. The strengthened completed-raffle observer is analysed but still requires a post-fix device run. The earlier observer's exit-zero result must not be treated as proof of the newly added Running-state assertion.
+
+Final cleanup was verified: the isolated package and synthetic Downloads fixture were absent, rotation returned to its original `free` mode, both refresh preferences returned to unset, and the accessibility-service setting remained unset. No user credential was collected or bypassed.
+
+The interruption harness uses real host/device actions in response to `M5_HOST_*` log checkpoints. Record and restore the original rotation mode and refresh preferences, use only the isolated package, and retain `--keep-app-running` for explicit cleanup. `RUFFLE_M5_SPLIT=true` enables the attended multi-window phase; the default permits the independent lifecycle checks without waiting on that phase.
+
+| Checkpoint | Host/device action |
+| --- | --- |
+| `ROTATE_0`, `ROTATE_1` | `adb shell wm user-rotation lock 0` / `lock 1` |
+| `HOME` | `adb shell input keyevent 3`, then bring the existing isolated activity to the front |
+| `LOCK` | `adb shell input keyevent 223`, then `224`; the operator unlocks normally |
+| `SPLIT` | Operator opens Ruffle in split screen; native inspection must report multi-window |
+| `FULLSCREEN` | Return the isolated activity to full-screen windowing mode |
+| `BACK` | `adb shell input keyevent 4`; confirm the displayed Stop dialog |
 
 The fixed release build and current local results above supersede the earlier APK hash. The 1,000-draw performance numbers belong to the earlier profile run and have not been remeasured with this window-capability fix.
 
@@ -66,6 +81,6 @@ The short cue also produces `mediaplayer went away with unhandled events` after 
 
 ## Remaining acceptance boundaries
 
-Physical Bluetooth disconnect is untested because hardware is unavailable. Full real OS screen-lock/background, rotation/split-screen, denied-DND rehearsal, release storage/durability inspection and the 30-minute media/frame/thermal matrix remain tracked with WP20/WP22 as applicable. This short profile run does not establish iOS parity or M6 pilot acceptance. Deferred TalkBack work must not be described as passed.
+Physical Bluetooth disconnect is untested because hardware is unavailable. Rotation and real Home/background/return now have passing M5 evidence; screen-lock recovery, Android Back confirmation, split-screen and the strengthened completed-raffle observer remain to be completed. The no-DND-grant path entered Play without requesting access or changing DND. The fixture does not validate a real device-credential prompt. Release storage/durability inspection and the 30-minute media/frame/thermal matrix remain WP22/M6 work. These short profile runs do not establish iOS parity or M6 pilot acceptance. Deferred TalkBack work must not be described as passed.
 
 Raw logs, screenshots, SDK paths, synthetic databases and device identifiers remain ignored/local. Published evidence uses synthetic tickets only.
