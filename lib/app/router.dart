@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'providers.dart';
 import '../features/events/presentation/event_editor.dart';
 import '../features/events/presentation/event_editor_list.dart';
+import '../features/events/presentation/event_detail.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
 
@@ -34,10 +35,35 @@ String? safeAdminDestination(String? value) {
   if (parts.length == 3 &&
       parts[0] == 'events' &&
       parts[1].isNotEmpty &&
-      (parts[2] == 'edit' || parts[2] == 'guests')) {
+      (parts[2] == 'edit' || parts[2] == 'guests' || parts[2] == 'clone')) {
     return uri.path;
   }
   return null;
+}
+
+/// Keep existing state during credential prompts without displaying admin data.
+class AdminProtectedSurface extends ConsumerWidget {
+  const AdminProtectedSurface({required this.child, super.key});
+  final Widget child;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authorized = ref.watch(adminSessionProvider).isAuthorized;
+    return Stack(
+      children: [
+        AbsorbPointer(
+          absorbing: !authorized,
+          child: ExcludeSemantics(excluding: !authorized, child: child),
+        ),
+        if (!authorized)
+          Positioned.fill(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: const Center(child: Text('Confirm admin access')),
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -97,7 +123,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       final destination = safeAdminDestination(state.uri.path);
       final authorized = ref.read(adminAuthorizationProvider).isAuthorized;
-      if (destination != null && !authorized) {
+      if (destination != null &&
+          !authorized &&
+          !ref.read(adminSessionProvider).isAuthenticating) {
         return Uri(
           path: '/admin-locked',
           queryParameters: {'returnTo': destination},
@@ -115,18 +143,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           final isAdminPage = safeAdminDestination(state.uri.path) != null;
           return AppShell(
             child: isAdminPage
-                ? Focus(
-                    canRequestFocus: false,
-                    onKeyEvent: (_, event) {
-                      if (event is KeyDownEvent) {
-                        ref.read(adminSessionProvider).recordAdminActivity();
-                      }
-                      return KeyEventResult.ignored;
-                    },
-                    child: Listener(
-                      onPointerDown: (_) =>
-                          ref.read(adminSessionProvider).recordAdminActivity(),
-                      child: child,
+                ? AdminProtectedSurface(
+                    child: Focus(
+                      canRequestFocus: false,
+                      onKeyEvent: (_, event) {
+                        if (event is KeyDownEvent) {
+                          ref.read(adminSessionProvider).recordAdminActivity();
+                        }
+                        return KeyEventResult.ignored;
+                      },
+                      child: Listener(
+                        onPointerDown: (_) => ref
+                            .read(adminSessionProvider)
+                            .recordAdminActivity(),
+                        child: child,
+                      ),
                     ),
                   )
                 : child,
@@ -173,7 +204,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: ':id',
-                builder: (_, _) => const PlaceholderPage('Event detail'),
+                builder: (_, state) => EventDetailPage(
+                  key: ValueKey(state.pathParameters['id']),
+                  id: state.pathParameters['id']!,
+                ),
                 routes: [
                   GoRoute(
                     path: 'guests',
@@ -181,6 +215,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                       key: ValueKey(state.pathParameters['id']),
                       eventId: state.pathParameters['id']!,
                     ),
+                  ),
+                  GoRoute(
+                    path: 'clone',
+                    builder: (_, state) => EventEditor(
+                      key: ValueKey('clone-${state.pathParameters['id']}'),
+                      cloneSource: state.pathParameters['id'],
+                    ),
+                    onExit: confirmDiscard,
                   ),
                   GoRoute(
                     path: 'edit',
