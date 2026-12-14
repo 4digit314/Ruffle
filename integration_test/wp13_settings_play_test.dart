@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -7,6 +9,9 @@ import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
 import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/application/play_catalog.dart';
+import 'package:ruffle/features/raffle/application/draw_service.dart';
+import 'package:ruffle/features/raffle/application/raffle_start_service.dart';
+import 'package:ruffle/presentation/presentation_coordinator.dart';
 import 'package:ruffle/features/raffle/presentation/play.dart';
 import 'package:ruffle/features/raffle/presentation/presentation_settings.dart';
 import 'package:ruffle/security/admin_session.dart';
@@ -32,6 +37,23 @@ class _Space implements DatabaseSpaceProbe {
 class _Credential implements DeviceCredential {
   @override
   Future<CredentialResult> authenticate() async => CredentialResult.success;
+}
+
+class _Platform implements PresentationPlatform {
+  @override
+  Future<String?> capture(String capability) async => null;
+  @override
+  Future<String> apply(String capability, String? value, String token) async =>
+      'applied';
+  @override
+  Future<String> restore(
+    String capability,
+    String? original,
+    String? applied,
+    String token,
+  ) async => 'unchanged';
+  @override
+  Future<void> releaseTransientResources() async {}
 }
 
 void main() {
@@ -134,4 +156,91 @@ void main() {
       }
     },
   );
+  testWidgets('synthetic draw retries survive reopening and explicit resume', (
+    tester,
+  ) async {
+    final directory = await (await getTemporaryDirectory()).createTemp(
+      'ruffle-wp13-draw-',
+    );
+    final keys = _Keys();
+    var database = await EncryptedDatabase.open(
+      File('${directory.path}/draw.db'),
+      keys,
+      space: _Space(),
+    );
+    const run = '00000000-0000-4000-8000-000000000001';
+    const first = '00000000-0000-4000-8000-000000000002';
+    const second = '00000000-0000-4000-8000-000000000003';
+    try {
+      await database.write((tx) async {
+        await tx.execute(
+          "INSERT INTO events VALUES ('synthetic','Synthetic','org','','2026-01-01',NULL,'UTC',0,'GB','city',0,2,'Open',0,NULL,0,1,1)",
+        );
+        await tx.execute(
+          "INSERT INTO ticket_ranges VALUES ('synthetic',0,101,102)",
+        );
+      });
+      await RaffleStartService(
+        database,
+        now: () => DateTime.utc(2026),
+      ).start('synthetic', 0, run);
+      var coordinator = PresentationCoordinator(database, _Platform());
+      await coordinator.acquire('device-session', run, 1);
+      await coordinator.begin('device-session');
+      var draws = DrawService(
+        database,
+        now: () => DateTime.utc(2026),
+        foreground: () => coordinator.isForeground,
+      );
+      final winner = await draws.draw(
+        runId: run,
+        sessionId: 'device-session',
+        expectedVersion: 0,
+        requestId: first,
+      );
+      await database.close();
+      database = await EncryptedDatabase.open(
+        File('${directory.path}/draw.db'),
+        keys,
+        space: _Space(),
+      );
+      coordinator = PresentationCoordinator(database, _Platform());
+      await coordinator.recover();
+      await coordinator.resume('device-session');
+      await coordinator.begin('device-session');
+      draws = DrawService(
+        database,
+        now: () => DateTime.utc(2026),
+        foreground: () => coordinator.isForeground,
+      );
+      final retry = await draws.draw(
+        runId: run,
+        sessionId: 'device-session',
+        expectedVersion: 0,
+        requestId: first,
+      );
+      expect(retry.ticket, winner.ticket);
+      await draws.acknowledge(
+        runId: run,
+        sessionId: 'device-session',
+        drawId: first,
+      );
+      final next = await draws.draw(
+        runId: run,
+        sessionId: 'device-session',
+        expectedVersion: 2,
+        requestId: second,
+      );
+      expect({winner.ticket, next.ticket}, {101, 102});
+      await draws.acknowledge(
+        runId: run,
+        sessionId: 'device-session',
+        drawId: second,
+      );
+      await coordinator.stop('device-session');
+    } finally {
+      await database.close();
+      await directory.delete(recursive: true);
+    }
+  });
 }

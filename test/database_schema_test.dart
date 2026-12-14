@@ -14,7 +14,7 @@ void main() {
   test('initial migration is idempotent and records the profile', () {
     migrateDatabase(db);
     migrateDatabase(db);
-    expect(db.select('PRAGMA user_version').single.values.single, 7);
+    expect(db.select('PRAGMA user_version').single.values.single, 8);
     expect(
       db.select('SELECT format_id FROM database_meta').single['format_id'],
       'ruffle-v1',
@@ -30,9 +30,9 @@ void main() {
       isEmpty,
     );
     db.execute('DROP TABLE unknown');
-    db.execute('PRAGMA user_version = 8');
+    db.execute('PRAGMA user_version = 9');
     expect(() => migrateDatabase(db), throwsStateError);
-    expect(db.select('PRAGMA user_version').single.values.single, 8);
+    expect(db.select('PRAGMA user_version').single.values.single, 9);
   });
 
   test(
@@ -175,6 +175,7 @@ void main() {
       db.execute('DROP TRIGGER thumbnail_quota_insert');
       db.execute('DROP TRIGGER thumbnail_quota_update');
       db.execute('DROP TRIGGER failed_asset_has_no_thumbnails');
+      db.execute('DROP TABLE IF EXISTS draw_intents');
       db.execute('DROP TABLE pending_guest_confirmation');
       db.execute('DROP TABLE guest_receipts');
       db.execute('DROP TABLE guest_correction_receipts');
@@ -187,12 +188,12 @@ void main() {
         "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
       );
       migrateDatabase(db);
-      expect(db.select('PRAGMA user_version').single.values.single, 7);
+      expect(db.select('PRAGMA user_version').single.values.single, 8);
       expect(
         db
             .select('SELECT schema_version FROM database_meta')
             .single['schema_version'],
-        7,
+        8,
       );
       expect(
         () => db.execute("UPDATE raffle_runs SET id='changed' WHERE id='r'"),
@@ -322,6 +323,51 @@ void main() {
     expect(
       db.select('SELECT length(bytes) AS n FROM media_thumbnails').single['n'],
       1,
+    );
+  });
+  test('version 7 draw data is preserved and new intents are immutable', () {
+    migrateDatabase(db);
+    db.execute('DROP TABLE draw_intents');
+    db.execute('UPDATE database_meta SET schema_version=7');
+    db.execute('PRAGMA user_version=7');
+    db.execute(
+      "INSERT INTO events VALUES ('e','name','org','','2026-01-01',NULL,'UTC',NULL,'GB','city',0,1,'Open',0,NULL,0,1,1)",
+    );
+    db.execute(
+      "INSERT INTO raffle_runs VALUES ('r','e',1,1,0,NULL,1,'hash','{}',0,1)",
+    );
+    db.execute("INSERT INTO draws VALUES ('d','r',0,1,'req',1,NULL)");
+    migrateDatabase(db);
+    expect(db.select('PRAGMA user_version').single.values.single, 8);
+    expect(
+      db.select('SELECT request_id FROM draws').single['request_id'],
+      'req',
+    );
+    expect(db.select('SELECT * FROM draw_intents'), isEmpty);
+    db.execute("INSERT INTO draw_intents VALUES ('req',0)");
+    expect(
+      () => db.execute(
+        "UPDATE draw_intents SET expected_version=1 WHERE request_id='req'",
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    expect(
+      () => db.execute("DELETE FROM draw_intents WHERE request_id='req'"),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
+  test('version 7 draw migration rolls back on a schema conflict', () {
+    migrateDatabase(db);
+    db.execute('UPDATE database_meta SET schema_version=7');
+    db.execute('PRAGMA user_version=7');
+    expect(() => migrateDatabase(db), throwsA(isA<SqliteException>()));
+    expect(db.select('PRAGMA user_version').single.values.single, 7);
+    expect(
+      db
+          .select('SELECT schema_version FROM database_meta')
+          .single['schema_version'],
+      7,
     );
   });
 }

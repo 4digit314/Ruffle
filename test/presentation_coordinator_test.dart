@@ -243,4 +243,22 @@ void main() {
       await coordinator.stop('one');
     },
   );
+  test('running lease can begin only from foreground preparation', () async {
+    await coordinator.acquire('one', 'r', 1);
+    await coordinator.begin('one');
+    final rows = await db.write(
+      (tx) => tx.select('SELECT mode FROM presentation_sessions WHERE id=?', [
+        'one',
+      ]),
+    );
+    expect(rows.single['mode'], 'Running');
+    await expectLater(coordinator.begin('one'), throwsStateError);
+    await coordinator.pause('one');
+    await expectLater(coordinator.begin('one'), throwsStateError);
+    await coordinator.resume('one');
+    await coordinator.begin('one');
+    await coordinator.background();
+    expect(coordinator.isForeground, isFalse);
+    await expectLater(coordinator.begin('one'), throwsStateError);
+  });
 }

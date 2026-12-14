@@ -1,0 +1,637 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruffle/data/database/storage.dart';
+import 'package:ruffle/features/raffle/application/draw_service.dart';
+import 'package:ruffle/features/raffle/application/presentation_snapshot.dart';
+import 'package:ruffle/features/raffle/application/raffle_start_service.dart';
+
+import 'guest_service_test.dart' as fixture;
+
+const runId = '00000000-0000-4000-8000-000000000001';
+const firstId = '00000000-0000-4000-8000-000000000002';
+const secondId = '00000000-0000-4000-8000-000000000003';
+const thirdId = '00000000-0000-4000-8000-000000000004';
+const fourthId = '00000000-0000-4000-8000-000000000005';
+
+void main() {
+  late Directory directory;
+  late EncryptedDatabase db;
+  late fixture.Keys keys;
+  late DrawService service;
+  var foreground = true;
+  setUp(() async {
+    foreground = true;
+    directory = await Directory.systemTemp.createTemp('ruffle-draw-');
+    keys = fixture.Keys();
+    db = await EncryptedDatabase.open(
+      File('${directory.path}/data.db'),
+      keys,
+      space: fixture.Space(),
+    );
+    await db.write((tx) async {
+      await tx.execute(
+        "INSERT INTO events VALUES ('e','Synthetic','org','','2026-01-01',NULL,'UTC',0,'GB','city',0,3,'Open',0,NULL,0,1,1)",
+      );
+      await tx.execute("INSERT INTO ticket_ranges VALUES ('e',0,101,103)");
+    });
+    await RaffleStartService(
+      db,
+      now: () => DateTime.utc(2026),
+    ).start('e', 0, runId);
+    await db.write(
+      (tx) => tx.execute(
+        "INSERT INTO presentation_sessions VALUES ('session',?,'Running',1,0,1)",
+        [runId],
+      ),
+    );
+    service = DrawService(
+      db,
+      now: () => DateTime.utc(2026),
+      foreground: () => foreground,
+      sample: (remaining) => 0,
+    );
+  });
+  tearDown(() async {
+    await db.close();
+    await directory.delete(recursive: true);
+  });
+
+  test('draws are idempotent, unique, acknowledged and exhausted', () async {
+    final first = await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    expect((first.ticket, first.ordinal, first.acknowledged), (101, 0, false));
+    final retry = await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    expect(retry.ticket, first.ticket);
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 1,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.conflict,
+        ),
+      ),
+    );
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 1,
+        requestId: secondId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.pending,
+        ),
+      ),
+    );
+    await service.acknowledge(
+      runId: runId,
+      sessionId: 'session',
+      drawId: firstId,
+    );
+    await service.acknowledge(
+      runId: runId,
+      sessionId: 'session',
+      drawId: firstId,
+    );
+    expect(
+      (await service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      )).acknowledged,
+      isTrue,
+    );
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 1,
+        requestId: secondId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.stale,
+        ),
+      ),
+    );
+    final second = await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 2,
+      requestId: secondId,
+    );
+    await service.acknowledge(
+      runId: runId,
+      sessionId: 'session',
+      drawId: secondId,
+    );
+    final third = await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 4,
+      requestId: thirdId,
+    );
+    await service.acknowledge(
+      runId: runId,
+      sessionId: 'session',
+      drawId: thirdId,
+    );
+    expect({first.ticket, second.ticket, third.ticket}, {101, 102, 103});
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 6,
+        requestId: fourthId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.complete,
+        ),
+      ),
+    );
+    final rows = await db.write(
+      (tx) => tx.select(
+        "SELECT action FROM audit_entries WHERE action IN ('draw_commit','draw_ack')",
+      ),
+    );
+    expect(rows, hasLength(6));
+  });
+
+  test(
+    'simultaneous requests serialize and failure rolls back pool and receipt',
+    () async {
+      await db.write(
+        (tx) => tx.execute(
+          "CREATE TRIGGER fail_synthetic_draw BEFORE INSERT ON draws BEGIN SELECT RAISE(ABORT,'synthetic failure'); END",
+        ),
+      );
+      await expectLater(
+        service.draw(
+          runId: runId,
+          sessionId: 'session',
+          expectedVersion: 0,
+          requestId: firstId,
+        ),
+        throwsA(anything),
+      );
+      final pool = await db.write(
+        (tx) => tx.select(
+          'SELECT ticket_number FROM remaining_tickets WHERE run_id=? ORDER BY position',
+          [runId],
+        ),
+      );
+      expect(pool.map((row) => row['ticket_number']), [101, 102, 103]);
+      await db.write((tx) => tx.execute('DROP TRIGGER fail_synthetic_draw'));
+      final results = await Future.wait([
+        service
+            .draw(
+              runId: runId,
+              sessionId: 'session',
+              expectedVersion: 0,
+              requestId: firstId,
+            )
+            .then((_) => true, onError: (_) => false),
+        service
+            .draw(
+              runId: runId,
+              sessionId: 'session',
+              expectedVersion: 0,
+              requestId: secondId,
+            )
+            .then((_) => true, onError: (_) => false),
+      ]);
+      expect(results.where((value) => value), hasLength(1));
+      final count = await db.write(
+        (tx) => tx.select('SELECT COUNT(*) AS n FROM draws WHERE run_id=?', [
+          runId,
+        ]),
+      );
+      expect(count.single['n'], 1);
+    },
+  );
+
+  test('requires a live matching lease and rejects damaged pools', () async {
+    foreground = false;
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.unavailable,
+        ),
+      ),
+    );
+    foreground = true;
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'wrong',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.unavailable,
+        ),
+      ),
+    );
+    await db.write(
+      (tx) => tx.execute(
+        'DELETE FROM remaining_tickets WHERE run_id=? AND position=1',
+        [runId],
+      ),
+    );
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.corrupt,
+        ),
+      ),
+    );
+    final count = await db.write(
+      (tx) => tx.select('SELECT COUNT(*) AS n FROM draws'),
+    );
+    expect(count.single['n'], 0);
+  });
+  test(
+    'all small-pool sample sequences produce distinct complete permutations',
+    () async {
+      await db.write(
+        (tx) => tx.execute(
+          "UPDATE presentation_sessions SET mode='Stopped',is_foreground=0 WHERE id='session'",
+        ),
+      );
+      final outcomes = <String>{};
+      var number = 100;
+      String uuid() =>
+          '00000000-0000-4000-8000-${(number++).toString().padLeft(12, '0')}';
+      for (var first = 0; first < 3; first++) {
+        for (var second = 0; second < 2; second++) {
+          final id = uuid();
+          final event = 'e$number';
+          final session = 's$number';
+          await db.write((tx) async {
+            await tx.execute(
+              "INSERT INTO events VALUES (?, 'Synthetic', 'org', '', '2026-01-01', NULL, 'UTC', 0, 'GB', 'city', 0, 3, 'Open', 0, NULL, 0, 1, 1)",
+              [event],
+            );
+            await tx.execute('INSERT INTO ticket_ranges VALUES (?,0,101,103)', [
+              event,
+            ]);
+          });
+          await RaffleStartService(
+            db,
+            now: () => DateTime.utc(2026),
+          ).start(event, 0, id);
+          await db.write(
+            (tx) => tx.execute(
+              "INSERT INTO presentation_sessions VALUES (?,?,'Running',1,0,1)",
+              [session, id],
+            ),
+          );
+          final picks = [first, second, 0];
+          final drawer = DrawService(
+            db,
+            now: () => DateTime.utc(2026),
+            foreground: () => true,
+            sample: (_) => picks.removeAt(0),
+          );
+          final winners = <int>[];
+          for (var ordinal = 0; ordinal < 3; ordinal++) {
+            final request = uuid();
+            final result = await drawer.draw(
+              runId: id,
+              sessionId: session,
+              expectedVersion: ordinal * 2,
+              requestId: request,
+            );
+            winners.add(result.ticket);
+            await drawer.acknowledge(
+              runId: id,
+              sessionId: session,
+              drawId: request,
+            );
+          }
+          expect(winners.toSet(), {101, 102, 103});
+          outcomes.add(winners.join(','));
+          await db.write(
+            (tx) => tx.execute(
+              "UPDATE presentation_sessions SET mode='Stopped',is_foreground=0 WHERE id=?",
+              [session],
+            ),
+          );
+        }
+      }
+      expect(outcomes, hasLength(6));
+    },
+  );
+  test(
+    'same-token concurrent retries return one durable winner after reopen',
+    () async {
+      final results = await Future.wait([
+        service.draw(
+          runId: runId,
+          sessionId: 'session',
+          expectedVersion: 0,
+          requestId: firstId,
+        ),
+        service.draw(
+          runId: runId,
+          sessionId: 'session',
+          expectedVersion: 0,
+          requestId: firstId,
+        ),
+      ]);
+      expect(results.map((value) => value.ticket).toSet(), {101});
+      await db.close();
+      db = await EncryptedDatabase.open(
+        File('${directory.path}/data.db'),
+        keys,
+        space: fixture.Space(),
+      );
+      service = DrawService(
+        db,
+        now: () => DateTime.utc(2026),
+        foreground: () => foreground,
+        sample: (_) => 0,
+      );
+      final retry = await service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      );
+      expect((retry.ticket, retry.acknowledged), (101, false));
+      await expectLater(
+        service.draw(
+          runId: runId,
+          sessionId: 'session',
+          expectedVersion: 1,
+          requestId: secondId,
+        ),
+        throwsA(
+          isA<DrawException>().having(
+            (e) => e.failure,
+            'failure',
+            DrawFailure.pending,
+          ),
+        ),
+      );
+      await service.acknowledge(
+        runId: runId,
+        sessionId: 'session',
+        drawId: firstId,
+      );
+      expect(
+        (await service.draw(
+          runId: runId,
+          sessionId: 'session',
+          expectedVersion: 2,
+          requestId: secondId,
+        )).ticket,
+        103,
+      );
+    },
+  );
+  test('missing historical retry intent blocks another draw', () async {
+    await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    await service.acknowledge(
+      runId: runId,
+      sessionId: 'session',
+      drawId: firstId,
+    );
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER draw_intents_no_delete');
+      await tx.execute('DELETE FROM draw_intents WHERE request_id=?', [
+        firstId,
+      ]);
+    });
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 2,
+        requestId: secondId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.corrupt,
+        ),
+      ),
+    );
+    final rows = await db.write(
+      (tx) =>
+          tx.select('SELECT COUNT(*) AS n FROM draws WHERE run_id=?', [runId]),
+    );
+    expect(rows.single['n'], 1);
+  });
+  test('out-of-range ticket in a dense pool is rejected before draw', () async {
+    await db.write(
+      (tx) => tx.execute(
+        'UPDATE remaining_tickets SET ticket_number=999 WHERE run_id=? AND position=0',
+        [runId],
+      ),
+    );
+    await expectLater(
+      service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      ),
+      throwsA(
+        isA<DrawException>().having(
+          (e) => e.failure,
+          'failure',
+          DrawFailure.corrupt,
+        ),
+      ),
+    );
+    final rows = await db.write(
+      (tx) =>
+          tx.select('SELECT COUNT(*) AS n FROM draws WHERE run_id=?', [runId]),
+    );
+    expect(rows.single['n'], 0);
+  });
+  test(
+    'draws from the maximum pool without losing remaining tickets',
+    () async {
+      const maxRun = '00000000-0000-4000-8000-000000000099';
+      await db.write((tx) async {
+        await tx.execute(
+          "UPDATE presentation_sessions SET mode='Stopped',is_foreground=0 WHERE id='session'",
+        );
+        await tx.execute(
+          "INSERT INTO events VALUES ('maximum','Synthetic','org','','2026-01-01',NULL,'UTC',0,'GB','city',0,1,'Open',0,NULL,0,1,1)",
+        );
+        await tx.execute(
+          "INSERT INTO ticket_ranges VALUES ('maximum',0,1,100000)",
+        );
+      });
+      await RaffleStartService(
+        db,
+        now: () => DateTime.utc(2026),
+      ).start('maximum', 0, maxRun);
+      await db.write(
+        (tx) => tx.execute(
+          "INSERT INTO presentation_sessions VALUES ('max-session',?,'Running',1,0,1)",
+          [maxRun],
+        ),
+      );
+      final result = await service.draw(
+        runId: maxRun,
+        sessionId: 'max-session',
+        expectedVersion: 0,
+        requestId: firstId,
+      );
+      expect(result.ticket, 1);
+      final pool = await db.write(
+        (tx) => tx.select(
+          'SELECT COUNT(*) AS n,MIN(position) AS lo,MAX(position) AS hi FROM remaining_tickets WHERE run_id=?',
+          [maxRun],
+        ),
+      );
+      expect(
+        (pool.single['n'], pool.single['lo'], pool.single['hi']),
+        (99999, 0, 99998),
+      );
+      final first = await db.write(
+        (tx) => tx.select(
+          'SELECT ticket_number FROM remaining_tickets WHERE run_id=? AND position=0',
+          [maxRun],
+        ),
+      );
+      expect(first.single['ticket_number'], 100000);
+    },
+  );
+  test(
+    'presentation reads durable pending result and rejects inconsistent state',
+    () async {
+      final snapshots = PresentationSnapshotService(db);
+      final initial = (await snapshots.read(runId))!;
+      expect(
+        (
+          initial.eventName,
+          initial.drawCount,
+          initial.prizeCount,
+          initial.pendingTicket,
+        ),
+        ('Synthetic', 0, 3, null),
+      );
+      await service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      );
+      final pending = (await snapshots.read(runId))!;
+      expect((pending.drawCount, pending.pendingTicket), (1, 101));
+      await service.acknowledge(
+        runId: runId,
+        sessionId: 'session',
+        drawId: firstId,
+      );
+      final acknowledged = (await snapshots.read(runId))!;
+      expect((acknowledged.drawCount, acknowledged.pendingTicket), (1, null));
+      await db.write(
+        (tx) => tx.execute("UPDATE events SET lifecycle='Closed' WHERE id='e'"),
+      );
+      expect(await snapshots.read(runId), isNull);
+    },
+  );
+
+  test('presentation does not show a damaged pending result', () async {
+    final snapshots = PresentationSnapshotService(db);
+    await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    await db.write(
+      (tx) =>
+          tx.execute('UPDATE draws SET reveal_ack_at=5 WHERE id=?', [firstId]),
+    );
+    expect(await snapshots.read(runId), isNull);
+  });
+  test('presentation does not display an ineligible damaged ticket', () async {
+    final snapshots = PresentationSnapshotService(db);
+    await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    await db.write((tx) async {
+      await tx.execute('DROP TRIGGER draws_immutable');
+      await tx.execute('UPDATE draws SET ticket_number=999 WHERE id=?', [
+        firstId,
+      ]);
+    });
+    expect(await snapshots.read(runId), isNull);
+  });
+  test('presentation rejects an inconsistent remaining pool', () async {
+    final snapshots = PresentationSnapshotService(db);
+    await service.draw(
+      runId: runId,
+      sessionId: 'session',
+      expectedVersion: 0,
+      requestId: firstId,
+    );
+    await db.write(
+      (tx) => tx.execute(
+        'DELETE FROM remaining_tickets WHERE run_id=? AND position=0',
+        [runId],
+      ),
+    );
+    expect(await snapshots.read(runId), isNull);
+  });
+}

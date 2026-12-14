@@ -10,6 +10,7 @@ import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
 import '../features/raffle/presentation/play.dart';
 import '../features/raffle/presentation/presentation_settings.dart';
+import '../features/raffle/presentation/presentation_screen.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -208,23 +209,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/presentation/:runId',
-        builder: (context, _) => Scaffold(
-          body: SafeArea(
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Presentation is not available yet. Your raffle remains saved.',
-                  ),
-                  TextButton(
-                    onPressed: () => context.go('/play'),
-                    child: const Text('Back to Play'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+        builder: (_, state) => PresentationScreen(
+          key: ValueKey(state.pathParameters['runId']),
+          runId: state.pathParameters['runId']!,
         ),
       ),
     ],

@@ -23,6 +23,9 @@ final class PresentationCoordinator {
   Future<void> _tail = Future.value();
   bool _foreground = true;
 
+  /// Synchronous guard for commands submitted while the app is backgrounding.
+  bool get isForeground => _foreground;
+
   Future<T> _serial<T>(Future<T> Function() action) {
     final result = _tail.then((_) => action());
     _tail = result.then<void>(
@@ -56,6 +59,24 @@ final class PresentationCoordinator {
           );
         });
       });
+
+  /// Enter Running only after the caller has completed preparation.
+  Future<void> begin(String sessionId) => _serial(() async {
+    if (!_foreground) throw StateError('Application is not foreground');
+    await _database.write((tx) async {
+      final rows = await tx.select(
+        "SELECT s.id FROM presentation_sessions s JOIN raffle_runs r ON r.id=s.run_id JOIN events e ON e.id=r.event_id WHERE s.id=? AND s.mode='Preparing' AND s.is_foreground=1 AND e.lifecycle='Open' AND e.archived=0",
+        [sessionId],
+      );
+      if (!_foreground || rows.isEmpty) {
+        throw StateError('Presentation is not ready');
+      }
+      await tx.execute(
+        "UPDATE presentation_sessions SET mode='Running' WHERE id=?",
+        [sessionId],
+      );
+    });
+  });
 
   /// Only captured original values are retained across pause/resume.
   Future<void> apply(

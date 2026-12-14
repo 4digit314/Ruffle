@@ -1,7 +1,7 @@
 import 'package:sqlite3/sqlite3.dart';
 
 /// Version of the application schema, independent of the cipher profile.
-const databaseSchemaVersion = 7;
+const databaseSchemaVersion = 8;
 
 /// Creates the initial schema atomically on a verified encrypted connection.
 /// Existing or unknown databases are never replaced or guessed.
@@ -85,6 +85,9 @@ void migrateDatabase(Database db) {
     if (version <= 6) {
       _migratePendingGuest(db);
     }
+    if (version <= 7) {
+      _migrateDrawIntents(db);
+    }
     if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
       throw StateError('Database has invalid foreign keys');
     }
@@ -96,6 +99,20 @@ void migrateDatabase(Database db) {
     db.execute('PRAGMA legacy_alter_table = OFF');
     db.execute('PRAGMA foreign_keys = ON');
   }
+}
+
+void _migrateDrawIntents(Database db) {
+  db.execute(
+    'CREATE TABLE draw_intents (request_id TEXT PRIMARY KEY NOT NULL REFERENCES draws(request_id), expected_version INTEGER NOT NULL CHECK(expected_version >= 0))',
+  );
+  db.execute(
+    "CREATE TRIGGER draw_intents_no_update BEFORE UPDATE ON draw_intents BEGIN SELECT RAISE(ABORT, 'draw intent is immutable'); END",
+  );
+  db.execute(
+    "CREATE TRIGGER draw_intents_no_delete BEFORE DELETE ON draw_intents BEGIN SELECT RAISE(ABORT, 'draw intent is immutable'); END",
+  );
+  db.execute('UPDATE database_meta SET schema_version = 8 WHERE id = 1');
+  db.execute('PRAGMA user_version = 8');
 }
 
 void _migratePendingGuest(Database db) {
