@@ -96,14 +96,20 @@ final class ApplicationDatabase {
   Future<StartedRun> enterPlay(PlayEvent event, String requestId) {
     final result = _admissionTail.then((_) async {
       await ensurePlaySpace();
-      await presentation.ensureAvailableForRun(event.runId);
       final current = await playCatalog.preview(event.id);
+      final isCommittedRetry =
+          event.kind == PlayKind.start &&
+          event.runId == null &&
+          current?.event.runId == requestId &&
+          current?.event.version == event.version + 1;
       if (current == null ||
-          current.event.version != event.version ||
-          current.event.runId != event.runId ||
+          (!isCommittedRetry &&
+              (current.event.version != event.version ||
+                  current.event.runId != event.runId)) ||
           !supportsAndroidPlayback(current)) {
         throw StateError('Event or media is no longer ready');
       }
+      await presentation.ensureAvailableForRun(current.event.runId);
       final run = await raffleStart.start(
         event.id,
         event.version,

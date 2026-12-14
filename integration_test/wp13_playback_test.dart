@@ -173,6 +173,7 @@ void main() {
             .onPressed,
         isNotNull,
       );
+      final originalEvent = (await db.playCatalog.lookup('synthetic'))!;
       await tester.tap(find.text('Start raffle'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Start raffle').last);
@@ -180,6 +181,9 @@ void main() {
       await waitFor(find.bySemanticsLabel('Background video playing'));
       final event = (await db.playCatalog.lookup('synthetic'))!;
       final snapshot = (await db.presentationSnapshots.read(event.runId!))!;
+      final retry = await db.enterPlay(originalEvent, event.runId!);
+      expect(retry.id, event.runId);
+      expect(retry.resumed, isTrue);
       final source = await db.playbackSources.openVideo(
         runId: event.runId!,
         sessionId: snapshot.sessionId!,
