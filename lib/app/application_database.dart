@@ -8,6 +8,7 @@ import '../presentation/android_presentation_platform.dart';
 import '../features/events/application/event_service.dart';
 import '../features/registration/application/guest_service.dart';
 import '../features/raffle/application/play_catalog.dart';
+import '../features/raffle/application/playback_sources.dart';
 import '../features/raffle/application/draw_service.dart';
 import '../features/raffle/application/media_defaults_service.dart';
 import '../features/raffle/application/presentation_defaults_service.dart';
@@ -43,6 +44,11 @@ final class ApplicationDatabase {
         _database,
         const AndroidPresentationPlatform(),
       ) {
+    playbackSources = PlaybackSources(
+      _database,
+      foreground: () => presentation.isForeground,
+      epoch: () => presentation.mediaEpoch,
+    );
     draws = DrawService(
       _database,
       now: DateTime.now,
@@ -61,6 +67,7 @@ final class ApplicationDatabase {
   final RaffleStartService raffleStart;
   final PresentationCoordinator presentation;
   late final DrawService draws;
+  late final PlaybackSources playbackSources;
 
   static Future<ApplicationDatabase> open({
     required Directory directory,
