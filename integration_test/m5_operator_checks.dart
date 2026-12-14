@@ -16,6 +16,7 @@ import 'event_management_ui_test.dart' as fixture;
 
 /// Physical touch and tablet-speaker observation; no accessibility service changes.
 Future<void> checkOperator(WidgetTester tester) async {
+  const automated = bool.fromEnvironment('RUFFLE_M5_AUTO_CONTROLS');
   final directory = await (await getTemporaryDirectory()).createTemp(
     'ruffle-m5-operator-',
   );
@@ -88,15 +89,52 @@ Future<void> checkOperator(WidgetTester tester) async {
     );
     await waitFor(find.text('Spin'));
     debugPrint('M5_OPERATOR_READY');
+    if (automated) await tester.tap(find.text('Spin'));
     await waitFor(find.text('Acknowledge result'));
     expect((await db.presentationSnapshots.read(run.id))!.pendingTicket, 101);
     debugPrint('M5_OPERATOR_COMMITTED');
+    if (automated) {
+      await tester.tap(find.text('Acknowledge result'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('Controls'));
+      await tester.pump();
+      await tester.ensureVisible(find.text('Pause'));
+      await tester.tap(find.text('Pause'));
+    }
     await waitFor(find.text('Resume'));
     expect(
       (await db.presentationSnapshots.read(run.id))!.pendingTicket,
       isNull,
     );
     debugPrint('M5_OPERATOR_PAUSED');
+    var resumed = false;
+    if (automated) {
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(find.text('Resume'));
+      for (var i = 0; i < 200 && !resumed; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        resumed =
+            (await db.presentationSnapshots.read(run.id))?.sessionMode ==
+            'Running';
+      }
+      expect(
+        resumed,
+        isTrue,
+        reason: 'completed raffle presentation Resume must succeed',
+      );
+      await tester.tap(find.text('Controls'));
+      await tester.pump();
+      await tester.ensureVisible(find.text('Stop'));
+      await tester.tap(find.text('Stop'));
+      await waitFor(find.text('Stop presentation'));
+      await tester.tap(find.text('Stop presentation'));
+    }
+    for (var i = 0; i < 6000 && find.text('Results').evaluate().isEmpty; i++) {
+      final current = await db.presentationSnapshots.read(run.id);
+      if (current?.sessionMode == 'Running') resumed = true;
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(resumed, isTrue, reason: 'Resume must succeed before Stop');
     // Resume and the confirmation dialog can both pass between observation
     // frames during normal touch. Verify the durable result after the operator
     // confirms the sequence rather than waiting for those transient widgets.
@@ -105,6 +143,7 @@ Future<void> checkOperator(WidgetTester tester) async {
     expect(results!.draws.single.ticket, 101);
     expect((await db.presentationSnapshots.read(run.id))!.sessionId, isNull);
     debugPrint('M5_OPERATOR_PASS');
+    if (const bool.fromEnvironment('RUFFLE_M5_CONTROLS_ONLY')) return;
     await admin.authenticate();
     router.go('/settings/media');
     await waitFor(find.text('Choose local media'));

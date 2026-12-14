@@ -2,6 +2,7 @@ package com.example.ruffle
 
 import android.view.View
 import android.view.WindowManager
+import android.os.Build
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
@@ -13,10 +14,14 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
         View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
 
     @Suppress("DEPRECATION")
-    private fun capture(capability: String): String = when (capability) {
+    private fun capture(capability: String): String? = when (capability) {
         "brightness" -> activity.window.attributes.screenBrightness.toString()
         "keepAwake" -> ((activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0).toString()
-        "immersive" -> activity.window.decorView.systemUiVisibility.toString()
+        // Target API 36 uses enforced edge-to-edge on Android 16+. Legacy
+        // visibility flags are also rewritten by Flutter's platform-view/style
+        // updates and cannot serve as an owned restorable immersive setting.
+        "immersive" -> if (Build.VERSION.SDK_INT >= 36) null else
+            (activity.window.decorView.systemUiVisibility and mask).toString()
         "orientation" -> activity.requestedOrientation.toString()
         else -> throw IllegalArgumentException("Unsupported capability")
     }
@@ -35,7 +40,13 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                 "false" -> activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 else -> throw IllegalArgumentException("Invalid keep-awake value")
             }
-            "immersive" -> activity.window.decorView.systemUiVisibility = value.toInt()
+            "immersive" -> {
+                require(Build.VERSION.SDK_INT < 36)
+                val requested = value.toInt()
+                require(requested and mask == requested)
+                val current = activity.window.decorView.systemUiVisibility
+                activity.window.decorView.systemUiVisibility = (current and mask.inv()) or requested
+            }
             "orientation" -> activity.requestedOrientation = value.toInt()
             else -> throw IllegalArgumentException("Unsupported capability")
         }
@@ -51,7 +62,7 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                         val kind = requireNotNull(capability)
                         val token = requireNotNull(call.argument<String>("token"))
                         val requested = requireNotNull(call.argument<String>("value"))
-                        val actual = if (kind == "immersive") (capture(kind).toInt() or mask).toString() else requested
+                        val actual = if (kind == "immersive") (requireNotNull(capture(kind)).toInt() or mask).toString() else requested
                         // Only allow a requested value that exactly identifies the applied state.
                         require(kind != "immersive" || requested == actual)
                         owned[kind] = token
@@ -64,7 +75,11 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                         val original = requireNotNull(call.argument<String>("original"))
                         val applied = requireNotNull(call.argument<String>("applied"))
                         // A new Activity has a new window; old window state died with it.
-                        if (owned[kind] == null) result.success("unchanged")
+                        if (kind == "immersive" && Build.VERSION.SDK_INT >= 36) {
+                            owned.remove(kind)
+                            result.success("unchanged")
+                        }
+                        else if (owned[kind] == null) result.success("unchanged")
                         else if (owned[kind] != token) result.success("ownership_conflict")
                         else if (capture(kind) != applied) { owned.remove(kind); result.success("unchanged") }
                         else { set(kind, original); owned.remove(kind); result.success("restored") }
