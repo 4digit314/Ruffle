@@ -2,7 +2,15 @@
 
 This continues WP13 from `7c09896` in draft PR #40 and implements the remaining WP14/WP15 package work. iOS validation and the TalkBack audit are deferred at the user's request for this batch. M6 pilot acceptance and M7 parity remain separate gates. No new CI was dispatched; the user requested local and Galaxy checks only.
 
+WP11 (`c293a06`, draft PR #39) is merged locally into the M4 branch for integration validation. Merge PR #39 before PR #40. Neither GitHub PR has been merged by this work. Event details now link to saved Results even for retained closed/archived events. The cross-package service test uses the real authenticated lifecycle services and verifies that Re-open/Unarchive followed by date-independent Resume preserves the original run, winner and pool.
+
+The combined profile check passed on the Samsung Galaxy Tab S10+ (SM-X826B), Android 16 / API 36, security patch 2026-09-05, in landscape at 200% text size. It opens the real Results route and then exercises Close, Re-open, Archive, Unarchive and Clone/Save. The original pending winner survives and the clone has no run, history, roster or lock. Integration exposed a missing Unicode search function on the database worker; shared connection setup fixes it. The isolated app was removed and rotation/accessibility settings were verified restored after the passing run.
+
 ## Durable draws and results
+
+Final combined local checks: Flutter analysis passed with no issues; formatting checked 122 files with no changes; all 171 Flutter tests passed, including the existing management/Unicode-search tests and the actual-service crash fixtures. The child-process tests use the local `RUFFLE_FLUTTER_COMMAND` toolchain override.
+
+The release build emits a missing `packages/cupertino_icons/CupertinoIcons` font warning. This batch does not claim Cupertino icon rendering or iOS validation; no icon/dependency change was made as part of the raffle work.
 
 First Play, the immutable snapshot and the 100,000-ticket transaction retain the existing WP13 implementation and tests. The M4 continuation adds a real public Results screen with ordered ticket history, remaining prizes and pending acknowledgement labels. Stop returns there. Reading Results never acknowledges, redraws or resets a raffle. Closed and archived events retain readable results; Resume is offered only for open, unarchived unfinished raffles, including a final pending result. Admission revalidates the selected run before resuming. Missing or inconsistent stored data produces an unavailable state.
 

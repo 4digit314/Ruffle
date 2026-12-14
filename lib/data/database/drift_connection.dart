@@ -8,11 +8,11 @@ import 'schema.dart';
 /// installed and validated before the executor is created.
 final class RuffleDriftDatabase extends GeneratedDatabase {
   RuffleDriftDatabase(sqlite.Database connection)
-    : super(NativeDatabase.opened(_configure(connection)));
+    : super(NativeDatabase.opened(configureConnection(connection)));
 
   // SQLite's built-in lower() handles ASCII only. Keep the comparison in the
   // database so filtered, paged event searches also handle Unicode lowercase.
-  static sqlite.Database _configure(sqlite.Database connection) {
+  static sqlite.Database configureConnection(sqlite.Database connection) {
     connection.createFunction(
       functionName: 'ruffle_contains_lowercase',
       argumentCount: const sqlite.AllowedArgumentCount(2),

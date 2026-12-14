@@ -200,7 +200,9 @@ final class EncryptedDatabase {
       final workerKey = key;
       final worker = await DriftIsolate.spawn(
         () => NativeDatabase.opened(
-          _openCipher(workerPath, workerKey, OpenMode.readWrite),
+          RuffleDriftDatabase.configureConnection(
+            _openCipher(workerPath, workerKey, OpenMode.readWrite),
+          ),
         ),
       );
       RuffleDriftDatabase? drift;

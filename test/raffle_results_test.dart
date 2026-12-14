@@ -5,8 +5,13 @@ import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/application/draw_service.dart';
 import 'package:ruffle/features/raffle/application/raffle_results.dart';
 import 'package:ruffle/features/raffle/application/raffle_start_service.dart';
+import 'package:ruffle/features/events/application/event_lifecycle_service.dart';
+import 'package:ruffle/security/admin_mutation_executor.dart';
+import 'package:ruffle/security/admin_session.dart';
+import 'package:ruffle/presentation/presentation_coordinator.dart';
 
 import 'guest_service_test.dart' as fixture;
+import 'presentation_coordinator_test.dart' as platform_fixture;
 
 const run = '00000000-0000-4000-8000-000000000001';
 const request = '00000000-0000-4000-8000-000000000002';
@@ -67,24 +72,38 @@ void main() {
     expect(pending.draws.single.acknowledged, isFalse);
     expect(pending.remainingPrizes, 1);
     expect(pending.canResume, isTrue);
-    await db.write((tx) async {
-      await tx.execute(
-        "UPDATE presentation_sessions SET mode='Stopped',is_foreground=0",
-      );
-      await tx.execute(
-        "UPDATE events SET lifecycle='Closed',archived=1 WHERE id='e'",
-      );
-    });
+    await PresentationCoordinator(
+      db,
+      platform_fixture.Device(),
+    ).stop('session');
+    final admin = AdminSession(fixture.Credential());
+    addTearDown(admin.dispose);
+    await admin.authenticate();
+    final lifecycle = EventLifecycleService(
+      AdminMutationExecutor(db, admin),
+      now: () => DateTime.utc(2026),
+    );
+    await lifecycle.apply(LifecycleAction.close, [const SelectedEvent('e', 1)]);
+    await lifecycle.apply(LifecycleAction.archive, [
+      const SelectedEvent('e', 2),
+    ]);
     final closed = (await results.read(run))!;
     expect(closed.draws.single.id, request);
     expect(closed.draws.single.acknowledged, isFalse);
     expect(closed.canResume, isFalse);
-    await db.write(
-      (tx) => tx.execute(
-        "UPDATE events SET lifecycle='Open',archived=0 WHERE id='e'",
-      ),
-    );
+    await lifecycle.apply(LifecycleAction.reopen, [
+      const SelectedEvent('e', 3),
+    ]);
+    await lifecycle.apply(LifecycleAction.unarchive, [
+      const SelectedEvent('e', 4),
+    ]);
     expect((await results.read(run))!.canResume, isTrue);
+    final resumed = await RaffleStartService(
+      db,
+      now: () => DateTime.utc(2027),
+    ).start('e', 5, '00000000-0000-4000-8000-000000000099');
+    expect(resumed.id, run);
+    expect(resumed.resumed, isTrue);
     final state = await db.write(
       (tx) => tx.select(
         'SELECT draw_count,pending_draw_id FROM raffle_runs WHERE id=?',
