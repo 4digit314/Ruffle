@@ -15,7 +15,38 @@ final class PlaybackSources {
   final bool Function() foreground;
   final int Function() epoch;
 
+  Future<PlaybackSource> openHome(int position) async {
+    if (!foreground() || position < 0) throw StateError('Media unavailable');
+    final openedEpoch = epoch();
+    final rows = await _database.write(
+      (tx) => tx.select(
+        "SELECT a.id FROM media_assignments m JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='global' AND m.owner_id='home' AND m.role='background' AND m.position=? AND a.state='Ready'",
+        [position],
+      ),
+    );
+    if (rows.length != 1) throw StateError('Media unavailable');
+    final id = rows.single['id'] as String;
+    final handle = await _database.openMediaReader(id);
+    final source = PlaybackSource._(
+      _database,
+      handle,
+      '',
+      id,
+      foreground,
+      epoch,
+      openedEpoch,
+    );
+    try {
+      await source._requireLease();
+      return source;
+    } catch (_) {
+      handle.close();
+      rethrow;
+    }
+  }
+
   Future<PlaybackSource> openVideo({
+    bool videoOnly = true,
     required String runId,
     required String sessionId,
     required String role,
@@ -30,8 +61,8 @@ final class PlaybackSources {
         throw StateError('Raffle integrity check failed');
       }
       return tx.select(
-        "SELECT a.id FROM raffle_runs r JOIN events e ON e.id=r.event_id JOIN presentation_sessions s ON s.run_id=r.id JOIN media_assignments m ON m.owner_type='event' AND m.owner_id=e.id JOIN media_assets a ON a.id=m.asset_id WHERE r.id=? AND s.id=? AND s.mode='Running' AND s.is_foreground=1 AND e.lifecycle='Open' AND e.archived=0 AND e.locked_at IS NOT NULL AND m.role=? AND m.position=? AND a.state='Ready' AND a.kind='video' AND a.mime='video/mp4'",
-        [runId, sessionId, role, position],
+        "SELECT a.id FROM raffle_runs r JOIN events e ON e.id=r.event_id JOIN presentation_sessions s ON s.run_id=r.id JOIN media_assignments m ON m.owner_type='event' AND m.owner_id=e.id JOIN media_assets a ON a.id=m.asset_id WHERE r.id=? AND s.id=? AND s.mode='Running' AND s.is_foreground=1 AND e.lifecycle='Open' AND e.archived=0 AND e.locked_at IS NOT NULL AND m.role=? AND m.position=? AND a.state='Ready' AND (?=0 OR (a.kind='video' AND a.mime='video/mp4'))",
+        [runId, sessionId, role, position, videoOnly ? 1 : 0],
       );
     });
     if (!foreground() || rows.length != 1) {
@@ -86,10 +117,15 @@ final class PlaybackSource {
       throw StateError('Presentation unavailable');
     }
     final rows = await _database.write(
-      (tx) => tx.select(
-        "SELECT s.id FROM presentation_sessions s JOIN raffle_runs r ON r.id=s.run_id JOIN events e ON e.id=r.event_id WHERE s.id=? AND r.id=? AND s.mode='Running' AND s.is_foreground=1 AND e.lifecycle='Open' AND e.archived=0",
-        [_sessionId, _runId],
-      ),
+      (tx) => _runId.isEmpty
+          ? tx.select(
+              "SELECT asset_id FROM media_assignments WHERE owner_type='global' AND owner_id='home' AND role='background' AND asset_id=? LIMIT 1",
+              [_sessionId],
+            )
+          : tx.select(
+              "SELECT s.id FROM presentation_sessions s JOIN raffle_runs r ON r.id=s.run_id JOIN events e ON e.id=r.event_id WHERE s.id=? AND r.id=? AND s.mode='Running' AND s.is_foreground=1 AND e.lifecycle='Open' AND e.archived=0",
+              [_sessionId, _runId],
+            ),
     );
     if (_closed ||
         !_foreground() ||

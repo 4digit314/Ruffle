@@ -52,6 +52,22 @@ class _EventDetailPageState extends ConsumerState<EventDetailPage> {
                 ),
                 Text('Guests: ${d.guestCount}/${f['guest_capacity']}'),
                 Text('Draws: ${d.drawCount}/${f['prize_count']}'),
+                TextButton(
+                  onPressed: () => context.go(
+                    '/events/${Uri.encodeComponent(widget.id)}/settings',
+                  ),
+                  child: const Text('Event presentation settings'),
+                ),
+                TextButton(
+                  onPressed: () => context.go(
+                    '/events/${Uri.encodeComponent(widget.id)}/media',
+                  ),
+                  child: Text(
+                    f['locked_at'] == null
+                        ? 'Event media'
+                        : 'View locked event media',
+                  ),
+                ),
                 Text(
                   'Tickets: ${d.ranges.map((r) => '${r.start}–${r.end}').join(', ')}',
                 ),

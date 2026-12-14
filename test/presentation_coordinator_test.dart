@@ -22,6 +22,37 @@ class Space implements DatabaseSpaceProbe {
   Future<int> availableBytes(String path) async => 4 * 1024 * 1024 * 1024;
 }
 
+class WindowDevice implements PresentationPlatform {
+  final values = <String, String>{
+    'brightness': '-1.0',
+    'keepAwake': 'false',
+    'immersive': '0',
+    'orientation': '-1',
+  };
+  @override
+  Future<String?> capture(String capability) async => values[capability];
+  @override
+  Future<String> apply(String capability, String? value, String token) async {
+    values[capability] = value!;
+    return 'applied';
+  }
+
+  @override
+  Future<String> restore(
+    String capability,
+    String? original,
+    String? applied,
+    String token,
+  ) async {
+    if (values[capability] != applied) return 'unchanged';
+    values[capability] = original!;
+    return 'restored';
+  }
+
+  @override
+  Future<void> releaseTransientResources() async {}
+}
+
 class Device implements PresentationPlatform {
   String? current = 'original';
   bool crashApply = false;

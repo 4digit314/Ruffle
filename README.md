@@ -2,7 +2,7 @@
 
 An offline raffle app for Android and iOS tablets, with encrypted local storage, event administration, recoverable draws and full-screen presentation.
 
-The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). Media-library, full presentation and pilot acceptance work remain in later milestones. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS and TalkBack validation are deferred for the current batch and remain separate project acceptance gates.
+The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). The M5 continuation adds encrypted media imports, home/event playlists, frozen presentation settings and committed-result presentation; its acceptance boundaries are recorded in the evidence below. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS and TalkBack validation are deferred for the current batch and remain separate project acceptance gates. CI is excluded from this batch.
 
 ## Design and delivery plan
 
@@ -14,6 +14,7 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 - [M1 toolchain baseline](docs/m1-toolchain-baseline.md)
 - [Current event-management Android evidence](docs/wp11-validation.md)
 - [Current durable raffle Android evidence](docs/m4-android-validation.md)
+- [Current media and presentation Android evidence](docs/m5-android-validation.md)
 
 ## Project tracking
 

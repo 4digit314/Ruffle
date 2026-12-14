@@ -1,87 +1,312 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/application_database.dart';
 import '../../../platform/media_playback.dart';
+import '../../media/application/bundled_media.dart';
+import '../application/media_playlist.dart';
+import '../application/presentation_options.dart';
+import '../application/presentation_snapshot.dart';
+import '../application/playback_sources.dart';
 
-/// Muted background playback; any player failure leaves a static background.
+/// One decoder at a time. Failures retain the bundled still and never touch draws.
 class MediaSurface extends StatefulWidget {
   const MediaSurface({
     required this.db,
     required this.runId,
     required this.sessionId,
-    required this.position,
+    this.position,
+    this.entries = const [],
+    this.options = const PresentationOptions(),
+    this.paused = false,
+    this.revealing = false,
     super.key,
   });
   final ApplicationDatabase db;
-  final String runId;
-  final String sessionId;
-  final int position;
+  final String runId, sessionId;
+  final int? position;
+  final List<PresentationMedia> entries;
+  final PresentationOptions options;
+  final bool paused, revealing;
   @override
   State<MediaSurface> createState() => _MediaSurfaceState();
 }
 
-class _MediaSurfaceState extends State<MediaSurface> {
+class _MediaSurfaceState extends State<MediaSurface>
+    with SingleTickerProviderStateMixin {
   MediaPlayback? player;
-  bool failed = false;
+  late final MediaPlaylist<PresentationMedia> playlist;
+  late final AnimationController orbit;
+  PresentationMedia? current;
+  Uint8List? image;
+  Timer? timer;
+  final clock = Stopwatch();
+  Duration left = Duration.zero;
+  bool failed = false, video = false, deferred = false;
+  int epoch = 0, resumeMs = 0;
+  bool get frozen => widget.paused || widget.revealing;
   @override
   void initState() {
     super.initState();
-    unawaited(open());
+    orbit = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 20),
+    );
+    playlist = MediaPlaylist(
+      widget.entries.isNotEmpty
+          ? widget.entries
+          : [
+              if (widget.position != null)
+                PresentationMedia(widget.position!, null, null, 'video', null)
+              else
+                const PresentationMedia(
+                  0,
+                  null,
+                  'ruffle.still',
+                  'bundled',
+                  null,
+                ),
+            ],
+      mode: widget.options.mode,
+      identity: (item) => item.assetId ?? item.bundledKey ?? item.position,
+    );
+    current = playlist.advance();
+    if (!widget.paused) unawaited(open());
   }
 
-  Future<void> open() async {
-    if (!Platform.isAndroid) {
-      if (mounted) setState(() => failed = true);
+  void discardPlayer() {
+    player?.removeListener(changed);
+    player?.dispose();
+    player = null;
+  }
+
+  Future<PlaybackSource> sourceFor(
+    PresentationMedia item, {
+    required bool videoOnly,
+  }) => widget.runId.isEmpty
+      ? widget.db.playbackSources.openHome(item.position)
+      : widget.db.playbackSources.openVideo(
+          videoOnly: videoOnly,
+          runId: widget.runId,
+          sessionId: widget.sessionId,
+          role: 'background',
+          position: item.position,
+        );
+
+  Future<void> open({bool resume = false}) async {
+    final token = ++epoch;
+    timer?.cancel();
+    clock.reset();
+    discardPlayer();
+    if (!resume) {
+      image = null;
+      failed = false;
+      resumeMs = 0;
+      left = Duration(milliseconds: current!.dwellMs ?? widget.options.dwellMs);
+    }
+    final item = current!;
+    final bundled = BundledMedia.lookup(item.bundledKey);
+    video = item.kind == 'video' || bundled?.kind == BundledMediaKind.video;
+    try {
+      if (video) {
+        if (!Platform.isAndroid) throw StateError('Player unavailable');
+        final playback = MediaPlayback();
+        player = playback;
+        playback.addListener(changed);
+        await playback.configure(
+          loop: widget.options.mode == MediaSelectionMode.single,
+          crop: widget.options.crop,
+        );
+        if (!mounted || token != epoch) return;
+        if (bundled != null) {
+          await playback.playBundled(bundled.key);
+        } else {
+          final source = await sourceFor(item, videoOnly: true);
+          if (!mounted || token != epoch) {
+            source.close();
+            return;
+          }
+          await playback.play(source);
+        }
+        if (resumeMs > 0) await playback.seek(resumeMs);
+        if (widget.paused) await playback.pause();
+      } else if (item.assetId != null) {
+        final source = await sourceFor(item, videoOnly: false);
+        try {
+          final bytes = BytesBuilder(copy: false);
+          for (
+            var offset = 0;
+            offset < source.byteLength;
+            offset += 256 * 1024
+          ) {
+            if (!mounted || token != epoch || widget.paused) return;
+            bytes.add(
+              await source.read(
+                offset,
+                (source.byteLength - offset).clamp(0, 256 * 1024),
+                generation: source.generation,
+              ),
+            );
+          }
+          image = bytes.takeBytes();
+        } finally {
+          source.close();
+        }
+      }
+      if (!mounted || token != epoch) return;
+      if (!video) schedule();
+      setState(() {});
+    } catch (_) {
+      if (!mounted || token != epoch) return;
+      discardPlayer();
+      setState(() {
+        failed = true;
+        video = false;
+        image = null;
+      });
+    }
+  }
+
+  void schedule() {
+    if (frozen || widget.options.mode == MediaSelectionMode.single || failed) {
       return;
     }
-    try {
-      final source = await widget.db.playbackSources.openVideo(
-        runId: widget.runId,
-        sessionId: widget.sessionId,
-        role: 'background',
-        position: widget.position,
-      );
-      if (!mounted) {
-        source.close();
-        return;
-      }
-      final playback = MediaPlayback();
-      player = playback;
-      playback.addListener(changed);
-      await playback.play(source);
-    } catch (_) {
-      if (mounted) setState(() => failed = true);
+    clock.start();
+    timer = Timer(left, advance);
+  }
+
+  void advance() {
+    if (!mounted) return;
+    if (frozen) {
+      deferred = true;
+      return;
     }
+    deferred = false;
+    current = playlist.advance();
+    unawaited(open());
   }
 
   void changed() {
     if (!mounted) return;
-    setState(() {
-      if (player?.playbackState == 'error') failed = true;
-    });
+    if (player?.playbackState == 'error') {
+      setState(() {
+        failed = true;
+        video = false;
+      });
+    } else if (player?.playbackState == 'ended' &&
+        widget.options.mode != MediaSelectionMode.single) {
+      advance();
+    }
+  }
+
+  @override
+  void didUpdateWidget(MediaSurface old) {
+    super.didUpdateWidget(old);
+    if (frozen && !(old.paused || old.revealing)) {
+      timer?.cancel();
+      clock.stop();
+      left = left - clock.elapsed;
+      if (left.isNegative) left = Duration.zero;
+      clock.reset();
+    }
+    if (widget.paused && !old.paused) {
+      ++epoch;
+      orbit.stop();
+      if (video) unawaited(pauseVideo());
+    } else if (!widget.paused && old.paused) {
+      if (failed) {
+        unawaited(open());
+      } else if (video) {
+        unawaited(open(resume: true));
+      } else if (image == null && current!.assetId != null) {
+        unawaited(open(resume: true));
+      }
+    }
+    if (!frozen && (old.paused || old.revealing)) {
+      if (deferred) {
+        advance();
+      } else if (!video) {
+        schedule();
+      }
+    }
+  }
+
+  Future<void> pauseVideo() async {
+    final playback = player;
+    if (playback == null) return;
+    try {
+      await playback.pause();
+      resumeMs = await playback.position();
+    } catch (_) {}
+    if (widget.paused && identical(playback, player)) discardPlayer();
   }
 
   @override
   void dispose() {
-    player?.removeListener(changed);
-    player?.dispose();
+    ++epoch;
+    timer?.cancel();
+    discardPlayer();
+    orbit.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => failed
-      ? const ColoredBox(color: Colors.black)
-      : Semantics(
-          label: player?.playbackState == 'ready'
-              ? 'Background video playing'
-              : 'Background video loading',
-          child: const AndroidView(
-            viewType: 'ruffle/media_surface',
-            creationParamsCodec: StandardMessageCodec(),
+  Widget build(BuildContext context) {
+    final fit = widget.options.crop ? BoxFit.cover : BoxFit.contain;
+    Widget still() => Image.asset(
+      'assets/media/still.png',
+      fit: fit,
+      excludeFromSemantics: true,
+    );
+    if (failed || current?.bundledKey == 'ruffle.still') return still();
+    if (video && Platform.isAndroid) {
+      return const AndroidView(
+        viewType: 'ruffle/media_surface',
+        creationParamsCodec: StandardMessageCodec(),
+      );
+    }
+    if (image != null) {
+      return TickerMode(
+        enabled: !widget.paused,
+        child: Image.memory(
+          image!,
+          gaplessPlayback: true,
+          fit: fit,
+          cacheWidth: current?.kind == 'animation' ? 1024 : 1920,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => still(),
+        ),
+      );
+    }
+    if (current?.bundledKey == 'ruffle.motion') {
+      if (!frozen &&
+          !widget.options.reducedMotion &&
+          !MediaQuery.disableAnimationsOf(context)) {
+        if (!orbit.isAnimating) orbit.repeat();
+      } else {
+        orbit.stop();
+      }
+      return AnimatedBuilder(
+        animation: orbit,
+        builder: (_, _) => DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(-1 + 2 * orbit.value, -1),
+              end: Alignment(1 - 2 * orbit.value, 1),
+              colors: const [
+                Color(0xff0a1732),
+                Color(0xff194862),
+                Color(0xff251d45),
+              ],
+            ),
           ),
-        );
+        ),
+      );
+    }
+    return still();
+  }
 }

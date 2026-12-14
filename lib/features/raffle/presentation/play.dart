@@ -259,15 +259,37 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
           ],
           if (event.kind == PlayKind.resume)
             const Text('Existing raffles can resume after the event date.'),
+          if (widget.preview?.options.bluetoothReminder ?? true)
+            const Text(
+              'Background video is muted. Check the tablet speaker or Bluetooth connection before starting.',
+            ),
           const Text(
-            'Background video is muted. Adjust the display, sound and speaker routing on the device.',
+            'Before starting: check the speaker or Bluetooth connection, set Do Not Disturb manually if needed, and confirm the display is readable. This app does not change system sound volume or Do Not Disturb.',
+          ),
+          TextButton(
+            onPressed: busy || !playerAvailable
+                ? null
+                : () async {
+                    try {
+                      await MediaHostApi().celebrate(
+                        (widget.preview?.audio ?? 75) / 100,
+                      );
+                    } catch (_) {
+                      if (mounted) {
+                        setState(
+                          () => error = 'Sound test unavailable. Check the speaker connection.',
+                        );
+                      }
+                    }
+                  },
+            child: const Text('Test app sound'),
           ),
           if (!playerAvailable)
             const Text('Android playback is not available.'),
           if (widget.preview != null &&
               !supportsAndroidPlayback(widget.preview!))
             const Text(
-              'This build supports one MP4 background or no media. Remove other media before starting.',
+              'A background reference is unavailable or unsupported. Review event media before starting.',
             ),
           if (error != null) Text(error!),
           if (busy) const Text('Starting…'),

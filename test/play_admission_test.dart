@@ -5,6 +5,7 @@ import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 import 'guest_recovery_ui_test.dart' as fixtures;
+import 'presentation_coordinator_test.dart' as platform_fixture;
 
 void main() {
   test(
@@ -20,6 +21,7 @@ void main() {
         keys: fixtures.Keys(),
         session: admin,
         space: fixtures.Space(),
+        platform: platform_fixture.WindowDevice(),
       );
       addTearDown(() async {
         await db.close();
@@ -61,6 +63,7 @@ void main() {
       keys: fixtures.Keys(),
       session: admin,
       space: fixtures.Space(),
+      platform: platform_fixture.WindowDevice(),
     );
     addTearDown(() async {
       await db.close();

@@ -1,0 +1,47 @@
+# M5 media and presentation validation
+
+This record covers WP16–WP20 (#16–#20) on Android. The current batch is local and Galaxy only. TalkBack, iOS validation and CI are excluded by the user's instruction. Bluetooth hardware is unavailable; use the tablet speaker and retain physical Bluetooth-disconnect acceptance as outstanding. M6's 30-minute frame/memory/thermal and full interruption matrix remain separate acceptance work.
+
+## Implementation
+
+- Administrator imports use the Android local document picker, bounded provider reads, normalized stills and native content inspection. All application staging, thumbnails and final imported bytes live in encrypted database tables. Before promotion, Android decodes the actual encrypted staged bytes through bounded callbacks; validating only the original provider metadata is insufficient. Cancellation, provider errors, changed authentication grants, quota/reserve failures and startup cleanup retain existing Ready assets. Hash dedup shares immutable Ready references.
+- A persistent read-only Dart worker uses short autocommit reads and a cache limited to 8 MiB and 32 entries. Native video receives opaque handles and bounded byte ranges; seeks invalidate earlier generations. Controls include the active handle, so commands from an outgoing route cannot control its replacement. At most four reads may be outstanding. No native player receives a database secret or SQL access.
+- Home, future-event and per-event background references support single, ordered and non-repeating random selection. Still/GIF dwell is 3–60 seconds; video advances on completion. Crop, corner, reduced motion, landscape, sound and preparation preferences are validated. First Play freezes inherited media and effective settings. Locked event settings display their snapshot and reject changes. Imported Ready media is retained when references are removed.
+- The bundled still, code animation, two moving H.264 videos and short cue are original procedural material. [Asset licence and generation notes](../assets/media/LICENSE.md) document their CC0 dedication. The app uses no network playback source.
+- The wheel has 24 decorative segments and never selects a ticket. Fresh committed results drive animation and sound; recovery/retry retains the saved winner without another cue. Reduced motion retains visible results. Controls remain reachable, with an additional pull handle and three-finger downward gesture. Pause, Stop and background paths release media and restore only supported changes still owned by the presentation. System volume and Do Not Disturb remain manual.
+
+## Local evidence
+
+The local Flutter/Android toolchain is documented in [the baseline](m1-toolchain-baseline.md). Run Flutter analysis, the complete Flutter suite, `flutter build apk --release`, and Android `:app:testDebugUnitTest`. Child-process tests require the local `RUFFLE_FLUTTER_COMMAND` override.
+
+Final local checks on 14 December 2026 passed: Flutter analysis, formatting (137 files unchanged), all 183 Flutter tests and all 10 Android unit tests (zero failures/errors). The child-process crash fixtures copy the newly declared bundled assets into their temporary projects. The release-only unit-task shorthand was unavailable; use the repository's existing `:app:testDebugUnitTest` command.
+
+The release APK is 66,609,290 bytes (63.5 MiB), SHA-256 `5aeb77d915a76572ff5dd3fc3fc28a6c549e9d2fa7df56fda9095c2fb0f617cd`. Its ZIP inventory contains the five intended bundled media/licence files and no profile fixture media. A `--no-pub` release attempt following direct debug Gradle tests initially retained a generated integration-test plugin registration; the normal Flutter release command regenerated registration and built successfully. The existing Cupertino font and Android deprecated API warnings remain visible. This is a locally signed validation build, not a pilot signing identity.
+
+Tests cover a streamed 100 MiB import without a full-file source buffer; dense chunk boundaries, hash dedup, low reserve/quota, cancellation/provider/authentication failure, Ready immutability and staging cleanup; ordering modes; frozen settings and references; window-control restoration; stale generations and outgoing-player ownership; held activation/retry and durable result recovery.
+
+## Galaxy automated evidence
+
+Use the isolated profile package `com.example.ruffle.m5test`. `RUFFLE_M5_ISOLATED=1` is mutually exclusive with earlier isolated-build flags. The synthetic content provider and fixtures are confined to the profile source set and guarded to this package. Test controls reject calls in the normal app. Always use `flutter drive --keep-app-running`, then explicitly remove only the isolated package. Never let test cleanup uninstall the main application.
+
+The final combined Android profile run on 14 December 2026 passed these automated checks:
+
+- Imported the original 1280×720 still (25,616 bytes), two genuinely moving 1280×720/30 fps/eight-second H.264 videos (413,715 and 1,241,180 bytes), and a small GIF. It rejected invalid bytes, oversized declarations, excessive GIF duration/dimensions, HEVC and a source whose staged MP4 header was corrupted after provider inspection. The library rendered at 200% text scale.
+- Imported and decoded a 104,857,600-byte H.264 fixture from encrypted storage, sought to four seconds and read its encrypted tail. Cancellation of another maximum-size stream after 4 MiB retained all five Ready assets. This fixture streams an original bundled video followed by an ISO BMFF `free` box; it needs no 100 MiB plaintext app staging file or committed binary fixture.
+- Committed 1,000 unique draws from a 100,000-ticket pool while native media and the wheel ran. Timings were p50 58.617 ms, p95 79.313 ms and maximum 362.264 ms. These include 999 directly timed draw-service calls and a final real Spin sample that includes UI processing, so the maximum is not a pure commit-latency measurement. The p95 meets the 250 ms draw target for this measured load.
+- Process PSS samples around that load were 354,652 and 414,297 KiB. These are process samples, not a peak-memory, decoded-frame-budget or leak/thermal acceptance claim. The encoded reader cache is independently bounded in code.
+- Seek and first-frame checks passed. Pause/Resume and an injected production native interruption callback preserved the pending winner. A native error callback produced the bundled-still fallback while all 1,000 durable winners remained unchanged. Playlist references and 200% text produced no Flutter exceptions. Owned window controls were restored at Stop.
+
+The final run used a 60 Hz baseline. Battery at start was 85%, USB charging, 22.3°C. The wrapper restores the prior display preferences and removes only the isolated test application and its explicitly named synthetic Downloads fixture. No accessibility settings or system sound volume are changed. Physical touch, tablet-speaker audibility and the real document-picker/background/unlock path remain pending until operator results are recorded. Raw device details stay in ignored local logs.
+
+## Codec observations
+
+The moving fixtures still use the Galaxy's `c2.mtk.avc.decoder`. Logs contain BAD_INDEX/unsupported optional query messages and a requested compressed-sample input size of 12,954 bytes being raised to the component recommendation of 2,094,080 bytes. Playback, rendered frames, seeks, transitions and decoder shutdown passed despite these messages. The input-size value is distinct from the encrypted 256 KiB read bound and 8 MiB cache. See the [M4 investigation](m4-android-validation.md#codec-warning-investigation) for the Android reference-source explanation and its Samsung vendor-binary limitation.
+
+The short cue also produces `mediaplayer went away with unhandled events` after completion/release. [AOSP MediaPlayer.EventHandler](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/media/java/android/media/MediaPlayer.java#3538) emits this when an event reaches a player whose native context has already been cleared. The observed ordering supports a late-event/release explanation; it is not proof of Samsung's internal implementation or audible output. Keep functional error callbacks and the visible-winner fallback; do not suppress logs or override decoder buffers to hide these messages.
+
+## Remaining acceptance boundaries
+
+Physical Bluetooth disconnect is untested because hardware is unavailable. Full real OS screen-lock/background, rotation/split-screen, denied-DND rehearsal, release storage/durability inspection and the 30-minute media/frame/thermal matrix remain tracked with WP20/WP22 as applicable. This short profile run does not establish iOS parity or M6 pilot acceptance. Deferred TalkBack work must not be described as passed.
+
+Raw logs, screenshots, SDK paths, synthetic databases and device identifiers remain ignored/local. Published evidence uses synthetic tickets only.

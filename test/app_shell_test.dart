@@ -45,6 +45,7 @@ void main() {
   });
   test('only local known admin destinations can be restored', () {
     expect(safeAdminDestination('/events/123/edit'), '/events/123/edit');
+    expect(safeAdminDestination('/settings/media'), '/settings/media');
     for (final value in [
       'https://evil.test/events',
       '//evil.test/events',

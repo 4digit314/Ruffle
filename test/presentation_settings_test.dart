@@ -40,20 +40,23 @@ void main() {
         child: const MaterialApp(home: Scaffold(body: PresentationSettings())),
       ),
     );
-    for (
-      var i = 0;
-      i < 50 && find.text('Brightness: 75%').evaluate().isEmpty;
-      i++
-    ) {
+    for (var i = 0; i < 50 && find.text('Settings').evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
       await tester.pump();
     }
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('brightness')),
+      300,
+    );
     expect(find.text('Brightness: 75%'), findsOneWidget);
-    tester.widget<Slider>(find.byType(Slider).first).onChanged!(40);
+    tester.widget<Slider>(find.byKey(const ValueKey('brightness'))).onChanged!(
+      40,
+    );
     await tester.pump();
     expect(find.text('Brightness: 40%'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Save defaults'), 300);
     await tester.tap(find.text('Save defaults'));
     await tester.pump();
     for (var i = 0; i < 50; i++) {

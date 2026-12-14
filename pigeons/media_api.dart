@@ -11,6 +11,10 @@ import 'package:pigeon/pigeon.dart';
 abstract class MediaHostApi {
   bool available();
   void play(String handle, int length, int generation);
+  void playBundled(String handle, String key);
+  void configure(bool loop, bool crop);
+  void celebrate(double gain);
+  int command(String handle, String operation, int value, int generation);
   void seek(int positionMs, int generation);
   int position();
   void pause();

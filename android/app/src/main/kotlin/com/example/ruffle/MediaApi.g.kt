@@ -63,6 +63,10 @@ private open class MediaApiPigeonCodec : StandardMessageCodec() {
 interface MediaHostApi {
   fun available(): Boolean
   fun play(handle: String, length: Long, generation: Long)
+  fun playBundled(handle: String, key: String)
+  fun configure(loop: Boolean, crop: Boolean)
+  fun celebrate(gain: Double)
+  fun command(handle: String, operation: String, value: Long, generation: Long): Long
   fun seek(positionMs: Long, generation: Long)
   fun position(): Long
   fun pause()
@@ -104,6 +108,82 @@ interface MediaHostApi {
             val wrapped: List<Any?> = try {
               api.play(handleArg, lengthArg, generationArg)
               listOf(null)
+            } catch (exception: Throwable) {
+              MediaApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ruffle.MediaHostApi.playBundled$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val handleArg = args[0] as String
+            val keyArg = args[1] as String
+            val wrapped: List<Any?> = try {
+              api.playBundled(handleArg, keyArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MediaApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ruffle.MediaHostApi.configure$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val loopArg = args[0] as Boolean
+            val cropArg = args[1] as Boolean
+            val wrapped: List<Any?> = try {
+              api.configure(loopArg, cropArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MediaApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ruffle.MediaHostApi.celebrate$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val gainArg = args[0] as Double
+            val wrapped: List<Any?> = try {
+              api.celebrate(gainArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              MediaApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.ruffle.MediaHostApi.command$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val handleArg = args[0] as String
+            val operationArg = args[1] as String
+            val valueArg = args[2] as Long
+            val generationArg = args[3] as Long
+            val wrapped: List<Any?> = try {
+              listOf(api.command(handleArg, operationArg, valueArg, generationArg))
             } catch (exception: Throwable) {
               MediaApiPigeonUtils.wrapError(exception)
             }

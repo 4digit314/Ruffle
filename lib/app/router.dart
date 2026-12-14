@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../features/media/presentation/media_library_screen.dart';
+import '../features/media/presentation/media_assignments_screen.dart';
+
 import 'package:flutter/services.dart' show KeyDownEvent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +14,7 @@ import '../features/events/presentation/event_detail.dart';
 import '../features/registration/presentation/registration.dart';
 import '../features/registration/presentation/guest_roster.dart';
 import '../features/raffle/presentation/play.dart';
+import '../features/raffle/presentation/home_screen.dart';
 import '../features/raffle/presentation/presentation_settings.dart';
 import '../features/raffle/presentation/presentation_screen.dart';
 import '../features/raffle/presentation/results_screen.dart';
@@ -30,7 +35,9 @@ String? safeAdminDestination(String? value) {
   final parts = uri.pathSegments;
   if (uri.path == '/events' ||
       uri.path == '/events/new' ||
-      uri.path == '/settings') {
+      uri.path == '/settings' ||
+      uri.path == '/settings/assignments' ||
+      uri.path == '/settings/media') {
     return uri.path;
   }
   if (parts.length == 2 && parts[0] == 'events' && parts[1].isNotEmpty) {
@@ -39,7 +46,7 @@ String? safeAdminDestination(String? value) {
   if (parts.length == 3 &&
       parts[0] == 'events' &&
       parts[1].isNotEmpty &&
-      (parts[2] == 'edit' || parts[2] == 'guests' || parts[2] == 'clone')) {
+      {'edit', 'guests', 'clone', 'media', 'settings'}.contains(parts[2])) {
     return uri.path;
   }
   return null;
@@ -169,10 +176,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         },
         routes: [
           GoRoute(path: '/', redirect: (_, _) => '/home'),
-          GoRoute(
-            path: '/home',
-            builder: (_, _) => const PlaceholderPage('Home'),
-          ),
+          GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
           GoRoute(path: '/play', builder: (_, _) => const PlayEvents()),
           GoRoute(
             path: '/play/:id/prepare',
@@ -224,6 +228,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'media',
+                    builder: (_, state) => MediaAssignmentsScreen(
+                      eventId: state.pathParameters['id']!,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    builder: (_, state) => PresentationSettings(
+                      eventId: state.pathParameters['id']!,
+                    ),
+                  ),
+                  GoRoute(
                     path: 'clone',
                     builder: (_, state) => EventEditor(
                       key: ValueKey('clone-${state.pathParameters['id']}'),
@@ -242,6 +258,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ],
               ),
             ],
+          ),
+          GoRoute(
+            path: '/settings/media',
+            builder: (_, _) => const MediaLibraryScreen(),
+          ),
+          GoRoute(
+            path: '/settings/assignments',
+            builder: (_, _) => const MediaAssignmentsScreen(),
           ),
           GoRoute(
             path: '/settings',

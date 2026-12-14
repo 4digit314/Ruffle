@@ -17,6 +17,7 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
         "brightness" -> activity.window.attributes.screenBrightness.toString()
         "keepAwake" -> ((activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) != 0).toString()
         "immersive" -> activity.window.decorView.systemUiVisibility.toString()
+        "orientation" -> activity.requestedOrientation.toString()
         else -> throw IllegalArgumentException("Unsupported capability")
     }
 
@@ -35,6 +36,7 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                 else -> throw IllegalArgumentException("Invalid keep-awake value")
             }
             "immersive" -> activity.window.decorView.systemUiVisibility = value.toInt()
+            "orientation" -> activity.requestedOrientation = value.toInt()
             else -> throw IllegalArgumentException("Unsupported capability")
         }
     }
@@ -67,7 +69,7 @@ class PresentationPlatform(private val activity: MainActivity, engine: FlutterEn
                         else if (capture(kind) != applied) { owned.remove(kind); result.success("unchanged") }
                         else { set(kind, original); owned.remove(kind); result.success("restored") }
                     }
-                    "release" -> result.success(null)
+                    "release" -> { activity.pauseMedia(); result.success(null) }
                     else -> result.notImplemented()
                 }
             } catch (_: Exception) { result.error("PRESENTATION_UNAVAILABLE", "Presentation control unavailable", null) }
