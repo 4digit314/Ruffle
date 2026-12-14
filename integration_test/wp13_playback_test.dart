@@ -10,6 +10,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
+import 'package:ruffle/app/providers.dart';
+import 'package:ruffle/app/router.dart';
+import 'package:ruffle/app/ruffle_app.dart';
 import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/presentation/media_surface.dart';
 import 'package:ruffle/features/raffle/presentation/play.dart';
@@ -59,9 +62,10 @@ void main() {
     );
     final admin = AdminSession(_Credential());
     await admin.authenticate();
-    final db = await ApplicationDatabase.open(
+    final keys = _Keys();
+    var db = await ApplicationDatabase.open(
       directory: directory,
-      keys: _Keys(),
+      keys: keys,
       session: admin,
       space: _Space(),
     );
@@ -94,9 +98,6 @@ void main() {
         "INSERT INTO media_assignments VALUES ('event','synthetic','background',0,'video',NULL,1000)",
       );
     });
-    final container = ProviderContainer(
-      overrides: [applicationDatabaseProvider.overrideWith((ref) async => db)],
-    );
     final router = GoRouter(
       initialLocation: '/play/synthetic/prepare',
       routes: [
@@ -116,6 +117,32 @@ void main() {
         ),
       ],
     );
+    var firstOpen = true;
+    final container = ProviderContainer(
+      overrides: [
+        adminSessionProvider.overrideWith((ref) => admin),
+        routerProvider.overrideWith((ref) => router),
+        applicationDatabaseProvider.overrideWith((ref) async {
+          if (firstOpen) {
+            firstOpen = false;
+            return db;
+          }
+          db = await ApplicationDatabase.open(
+            directory: directory,
+            keys: keys,
+            session: admin,
+            space: _Space(),
+          );
+          await db.presentation.recover();
+          return db;
+        }),
+      ],
+    );
+    final lifecycleChanges = <bool>[];
+    final lifecycleSubscription = container.listen<bool>(
+      applicationForegroundProvider,
+      (_, next) => lifecycleChanges.add(next),
+    );
     Future<void> waitFor(Finder finder) async {
       for (var i = 0; i < 150 && finder.evaluate().isEmpty; i++) {
         await tester.pump(const Duration(milliseconds: 200));
@@ -127,7 +154,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp.router(routerConfig: router),
+          child: const RuffleApp(),
         ),
       );
       await waitFor(find.text('Start raffle'));
@@ -183,6 +210,27 @@ void main() {
       expect(position, greaterThanOrEqualTo(3500));
       await tester.pump(const Duration(seconds: 1));
       expect(playback.playbackState, 'ready');
+      const osLifecycle = bool.fromEnvironment('RUFFLE_OS_LIFECYCLE');
+      if (osLifecycle) {
+        // The host test runner sends Home and returns this isolated app.
+        debugPrint('RUFFLE_READY_FOR_OS_BACKGROUND');
+        for (var i = 0; i < 300 && !lifecycleChanges.contains(false); i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(lifecycleChanges, contains(false));
+      } else {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        expect(container.read(applicationForegroundProvider), isFalse);
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+      }
+      await waitFor(find.text('Resume'));
+      expect(container.read(applicationForegroundProvider), isTrue);
+      expect(find.text('Spin'), findsNothing);
+      await tester.tap(find.text('Resume'));
+      await waitFor(find.bySemanticsLabel('Background video playing'));
       await tester.tap(find.text('Pause'));
       await waitFor(find.text('Resume'));
       await tester.tap(find.text('Resume'));
@@ -205,6 +253,7 @@ void main() {
       await waitFor(find.text('Play list'));
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());
+      lifecycleSubscription.close();
       router.dispose();
       container.dispose();
       await db.close();
