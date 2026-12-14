@@ -8,11 +8,19 @@ final class PresentationSnapshot {
     required this.drawCount,
     required this.prizeCount,
     required this.pendingTicket,
+    required this.pendingDrawId,
+    required this.version,
+    required this.sessionId,
+    required this.sessionMode,
   });
   final String eventName;
   final int drawCount;
   final int prizeCount;
   final int? pendingTicket;
+  final String? pendingDrawId;
+  final int version;
+  final String? sessionId;
+  final String? sessionMode;
 }
 
 final class PresentationSnapshotService {
@@ -23,7 +31,7 @@ final class PresentationSnapshotService {
     tx,
   ) async {
     final rows = await tx.select(
-      "SELECT e.id AS event_id,e.name,e.lifecycle,e.archived,e.locked_at,r.draw_count,r.prize_count,r.eligible_count,r.pending_draw_id,d.ticket_number,d.ordinal,d.reveal_ack_at FROM raffle_runs r JOIN events e ON e.id=r.event_id LEFT JOIN draws d ON d.id=r.pending_draw_id AND d.run_id=r.id WHERE r.id=?",
+      "SELECT e.id AS event_id,e.name,e.lifecycle,e.archived,e.locked_at,r.draw_count,r.prize_count,r.eligible_count,r.pending_draw_id,r.version,d.ticket_number,d.ordinal,d.reveal_ack_at FROM raffle_runs r JOIN events e ON e.id=r.event_id LEFT JOIN draws d ON d.id=r.pending_draw_id AND d.run_id=r.id WHERE r.id=?",
       [runId],
     );
     if (rows.isEmpty) return null;
@@ -81,11 +89,20 @@ final class PresentationSnapshotService {
       );
       if (duplicate.isNotEmpty) return null;
     }
+    final sessions = await tx.select(
+      "SELECT id,mode FROM presentation_sessions WHERE run_id=? AND mode!='Stopped'",
+      [runId],
+    );
+    if (sessions.length > 1) return null;
     return PresentationSnapshot(
       eventName: row['name'] as String,
       drawCount: count,
       prizeCount: prizes,
       pendingTicket: row['ticket_number'] as int?,
+      pendingDrawId: pendingId as String?,
+      version: row['version'] as int,
+      sessionId: sessions.isEmpty ? null : sessions.single['id'] as String,
+      sessionMode: sessions.isEmpty ? null : sessions.single['mode'] as String,
     );
   });
 }

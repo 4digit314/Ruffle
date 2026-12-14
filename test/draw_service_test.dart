@@ -1,8 +1,14 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/application/draw_service.dart';
+import 'package:ruffle/features/raffle/application/presentation_commands.dart';
+import 'package:ruffle/presentation/presentation_coordinator.dart';
+
+import 'presentation_coordinator_test.dart' as platform_fixture;
+
 import 'package:ruffle/features/raffle/application/presentation_snapshot.dart';
 import 'package:ruffle/features/raffle/application/raffle_start_service.dart';
 
@@ -13,6 +19,70 @@ const firstId = '00000000-0000-4000-8000-000000000002';
 const secondId = '00000000-0000-4000-8000-000000000003';
 const thirdId = '00000000-0000-4000-8000-000000000004';
 const fourthId = '00000000-0000-4000-8000-000000000005';
+
+class LostReplyDraw implements DrawCommandPort {
+  LostReplyDraw(this.inner);
+  final DrawService inner;
+  bool loseReply = true;
+  final requests = <String>[];
+  @override
+  Future<DrawResult> draw({
+    required String runId,
+    required String sessionId,
+    required int expectedVersion,
+    required String requestId,
+  }) async {
+    requests.add(requestId);
+    final result = await inner.draw(
+      runId: runId,
+      sessionId: sessionId,
+      expectedVersion: expectedVersion,
+      requestId: requestId,
+    );
+    if (loseReply) {
+      loseReply = false;
+      throw StateError('Simulated lost response');
+    }
+    return result;
+  }
+
+  @override
+  Future<void> acknowledge({
+    required String runId,
+    required String sessionId,
+    required String drawId,
+  }) => inner.acknowledge(runId: runId, sessionId: sessionId, drawId: drawId);
+}
+
+class DelayedDraw implements DrawCommandPort {
+  DelayedDraw(this.inner);
+  final DrawService inner;
+  final entered = Completer<void>();
+  final release = Completer<void>();
+  @override
+  Future<DrawResult> draw({
+    required String runId,
+    required String sessionId,
+    required int expectedVersion,
+    required String requestId,
+  }) async {
+    entered.complete();
+    await release.future;
+    return inner.draw(
+      runId: runId,
+      sessionId: sessionId,
+      expectedVersion: expectedVersion,
+      requestId: requestId,
+    );
+  }
+
+  @override
+  Future<void> acknowledge({
+    required String runId,
+    required String sessionId,
+    required String drawId,
+  }) => inner.acknowledge(runId: runId, sessionId: sessionId, drawId: drawId);
+}
 
 void main() {
   late Directory directory;
@@ -55,6 +125,85 @@ void main() {
   tearDown(() async {
     await db.close();
     await directory.delete(recursive: true);
+  });
+
+  test(
+    'presentation commands retry the same committed draw after a lost reply',
+    () async {
+      final port = LostReplyDraw(service);
+      final coordinator = PresentationCoordinator(
+        db,
+        platform_fixture.Device(),
+      );
+      var generated = 0;
+      final commands = PresentationCommands(
+        runId: runId,
+        sessionId: 'session',
+        draws: port,
+        snapshots: PresentationSnapshotService(db),
+        presentation: coordinator,
+        newRequestId: () {
+          generated++;
+          return firstId;
+        },
+      );
+      final first = commands.spin();
+      await expectLater(commands.spin(), throwsStateError);
+      await expectLater(first, throwsStateError);
+      expect(commands.hasUnresolvedDraw, isTrue);
+      await expectLater(commands.pause(), throwsStateError);
+      final result = await commands.spin();
+      expect(result.ticket, 101);
+      expect(port.requests, [firstId, firstId]);
+      expect(generated, 1);
+      expect(commands.hasUnresolvedDraw, isFalse);
+      await expectLater(commands.spin(), throwsStateError);
+      await commands.acknowledge();
+      await commands.pause();
+      await commands.resume();
+      await commands.stop();
+      await expectLater(commands.spin(), throwsStateError);
+      final rows = await db.write(
+        (tx) => tx.select('SELECT COUNT(*) AS n FROM draws WHERE run_id=?', [
+          runId,
+        ]),
+      );
+      expect(rows.single['n'], 1);
+    },
+  );
+
+  test('pause waits for an accepted draw and blocks new commands', () async {
+    final port = DelayedDraw(service);
+    final coordinator = PresentationCoordinator(db, platform_fixture.Device());
+    final commands = PresentationCommands(
+      runId: runId,
+      sessionId: 'session',
+      draws: port,
+      snapshots: PresentationSnapshotService(db),
+      presentation: coordinator,
+      newRequestId: () => firstId,
+    );
+    final first = commands.spin();
+    await port.entered.future;
+    final pause = commands.pause();
+    await expectLater(commands.spin(), throwsStateError);
+    final before = await db.write(
+      (tx) => tx.select('SELECT mode FROM presentation_sessions WHERE id=?', [
+        'session',
+      ]),
+    );
+    expect(before.single['mode'], 'Running');
+    port.release.complete();
+    expect((await first).ticket, 101);
+    await pause;
+    final after = await db.write(
+      (tx) => tx.select('SELECT mode FROM presentation_sessions WHERE id=?', [
+        'session',
+      ]),
+    );
+    expect(after.single['mode'], 'Paused');
+    final snapshot = await PresentationSnapshotService(db).read(runId);
+    expect(snapshot!.pendingDrawId, firstId);
   });
 
   test('draws are idempotent, unique, acknowledged and exhausted', () async {

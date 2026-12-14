@@ -35,9 +35,23 @@ final class DrawResult {
   final bool acknowledged;
 }
 
+abstract interface class DrawCommandPort {
+  Future<DrawResult> draw({
+    required String runId,
+    required String sessionId,
+    required int expectedVersion,
+    required String requestId,
+  });
+  Future<void> acknowledge({
+    required String runId,
+    required String sessionId,
+    required String drawId,
+  });
+}
+
 /// Durable draw commands. Presentation integration must supply a live
 /// foreground guard and hold a matching Running presentation lease.
-final class DrawService {
+final class DrawService implements DrawCommandPort {
   DrawService(
     this._database, {
     required this.now,
@@ -53,6 +67,7 @@ final class DrawService {
     r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
   );
 
+  @override
   Future<DrawResult> draw({
     required String runId,
     required String sessionId,
@@ -206,6 +221,7 @@ final class DrawService {
     });
   }
 
+  @override
   Future<void> acknowledge({
     required String runId,
     required String sessionId,

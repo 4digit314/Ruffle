@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,15 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/application_database.dart';
 import '../../../app/database_provider.dart';
 import '../application/play_catalog.dart';
-
-String _requestId() {
-  final random = Random.secure();
-  final bytes = List.generate(16, (_) => random.nextInt(256));
-  bytes[6] = (bytes[6] & 15) | 64;
-  bytes[8] = (bytes[8] & 63) | 128;
-  final text = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-  return '${text.substring(0, 8)}-${text.substring(8, 12)}-${text.substring(12, 16)}-${text.substring(16, 20)}-${text.substring(20)}';
-}
+import '../application/request_id.dart';
 
 class PlayEvents extends ConsumerStatefulWidget {
   const PlayEvents({super.key});
@@ -176,7 +166,7 @@ class _PlayPreparationState extends ConsumerState<PlayPreparation> {
   // Drawing and readiness preflight are not wired yet. Do not permanently
   // lock a real event while this build cannot complete the raffle.
   bool get drawingReady => false;
-  final requestId = _requestId();
+  final requestId = newRequestId();
   String? error;
 
   Future<void> start() async {
