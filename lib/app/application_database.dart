@@ -15,6 +15,7 @@ import '../features/raffle/application/presentation_defaults_service.dart';
 import '../features/raffle/application/presentation_snapshot.dart';
 import '../features/raffle/application/raffle_start_service.dart';
 import '../features/raffle/application/request_id.dart';
+import '../features/raffle/application/raffle_results.dart';
 
 /// Owns one encrypted store and exposes administrator writes through a guard.
 /// Lifecycle coordination and participant-facing operations are separate work.
@@ -43,6 +44,7 @@ final class ApplicationDatabase {
         now: DateTime.now,
       ),
       presentationSnapshots = PresentationSnapshotService(_database),
+      results = RaffleResultsService(_database),
       playCatalog = PlayCatalog(_database, now: DateTime.now),
       raffleStart = RaffleStartService(_database, now: DateTime.now),
       presentation = PresentationCoordinator(
@@ -70,6 +72,7 @@ final class ApplicationDatabase {
   final MediaDefaultsService mediaDefaults;
   final PresentationDefaultsService presentationDefaults;
   final PresentationSnapshotService presentationSnapshots;
+  final RaffleResultsService results;
   final PlayCatalog playCatalog;
   final RaffleStartService raffleStart;
   final PresentationCoordinator presentation;

@@ -11,6 +11,7 @@ import '../features/registration/presentation/guest_roster.dart';
 import '../features/raffle/presentation/play.dart';
 import '../features/raffle/presentation/presentation_settings.dart';
 import '../features/raffle/presentation/presentation_screen.dart';
+import '../features/raffle/presentation/results_screen.dart';
 
 // Only known admin routes can be restored after authentication. Query strings,
 // fragments, authorities and unrelated paths are never accepted as destinations.
@@ -163,7 +164,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/results/:runId',
-            builder: (_, _) => const PlaceholderPage('Results'),
+            builder: (_, state) => ResultsScreen(
+              key: ValueKey(state.pathParameters['runId']),
+              runId: state.pathParameters['runId']!,
+            ),
           ),
           GoRoute(
             path: '/events',

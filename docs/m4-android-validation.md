@@ -1,0 +1,29 @@
+# M4 Android package validation — 14 December 2026
+
+This continues WP13 from `7c09896` in draft PR #40 and implements the remaining WP14/WP15 package work. iOS validation and the TalkBack audit are deferred at the user's request for this batch. M6 pilot acceptance and M7 parity remain separate gates. No new CI was dispatched; the user requested local and Galaxy checks only.
+
+## Durable draws and results
+
+First Play, the immutable snapshot and the 100,000-ticket transaction retain the existing WP13 implementation and tests. The M4 continuation adds a real public Results screen with ordered ticket history, remaining prizes and pending acknowledgement labels. Stop returns there. Reading Results never acknowledges, redraws or resets a raffle. Closed and archived events retain readable results; Resume is offered only for open, unarchived unfinished raffles, including a final pending result. Admission revalidates the selected run before resuming. Missing or inconsistent stored data produces an unavailable state.
+
+Production sampling uses `Random.secure().nextInt`. The deterministic test exhausts every sample-index sequence for pool sizes 1–4 (33 complete sequences). At every draw it checks dense remaining positions, disjoint drawn/remaining tickets, unique winners and count conservation. Existing tests cover concurrent requests, same-token retries, stale versions, exhausted pools, lease/foreground checks, maximum pools and corrupted snapshots. A held Space or Enter repeat is consumed before it can activate a replacement control; the keyboard test holds Space across Spin, acknowledgement focus and a newly focused Spin.
+
+Synthetic child processes now exit from the actual DrawService at five boundaries: before the transaction, after pool mutation, after the remaining draw writes but before commit, after commit but before a response, and after acknowledgement. Reopening the encrypted database checks rollback or exactly one saved result, pending status, remaining prizes and dense tickets. Presentation recovery requires explicit Resume; retry preserves the original winner. A separate injected acknowledgement-audit failure verifies rollback of both the acknowledgement and pending pointer. Corruption blocks acknowledgement before it hides a pending result. These are process-termination and injected-failure checks, not physical power-loss tests.
+
+The earlier Galaxy force-stop evidence in `docs/wp13-android-validation.md` remains applicable to the unchanged storage/Android-key path. Profile timing samples remain observations, not performance guarantees.
+
+## Codec warning investigation
+
+The Galaxy uses `c2.mtk.avc.decoder`. A generated silent 1280×720, 30 fps, 12-second H.264 MP4 (989,989 bytes) reproduces the configuration/resource-query messages after successful readiness, first-frame and seek checks. The video is a solid-colour fixture, not representative moving event footage. It is encrypted into four database chunks in the isolated test app; the host-side generated fixture and raw logs remain ignored.
+
+The profile integration run passed 180 seconds of looping playback with advancement in all 180 one-second position samples, followed by lifecycle recovery, Pause/Resume, Spin, acknowledgement, confirmed Stop and the real Results screen. Codec release reached shutdown completion. The known query/input-size messages and debug-level stale-buffer messages persisted without a failing playback assertion. The isolated app was removed after the run; accessibility and rotation settings were verified restored. This is a three-minute smoke check, not the M6 performance/thermal test.
+
+The observed query status is BAD_INDEX (6). The exact required-resource log originates in Android's query for `C2ResourcesNeededTuning`; [AOSP CCodecResources](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/main/media/codec2/sfplugin/CCodecResources.cpp) reports a failed or absent parameter. [AOSP CCodec](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/main/media/codec2/sfplugin/CCodec.cpp) continues component configuration after this resource query. This supports an unsupported resource-reporting query as the explanation, rather than treating that line alone as a playback failure. AOSP is reference code, not a source-level verification of Samsung's vendor binary.
+
+The input-size warning is separate: the observed small compressed sample request is 5,109 bytes, while the component recommends 2,094,080 bytes. CCodec raises the input buffer size to the component recommendation and warns about the mismatch. It is not the application's encrypted chunk size or read-cache budget. Capability enumeration also reports unrelated unsupported legacy codecs. No speculative decoder selection, log suppression, buffer-size override or teardown-order change was retained.
+
+The investigation does not establish all-media compatibility, sustained visual quality, decoded-memory limits or the approved 30-minute frame/memory/thermal targets. Representative moving footage and the earlier intermittent teardown symptoms remain M5/M6 media validation work. Native callback failures and actual playback errors must still use the static fallback.
+
+## Deferred manual accessibility check
+
+The user reported an unresponsive screen during the opt-in TalkBack action attempt. Android reported no ANR since boot and TalkBack was bound. The integration harness had physical pointer propagation disabled by default; that setting is corrected for future opt-in manual checks. This does not establish the cause of all reported behavior or constitute a passed TalkBack activation test. The user then deferred TalkBack work. Its exact prior accessibility settings (no enabled services, accessibility disabled) were restored and verified, and the isolated app was removed. No further accessibility testing was run.

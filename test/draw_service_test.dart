@@ -384,6 +384,81 @@ void main() {
     },
   );
 
+  test(
+    'acknowledgement failure rolls back both result and pending pointer',
+    () async {
+      await service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      );
+      await db.write(
+        (tx) => tx.execute(
+          "CREATE TRIGGER fail_ack BEFORE INSERT ON audit_entries WHEN NEW.action='draw_ack' BEGIN SELECT RAISE(ABORT,'synthetic failure'); END",
+        ),
+      );
+      await expectLater(
+        service.acknowledge(
+          runId: runId,
+          sessionId: 'session',
+          drawId: firstId,
+        ),
+        throwsA(anything),
+      );
+      final pending = (await PresentationSnapshotService(db).read(runId))!;
+      expect(pending.pendingDrawId, firstId);
+      expect(pending.drawCount, 1);
+      await db.write((tx) => tx.execute('DROP TRIGGER fail_ack'));
+      await service.acknowledge(
+        runId: runId,
+        sessionId: 'session',
+        drawId: firstId,
+      );
+      expect(
+        (await PresentationSnapshotService(db).read(runId))!.pendingDrawId,
+        isNull,
+      );
+    },
+  );
+
+  test(
+    'acknowledgement rejects corruption without hiding the pending draw',
+    () async {
+      await service.draw(
+        runId: runId,
+        sessionId: 'session',
+        expectedVersion: 0,
+        requestId: firstId,
+      );
+      await db.write(
+        (tx) => tx.execute(
+          'UPDATE remaining_tickets SET ticket_number=999 WHERE run_id=? AND position=0',
+          [runId],
+        ),
+      );
+      await expectLater(
+        service.acknowledge(
+          runId: runId,
+          sessionId: 'session',
+          drawId: firstId,
+        ),
+        throwsA(
+          isA<DrawException>().having(
+            (error) => error.failure,
+            'failure',
+            DrawFailure.corrupt,
+          ),
+        ),
+      );
+      final row = await db.write(
+        (tx) =>
+            tx.select('SELECT reveal_ack_at FROM draws WHERE id=?', [firstId]),
+      );
+      expect(row.single['reveal_ack_at'], isNull);
+    },
+  );
+
   test('requires a live matching lease and rejects damaged pools', () async {
     foreground = false;
     await expectLater(
@@ -451,22 +526,34 @@ void main() {
           "UPDATE presentation_sessions SET mode='Stopped',is_foreground=0 WHERE id='session'",
         ),
       );
-      final outcomes = <String>{};
       var number = 100;
       String uuid() =>
           '00000000-0000-4000-8000-${(number++).toString().padLeft(12, '0')}';
-      for (var first = 0; first < 3; first++) {
-        for (var second = 0; second < 2; second++) {
+      List<List<int>> choices(int size) => size == 0
+          ? [<int>[]]
+          : [
+              for (var pick = 0; pick < size; pick++)
+                for (final tail in choices(size - 1)) [pick, ...tail],
+            ];
+      var permutations = 1;
+      for (var size = 1; size <= 4; size++) {
+        permutations *= size;
+        final outcomes = <String>{};
+        final eligible = {
+          for (var ticket = 101; ticket <= 100 + size; ticket++) ticket,
+        };
+        for (final sequence in choices(size)) {
           final id = uuid();
           final event = 'e$number';
           final session = 's$number';
           await db.write((tx) async {
             await tx.execute(
-              "INSERT INTO events VALUES (?, 'Synthetic', 'org', '', '2026-01-01', NULL, 'UTC', 0, 'GB', 'city', 0, 3, 'Open', 0, NULL, 0, 1, 1)",
-              [event],
+              "INSERT INTO events VALUES (?, 'Synthetic', 'org', '', '2026-01-01', NULL, 'UTC', 0, 'GB', 'city', 0, ?, 'Open', 0, NULL, 0, 1, 1)",
+              [event, size],
             );
-            await tx.execute('INSERT INTO ticket_ranges VALUES (?,0,101,103)', [
+            await tx.execute('INSERT INTO ticket_ranges VALUES (?,0,101,?)', [
               event,
+              100 + size,
             ]);
           });
           await RaffleStartService(
@@ -479,7 +566,7 @@ void main() {
               [session, id],
             ),
           );
-          final picks = [first, second, 0];
+          final picks = List<int>.of(sequence);
           final drawer = DrawService(
             db,
             now: () => DateTime.utc(2026),
@@ -487,7 +574,7 @@ void main() {
             sample: (_) => picks.removeAt(0),
           );
           final winners = <int>[];
-          for (var ordinal = 0; ordinal < 3; ordinal++) {
+          for (var ordinal = 0; ordinal < size; ordinal++) {
             final request = uuid();
             final result = await drawer.draw(
               runId: id,
@@ -496,13 +583,29 @@ void main() {
               requestId: request,
             );
             winners.add(result.ticket);
+            final pool = await db.write(
+              (tx) => tx.select(
+                'SELECT position,ticket_number FROM remaining_tickets WHERE run_id=? ORDER BY position',
+                [id],
+              ),
+            );
+            expect(
+              pool.map((row) => row['position']),
+              List.generate(size - ordinal - 1, (index) => index),
+            );
+            final remaining = pool
+                .map((row) => row['ticket_number'] as int)
+                .toSet();
+            expect(remaining.intersection(winners.toSet()), isEmpty);
+            expect({...remaining, ...winners}, eligible);
+            expect(remaining.length + winners.length, size);
             await drawer.acknowledge(
               runId: id,
               sessionId: session,
               drawId: request,
             );
           }
-          expect(winners.toSet(), {101, 102, 103});
+          expect(winners.toSet(), eligible);
           outcomes.add(winners.join(','));
           await db.write(
             (tx) => tx.execute(
@@ -511,8 +614,8 @@ void main() {
             ),
           );
         }
+        expect(outcomes, hasLength(permutations));
       }
-      expect(outcomes, hasLength(6));
     },
   );
   test(

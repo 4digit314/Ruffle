@@ -17,6 +17,7 @@ import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/presentation/media_surface.dart';
 import 'package:ruffle/features/raffle/presentation/play.dart';
 import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
+import 'package:ruffle/features/raffle/presentation/results_screen.dart';
 import 'package:ruffle/platform/media_api.g.dart';
 import 'package:ruffle/platform/media_playback.dart';
 import 'package:ruffle/security/admin_session.dart';
@@ -114,6 +115,12 @@ void main() {
         GoRoute(
           path: '/play',
           builder: (_, _) => const Scaffold(body: Text('Play list')),
+        ),
+        GoRoute(
+          path: '/results/:runId',
+          builder: (_, state) => Scaffold(
+            body: ResultsScreen(runId: state.pathParameters['runId']!),
+          ),
         ),
       ],
     );
@@ -218,6 +225,62 @@ void main() {
       expect(position, greaterThanOrEqualTo(3500));
       await tester.pump(const Duration(seconds: 1));
       expect(playback.playbackState, 'ready');
+      const manualTalkBack = bool.fromEnvironment('RUFFLE_MANUAL_TALKBACK');
+      if (manualTalkBack) {
+        final oldPropagation =
+            tester.binding.shouldPropagateDevicePointerEvents;
+        tester.binding.shouldPropagateDevicePointerEvents = true;
+        addTearDown(() {
+          tester.binding.shouldPropagateDevicePointerEvents = oldPropagation;
+        });
+        // No synthetic control activation in this branch: the operator uses
+        // TalkBack, while the test checks the resulting durable state.
+        debugPrint('RUFFLE_TALKBACK_READY');
+        Future<void> manualWait(Finder finder, String marker) async {
+          for (var i = 0; i < 6000 && finder.evaluate().isEmpty; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          expect(finder, findsOneWidget);
+          debugPrint(marker);
+        }
+
+        await manualWait(
+          find.text('Acknowledge result'),
+          'RUFFLE_TALKBACK_DRAW',
+        );
+        expect(find.text('101'), findsOneWidget);
+        await manualWait(find.text('Spin'), 'RUFFLE_TALKBACK_ACK');
+        final saved = (await db.presentationSnapshots.read(event.runId!))!;
+        expect(saved.drawCount, 1);
+        expect(saved.pendingDrawId, isNull);
+        await manualWait(find.text('Resume'), 'RUFFLE_TALKBACK_PAUSE');
+        await manualWait(find.text('Pause'), 'RUFFLE_TALKBACK_RESUME');
+        await manualWait(
+          find.text('Stop presentation'),
+          'RUFFLE_TALKBACK_STOP_DIALOG',
+        );
+        await manualWait(find.text('Results'), 'RUFFLE_TALKBACK_STOPPED');
+        final stopped = (await db.presentationSnapshots.read(event.runId!))!;
+        expect(stopped.drawCount, 1);
+        expect(stopped.sessionId, isNull);
+        return;
+      }
+      const playbackSeconds = int.fromEnvironment('RUFFLE_PLAYBACK_SECONDS');
+      var advancingSamples = 0;
+      var previousPosition = await MediaHostApi().position();
+      for (var second = 0; second < playbackSeconds; second++) {
+        await tester.pump(const Duration(seconds: 1));
+        expect(playback.playbackState, 'ready');
+        final current = await MediaHostApi().position();
+        if (current != previousPosition) advancingSamples++;
+        previousPosition = current;
+      }
+      if (playbackSeconds > 0) {
+        expect(advancingSamples, greaterThan(playbackSeconds * 0.9));
+        debugPrint(
+          'RUFFLE_SUSTAINED_PLAYBACK seconds=$playbackSeconds advancing=$advancingSamples',
+        );
+      }
       const osLifecycle = bool.fromEnvironment('RUFFLE_OS_LIFECYCLE');
       if (osLifecycle) {
         // The host test runner sends Home and returns this isolated app.
@@ -258,7 +321,8 @@ void main() {
       await tester.tap(find.text('Stop'));
       await waitFor(find.text('Stop presentation'));
       await tester.tap(find.text('Stop presentation'));
-      await waitFor(find.text('Play list'));
+      await waitFor(find.text('Results'));
+      expect(find.text('Draw 1: ticket 101'), findsOneWidget);
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());
       lifecycleSubscription.close();

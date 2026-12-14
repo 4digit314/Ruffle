@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
 import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
@@ -33,10 +34,10 @@ void main() {
         final date = DateTime.now().toUtc().toIso8601String().substring(0, 10);
         await db.adminMutations.execute((tx) async {
           await tx.execute(
-            "INSERT INTO events VALUES ('e','Synthetic','org','',?,NULL,'UTC',0,'GB','city',0,1,'Open',0,NULL,0,1,1)",
+            "INSERT INTO events VALUES ('e','Synthetic','org','',?,NULL,'UTC',0,'GB','city',0,2,'Open',0,NULL,0,1,1)",
             [date],
           );
-          await tx.execute("INSERT INTO ticket_ranges VALUES ('e',0,101,101)");
+          await tx.execute("INSERT INTO ticket_ranges VALUES ('e',0,101,102)");
         });
         await db.raffleStart.start('e', 0, run);
         await db.presentation.acquire('session', run, 1);
@@ -70,20 +71,38 @@ void main() {
       }
 
       await waitFor(find.text('Spin'));
-      await tester.tap(find.text('Spin'));
+      Focus.of(tester.element(find.text('Spin'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
       await tester.pump();
       await waitFor(find.text('Acknowledge result'));
-      expect(find.text('101'), findsOneWidget);
-      await tester.tap(find.text('Acknowledge result'));
+      final pending = await tester.runAsync(() => db.results.read(run));
+      final winningTicket = pending!.draws.single.ticket;
+      expect(find.text('$winningTicket'), findsOneWidget);
+      Focus.of(tester.element(find.text('Acknowledge result'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(find.text('Acknowledge result'), findsOneWidget);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
       await tester.pump();
       await waitFor(find.text('Spin'));
       expect(
         tester
             .widget<FilledButton>(find.widgetWithText(FilledButton, 'Spin'))
             .onPressed,
-        isNull,
+        isNotNull,
       );
-      expect(find.text('101'), findsNothing);
+      expect(find.text('$winningTicket'), findsNothing);
+      Focus.of(tester.element(find.text('Spin'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(find.text('Acknowledge result'), findsNothing);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+      final result = await tester.runAsync(() => db.results.read(run));
+      expect(result!.draws, hasLength(1));
     },
   );
 }

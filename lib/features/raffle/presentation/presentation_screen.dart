@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
 import '../../../app/application_database.dart';
 import '../../../app/database_provider.dart';
@@ -8,6 +9,23 @@ import '../application/presentation_commands.dart';
 import '../application/presentation_snapshot.dart';
 import '../application/request_id.dart';
 import 'media_surface.dart';
+
+// A held activation key must not activate a newly focused acknowledgement or
+// another Spin button after an asynchronous command changes the controls.
+class _ActivationRepeat extends ShortcutActivator {
+  const _ActivationRepeat();
+  @override
+  String debugDescribeKeys() => 'Repeated Space or Enter';
+  @override
+  Iterable<LogicalKeyboardKey> get triggers => const [
+    LogicalKeyboardKey.space,
+    LogicalKeyboardKey.enter,
+    LogicalKeyboardKey.numpadEnter,
+  ];
+  @override
+  bool accepts(KeyEvent event, HardwareKeyboard state) =>
+      event is KeyRepeatEvent && triggers.contains(event.logicalKey);
+}
 
 /// Controls are available only for a validated, already-acquired lease.
 class PresentationScreen extends ConsumerStatefulWidget {
@@ -97,33 +115,36 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen> {
     if (confirmed != true || !mounted) return;
     await perform(() async {
       await controller.stop();
-      if (mounted) context.go('/play');
+      if (mounted) context.go('/results/${Uri.encodeComponent(widget.runId)}');
     });
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: ref
-          .watch(applicationDatabaseProvider)
-          .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => _content(context, null, null),
-            data: (db) => FutureBuilder<PresentationSnapshot?>(
-              future: load(db),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done &&
-                    !snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return _content(
-                  context,
-                  db,
-                  snapshot.hasError ? null : snapshot.data,
-                );
-              },
+  Widget build(BuildContext context) => Shortcuts(
+    shortcuts: const {_ActivationRepeat(): DoNothingAndStopPropagationIntent()},
+    child: Scaffold(
+      body: SafeArea(
+        child: ref
+            .watch(applicationDatabaseProvider)
+            .when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => _content(context, null, null),
+              data: (db) => FutureBuilder<PresentationSnapshot?>(
+                future: load(db),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState != ConnectionState.done &&
+                      !snapshot.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return _content(
+                    context,
+                    db,
+                    snapshot.hasError ? null : snapshot.data,
+                  );
+                },
+              ),
             ),
-          ),
+      ),
     ),
   );
 

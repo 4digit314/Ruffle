@@ -46,19 +46,36 @@ void main() {
         [run],
       ),
     );
-    await DrawService(
+    final stage =
+        Platform.environment['RUFFLE_DRAW_CRASH_STAGE'] ?? 'afterCommit';
+    void terminate() {
+      File('$directory/checkpoint.txt').writeAsStringSync(stage, flush: true);
+      exit(73);
+    }
+
+    final service = DrawService(
       db,
       now: () => DateTime.utc(2026),
       foreground: () => true,
       sample: (_) => 0,
-    ).draw(
+      checkpoint: (point) {
+        if (point.name == stage) terminate();
+      },
+    );
+    await service.draw(
       runId: run,
       sessionId: 'session',
       expectedVersion: 0,
       requestId: request,
     );
-    stdout.writeln('RUFFLE_DRAW_COMMITTED');
-    await stdout.flush();
-    exit(73);
+    if (stage == 'afterAcknowledgement') {
+      await service.acknowledge(
+        runId: run,
+        sessionId: 'session',
+        drawId: request,
+      );
+      terminate();
+    }
+    fail('Unknown crash stage');
   });
 }
