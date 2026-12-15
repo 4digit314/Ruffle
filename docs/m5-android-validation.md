@@ -2,6 +2,20 @@
 
 This record covers WP16–WP20 (#16–#20) on Android. The current batch is local and Galaxy only. TalkBack, iOS validation and CI are excluded by the user's instruction. The tablet-speaker check passed earlier; Bluetooth headset cue output and physical disconnect passed in the attended saved-APK retry on 15 December. M6's 30-minute frame/memory/thermal and full interruption matrix remain separate acceptance work.
 
+## M5 acceptance handoff — 15 December 2026
+
+WP16–WP20 meet their implementation and acceptance criteria for the user-authorised local/Galaxy batch. Closure covers the Android/shared implementation delivered in [PR #41](https://github.com/4digit314/Ruffle/pull/41), with these scoped results:
+
+| Package | Accepted M5 evidence |
+| --- | --- |
+| WP16 / #16 | Bounded encrypted import/staging, actual staged-byte inspection, format/quota/reserve rejection, cancellation/cleanup, dedup and retained Ready media; real Android picker and credential/return reauthentication/import observed. |
+| WP17 / #17 | Handle-owned byte-range playback, bounded cache/reads, maximum-size seek/cancel, stale-generation rejection and winner-preserving media fallback; measured short-load draw latency. |
+| WP18 / #18 | Home/default/event playlists and settings, licensed bundled assets, ordering modes, immutable first-Play media/settings and preserved run/pool. |
+| WP19 / #19 | Committed-result wheel/counter, reduced motion and cue; 200% text, normal touch, tablet-speaker/headset audibility and media/draw load without changing durable winners. |
+| WP20 / #20 | Strict Pause/Resume/Stop, Back, rotation, actual split-screen/full-screen return, Home, lock/unlock, physical Bluetooth disconnect, unchanged DND and supported owned-setting restoration; pending winner/draw/count preserved. |
+
+Retain the later project gates: [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) owns the deferred TalkBack/accessibility acceptance; [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) owns release storage/durability and the 30-minute frame/memory/thermal matrix; [WP24 / #24](https://github.com/4digit314/Ruffle/issues/24) owns iOS implementation/parity validation. Those issues remain open. M5 closure does not pass those gates. CI remains excluded by instruction; no workflow is dispatched for this closure. No production source changed after the recorded passing local suite/release build, and this closure changes documentation only.
+
 ## Implementation
 
 - Administrator imports use the Android local document picker, bounded provider reads, normalized stills and native content inspection. All application staging, thumbnails and final imported bytes live in encrypted database tables. Before promotion, Android decodes the actual encrypted staged bytes through bounded callbacks; validating only the original provider metadata is insufficient. Cancellation, provider errors, changed authentication grants, quota/reserve failures and startup cleanup retain existing Ready assets. Hash dedup shares immutable Ready references.
