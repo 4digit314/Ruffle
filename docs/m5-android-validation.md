@@ -1,6 +1,6 @@
 # M5 media and presentation validation
 
-This record covers WP16–WP20 (#16–#20) on Android. The current batch is local and Galaxy only. TalkBack, iOS validation and CI are excluded by the user's instruction. Bluetooth hardware is unavailable; use the tablet speaker and retain physical Bluetooth-disconnect acceptance as outstanding. M6's 30-minute frame/memory/thermal and full interruption matrix remain separate acceptance work.
+This record covers WP16–WP20 (#16–#20) on Android. The current batch is local and Galaxy only. TalkBack, iOS validation and CI are excluded by the user's instruction. The tablet-speaker check passed earlier; a Bluetooth headset became available on 15 December for the remaining physical disconnect check. M6's 30-minute frame/memory/thermal and full interruption matrix remain separate acceptance work.
 
 ## Implementation
 
@@ -83,6 +83,14 @@ The interruption harness uses real host/device actions in response to `M5_HOST_*
 
 The fixed release build and current local results above supersede the earlier APK hash. The 1,000-draw performance numbers belong to the earlier profile run and have not been remeasured with this window-capability fix.
 
+### Native credential and physical Bluetooth continuation
+
+On 15 December 2026, the operator completed the production Android device-credential prompt, selected the synthetic PNG in Android's real document picker, authenticated again on return and imported it. The isolated observer used `PlatformDeviceCredential` and `RuffleApp`, verified admin media access failed before authentication, observed native credential success and verified one Ready image at 1280 × 720 with “Media imported and ready”. No credential value or credential-screen capture was collected. This supersedes the earlier synthetic-admin-only limitation for this flow.
+
+The combined command subsequently failed a fixture assertion before Bluetooth presentation began: it expected `ApplicationDatabase.enterPlay` to invalidate admin immediately, but that lock belongs to the production router's presentation transition. The wrapper then removed the isolated test app, explaining the operator's observed app exit. No native crash was reported in the isolated process log. The assertion now runs after presentation navigation. An earlier fixture attempt also failed because its denial assertion evaluated a synchronously throwing service call before the matcher could catch it; the matcher now receives a closure. Neither failed command is described as an exit-zero integration result. The first Bluetooth-only attempt also read the closed bootstrap store before its provider reopened; the fixture now awaits the application database provider before inspecting or starting presentation. That failed attempt did not reach Spin.
+
+The remaining Bluetooth-only variant uses synthetic admin setup so the operator need not repeat the already verified native prompt/import. It requires a real headset cue observation and physical power-off while Ruffle remains foreground, then checks the production audio-interruption message, durable Paused state, preserved pending draw and count, no automatic resume, explicit Resume/Stop and owned-setting/DND restoration. It does not inject an interruption or change system volume, Bluetooth settings or accessibility services.
+
 ## Codec observations
 
 The moving fixtures still use the Galaxy's `c2.mtk.avc.decoder`. Logs contain BAD_INDEX/unsupported optional query messages and a requested compressed-sample input size of 12,954 bytes being raised to the component recommendation of 2,094,080 bytes. Playback, rendered frames, seeks, transitions and decoder shutdown passed despite these messages. The input-size value is distinct from the encrypted 256 KiB read bound and 8 MiB cache. See the [M4 investigation](m4-android-validation.md#codec-warning-investigation) for the Android reference-source explanation and its Samsung vendor-binary limitation.
@@ -91,6 +99,6 @@ The short cue also produces `mediaplayer went away with unhandled events` after 
 
 ## Remaining acceptance boundaries
 
-Physical Bluetooth disconnect is untested because hardware is unavailable. Rotation and real Home/background/return now have passing M5 evidence; screen-lock recovery, Android Back confirmation, real split-screen/full-screen recovery and the strengthened completed-raffle observer passed on 15 December 2026. The earlier incomplete split-screen attempts are superseded by the corrected exit-zero run. The no-DND-grant path entered Play without requesting access or changing DND. The fixture does not validate a real device-credential prompt. Release storage/durability inspection and the 30-minute media/frame/thermal matrix remain WP22/M6 work. These short profile runs do not establish iOS parity or M6 pilot acceptance. Deferred TalkBack work must not be described as passed.
+Physical Bluetooth disconnect remains pending; a headset is now available for the attended check. Rotation and real Home/background/return now have passing M5 evidence; screen-lock recovery, Android Back confirmation, real split-screen/full-screen recovery and the strengthened completed-raffle observer passed on 15 December 2026. The earlier incomplete split-screen attempts are superseded by the corrected exit-zero run. The no-DND-grant path entered Play without requesting access or changing DND. Real device-credential success and picker reauthentication/import passed in the attended continuation above; the earlier fixtures still use synthetic admin. Release storage/durability inspection and the 30-minute media/frame/thermal matrix remain WP22/M6 work. These short profile runs do not establish iOS parity or M6 pilot acceptance. Deferred TalkBack work must not be described as passed.
 
 Raw logs, screenshots, SDK paths, synthetic databases and device identifiers remain ignored/local. Published evidence uses synthetic tickets only.
