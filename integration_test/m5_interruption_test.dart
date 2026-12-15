@@ -124,7 +124,19 @@ void main() {
 
     Future<void> visible(String text) =>
         waitFor(() => find.text(text).evaluate().isNotEmpty, text);
+    Future<void> foregroundStore() async {
+      // Recents may background the app before Android reports multi-window.
+      // Inspect the reopened provider only after lifecycle recovery completes.
+      await waitFor(
+        () => container.read(applicationForegroundProvider),
+        'foreground store recovery',
+      );
+      db = await container.read(applicationDatabaseProvider.future);
+      await tester.pump();
+    }
+
     Future<void> preserved(int ticket, String drawId) async {
+      await foregroundStore();
       final saved = (await db.presentationSnapshots.read(run.id))!;
       expect(saved.pendingTicket, ticket);
       expect(saved.pendingDrawId, drawId);
@@ -212,6 +224,7 @@ void main() {
               true;
         }
         expect(multiWindow, isFalse);
+        await foregroundStore();
         await tester.pump(const Duration(milliseconds: 500));
         if (find.text('Resume').evaluate().isNotEmpty) await resume();
         await preserved(ticket, drawId);
