@@ -8,6 +8,7 @@ android {
     namespace = "com.example.ruffle"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    androidResources { noCompress += listOf("gif", "png", "mp4", "wav") }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -31,6 +32,10 @@ android {
 
     buildTypes {
         getByName("profile") {
+            if (providers.environmentVariable("RUFFLE_M5_ISOLATED").orNull == "1") {
+                check(System.getenv().none { (key, value) -> key.startsWith("RUFFLE_WP") && value == "1" })
+                applicationIdSuffix = ".m5test"
+            }
             if (providers.environmentVariable("RUFFLE_WP13_ISOLATED").orNull == "1") {
                 check(listOf("RUFFLE_WP11_ISOLATED", "RUFFLE_WP12_ISOLATED", "RUFFLE_WP09_RECOVERY_ISOLATED", "RUFFLE_WP09_FIX_ISOLATED", "RUFFLE_WP09_ISOLATED", "RUFFLE_WP08_INVALIDATION_PROFILE", "RUFFLE_WP08_VAULT_PROFILE", "RUFFLE_WP02_ISOLATED").none { providers.environmentVariable(it).orNull == "1" })
                 applicationIdSuffix = ".wp13test"

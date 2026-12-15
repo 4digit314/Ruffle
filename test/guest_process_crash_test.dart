@@ -52,6 +52,7 @@ void main() {
       // Isolate Flutter's native-asset build directory from the parent test.
       final project = await Directory('${dir.path}/project').create();
       await copyTree(Directory('lib'), Directory('${project.path}/lib'));
+      await copyTree(Directory('assets'), Directory('${project.path}/assets'));
       await Directory('${project.path}/tool').create();
       await File('tool/guest_crash_fixture_test.dart')
           .copy('${project.path}/tool/guest_crash_fixture_test.dart');

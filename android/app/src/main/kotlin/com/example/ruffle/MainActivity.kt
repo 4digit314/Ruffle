@@ -18,8 +18,12 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
+    fun pauseMedia() { mediaPlayerBridge?.pause() }
+    fun testMediaInterruption() { mediaPlayerBridge?.testInterruption() }
+    fun testMediaFailure() { mediaPlayerBridge?.testFailure() }
     private var wp05: Wp05Probe? = null
     private var mediaPlayerBridge: MediaPlayerBridge? = null
+    private var mediaImportBridge: MediaImportBridge? = null
     private var adminCredentialResult: MethodChannel.Result? = null
     private var adminCredentialCancellation: android.os.CancellationSignal? = null
 
@@ -50,6 +54,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        mediaImportBridge?.dispose()
+        mediaImportBridge = null
         mediaPlayerBridge?.dispose()
         mediaPlayerBridge = null
         adminCredentialCancellation?.cancel()
@@ -67,6 +73,7 @@ class MainActivity : FlutterActivity() {
     @Deprecated("Android activity result callback used by this feasibility probe")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (mediaImportBridge?.activityResult(requestCode, resultCode, data) == true) return
         if (requestCode == 9303) {
             val result = wp03Selection
             wp03Selection = null
@@ -135,6 +142,7 @@ class MainActivity : FlutterActivity() {
             }
         PresentationPlatform(this, flutterEngine)
         mediaPlayerBridge = MediaPlayerBridge(flutterEngine, this)
+        mediaImportBridge = MediaImportBridge(this, flutterEngine)
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)

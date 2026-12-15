@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'presentation_options.dart';
+import '../../media/application/bundled_media.dart';
+
 import 'package:crypto/crypto.dart';
 
 import '../../../data/database/storage.dart';
@@ -281,6 +284,7 @@ final class RaffleStartService {
             throw const FormatException('Invalid presentation level');
           }
         }
+        PresentationOptions.fromJson(effectiveSettings);
       } catch (_) {
         throw const StartException(StartFailure.invalidConfiguration);
       }
@@ -342,21 +346,27 @@ final class RaffleStartService {
   }
 }
 
-/// The current Android player supports one muted MP4 background. Reject other
-/// assignments inside the start transaction, before the event can be locked.
+/// Validate every playlist reference atomically before locking the event.
 Future<void> _checkAndroidMedia(DriftTransaction tx, String eventId) async {
   final rows = await tx.select(
-    "SELECT m.role,m.asset_id,a.kind,a.mime,a.state FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=?",
+    "SELECT m.role,m.asset_id,m.bundled_asset_key,a.kind,a.mime,a.state FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=?",
     [eventId],
   );
-  if (rows.length > 1 ||
+  if (rows.length > 1000 ||
       rows.any(
         (row) =>
             row['role'] != 'background' ||
-            row['asset_id'] == null ||
-            row['kind'] != 'video' ||
-            row['mime'] != 'video/mp4' ||
-            row['state'] != 'Ready',
+            (row['asset_id'] == null
+                ? !BundledMedia.isBackground(
+                    row['bundled_asset_key'] as String?,
+                  )
+                : row['state'] != 'Ready' ||
+                      !{
+                        'video/mp4',
+                        'image/png',
+                        'image/jpeg',
+                        'image/gif',
+                      }.contains(row['mime'])),
       )) {
     throw const StartException(StartFailure.invalidConfiguration);
   }

@@ -1,5 +1,23 @@
+import 'dart:convert';
+
 import '../../../data/database/storage.dart';
+import 'presentation_options.dart';
 import 'raffle_integrity.dart';
+
+final class PresentationMedia {
+  const PresentationMedia(
+    this.position,
+    this.assetId,
+    this.bundledKey,
+    this.kind,
+    this.dwellMs,
+  );
+  final int position;
+  final String? assetId, bundledKey;
+  final String kind;
+  final int? dwellMs;
+  Object get identity => assetId ?? bundledKey!;
+}
 
 /// Public-safe durable state for presenting an existing raffle.
 final class PresentationSnapshot {
@@ -13,6 +31,9 @@ final class PresentationSnapshot {
     required this.sessionId,
     required this.sessionMode,
     required this.backgroundVideoPosition,
+    this.media = const [],
+    this.options = const PresentationOptions(),
+    this.audio = 75,
   });
   final String eventName;
   final int drawCount;
@@ -23,11 +44,43 @@ final class PresentationSnapshot {
   final String? sessionId;
   final String? sessionMode;
   final int? backgroundVideoPosition;
+  final List<PresentationMedia> media;
+  final PresentationOptions options;
+  final double audio;
 }
 
 final class PresentationSnapshotService {
   const PresentationSnapshotService(this._database);
   final EncryptedDatabase _database;
+
+  Future<({List<PresentationMedia> media, PresentationOptions options})>
+  home() => _database.write((tx) async {
+    final rows = await tx.select(
+      "SELECT m.position,m.asset_id,m.bundled_asset_key,m.dwell_ms,a.kind FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='global' AND m.owner_id='home' AND m.role='background' ORDER BY m.position",
+    );
+    final settings = await tx.select(
+      "SELECT validated_json FROM settings WHERE scope='global'",
+    );
+    if (settings.length > 1) throw StateError('Ambiguous settings');
+    return (
+      media: List<PresentationMedia>.unmodifiable([
+        for (final row in rows)
+          PresentationMedia(
+            row['position'] as int,
+            row['asset_id'] as String?,
+            row['bundled_asset_key'] as String?,
+            row['kind'] as String? ?? 'bundled',
+            row['dwell_ms'] as int?,
+          ),
+      ]),
+      options: PresentationOptions.fromJson(
+        settings.isEmpty
+            ? {}
+            : jsonDecode(settings.single['validated_json'] as String)
+                  as Map<String, dynamic>,
+      ),
+    );
+  });
 
   Future<PresentationSnapshot?> read(String runId) => _database.write((
     tx,
@@ -100,6 +153,18 @@ final class PresentationSnapshotService {
       "SELECT m.position FROM media_assignments m JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=? AND m.role='background' AND a.state='Ready' AND a.kind='video' AND a.mime='video/mp4' ORDER BY m.position LIMIT 1",
       [row['event_id']],
     );
+    final media = await tx.select(
+      "SELECT m.position,m.asset_id,m.bundled_asset_key,m.dwell_ms,a.kind FROM media_assignments m LEFT JOIN media_assets a ON a.id=m.asset_id WHERE m.owner_type='event' AND m.owner_id=? AND m.role='background' ORDER BY m.position",
+      [row['event_id']],
+    );
+    final frozen = await tx.select(
+      'SELECT snapshot_json FROM raffle_runs WHERE id=?',
+      [runId],
+    );
+    final settings =
+        (jsonDecode(frozen.single['snapshot_json'] as String)
+                as Map<String, dynamic>)['settings']
+            as Map<String, dynamic>;
     return PresentationSnapshot(
       eventName: row['name'] as String,
       drawCount: count,
@@ -107,6 +172,18 @@ final class PresentationSnapshotService {
       pendingTicket: row['ticket_number'] as int?,
       pendingDrawId: pendingId as String?,
       version: row['version'] as int,
+      options: PresentationOptions.fromJson(settings),
+      audio: (settings['audio'] as num? ?? 75).toDouble(),
+      media: List.unmodifiable([
+        for (final item in media)
+          PresentationMedia(
+            item['position'] as int,
+            item['asset_id'] as String?,
+            item['bundled_asset_key'] as String?,
+            item['kind'] as String? ?? 'bundled',
+            item['dwell_ms'] as int?,
+          ),
+      ]),
       backgroundVideoPosition: background.isEmpty
           ? null
           : background.single['position'] as int,

@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import '../../../data/database/storage.dart';
+import 'presentation_options.dart';
+import '../../media/application/bundled_media.dart';
 import '../../events/domain/event_time.dart';
 import '../../events/domain/ticket_ranges.dart';
 
@@ -42,20 +46,37 @@ final class PlayMediaReference {
 }
 
 final class PlayPreview {
-  const PlayPreview(this.event, this.ticketCount, this.prizeCount, this.media);
+  const PlayPreview(
+    this.event,
+    this.ticketCount,
+    this.prizeCount,
+    this.media, {
+    this.options = const PresentationOptions(),
+    this.audio = 75,
+  });
   final PlayEvent event;
   final int ticketCount;
   final int prizeCount;
   final List<PlayMediaReference> media;
+  final PresentationOptions options;
+  final double audio;
 }
 
 /// Media formats currently supported by the Android presentation player.
 bool supportsAndroidPlayback(PlayPreview preview) =>
-    preview.media.isEmpty ||
-    (preview.media.length == 1 &&
-        preview.media.single.role == 'background' &&
-        preview.media.single.assetId != null &&
-        preview.media.single.mime == 'video/mp4');
+    preview.media.length <= 1000 &&
+    preview.media.every(
+      (item) =>
+          item.role == 'background' &&
+          (item.assetId == null
+              ? BundledMedia.isBackground(item.bundledKey)
+              : {
+                  'video/mp4',
+                  'image/png',
+                  'image/jpeg',
+                  'image/gif',
+                }.contains(item.mime)),
+    );
 
 /// Public-safe projection: no guest roster, settings or media content.
 final class PlayCatalog {
@@ -129,7 +150,40 @@ final class PlayCatalog {
           ),
         );
       }
-      return PlayPreview(event, ranges.count, prizes, List.unmodifiable(media));
+      final values = <String, dynamic>{};
+      if (event.runId != null) {
+        final run = await tx.select(
+          'SELECT snapshot_json FROM raffle_runs WHERE id=?',
+          [event.runId],
+        );
+        values.addAll(
+          (jsonDecode(run.single['snapshot_json'] as String)
+                  as Map<String, dynamic>)['settings']
+              as Map<String, dynamic>,
+        );
+      } else {
+        for (final scope in ['global', 'event']) {
+          final settings = await tx.select(
+            "SELECT validated_json FROM settings WHERE scope=? AND (?='global' OR scope_id=?)",
+            [scope, scope, eventId],
+          );
+          if (settings.length > 1) return null;
+          if (settings.isNotEmpty) {
+            values.addAll(
+              jsonDecode(settings.single['validated_json'] as String)
+                  as Map<String, dynamic>,
+            );
+          }
+        }
+      }
+      return PlayPreview(
+        event,
+        ranges.count,
+        prizes,
+        List.unmodifiable(media),
+        options: PresentationOptions.fromJson(values),
+        audio: (values['audio'] as num? ?? 75).toDouble(),
+      );
     } catch (_) {
       return null;
     }

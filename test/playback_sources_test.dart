@@ -15,6 +15,17 @@ import 'presentation_coordinator_test.dart' as platform_fixture;
 class _SeekFailureHost extends MediaHostApi {
   String? handle;
   int stops = 0;
+  @override
+  Future<int> command(
+    String handle,
+    String operation,
+    int value,
+    int generation,
+  ) async {
+    if (operation == 'seek') throw StateError('Synthetic native failure');
+    if (operation == 'stop') stops++;
+    return 0;
+  }
 
   @override
   Future<void> play(String handle, int length, int generation) async {

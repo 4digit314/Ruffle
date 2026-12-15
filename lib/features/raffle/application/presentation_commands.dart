@@ -114,6 +114,7 @@ final class PresentationCommands {
     if (_drawRequest != null) throw StateError('Resolve the draw first');
     await _snapshot();
     await presentation.resume(sessionId);
+    await presentation.prepareFromSnapshot(sessionId);
     await presentation.begin(sessionId);
   });
 

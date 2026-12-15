@@ -133,7 +133,7 @@ void main() {
       final port = LostReplyDraw(service);
       final coordinator = PresentationCoordinator(
         db,
-        platform_fixture.Device(),
+        platform_fixture.WindowDevice(),
       );
       var generated = 0;
       final commands = PresentationCommands(
@@ -174,7 +174,10 @@ void main() {
 
   test('pause waits for an accepted draw and blocks new commands', () async {
     final port = DelayedDraw(service);
-    final coordinator = PresentationCoordinator(db, platform_fixture.Device());
+    final coordinator = PresentationCoordinator(
+      db,
+      platform_fixture.WindowDevice(),
+    );
     final commands = PresentationCommands(
       runId: runId,
       sessionId: 'session',

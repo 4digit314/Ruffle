@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import '../data/database/storage.dart';
+import '../features/media/application/media_library.dart';
 import '../security/admin_mutation_executor.dart';
 import '../security/admin_session.dart';
 import '../presentation/presentation_coordinator.dart';
@@ -26,6 +27,7 @@ final class ApplicationDatabase {
     AdminSession session,
     this._directory,
     this._space,
+    PresentationPlatform platform,
   ) : adminMutations = AdminMutationExecutor(_database, session),
       events = EventService(
         AdminMutationExecutor(_database, session),
@@ -52,10 +54,12 @@ final class ApplicationDatabase {
       results = RaffleResultsService(_database),
       playCatalog = PlayCatalog(_database, now: DateTime.now),
       raffleStart = RaffleStartService(_database, now: DateTime.now),
-      presentation = PresentationCoordinator(
-        _database,
-        const AndroidPresentationPlatform(),
-      ) {
+      presentation = PresentationCoordinator(_database, platform) {
+    mediaLibrary = MediaLibrary(
+      _database,
+      session,
+      availableBytes: () => _space.availableBytes(_directory.path),
+    );
     playbackSources = PlaybackSources(
       _database,
       foreground: () => presentation.isForeground,
@@ -82,6 +86,7 @@ final class ApplicationDatabase {
   final PlayCatalog playCatalog;
   final RaffleStartService raffleStart;
   final PresentationCoordinator presentation;
+  late final MediaLibrary mediaLibrary;
   late final DrawService draws;
   late final PlaybackSources playbackSources;
   Future<void> _admissionTail = Future.value();
@@ -91,13 +96,20 @@ final class ApplicationDatabase {
     required DatabaseKeyStore keys,
     required AdminSession session,
     DatabaseSpaceProbe space = const PlatformDatabaseSpaceProbe(),
+    PresentationPlatform platform = const AndroidPresentationPlatform(),
   }) async {
     final db = await EncryptedDatabase.open(
       File('${directory.path}${Platform.pathSeparator}ruffle.db'),
       keys,
       space: space,
     );
-    return ApplicationDatabase._(db, session, directory, space);
+    try {
+      await MediaLibrary.cleanInterrupted(db);
+      return ApplicationDatabase._(db, session, directory, space, platform);
+    } catch (_) {
+      await db.close();
+      rethrow;
+    }
   }
 
   /// Serialize admission through lease acquisition so competing starts cannot
@@ -137,12 +149,15 @@ final class ApplicationDatabase {
           run.id,
           DateTime.now().toUtc().millisecondsSinceEpoch,
         );
+        await presentation.prepareFromSnapshot(session);
         await presentation.begin(session);
       } else if (saved.sessionMode == 'Paused' ||
           saved.sessionMode == 'Recovery') {
         await presentation.resume(session);
+        await presentation.prepareFromSnapshot(session);
         await presentation.begin(session);
       } else if (saved.sessionMode == 'Preparing') {
+        await presentation.prepareFromSnapshot(session);
         await presentation.begin(session);
       } else if (saved.sessionMode != 'Running') {
         throw StateError('Presentation is unavailable');
@@ -164,5 +179,8 @@ final class ApplicationDatabase {
     }
   }
 
-  Future<void> close() => _database.close();
+  Future<void> close() {
+    mediaLibrary.cancelActive();
+    return _database.close();
+  }
 }

@@ -19,6 +19,10 @@ void main() {
     final flutter = Platform.environment['RUFFLE_FLUTTER_COMMAND'] ?? 'flutter';
     final project = await Directory('${root.path}/project').create();
     await fixture.copyTree(Directory('lib'), Directory('${project.path}/lib'));
+    await fixture.copyTree(
+      Directory('assets'),
+      Directory('${project.path}/assets'),
+    );
     await Directory('${project.path}/tool').create();
     await File('tool/draw_crash_fixture_test.dart')
         .copy('${project.path}/tool/draw_crash_fixture_test.dart');

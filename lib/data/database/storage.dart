@@ -91,6 +91,7 @@ final class EncryptedDatabase {
   Future<void> _tail = Future.value();
   final Set<Future<void>> _reads = {};
   final Set<MediaReadHandle> _handles = {};
+  Future<_MediaChunkWorker>? _mediaWorker;
   bool _closing = false;
   final Completer<void> _closed = Completer<void>();
 
@@ -306,7 +307,10 @@ final class EncryptedDatabase {
       return Future.error(const StoreException(StoreFailure.busy));
     }
     if (chunkIndex < 0) return Future.error(ArgumentError.value(chunkIndex));
-    final request = _spawnRead(_path, _key, assetId, revision, chunkIndex);
+    final worker = _mediaWorker ??= _MediaChunkWorker.start(_path, _key);
+    final request = worker.then(
+      (reader) => reader.read(assetId, revision, chunkIndex),
+    );
     final done = request.then<void>(
       (_) {},
       onError: (Object _, StackTrace _) {},
@@ -324,6 +328,14 @@ final class EncryptedDatabase {
     }
     await _tail;
     await Future.wait(_reads.toList());
+    final worker = _mediaWorker;
+    if (worker != null) {
+      try {
+        await (await worker).close();
+      } catch (_) {
+        /* Failed readers cannot retain a store owner. */
+      }
+    }
     try {
       await _db.close();
     } finally {
@@ -432,14 +444,6 @@ final class MediaReadInvalidated implements Exception {
 
 const mediaQuotaBytes = 1024 * 1024 * 1024;
 
-Future<Uint8List> _spawnRead(
-  String path,
-  String key,
-  String assetId,
-  int revision,
-  int index,
-) => Isolate.run(() => _readChunk(path, key, assetId, revision, index));
-
 Database _openCipher(String path, String key, OpenMode mode) {
   final db = sqlite3.open(path, mode: mode);
   try {
@@ -463,24 +467,151 @@ Database _openCipher(String path, String key, OpenMode mode) {
   }
 }
 
-Uint8List _readChunk(
-  String path,
-  String key,
-  String assetId,
-  int revision,
-  int chunkIndex,
-) {
-  final db = _openCipher(path, key, OpenMode.readOnly);
-  try {
-    db.execute('PRAGMA query_only = ON');
-    db.execute('PRAGMA temp_store = MEMORY');
-    final rows = db.select(
-      "SELECT c.bytes FROM media_chunks c JOIN media_assets a ON a.id=c.asset_id WHERE a.id=? AND a.state='Ready' AND a.revision=? AND c.chunk_index=?",
-      [assetId, revision, chunkIndex],
-    );
-    if (rows.length != 1) throw StateError('Media chunk unavailable');
-    return Uint8List.fromList(rows.single['bytes'] as Uint8List);
-  } finally {
-    db.close();
+/// One read-only connection per store, short autocommit reads and an 8 MiB /
+/// 32-entry LRU. No write capability or database secret reaches native players.
+final class _MediaChunkWorker {
+  _MediaChunkWorker(this._isolate, this._requests, this._responses) {
+    _subscription = _responses.listen(_receive);
   }
+  final Isolate _isolate;
+  final SendPort _requests;
+  final ReceivePort _responses;
+  late final StreamSubscription<dynamic> _subscription;
+  final _pending = <int, Completer<Uint8List>>{};
+  final _exited = Completer<void>();
+  var _next = 0;
+  bool _closing = false;
+  bool _dead = false;
+
+  static Future<_MediaChunkWorker> start(String path, String key) async {
+    final ready = ReceivePort();
+    final output = ReceivePort();
+    final isolate = await Isolate.spawn(
+      _readWorkerMain,
+      [ready.sendPort, output.sendPort, path, key],
+      onExit: output.sendPort,
+      onError: output.sendPort,
+      errorsAreFatal: true,
+    );
+    try {
+      final requests = await ready.first.timeout(const Duration(seconds: 10));
+      if (requests is! SendPort) throw StateError('Media reader unavailable');
+      return _MediaChunkWorker(isolate, requests, output);
+    } catch (_) {
+      isolate.kill(priority: Isolate.immediate);
+      output.close();
+      rethrow;
+    } finally {
+      ready.close();
+    }
+  }
+
+  void _receive(dynamic message) {
+    if (message is List && message.length == 2 && message[0] is int) {
+      final result = _pending.remove(message[0]);
+      if (result != null) {
+        if (message[1] is Uint8List) {
+          result.complete(message[1] as Uint8List);
+        } else {
+          result.completeError(StateError('Encrypted media read failed'));
+        }
+      }
+      return;
+    }
+    _dead = true;
+    for (final result in _pending.values) {
+      result.completeError(StateError('Media worker stopped'));
+    }
+    _pending.clear();
+    if (!_exited.isCompleted) _exited.complete();
+  }
+
+  Future<Uint8List> read(String asset, int revision, int chunk) async {
+    if (_closing || _dead || _pending.length >= 4) {
+      throw StateError('Media reader unavailable');
+    }
+    final id = _next++;
+    final result = Completer<Uint8List>();
+    _pending[id] = result;
+    _requests.send([id, asset, revision, chunk]);
+    try {
+      return await result.future.timeout(const Duration(seconds: 15));
+    } finally {
+      _pending.remove(id);
+    }
+  }
+
+  Future<void> close() async {
+    if (_closing) return;
+    _closing = true;
+    _requests.send(null);
+    try {
+      await _exited.future.timeout(const Duration(seconds: 5));
+    } on TimeoutException {
+      _isolate.kill(priority: Isolate.immediate);
+    } finally {
+      await _subscription.cancel();
+      _responses.close();
+    }
+  }
+}
+
+void _readWorkerMain(List<dynamic> arguments) {
+  final ready = arguments[0] as SendPort;
+  final output = arguments[1] as SendPort;
+  Database db;
+  try {
+    db = _openCipher(
+      arguments[2] as String,
+      arguments[3] as String,
+      OpenMode.readOnly,
+    );
+    db.execute('PRAGMA query_only = ON');
+  } catch (_) {
+    ready.send(false);
+    return;
+  }
+  final requests = ReceivePort();
+  final cache = <(String, int, int), Uint8List>{};
+  var cachedBytes = 0;
+  requests.listen((dynamic message) {
+    if (message == null) {
+      cache.clear();
+      db.close();
+      requests.close();
+      return;
+    }
+    final request = message as List<dynamic>;
+    final id = request[0] as int;
+    final asset = request[1] as String;
+    final revision = request[2] as int;
+    final chunk = request[3] as int;
+    try {
+      final metadata = db.select(
+        "SELECT id FROM media_assets WHERE id=? AND state='Ready' AND revision=?",
+        [asset, revision],
+      );
+      if (metadata.length != 1) throw StateError('Media revision unavailable');
+      final key = (asset, revision, chunk);
+      var bytes = cache.remove(key);
+      if (bytes == null) {
+        final rows = db.select(
+          'SELECT bytes FROM media_chunks WHERE asset_id=? AND chunk_index=?',
+          [asset, chunk],
+        );
+        if (rows.length != 1) throw StateError('Media chunk unavailable');
+        bytes = Uint8List.fromList(rows.single['bytes'] as Uint8List);
+        cachedBytes += bytes.length;
+      }
+      cache[key] = bytes;
+      while (cache.length > 32 || cachedBytes > 8 * 1024 * 1024) {
+        final first = cache.keys.first;
+        cachedBytes -= cache.remove(first)!.length;
+      }
+      output.send([id, bytes]);
+    } catch (_) {
+      output.send([id, null]);
+    }
+  });
+  ready.send(requests.sendPort);
 }

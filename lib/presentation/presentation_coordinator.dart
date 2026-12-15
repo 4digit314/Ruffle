@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import '../data/database/storage.dart';
+import '../features/raffle/application/presentation_options.dart';
 
 /// Device capabilities are deliberately mediated by a platform adapter.
 /// Restore must only undo an override still owned by [token].
@@ -27,6 +30,57 @@ final class PresentationCoordinator {
 
   /// Synchronous guard for commands submitted while the app is backgrounding.
   bool get isForeground => _foreground;
+
+  /// Apply only window-scoped, owned controls from the immutable run snapshot.
+  Future<void> prepareFromSnapshot(String sessionId) async {
+    final rows = await _database.write(
+      (tx) => tx.select(
+        'SELECT r.snapshot_json FROM raffle_runs r JOIN presentation_sessions s ON s.run_id=r.id WHERE s.id=?',
+        [sessionId],
+      ),
+    );
+    if (rows.length != 1) throw StateError('Presentation unavailable');
+    final settings =
+        (jsonDecode(rows.single['snapshot_json'] as String)
+                as Map<String, dynamic>)['settings']
+            as Map<String, dynamic>;
+    final options = PresentationOptions.fromJson(settings);
+    final levels = (settings['brightness'] as num? ?? 75).toDouble() / 100;
+    final changes = <String, String>{
+      'brightness': levels.toString(),
+      'keepAwake': 'true',
+      if (options.landscape) 'orientation': '0',
+    };
+    final current = await _platform.capture('immersive');
+    if (current != null) {
+      changes['immersive'] = (int.parse(current) | 0x1706).toString();
+    }
+    for (final entry in changes.entries) {
+      final prior = await _database.write(
+        (tx) => tx.select(
+          "SELECT phase,applied_value FROM presentation_restore WHERE session_id=? AND capability=?",
+          [sessionId, entry.key],
+        ),
+      );
+      if (prior.isNotEmpty &&
+          prior.single['phase'] == 'applied' &&
+          prior.single['applied_value'] == entry.value) {
+        continue;
+      }
+      await apply(sessionId, entry.key, entry.value, '$sessionId:${entry.key}');
+    }
+  }
+
+  Future<void> interruptActive() async {
+    final rows = await _database.write(
+      (tx) => tx.select(
+        "SELECT id FROM presentation_sessions WHERE mode='Running' AND is_foreground=1",
+      ),
+    );
+    for (final row in rows) {
+      await pause(row['id'] as String);
+    }
+  }
 
   Future<T> _serial<T>(Future<T> Function() action) {
     final result = _tail.then((_) => action());

@@ -32,7 +32,7 @@ void main() {
       DefaultEventMedia(
         role: 'background',
         position: 0,
-        bundledKey: 'one',
+        bundledKey: 'ruffle.still',
         dwellMs: 10000,
       ),
     ];
@@ -53,7 +53,7 @@ void main() {
         "SELECT bundled_asset_key FROM media_assignments WHERE owner_type='global' AND owner_id='event-default'",
       ),
     );
-    expect(rows.single['bundled_asset_key'], 'one');
+    expect(rows.single['bundled_asset_key'], 'ruffle.still');
     await expectLater(
       service.replaceEventDefaults(const [
         DefaultEventMedia(
@@ -69,10 +69,10 @@ void main() {
         "SELECT bundled_asset_key FROM media_assignments WHERE owner_type='global' AND owner_id='event-default'",
       ),
     );
-    expect(rows.single['bundled_asset_key'], 'one');
+    expect(rows.single['bundled_asset_key'], 'ruffle.still');
     final current = await service.readEventDefaults();
     expect(current.version, 1);
-    expect(current.entries.single.bundledKey, 'one');
+    expect(current.entries.single.bundledKey, 'ruffle.still');
     await expectLater(
       service.replaceEventDefaults(const [], expectedVersion: 0),
       throwsStateError,
