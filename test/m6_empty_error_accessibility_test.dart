@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
+import 'package:ruffle/app/providers.dart';
 import 'package:ruffle/data/database/storage.dart';
 import 'package:ruffle/features/raffle/presentation/play.dart';
+import 'package:ruffle/features/registration/presentation/guest_roster.dart';
 import 'package:ruffle/features/registration/presentation/registration.dart';
 import 'package:ruffle/security/admin_session.dart';
 
@@ -14,9 +16,11 @@ import 'guest_recovery_ui_test.dart' as fixture;
 
 void main() {
   for (final failed in [false, true]) {
-    for (final registration in [false, true]) {
+    for (final screen in ['Play', 'registration', 'roster']) {
+      final registration = screen == 'registration';
+      final roster = screen == 'roster';
       testWidgets(
-        '200% narrow ${registration ? 'registration' : 'Play'} ${failed ? 'storage failure' : 'empty state'}',
+        '200% narrow $screen ${failed ? 'storage failure' : 'empty state'}',
         (tester) async {
           tester.view.physicalSize = const Size(320, 700);
           tester.view.devicePixelRatio = 1;
@@ -28,6 +32,9 @@ void main() {
           final admin = AdminSession(fixture.Credential());
           ProviderContainer? container;
           try {
+            if (roster) {
+              await tester.runAsync(admin.authenticate);
+            }
             if (!failed) {
               await tester.runAsync(() async {
                 directory = await Directory.systemTemp.createTemp(
@@ -43,6 +50,7 @@ void main() {
             }
             container = ProviderContainer(
               overrides: [
+                if (roster) adminSessionProvider.overrideWith((ref) => admin),
                 applicationDatabaseProvider.overrideWith((ref) async {
                   if (failed) {
                     throw const StoreException(StoreFailure.keyUnavailable);
@@ -61,14 +69,18 @@ void main() {
                     child: child!,
                   ),
                   home: Scaffold(
-                    body: registration
+                    body: roster
+                        ? const GuestRoster(eventId: 'e')
+                        : registration
                         ? const RegistrationEvents()
                         : const PlayEvents(),
                   ),
                 ),
               ),
             );
-            final message = failed
+            final message = roster
+                ? (failed ? 'Roster unavailable.' : 'No guests on this page.')
+                : failed
                 ? (registration
                       ? 'Registration is unavailable.'
                       : 'Events are unavailable.')
@@ -86,6 +98,10 @@ void main() {
               await tester.pump();
             }
             expect(find.text(message), findsOneWidget);
+            if (roster && !failed) {
+              await tester.ensureVisible(find.text('Next'));
+              await tester.pump();
+            }
             expect(find.text('Prepare'), findsNothing);
             expect(find.text('Start raffle'), findsNothing);
             expect(find.text('Spin'), findsNothing);
@@ -103,7 +119,7 @@ void main() {
               await database?.close();
               if (directory != null) await directory!.delete(recursive: true);
             });
-            admin.dispose();
+            if (!roster) admin.dispose();
           }
         },
       );

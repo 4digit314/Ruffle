@@ -4,6 +4,12 @@ Status: preparation only, 15 December 2026. Signing is explicitly deferred by
 the operator. No accepted signed pilot is delivered by this document. The
 current normal release uses a provisional application ID and debug key.
 
+The [M6 validation record](m6-android-validation.md) now contains passing
+30-minute profile-load and installed isolated-release storage, recovery and
+startup results. Those synthetic APKs are acceptance probes; use a separately
+accepted final artifact for the installation/update steps below. Attended
+TalkBack, remaining release acceptance and signing still prevent pilot sign-off.
+
 ## Release manifest
 
 Complete these fields from the final accepted artifact, after WP21/WP22 pass:

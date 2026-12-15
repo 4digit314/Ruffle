@@ -53,6 +53,11 @@ try {
         & $Adb -s $galaxy shell dumpsys battery | Add-Content "$prefix-host.log"
         & $Adb -s $galaxy shell dumpsys thermalservice | Add-Content "$prefix-host.log"
         & $Adb -s $galaxy shell dumpsys meminfo $testApp | Add-Content "$prefix-host.log"
+        $testProcess = [string](& $Adb -s $galaxy shell pidof $testApp)
+        if ($testProcess -and $testProcess.Trim() -match '^\d+$') {
+            & $Adb -s $galaxy shell cat "/proc/$($testProcess.Trim())/status" |
+                Select-String '^VmHWM:|^VmRSS:' | Add-Content "$prefix-host.log"
+        }
         & $Adb -s $galaxy shell dumpsys display | Select-String 'mActiveModeId|renderFrameRate|mRefreshRate' | Add-Content "$prefix-host.log"
         if (Test-Path -LiteralPath "$prefix-flutter.log") {
             Get-Content -LiteralPath "$prefix-flutter.log" -Tail 6 | Select-String 'M6_|All tests passed|FAIL|Exception'
