@@ -14,6 +14,12 @@ remains a separate, unpassed project gate.
 | [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer, decoder-budget review, and WP21 acceptance |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
 
+On 15 December, the operator additionally deferred the decoder-budget review
+and further worst-case automated checks for #22, and requested a default theme
+animation plus an ordinary local app deployment for manual testing. AC12 stays
+open with these deferrals recorded on the issue/board. TalkBack and signing
+remain deferred; the parallel animation feasibility research stays separate.
+
 The operator explicitly deferred attended TalkBack for this batch on
 15 December. Automated semantics checks do not pass physical TalkBack acceptance.
 No existing app data is removed or migrated by the test setup. Device integration

@@ -12,6 +12,10 @@ and attended TalkBack are explicitly deferred; the pilot gate remains open.
 The parallel themed-animation feasibility investigation is separate from this
 acceptance baseline.
 
+The bundled **Winter glow** theme is the default Home/raffle background when no
+media is selected. Choose it explicitly in the background picker to use it with
+an existing media configuration. Reduced motion keeps the scene still.
+
 - [Architecture research](Research/Architecture/Ruffle-Architecture-Research-v1.1.md)
 - [Technical design and UX specification](Research/Architecture/Ruffle-Technical-Design-v1.2.md)
 - [Implementation plan](Research/Architecture/Ruffle-Implementation-Plan-v1.2.md)

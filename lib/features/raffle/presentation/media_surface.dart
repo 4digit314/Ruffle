@@ -12,6 +12,7 @@ import '../application/media_playlist.dart';
 import '../application/presentation_options.dart';
 import '../application/presentation_snapshot.dart';
 import '../application/playback_sources.dart';
+import 'winter_glow.dart';
 
 /// One decoder at a time. Failures retain the bundled still and never touch draws.
 class MediaSurface extends StatefulWidget {
@@ -66,7 +67,7 @@ class _MediaSurfaceState extends State<MediaSurface>
                 const PresentationMedia(
                   0,
                   null,
-                  'ruffle.still',
+                  'ruffle.winter',
                   'bundled',
                   null,
                 ),
@@ -263,6 +264,12 @@ class _MediaSurfaceState extends State<MediaSurface>
       excludeFromSemantics: true,
     );
     if (failed || current?.bundledKey == 'ruffle.still') return still();
+    if (current?.bundledKey == 'ruffle.winter') {
+      return WinterGlow(
+        paused: frozen,
+        reducedMotion: widget.options.reducedMotion,
+      );
+    }
     if (video && Platform.isAndroid) {
       return const AndroidView(
         viewType: 'ruffle/media_surface',
