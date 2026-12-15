@@ -10,6 +10,22 @@ startup results. Those synthetic APKs are acceptance probes; use a separately
 accepted final artifact for the installation/update steps below. Attended
 TalkBack, remaining release acceptance and signing still prevent pilot sign-off.
 
+## Current manual-test build
+
+The operator requested an ordinary local Ruffle installation after automated
+checks, with decoder-budget review and further worst-case checks deferred.
+This debug-signed, provisionally identified build is for manual testing;
+the signed pilot and update acceptance below remain pending. See the latest
+artifact and deployment details in the [M6 validation record](m6-android-validation.md).
+
+Home and events without assigned media show **Winter glow** automatically.
+For an existing background selection, unlock Admin and choose Winter glow in
+the relevant media settings. Keep the existing event lock rules: configure
+event media before first Play, or create a synthetic event for the rehearsal.
+Use the synthetic rehearsal below to test a complete raffle. Verify the scene
+freezes during Pause and winner reveal, resumes when appropriate, and stays
+still with Reduced motion enabled. TalkBack and signing remain deferred.
+
 ## Release manifest
 
 Complete these fields from the final accepted artifact, after WP21/WP22 pass:

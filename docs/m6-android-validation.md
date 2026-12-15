@@ -437,3 +437,41 @@ matrix and a repeated passing fresh-install key-invalidation/bootstrap check.
 Both isolated test packages were absent after cleanup, and original radio and
 rotation preferences were verified restored. Final Dart probe analysis has no
 issues; Python and PowerShell parse checks pass.
+
+## Default theme and ordinary manual-test deployment
+
+At the operator's request, source revision `1630572fb9242261e046ada037e6ffb81284806e`
+adds the original bundled **Winter glow** code animation. It is the fallback
+for unassigned Home/event backgrounds and is selectable in the existing media
+picker. Explicit assigned media is respected. The scene uses bounded procedural
+painting, with no imported media, decoder or new dependency. Pause, winner reveal,
+app/system reduced motion and disabled ticker mode freeze its animation.
+It remains separate from the parallel theme-animation feasibility investigation.
+
+Automated validation covered 194 Flutter tests: the full run passed 191, with
+three child-process crash tests initially failing because Flutter was absent
+from PATH. All three passed when rerun with `RUFFLE_FLUTTER_COMMAND` set to the
+local SDK. An initial new widget fixture stalled on database I/O under the fake
+clock; its setup now uses `tester.runAsync`. Final analysis has no issues, and
+both new animation/default-media tests pass again after the final visual spacing
+adjustment. A concurrent test attempt hit Windows' loaded native-library lock;
+its sequential rerun passed. The ordinary all-ABI release build passes with the
+previously recorded Cupertino font warning. No further decoder-budget or
+worst-case acceptance run was performed after the operator deferred those checks.
+
+Manual-test artifact: 66,674,890 bytes, SHA-256
+`e6423da04dc0ceb80790afde8031993e62f7781898c8e152d3b1f63870bad0cc`,
+version 0.1.0+1, provisional package `com.example.ruffle`, existing debug signing.
+Compiled DEX excludes the M6 control channel. The APK remains local at
+`.project-setup/m6-winter-manual-release.apk`.
+
+Following those automated checks, ADB installed the ordinary app and launched
+its real main entry point on the Galaxy. The final install used `install -r`;
+no storage clear or uninstall was used. The app is the resumed foreground
+activity, Home visibly renders Winter glow, and the fresh process log has no
+fatal/Flutter error markers. It is left installed and open for the operator's
+manual rehearsal. Existing test/research packages were untouched. Screenshot
+and raw process logs remain ignored and local. This deployment is not final
+signed pilot delivery or a version-to-version update-preservation acceptance.
+TalkBack, signing, decoder-budget review and further worst-case checks stay
+explicitly deferred, with remaining attended/OEM acceptance open on #22.
