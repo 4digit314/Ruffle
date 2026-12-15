@@ -145,6 +145,11 @@ class MainActivity : FlutterActivity() {
         mediaImportBridge = MediaImportBridge(this, flutterEngine)
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
+        if (packageName == "com.example.ruffle.m6release") {
+            Class.forName("com.example.ruffle.M6TestControl")
+                .getMethod("install", FlutterEngine::class.java, MainActivity::class.java)
+                .invoke(null, flutterEngine, this)
+        }
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/wp03_import")
             .setMethodCallHandler { call, result ->

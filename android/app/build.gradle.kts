@@ -9,6 +9,9 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
     androidResources { noCompress += listOf("gif", "png", "mp4", "wav") }
+    if (providers.environmentVariable("RUFFLE_M6_RELEASE_ISOLATED").orNull == "1") {
+        sourceSets.getByName("release").java.srcDir("src/m6/kotlin")
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

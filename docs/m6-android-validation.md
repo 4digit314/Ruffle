@@ -11,7 +11,7 @@ remains a separate, unpassed project gate.
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
 | [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Automated adaptive, contrast, touch-target, focus/keyboard, empty/error and enlarged-text rehearsal checks pass | Attended TalkBack raffle and physical accessibility acceptance |
-| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed isolated release security/storage/recovery/startup and 30-minute profile load pass as detailed below | Remaining independent release interruption/offline matrix, actual hardware-key invalidation, separately attributed decoder memory, and WP21 acceptance |
+| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer, decoder-budget review, and WP21 acceptance |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
 
 The operator explicitly deferred attended TalkBack for this batch on
@@ -207,7 +207,8 @@ pilot artifacts. `scripts/Test-M6Release.ps1` completed with exit zero:
 - Wrong key, missing envelope, native AEAD-tampered envelope and a corrupted
   database page failed closed without replacing the existing bytes. Removing
   the temporary faults restored access. Actual permanent hardware-keystore
-  invalidation remains untested.
+  invalidation was not covered by that earlier probe; the continuation below
+  adds real usage-count invalidation without changing device credentials.
 - Force-stop during a real open transaction rolled back the uncommitted pool
   deletion. Recovery retained exactly one draw, pending ticket 1, a dense
   99,999-ticket remaining pool, identical request retry and readable media.
@@ -215,7 +216,8 @@ pilot artifacts. `scripts/Test-M6Release.ps1` completed with exit zero:
   With Android Backup Manager enabled, an actual `backupnow` request returned
   **“Backup is not allowed”** for the isolated app. OEM device-to-device transfer
   was not executed. No INTERNET permission was packaged; a physical
-  network-unavailable/airplane-mode rehearsal remains a separate pending check.
+  network-unavailable rehearsal was not covered by that earlier probe; the
+  continuation below adds a disconnected-network release rehearsal.
 - Five force-stopped startup launches reached interactive Home in
   195.088 / 120.418 / 116.185 / 119.781 / 150.133 ms from Dart main. The first
   created the normal application database; four reopened it. Host-observed
@@ -233,10 +235,199 @@ test. Raw release logs and backup attempts remain local under `.project-setup`.
 
 ## Remaining M6 gates
 
-WP21 still needs the operator-deferred attended TalkBack rehearsal. WP22 retains
-independent release interruption/offline coverage, real hardware-key invalidation,
-OEM transfer behaviour and separately attributed decoder-memory evidence; M5's
-passing interruption runs remain supporting profile evidence. WP23 has a prepared
+WP21 still needs the operator-deferred attended TalkBack rehearsal. Following
+the continuation below, WP22 retains attended release split-screen, secure screen
+lock/unlock and physical Bluetooth-disconnect checks, OEM transfer behaviour and
+review of the decoder memory budget. M5's passing attended interruption runs
+remain supporting profile evidence. The memory comparison is an incremental
+player/decoder estimate at 720p and 1080p, not a vendor allocator breakdown.
+The maximum-resolution result below still needs an explicit budget review.
+WP23 has a prepared
 runbook but remains blocked on WP21/WP22, an agreed application ID, signing and a
 version-to-version preservation rehearsal. No issue or milestone is closed by
 these results. iOS remains in the project scope and unvalidated in this batch.
+
+## Automated release continuation — 15 December 2026
+
+The continued #22 batch keeps signing and attended TalkBack deferred. Its native
+test control is compiled only when `RUFFLE_M6_RELEASE_ISOLATED=1`, checks the
+exact isolated application ID, and is absent from the ordinary release source
+set. It never changes device credentials or another application's Keystore.
+
+`tool/m6_runtime_probe.dart` runs the real application/provider/lifecycle stack
+in release mode without a Flutter test binding. It activates production button
+callbacks, while the host runner sends real Android rotation, Home and Back
+actions. It requires zero physical networks and a host-verified absence of any
+system default network, verifies DND remains ungranted,
+and compares restored window capabilities with their captured values. Its
+fixture uses synthetic event/ticket data; it does not claim physical touch or
+spoken-control acceptance. A deliberately malformed Ready video is inserted
+only by the fixture to reach the native parser-error/fallback path; this does
+not claim production import validation accepts malformed MP4s.
+
+`tool/m6_invalidation_probe.dart` installs a fresh isolated production-named
+envelope alias with a two-operation usage limit. Production envelope write/read
+consume the two uses. The retained Android Keystore key must then throw
+`KeyPermanentlyInvalidatedException`; two database reopen attempts must fail
+without changing database or envelope bytes. This is usage-count invalidation,
+not a test that changes the device's lock credentials or biometric enrolment.
+The production adapter subsequently follows its missing-alias path; the native
+retained-key check establishes the actual permanent-invalidation exception.
+The ordinary application bootstrap and its Retry button must also remain on
+the explicit key-unavailable screen with both protected files unchanged.
+
+The guarded `scripts/Test-M6Runtime.ps1` requires USB ADB and absent isolated
+packages. It captures Wi-Fi/mobile-data/airplane/rotation state, temporarily
+disables connectivity, and restores and verifies the captured radio and rotation
+preferences in `finally`. It does not change airplane mode, Bluetooth, system
+volume, accessibility services or signing. Results are recorded after execution.
+
+The initial isolated launch preflight exposed release shrinking of the reflected
+control entry point. The test-only class now has an explicit Keep annotation.
+The initial offline attempt also stopped before acceptance work because it
+counted a tracked VPN overlay without underlying networks. Both attempts cleaned
+up their isolated package; the offline runner verified original radio/rotation
+state restored. These failed attempts are not passing acceptance evidence.
+
+The corrected offline condition leaves the VPN untouched. Android's
+[`getAllNetworks` reference](https://developer.android.com/reference/android/net/ConnectivityManager#getAllNetworks())
+describes tracked network objects, so a raw object count is insufficient here.
+The native probe excludes VPN overlays from its physical-network count, and the
+host independently requires `Active default network: none` before and after
+the rehearsal. Raw connectivity dumps remain local and are not published.
+
+Three video-on/disposed comparisons record separate native-heap and graphics
+PSS summaries with a bundled 1280×720 video, avoiding an encrypted-media read
+cache in that comparison. These are incremental whole-player/decoder estimates,
+not exact attribution of every vendor codec or GPU allocation. The earlier
+encrypted-media soak remains the sustained-load evidence.
+
+For the maximum-resolution comparison, run
+`python tool/generate_m6_video_fixture.py <installed-ffmpeg>` and build
+`flutter build apk --release --no-pub --target=.project-setup/m6-1080p/main.dart`
+with `RUFFLE_M6_RELEASE_ISOLATED=1`. The generator scales the original CC0 clip
+to 1920×1080 H.264, verifies a full decode, and writes the synthetic fixture and
+entry point only under ignored `.project-setup/m6-1080p`. It calls the same
+runtime probe with 20 cycles. Embedding this large fixture using a Dart define
+exceeded Windows' command-line limit; the generated source avoids that limit.
+Run the host script with the saved isolated runtime/invalidation APKs and
+`-LogPrefix m6-1080` to keep these logs separate from the bundled-video run.
+Neither fixture generation nor this baseline decoder test evaluates themed
+animations or changes the parallel research scope.
+
+### Continuation results
+
+`Test-M6Runtime.ps1` completed with exit zero. The ordinary application and
+production Android key adapter ran in the isolated release configuration:
+
+- With Wi-Fi/mobile data disabled, the host verified no system default network
+  before and after the rehearsal; the app verified zero physical networks.
+  A seeded synthetic event, two-ticket pool and background video worked offline.
+- Pause remained Paused for two seconds, then explicitly resumed. Real Android
+  audio-focus arbitration also paused the presentation; releasing the competing
+  request did not auto-resume it. The request used negligible app-local cue gain
+  and did not alter system volume or Bluetooth routing.
+- Real portrait/landscape rotation, Home/background/return and Back confirmation
+  followed by Cancel preserved the original pending ticket/draw identity and
+  exactly one result. Home closed and reopened the encrypted database; it
+  required explicit Resume. Stop cleared the lease and retained Results.
+- A separate malformed-video run reached native parser failure, showed the
+  bundled still, allowed one draw, and retained that same winner through Stop.
+  The two synthetic runs each have one draw; the overall database has two.
+- Brightness, keep-awake, orientation and immersive capabilities matched their
+  captured values after Stop. DND stayed ungranted and its filter unchanged.
+  No Flutter framework error was captured by the probe.
+- A fresh installation exhausted the two-use Android Keystore key. The retained
+  handle raised `KeyPermanentlyInvalidatedException`. Two production-store reopen
+  attempts returned key-unavailable with identical database/envelope hashes.
+  The real bootstrap displayed “Secure storage unavailable” and the explicit
+  existing-data-not-replaced message; its Retry also preserved both files.
+- Cleanup independently verified both M6/M5 isolated packages absent, Wi-Fi
+  restored to its enabled-in-airplane-mode state, mobile-data preference enabled,
+  airplane mode unchanged, user rotation free and both refresh preferences unset.
+  No main application was installed, replaced, cleared or removed.
+
+| Probe APK | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Runtime/offline | 66,773,138 | `383db6fa7d9f4ad467791ae05c24c9a29263ea668a15711e3ef2576efcd7e819` |
+| Key invalidation/bootstrap | 66,248,850 | `3800c108f7f4ee454dfab601e04e457172e95096b1899206094bc41934edfa8a` |
+
+These are debug-signed release-mode probes, min SDK 29 / target 36, version
+0.1.0+1, built from the continuation sources in this PR after `f680e8f`.
+They are not pilot artifacts. The memory comparison ran at the unchanged,
+system-selected 120 Hz display rate, USB charging, battery temperature 23.0 °C;
+do not compare it directly with the earlier 60 Hz encrypted-media soak.
+
+All memory values below are KiB. Pairs are **video on / player disposed**, each
+sample taken after three seconds in that phase:
+
+| Cycle | Whole-process PSS | Native heap PSS | Graphics PSS | On-minus-off native + graphics |
+| --- | --- | --- | --- | ---: |
+| 0 | 284,961 / 275,030 | 49,416 / 47,524 | 168,858 / 159,040 | 11,710 |
+| 1 | 313,200 / 275,852 | 48,032 / 48,084 | 188,887 / 159,040 | 29,795 |
+| 2 | 320,072 / 290,043 | 48,244 / 48,248 | 198,513 / 168,784 | 29,725 |
+
+This provides an observed 11,710–29,795 KiB incremental native/graphics estimate
+for the bundled 720p player/decoder path, separate from the encrypted read-cache
+budget. Retained video-off memory rose between these few samples; they do not
+establish convergence, a leak, or a maximum-resolution decoder budget. The
+30-minute plateau remains the sustained 720p encrypted-load evidence. The
+following longer 1080p comparison supplements these early samples; explicit
+decoder-budget review remains open under AC12.
+
+Continuation analysis has no issues. Five targeted lifecycle/platform/media
+ownership/presentation tests and all 10 Android unit tests pass (zero failures
+or errors). The earlier full Flutter suite result remains 192 passed. The
+arm64-only ordinary build attempt was rejected by the strict lock state for the
+configured ABI set; dependency locks were not changed. The standard all-ABI
+ordinary release build subsequently passed (66,609,294 bytes, SHA-256
+`e6f66df57dd892a2c17c1007581ea524a633a8c014e782dfe9a610cfadf903df`).
+Scanning its compiled DEX payloads found no `ruffle/m6_test` channel; the same
+check found that channel in the isolated runtime probe. The ordinary APK was
+not installed over the main app. Raw process/connectivity/display/battery
+logs remain ignored and local under `.project-setup/m6-*`.
+
+### Maximum-resolution decoder comparison
+
+The generated 1920×1080 H.264 fixture is 1,421,319 bytes, eight seconds, SHA-256
+`9621ac07ce280d557fbace2894aef9aff4f4a066b9d95459f36b78bc9cb26ee3`.
+It is stored as encrypted media chunks and rendered through the production
+reader/decoder path. The probe APK is 72,409,234 bytes, SHA-256
+`adced50fa5b7bcc0ac513f2c2175e9d0c089a70fff4652db1eaa1df6932de745`.
+The device remained at its system-selected 120 Hz, USB charging, initial battery
+temperature 22.8 °C. Each of 20 cycles samples after three seconds playing and
+three seconds with the player disposed. This is a decoder churn comparison,
+not another 30-minute frame/thermal soak.
+
+All values are KiB, pairs **video on / player disposed**:
+
+| Cycle | Whole-process PSS | Native heap PSS | Graphics PSS | On-minus-off native + graphics |
+| --- | --- | --- | --- | ---: |
+| 0 | 324,619 / 302,789 | 51,032 / 50,012 | 190,360 / 169,610 | 21,770 |
+| 5 | 367,888 / 317,801 | 50,752 / 50,628 | 224,551 / 174,722 | 49,953 |
+| 10 | 369,112 / 317,200 | 50,716 / 50,700 | 226,948 / 176,774 | 50,190 |
+| 15 | 370,827 / 320,473 | 50,696 / 50,696 | 226,948 / 176,774 | 50,174 |
+| 19 | 367,500 / 317,461 | 50,568 / 50,568 | 226,637 / 176,774 | 49,863 |
+
+Across all samples, whole-process PSS was 324,619–375,822 KiB playing and
+301,752–324,739 KiB disposed. After the first cycle, native/graphics paired
+differences were 49,196–50,856 KiB (48.0–49.7 MiB). Disposed graphics reached
+176,774 KiB at cycle 7 and stayed exactly there through cycle 19; native heap
+also stayed bounded. Whole-process PSS fluctuated rather than increasing on
+every cycle. No unbounded growth was observed within these 20 cycles; this
+finite test does not prove absence of leaks.
+
+The paired difference estimates incremental player/decoder native and graphics
+costs; it cannot assign every vendor/GPU buffer or retained Flutter surface.
+The encrypted source cache is separate (configured bound 8 MiB), and this
+fixture is only 1.36 MiB. Maximum resolution and the earlier 100 MiB load are
+covered by separate fixtures, not a combined 1080p/100 MiB/60-second workload.
+An explicit decoder-budget review and any resulting representative worst-case
+fixture remain open; the measurements do not silently establish a new approved
+memory limit or close AC12.
+
+The 1080p host run exited zero, including the complete offline/lifecycle/fallback
+matrix and a repeated passing fresh-install key-invalidation/bootstrap check.
+Both isolated test packages were absent after cleanup, and original radio and
+rotation preferences were verified restored. Final Dart probe analysis has no
+issues; Python and PowerShell parse checks pass.
