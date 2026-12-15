@@ -353,13 +353,19 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
                                       (constraints.maxWidth /
                                               ('$ticket'.length * .65 * scale))
                                           .clamp(24.0, 80.0);
-                                  return Text(
-                                    '$ticket',
-                                    style: TextStyle(
-                                      fontSize: font,
-                                      fontWeight: FontWeight.bold,
+                                  return Semantics(
+                                    container: true,
+                                    liveRegion: true,
+                                    label: 'Winning ticket $ticket',
+                                    excludeSemantics: true,
+                                    child: Text(
+                                      '$ticket',
+                                      style: TextStyle(
+                                        fontSize: font,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
                                     ),
-                                    textAlign: TextAlign.center,
                                   );
                                 },
                               ),

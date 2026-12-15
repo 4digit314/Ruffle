@@ -6,6 +6,12 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 
 ## Design and delivery plan
 
+M6 Android pilot validation is in progress: adaptive/accessibility fixes,
+independent security/recovery/performance checks and the pilot runbook. Signing
+and attended TalkBack are explicitly deferred; the pilot gate remains open.
+The parallel themed-animation feasibility investigation is separate from this
+acceptance baseline.
+
 - [Architecture research](Research/Architecture/Ruffle-Architecture-Research-v1.1.md)
 - [Technical design and UX specification](Research/Architecture/Ruffle-Technical-Design-v1.2.md)
 - [Implementation plan](Research/Architecture/Ruffle-Implementation-Plan-v1.2.md)
@@ -15,6 +21,8 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 - [Current event-management Android evidence](docs/wp11-validation.md)
 - [Current durable raffle Android evidence](docs/m4-android-validation.md)
 - [Current media and presentation Android evidence](docs/m5-android-validation.md)
+- [M6 Android pilot validation](docs/m6-android-validation.md)
+- [Android pilot runbook draft](docs/m6-pilot-runbook.md)
 
 ## Project tracking
 

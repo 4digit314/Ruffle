@@ -89,11 +89,15 @@ Future<void> checkOperator(WidgetTester tester) async {
     );
     await waitFor(find.text('Spin'));
     debugPrint('M5_OPERATOR_READY');
-    if (automated) await tester.tap(find.text('Spin'));
+    if (automated) {
+      await tester.ensureVisible(find.text('Spin'));
+      await tester.tap(find.text('Spin'));
+    }
     await waitFor(find.text('Acknowledge result'));
     expect((await db.presentationSnapshots.read(run.id))!.pendingTicket, 101);
     debugPrint('M5_OPERATOR_COMMITTED');
     if (automated) {
+      await tester.ensureVisible(find.text('Acknowledge result'));
       await tester.tap(find.text('Acknowledge result'));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.text('Controls'));

@@ -1,0 +1,118 @@
+# Android local pilot runbook
+
+Status: preparation only, 15 December 2026. Signing is explicitly deferred by
+the operator. No accepted signed pilot is delivered by this document. The
+current normal release uses a provisional application ID and debug key.
+
+## Release manifest
+
+Complete these fields from the final accepted artifact, after WP21/WP22 pass:
+
+| Field | Required evidence |
+| --- | --- |
+| Source | Reviewed commit and build commands |
+| Toolchain | Flutter/Dart/JDK/Android/NDK versions and locked dependencies |
+| Identity | Agreed stable application ID and certificate SHA-256 fingerprint |
+| Version | Version name and increasing version code |
+| Artifact | APK filename, size and SHA-256 checksum |
+| Device support | Tested tablet firmware and capability limits |
+| Acceptance | Links to accessibility, security, recovery, offline and performance results |
+| Key custody | Owner and secure storage location, recorded privately; never the key/password |
+
+The APK signing key and encrypted-database key have separate purposes. Retain
+the pilot signing key securely for updates. Android Keystore protects the
+database key on the tablet; the APK signing key cannot decrypt event data.
+Keep signing material, device identifiers and event data outside the repository.
+
+## Install and update
+
+1. Use only the accepted APK and verify its SHA-256 against the manifest. Confirm
+   the application ID, version code and signing fingerprint using the local
+   Android SDK's APK inspection/signature tools before installation.
+2. If updating, first inspect the installed app's version and certificate. The
+   application ID and signing certificate must match, and the version code must
+   increase. Record synthetic rehearsal event/result counts in the private test
+   record before updating.
+3. Connect the authorised tablet using USB debugging, or use its supported local
+   APK installation flow. Document any installation restriction actually shown
+   by the Samsung firmware. Do not disable unrelated security controls.
+4. For an ADB update, use `adb -s <device> install -r <accepted.apk>`. Select the
+   device locally; never put its identifier into a public command transcript.
+5. If installation reports a signature/version conflict, stop and compare the
+   manifests. Do not uninstall or clear storage as a workaround: that can destroy
+   the local database and its key. The provisional app and final pilot can have
+   different identities; there is no approved export/import migration between
+   them.
+6. Open the app, authenticate normally when requested and verify the previous
+   synthetic events, guests, draw order, pending result and remaining-prize
+   count. Record the installed version and acceptance APK checksum.
+
+Update acceptance requires two builds with the final same ID and certificate,
+with synthetic data created in the older build. Installing the same current
+APK twice does not establish version-to-version update acceptance.
+
+## Synthetic rehearsal
+
+1. Create an event dated today in its selected time zone, with a test organiser,
+   capacity two, three prizes and ticket ranges 101–200 and 301–350. These give
+   150 eligible tickets; guest registration does not map guests to tickets.
+2. Register synthetic guests before first Play. Verify that registration cannot
+   expose the full roster or exceed capacity. Check a repeated submission does
+   not create an accidental duplicate.
+3. Choose bundled media, then import an authorised local synthetic image/video
+   through Android's document picker. Preview it and check the offline media
+   settings. Imported media remains local and encrypted.
+4. Check speaker/headset routing manually and prepare the presentation. Sound and
+   Do Not Disturb controls are manual where the device reports them unsupported.
+   Keep the visual winner usable with sound disabled.
+5. Start Play, draw once and note the committed ticket. Pause, explicitly Resume,
+   Stop and reopen the existing raffle through Resume. Confirm the same result,
+   prize count and ticket pool; do not start a replacement event to hide a defect.
+6. Finish the three prizes and inspect ordered saved results. Spin must be
+   unavailable once complete. Reopening or stopping must not reset winners.
+7. Repeat at 200% text and in portrait, landscape and split screen. Complete the
+   remaining attended TalkBack/keyboard checks before claiming accessibility
+   acceptance. Automated semantics are supporting evidence only.
+
+## Recovery and offline checks
+
+Use synthetic data only. Verify background/return, lock/unlock, rotation and
+split-screen return preserve pending winners and require explicit Resume where
+appropriate. A host-controlled force-stop test belongs in the acceptance record;
+ordinary operators should use Stop. Never use database edits or resets to fix a
+pending result.
+
+Perform the full rehearsal with network connectivity disabled using an agreed
+test window, then restore the tablet's prior network state. Independently inspect
+the final release manifest/traffic and backup/transfer exclusions; airplane mode
+alone proves neither privacy nor backup exclusion. OEM device-transfer routes
+remain unpassed until tested or specifically recorded as an accepted limitation.
+
+The performance record must include 100,000-ticket initialisation, at least
+1,000 committed draws under media load and a separate 30-minute session at the
+documented 60 Hz baseline. Record frame percentiles, missed frames, sampled/peak
+memory limits and thermal trend. Profile evidence must be labelled; release
+storage and durability checks must use an installed release build.
+
+## Data-loss policy and support
+
+Events are archived rather than permanently deleted. This version provides no
+portable backup/export, cloud recovery, result reset or redraw. Uninstalling,
+clearing app storage, losing the device or losing/invalidation of its database
+key can make records permanently unavailable. Do not promise recovery from an
+APK reinstall, signing key or operating-system backup.
+
+For a storage, authentication or recovery error, stop the affected operation and
+retain the installed app and its data. Record the visible error, app version and
+the action that preceded it privately. Do not publish guest names, imported media,
+database files, encryption material, device identifiers or raw device logs in a
+public issue. Do not replace an unreadable database with an empty one.
+
+## Handover gate
+
+WP23 remains blocked until WP21/WP22 are accepted, signing custody is agreed,
+the signed artifact/manifest is delivered, install/update preservation passes and
+the operator accepts the rehearsal on the tablet. iOS acceptance is separate.
+The parallel themed-animation feasibility investigation changes none of these
+gates until an implementation is approved and integrated; any later presentation
+change needs applicable performance/accessibility regression evidence.

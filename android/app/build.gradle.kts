@@ -83,6 +83,13 @@ android {
             }
         }
         release {
+            if (providers.environmentVariable("RUFFLE_M6_RELEASE_ISOLATED").orNull == "1") {
+                check(System.getenv().none { (key, value) ->
+                    key != "RUFFLE_M6_RELEASE_ISOLATED" &&
+                        key.startsWith("RUFFLE_") && key.endsWith("_ISOLATED") && value == "1"
+                })
+                applicationIdSuffix = ".m6release"
+            }
             if (providers.environmentVariable("RUFFLE_WP08_STARTUP_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp08startup"
             }

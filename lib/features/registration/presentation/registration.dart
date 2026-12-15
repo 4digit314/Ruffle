@@ -172,7 +172,7 @@ class _RegistrationEventsState extends ConsumerState<RegistrationEvents> {
                             '/register/${Uri.encodeComponent(event.id)}',
                           ),
                         ),
-                      Row(
+                      Wrap(
                         children: [
                           TextButton(
                             onPressed: page == 0
