@@ -96,7 +96,7 @@ def package():
               'lib/features/media/presentation/media_assignments_screen.dart',
               'lib/features/raffle/presentation/media_surface.dart']
     rights = {'version': 1, 'workItem': 'RUFFLE-ME-M8-12',
-        'artApproval': 'All included artwork and lighting choices owner-approved through the linked merged PRs. Integration and total APK ceiling remain subject to packaging review.',
+        'artApproval': 'All included artwork and lighting choices owner-approved through the linked merged PRs. Owner approved library integration and total size ceilings on 16 December 2026; see the issue #54 delivery record.',
         'sourceHashEncoding': 'SHA-256 of UTF-8 bytes with CRLF normalised to LF; thumbnail hashes are byte-exact. Historical authoring manifests describe their authoring revisions; this manifest hashes the packaged runtime sources.',
         'sharedSources': [source(p)[0] for p in shared], 'packs': packs,
         'totalThumbnailBytes': sum(e['thumbnailBytes'] for e in catalog['entries']),

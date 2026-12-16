@@ -1,7 +1,7 @@
 {
   "version": 1,
   "workItem": "RUFFLE-ME-M8-12",
-  "artApproval": "All included artwork and lighting choices owner-approved through the linked merged PRs. Integration and total APK ceiling remain subject to packaging review.",
+  "artApproval": "All included artwork and lighting choices owner-approved through the linked merged PRs. Owner approved library integration and total size ceilings on 16 December 2026; see the issue #54 delivery record.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalised to LF; thumbnail hashes are byte-exact. Historical authoring manifests describe their authoring revisions; this manifest hashes the packaged runtime sources.",
   "sharedSources": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "path": "lib/features/media/presentation/media_assignments_screen.dart",
-      "sha256": "342d564d78351515f6a486ad3a3ea950af991fae5f82699cb0744dc4c7b550ba"
+      "sha256": "5391bc4166e56141926df8895450071878bd5d16521c8686a627480151faf54a"
     },
     {
       "path": "lib/features/raffle/presentation/media_surface.dart",

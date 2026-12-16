@@ -37,6 +37,12 @@ For data-free interactive review, use `flutter run -t tool/theme_library_review.
 
 ## Package cost and remaining acceptance
 
-The matching universal release APK increases from **67,846,858 to 74,074,583 bytes** (**+6,227,725 bytes / 5.94 MiB**). The new library directory contributes **4,043,683 compressed bytes / 3.86 MiB**, including 191 posters and catalogue/rights/licence files. New MP4 and native dependency bytes are zero. Existing media and the 13 compared native engine/plugin/DEX files are byte-identical. The measurement record contains hashes, per-pack source/poster costs and per-ABI compiled deltas.
+The matching universal release APK increases from **67,846,858 to 74,074,615 bytes** (**+6,227,757 bytes / 5.94 MiB**). The new library directory contributes **4,043,712 compressed bytes / 3.86 MiB**, including 191 posters and catalogue/rights/licence files. New MP4 and native dependency bytes are zero. Existing media and the 13 compared native engine/plugin/DEX files are byte-identical. The measurement record contains hashes, per-pack source/poster costs and per-ABI compiled deltas.
 
 The approved M8 plan requires agreement on total library/APK ceilings after the first measured packaged build. Approved limits are **6 MiB compressed library assets, 8 MiB APK increase and 80 MiB total universal APK**, alongside the existing 5 MiB per-pack provisional budget. Owner approved the integration and these size limits on 16 December 2026. The owner also authorised commit, push and a PR for #54. The issue remains open for PR review and merge. Galaxy fresh-install/native/sustained runtime validation remains #55; physical iPad remains #56. No M6 work, device installation or app-data operation was performed.
+
+## PR #71 review
+
+Review found that the new theme selector did not enforce the existing 1,000-entry playlist limit. It now disables at the limit and rechecks capacity/busy state after the dialog returns, preserving the existing Save contract. Updated stale approval metadata and made the package audit enforce approved ceilings, verify every one of the 194 packaged library files (including current manifests/licence), and reject added/removed/changed engine/plugin/DEX entries.
+
+After the correction, Flutter analysis and the full **315-test suite passed in one run** with the locked SDK path configured for subprocess fixtures. A fresh universal release build passed; the table/aggregate now describe that corrected candidate. The APK is 32 bytes larger than the first approved measurement and remains within all approved ceilings. Approved art, scene contract, host rig, SDK/dependency locks and platform source are unchanged. No device or M6 acceptance claim is added.

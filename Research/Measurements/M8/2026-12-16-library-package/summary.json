@@ -5,11 +5,11 @@
   "baseCommit": "28e661a9442a9684b1e5bb6796b97e6f35276cfe",
   "baselineAPKBytes": 67846858,
   "baselineAPKSha256": "8f69de0d2dcb2eb490b48ed62e8b6d5ba3eced7c67e96d10ad001497311ab569",
-  "packagedAPKBytes": 74074583,
-  "packagedAPKSha256": "4f05422c311a50156c8403a1e7fc0ab51d25cd33d6bd5df249e388bbbd2c8a4c",
-  "apkDeltaBytes": 6227725,
-  "libraryAssetBytes": 4208275,
-  "libraryAssetCompressedBytes": 4043683,
+  "packagedAPKBytes": 74074615,
+  "packagedAPKSha256": "e7bbd4dede0c7e93770376a33aeb5fdf9d91065ff25ac398a8b8ec5adebf9336",
+  "apkDeltaBytes": 6227757,
+  "libraryAssetBytes": 4208320,
+  "libraryAssetCompressedBytes": 4043712,
   "libraryAssetFiles": 194,
   "basePresets": 50,
   "fixedChoices": 191,
@@ -119,9 +119,9 @@
       "newVideoBytes": 0
     }
   ],
-  "checks": "All 191 embedded PNG hashes match the package manifest; existing assets/media files unchanged; authoring/research/build files excluded.",
+  "checks": "All 194 embedded library asset hashes match the current package, including 191 PNGs and catalogue/rights/licence records; existing assets/media files unchanged; authoring/research/build files excluded.",
   "limits": "Source gzip is not compiled APK cost. Whole APK delta includes AOT for all three ABIs, icons, manifests, ZIP/signature overhead. No fresh-install device, sustained thermal/memory or physical iOS result is implied. #55/#56 stay open; M6 separate.",
-  "ceilingApproval": "Owner approved the integration and size limits on 16 December 2026: 6 MiB compressed library assets, 8 MiB matching universal APK increase, 80 MiB universal APK total; existing 5 MiB per-pack provisional budget retained.",
+  "ceilingApproval": "Owner approved integration and size limits on 16 December 2026: 6 MiB compressed library assets, 8 MiB matching universal APK increase, 80 MiB universal APK total; existing 5 MiB per-pack provisional budget retained.",
   "approvedCeilingsBytes": {
     "compressedLibraryAssets": 6291456,
     "matchingUniversalAPKIncrease": 8388608,

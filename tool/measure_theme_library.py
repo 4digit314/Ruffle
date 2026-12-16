@@ -29,8 +29,8 @@ def measure(baseline, packaged, output):
         if name.startswith(PREFIX + 'assets/media/'):
             assert after[name]['sha256'] == before[name]['sha256'], name
     # New Dart imports change libapp.so. Engine/plugin binaries and native DEX must not change.
-    native = [name for name in before if (name.startswith('lib/') and name.endswith('.so') and not name.endswith('/libapp.so')) or (name.startswith('classes') and name.endswith('.dex'))]
-    changed_native = [name for name in native if before[name]['sha256'] != after.get(name, {}).get('sha256')]
+    native = sorted({name for name in before.keys() | after.keys() if (name.startswith('lib/') and name.endswith('.so') and not name.endswith('/libapp.so')) or (name.startswith('classes') and name.endswith('.dex'))})
+    changed_native = [name for name in native if before.get(name, {}).get('sha256') != after.get(name, {}).get('sha256')]
     packs = []
     for pack in rights['packs']:
         keys = [e['thumbnail'] for e in catalogue['entries'] if e['family'] == pack['family']]
@@ -41,6 +41,11 @@ def measure(baseline, packaged, output):
             'posterAPKCompressedBytes': sum(after[PREFIX + key]['compressed'] for key in keys),
             'newVideoBytes': 0})
     library = {name: value for name, value in after.items() if name.startswith(PREFIX + 'assets/themes/')}
+    expected_library = {PREFIX + path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                        for path in (ROOT / 'assets/themes').rglob('*') if path.is_file()}
+    assert library.keys() == expected_library.keys()
+    for name, digest in expected_library.items():
+        assert library[name]['sha256'] == digest, name
     aot = [{'abi': name.split('/')[1], 'baselineBytes': before[name]['bytes'],
             'packagedBytes': after[name]['bytes'], 'deltaBytes': after[name]['bytes'] - before[name]['bytes']}
            for name in before if name.endswith('/libapp.so')]
@@ -56,9 +61,14 @@ def measure(baseline, packaged, output):
         'newMP4Bytes': 0, 'nativeDependenciesAdded': 0,
         'nativeBinaryAndDexFilesCompared': len(native), 'changedNativeBinaryOrDexFiles': changed_native,
         'aot': aot, 'packs': packs,
-        'checks': 'All 191 embedded PNG hashes match the package manifest; existing assets/media files unchanged; authoring/research/build files excluded.',
+        'checks': 'All 194 embedded library asset hashes match the current package, including 191 PNGs and catalogue/rights/licence records; existing assets/media files unchanged; authoring/research/build files excluded.',
         'limits': 'Source gzip is not compiled APK cost. Whole APK delta includes AOT for all three ABIs, icons, manifests, ZIP/signature overhead. No fresh-install device, sustained thermal/memory or physical iOS result is implied. #55/#56 stay open; M6 separate.',
-        'ceilingApproval': 'Pending owner agreement after this first measured packaged build.'}
+        'ceilingApproval': 'Owner approved integration and size limits on 16 December 2026: 6 MiB compressed library assets, 8 MiB matching universal APK increase, 80 MiB universal APK total; existing 5 MiB per-pack provisional budget retained.',
+        'approvedCeilingsBytes': {'compressedLibraryAssets': 6 * 1024**2, 'matchingUniversalAPKIncrease': 8 * 1024**2, 'universalAPKTotal': 80 * 1024**2, 'perProceduralPack': 5 * 1024**2}}
+    assert report['libraryAssetCompressedBytes'] <= report['approvedCeilingsBytes']['compressedLibraryAssets']
+    assert report['apkDeltaBytes'] <= report['approvedCeilingsBytes']['matchingUniversalAPKIncrease']
+    assert report['packagedAPKBytes'] <= report['approvedCeilingsBytes']['universalAPKTotal']
+    assert not changed_native, changed_native
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({key: report[key] for key in ['baselineAPKBytes','packagedAPKBytes','apkDeltaBytes','libraryAssetBytes','libraryAssetCompressedBytes','changedNativeBinaryOrDexFiles']}, indent=2))

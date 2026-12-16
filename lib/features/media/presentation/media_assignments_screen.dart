@@ -239,7 +239,7 @@ class _MediaAssignmentsState extends ConsumerState<MediaAssignmentsScreen> {
                           OutlinedButton.icon(
                             icon: const Icon(Icons.landscape),
                             label: const Text('Browse built-in themes'),
-                            onPressed: busy
+                            onPressed: busy || entries.length >= 1000
                                 ? null
                                 : () async {
                                     final entry = await showDialog<ThemeEntry>(
@@ -247,7 +247,12 @@ class _MediaAssignmentsState extends ConsumerState<MediaAssignmentsScreen> {
                                       builder: (_) =>
                                           const ThemeLibraryPicker(),
                                     );
-                                    if (!mounted || entry == null) return;
+                                    if (!mounted ||
+                                        entry == null ||
+                                        busy ||
+                                        entries.length >= 1000) {
+                                      return;
+                                    }
                                     setState(
                                       () => entries.add(
                                         DefaultEventMedia(

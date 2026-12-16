@@ -9,12 +9,12 @@ Baseline: merged PR #70, `28e661a9442a9684b1e5bb6796b97e6f35276cfe`. Candidate: 
 | Measure | Bytes | MiB |
 | --- | ---: | ---: |
 | Baseline universal APK | 67,846,858 | 64.70 |
-| Packaged universal APK | 74,074,583 | 70.64 |
-| Whole APK increase | 6,227,725 | 5.94 |
-| New library assets, uncompressed | 4,208,275 | 4.01 |
-| New library assets, ZIP compressed | 4,043,683 | 3.86 |
+| Packaged universal APK | 74,074,615 | 70.64 |
+| Whole APK increase | 6,227,757 | 5.94 |
+| New library assets, uncompressed | 4,208,320 | 4.01 |
+| New library assets, ZIP compressed | 4,043,712 | 3.86 |
 
-APK SHA-256 values, per-ABI AOT deltas and exact bytes are in `summary.json`. The new asset directory has 194 files: 191 PNG posters and three catalogue/rights/licence records. The PNG payload itself is 4,021,099 bytes. Existing `assets/media` entries are byte-identical. All 191 packaged PNG hashes match the manifest; no Research/build authoring directory is bundled. Thirteen engine/plugin shared-library and DEX entries were compared and are byte-identical; no native dependency was added. Three `libapp.so` AOT payloads grow by 655,360 / 753,664 / 720,896 uncompressed bytes (arm64 / armv7 / x64). The whole APK increase also includes compressed Dart AOT, icon, asset index, ZIP and signing overhead; it is not the sum of source gzip sizes.
+APK SHA-256 values, per-ABI AOT deltas and exact bytes are in `summary.json`. The new asset directory has 194 files: 191 PNG posters and three catalogue/rights/licence records. The PNG payload itself is 4,021,099 bytes. Existing `assets/media` entries are byte-identical. All 194 packaged library hashes match the current assets, including 191 PNGs and catalogue/rights/licence records; no Research/build authoring directory is bundled. Thirteen engine/plugin shared-library and DEX entries were compared and are byte-identical; no native dependency was added. Three `libapp.so` AOT payloads grow by 655,360 / 753,664 / 720,896 uncompressed bytes (arm64 / armv7 / x64). The whole APK increase also includes compressed Dart AOT, icon, asset index, ZIP and signing overhead; it is not the sum of source gzip sizes.
 
 ## Per-pack accounting
 
@@ -50,3 +50,5 @@ python tool/measure_theme_library.py build/m8-library-baseline.apk build/app/out
 ```
 
 This records build/ZIP/host-test evidence only. Fresh-install offline playback, rotation/interruption/lock on the Galaxy, normal-binding renderer comparison and sustained memory/thermal/native compatibility remain #55. Physical iPad fallback/parity remains #56. Neither gate nor M6 is closed by this measurement. No private records, identifiers, raw portraits/logs, imported media or signing material are included.
+
+PR #71 review corrected the theme selector’s missing 1,000-entry limit and refreshed approval metadata. A fresh build and full 315-test run passed. The corrected APK is 32 bytes larger than the first owner-approved measurement; the same approved ceilings are retained. The final package audit also enforces those ceilings and rejects added/removed/changed native entries. No device work or M6 change was performed.
