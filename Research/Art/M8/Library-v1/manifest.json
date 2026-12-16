@@ -1,0 +1,20 @@
+{
+  "workItem": "RUFFLE-ME-M8-12",
+  "files": [
+    {
+      "path": "picker-1280x800.png",
+      "bytes": 65779,
+      "sha256": "f61f6b81bfb329fa3d3410e52b608598f6639a6c6e3adc676dfba74e826c1a1e"
+    },
+    {
+      "path": "picker-320x480.png",
+      "bytes": 20750,
+      "sha256": "fee2dab3a6b79765762e399947405d7851e52623477e913f76de91f909cb639c"
+    },
+    {
+      "path": "picker-800x1280.png",
+      "bytes": 74091,
+      "sha256": "c34146348814f8ddcd90e17a960ca99eb3abe88c9231a0f0a8b771d2ab032391"
+    }
+  ]
+}

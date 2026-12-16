@@ -38,7 +38,7 @@ void main() {
           overlay = christmasLocationOverlays[preset]!;
       expect(p.validate(), isEmpty);
       expect(p.key, isNot(base.key));
-      expect(BundledMedia.lookup(p.key), isNull);
+      expect(BundledMedia.lookup(p.key), isNotNull);
       expect(p.skin, base.skin);
       expect(p.rigVersion, base.rigVersion);
       expect(p.geometry, same(base.geometry));

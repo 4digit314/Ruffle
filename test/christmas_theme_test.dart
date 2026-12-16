@@ -54,7 +54,7 @@ void main() {
       final definition = christmasContent[preset]!;
       expect(definition.validate(), isEmpty);
       expect(definition.renderers.nativeEffectLayers, 0);
-      expect(BundledMedia.lookup(preset.key), isNull);
+      expect(BundledMedia.lookup(preset.key), isNotNull);
       final snow = christmasSnow(preset);
       final repeated = christmasSnow(preset);
       expect(snow.length, 72);
