@@ -34,6 +34,8 @@ The [approved Denmark content](docs/m8-denmark-content.md) and [artwork review s
 
 The [approved French content and lighting options](docs/m8-france-content.md) and [artwork review set](Research/Art/M8/France-v1/README.md) deliver #51 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54�#56, separately from M6.
 
+The [Approved German content](docs/m8-germany-content.md) and [artwork/lighting review set](Research/Art/M8/Germany-v1/README.md) cover #52 using the finalized shared contract and unchanged approved host. Owner approved the artwork and all four lighting options on 16 December 2026; production packaging, Galaxy profiling and physical iPad validation remain #54-#56, separately from M6.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links
