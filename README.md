@@ -30,6 +30,8 @@ The [approved London/Britain content](docs/m8-britain-content.md) and [artwork r
 
 The [approved Tallinn/Estonia content](docs/m8-estonia-content.md) and [artwork review set](Research/Art/M8/Estonia-v1/README.md) deliver #49 through PR #62 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54–#56, separately from M6.
 
+The [approved Denmark content](docs/m8-denmark-content.md) and [artwork review set](Research/Art/M8/Denmark-v1/README.md) deliver #50 through PR #63 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54–#56, separately from M6.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links

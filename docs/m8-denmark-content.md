@@ -69,4 +69,9 @@ Visual inspection covered all six compositions, portrait Round Tower/midsummer, 
 
 Three runtime source files: **38,164 normalized UTF-8 bytes / 10,164 gzip bytes**. New bundled media: **0 bytes**. Review-only 35 PNGs and three GIFs: **4,544,861 bytes**. Eight pictures: approximately **96,864 command bytes** on the Flutter test renderer. Approved host cache: **21 textures / 3,053,304 decoded bytes**. Figures exclude process/GPU/compositor costs; source gzip does not measure compiled APK cost. No new APK delta, total library size or sustained runtime/thermal measurement is claimed.
 
-The owner approved the concrete [art review pack](../Research/Art/M8/Denmark-v1/README.md) on 16 December 2026 and authorised commit/push/PR, satisfying the art gate in the [approved plan](../Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md). #50 remains open until the authoring PR is reviewed and merged. Production packaging/UI is #54, Galaxy/native compatibility and sustained profiling #55, physical iPad #56. Existing winter/Christmas/Britain/Estonia/shared source and M6 remain untouched.
+The owner approved the concrete [art review pack](../Research/Art/M8/Denmark-v1/README.md) on 16 December 2026 and authorised commit/push/PR, satisfying the art gate in the [approved plan](../Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md). #50 is delivered by PR #63 as the content-authoring batch. Production packaging/UI is #54, Galaxy/native compatibility and sustained profiling #55, physical iPad #56. Existing winter/Christmas/Britain/Estonia/shared source and M6 remain untouched.
+
+
+## PR #63 review
+
+Owner requested review, fixes, merge and closure of #50 on 16 December 2026. Review found no blocking runtime defects; the main README now links to this delivery and the approved artwork. Fresh formatting verification and Flutter analysis passed, and all 65 relevant tests passed again. Verified ten normalized source hashes, all 38 byte-exact exports, recorded source/gzip costs and three 120-frame / 60-second GIFs. No runtime/artwork/shared-contract changes were needed; packaging and physical-device gates above remain open.

@@ -2,7 +2,7 @@
   "workItem": "RUFFLE-ME-M8-08",
   "milestone": "RUFLE-M8",
   "base": "1329a96dc91c644bc79f2499141fa1ed4656d3fb",
-  "sourceState": "Owner-approved Danish authoring source and review exports for the #50 PR on branch codex/m8-denmark-content. Production bundling remains #54; M6 separate.",
+  "sourceState": "Owner-approved Danish authoring source and review exports for PR #63. Owner instructed review, fixes, merge and closure of #50 on 16 December 2026. Production bundling remains #54; M6 separate.",
   "artApproval": "Owner approved the six Danish individual sub-themes and travel montage on 16 December 2026 and explicitly authorised commit, push and a PR for #50. Approved host #45/#58 reused unchanged.",
   "rights": "New original procedural Ruffle artwork; references inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font data not distributed. Contemporary clothing and original generic coast/community setting; no universal national costume, named festival performance or lighthouse-replica claim.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
@@ -26,7 +26,8 @@
     "denmarkTestsPassed": 13,
     "finalDenmarkAfterCompositionCorrections": "13 passed",
     "previewExporter": "passed after final composition corrections",
-    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates.",
+    "prReview": "Fresh formatting verification, Flutter analysis and all 65 relevant tests passed. Ten source hashes, all 38 export hashes, source/gzip costs and three complete 60-second GIFs verified. README delivery link added; no runtime/artwork changes required."
   },
   "referencesChecked": "16 December 2026",
   "references": [
