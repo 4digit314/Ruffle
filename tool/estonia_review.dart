@@ -13,6 +13,7 @@ class EstoniaReview extends StatefulWidget {
 
 class _EstoniaReviewState extends State<EstoniaReview> {
   EstoniaPreset preset = EstoniaPreset.oldTown;
+  EstoniaTimeOfDay timeOfDay = EstoniaTimeOfDay.daylight;
   bool paused = false, reduced = false;
   int celebration = 0;
   @override
@@ -22,6 +23,7 @@ class _EstoniaReviewState extends State<EstoniaReview> {
       children: [
         EstoniaScene(
           preset: preset,
+          timeOfDay: timeOfDay,
           paused: paused,
           reducedMotion: reduced,
           celebration: celebration,
@@ -60,6 +62,30 @@ class _EstoniaReviewState extends State<EstoniaReview> {
                         ],
                         onChanged: (p) {
                           if (p != null) setState(() => preset = p);
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width:
+                          MediaQuery.sizeOf(context).width.clamp(0, 320) - 24,
+                      child: DropdownButton<EstoniaTimeOfDay>(
+                        isExpanded: true,
+                        value: timeOfDay,
+                        dropdownColor: const Color(0xff263c50),
+                        style: const TextStyle(color: Colors.white),
+                        items: [
+                          for (final light in EstoniaTimeOfDay.values)
+                            DropdownMenuItem(
+                              value: light,
+                              child: Text(
+                                light.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (light) {
+                          if (light != null) setState(() => timeOfDay = light);
                         },
                       ),
                     ),

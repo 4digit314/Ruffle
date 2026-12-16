@@ -11,6 +11,7 @@ import 'estonia_artwork.dart';
 class EstoniaScene extends StatefulWidget {
   const EstoniaScene({
     this.preset = EstoniaPreset.oldTown,
+    this.timeOfDay = EstoniaTimeOfDay.daylight,
     this.paused = false,
     this.reducedMotion = false,
     this.revealing = false,
@@ -18,6 +19,7 @@ class EstoniaScene extends StatefulWidget {
     super.key,
   });
   final EstoniaPreset preset;
+  final EstoniaTimeOfDay timeOfDay;
   final bool paused, reducedMotion, revealing;
   final int celebration;
   @override
@@ -29,7 +31,8 @@ class _EstoniaSceneState extends State<EstoniaScene>
   final time = WinterClock();
   final artwork = EstoniaArtwork();
   late EstoniaPreset preset;
-  EstoniaPreset? pending;
+  late EstoniaTimeOfDay lighting;
+  ({EstoniaPreset preset, EstoniaTimeOfDay lighting})? pending;
   int previousFrame = 0;
   bool foreground = true;
 
@@ -37,6 +40,7 @@ class _EstoniaSceneState extends State<EstoniaScene>
   void initState() {
     super.initState();
     preset = widget.preset;
+    lighting = widget.timeOfDay;
     WidgetsBinding.instance.addObserver(this);
     foreground =
         WidgetsBinding.instance.lifecycleState == null ||
@@ -65,8 +69,9 @@ class _EstoniaSceneState extends State<EstoniaScene>
     }
   }
 
-  void select(EstoniaPreset next) {
-    preset = next;
+  void select(({EstoniaPreset preset, EstoniaTimeOfDay lighting}) next) {
+    preset = next.preset;
+    lighting = next.lighting;
     previousFrame = 0;
     time.reset();
   }
@@ -104,12 +109,12 @@ class _EstoniaSceneState extends State<EstoniaScene>
   @override
   void didUpdateWidget(EstoniaScene old) {
     super.didUpdateWidget(old);
-    if (widget.preset == preset) {
+    if (widget.preset == preset && widget.timeOfDay == lighting) {
       pending = null;
     } else if (widget.revealing || pending != null) {
-      pending = widget.preset;
+      pending = (preset: widget.preset, lighting: widget.timeOfDay);
     } else {
-      select(widget.preset);
+      select((preset: widget.preset, lighting: widget.timeOfDay));
     }
     if (old.celebration != widget.celebration) {
       time.celebrate();
@@ -145,6 +150,7 @@ class _EstoniaSceneState extends State<EstoniaScene>
                 preset,
                 time,
                 static: staticMode,
+                timeOfDay: lighting,
               ),
             ),
           ),
@@ -182,11 +188,13 @@ class EstoniaFramePainter extends CustomPainter {
     this.preset,
     this.time, {
     required this.static,
+    this.timeOfDay = EstoniaTimeOfDay.daylight,
   }) : super(repaint: time);
   final EstoniaArtwork artwork;
   final EstoniaPreset preset;
   final WinterClock time;
   final bool static;
+  final EstoniaTimeOfDay timeOfDay;
   SceneRole get role => static
       ? SceneRole.poster
       : time.celebrationProgress != null
@@ -209,11 +217,13 @@ class EstoniaFramePainter extends CustomPainter {
     role,
     seconds,
     ambientSeconds: ambientSeconds,
+    timeOfDay: timeOfDay,
   );
   @override
   bool shouldRepaint(EstoniaFramePainter old) =>
       old.artwork != artwork ||
       old.preset != preset ||
       old.static != static ||
+      old.timeOfDay != timeOfDay ||
       old.time != time;
 }
