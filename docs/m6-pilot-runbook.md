@@ -8,7 +8,9 @@ The [M6 validation record](m6-android-validation.md) now contains passing
 30-minute profile-load and installed isolated-release storage, recovery and
 startup results. Those synthetic APKs are acceptance probes; use a separately
 accepted final artifact for the installation/update steps below. Attended
-TalkBack, remaining release acceptance and signing still prevent pilot sign-off.
+Remaining release acceptance and signing still prevent pilot sign-off.
+The operator removed TalkBack from app requirements on 16 December 2026;
+it is no longer an outstanding rehearsal or pilot gate.
 
 ## Current manual-test build
 
@@ -24,7 +26,8 @@ the relevant media settings. Keep the existing event lock rules: configure
 event media before first Play, or create a synthetic event for the rehearsal.
 Use the synthetic rehearsal below to test a complete raffle. Verify the scene
 freezes during Pause and winner reveal, resumes when appropriate, and stays
-still with Reduced motion enabled. TalkBack and signing remain deferred.
+still with Reduced motion enabled. Signing, decoder-budget review and further
+worst-case automated checks remain deferred.
 
 ## Release manifest
 
@@ -93,7 +96,7 @@ APK twice does not establish version-to-version update acceptance.
 6. Finish the three prizes and inspect ordered saved results. Spin must be
    unavailable once complete. Reopening or stopping must not reset winners.
 7. Repeat at 200% text and in portrait, landscape and split screen. Complete the
-   remaining attended TalkBack/keyboard checks before claiming accessibility
+   remaining attended keyboard/control checks before claiming accessibility
    acceptance. Automated semantics are supporting evidence only.
 
 ## Recovery and offline checks

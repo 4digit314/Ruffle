@@ -12,6 +12,13 @@
 
 ## 1. Scope and decision record
 
+**Approved scope amendment — 16 December 2026:** TalkBack is removed from the
+app requirements and Android acceptance gates at the operator's request.
+Existing semantic labels, visual winner clarity, scalable text, contrast,
+keyboard operation and reduced motion remain useful and required. VoiceOver
+remains in the iOS acceptance scope. Historical deferred TalkBack checks are
+superseded by this change; no TalkBack pass is claimed.
+
 The user approved the architecture recommendations and then selected Samsung Galaxy Tab S10+ and local test distribution. This design makes that architecture implementable. It does not authorise application implementation or GitHub publishing before the companion plan's approval gate.
 
 The application runs offline on one device. Admin users authenticate using an enrolled device credential. Participants can append guest names before first Play and operate the raffle without admin authentication. Every entered ticket is eligible independently of guest registration. There are no ticket sales, payments, ticket-to-person assignments, cloud accounts, exports, cross-device operations, redraws, result resets or permanent deletion controls in v1.

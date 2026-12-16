@@ -10,18 +10,21 @@ remains a separate, unpassed project gate.
 
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
-| [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Automated adaptive, contrast, touch-target, focus/keyboard, empty/error and enlarged-text rehearsal checks pass | Attended TalkBack raffle and physical accessibility acceptance |
+| [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Automated adaptive, contrast, touch-target, focus/keyboard, empty/error and enlarged-text rehearsal checks pass | Recorded hands-on enlarged-text, controls and applicable keyboard rehearsal; TalkBack removed from scope |
 | [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer, decoder-budget review, and WP21 acceptance |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
 
 On 15 December, the operator additionally deferred the decoder-budget review
 and further worst-case automated checks for #22, and requested a default theme
 animation plus an ordinary local app deployment for manual testing. AC12 stays
-open with these deferrals recorded on the issue/board. TalkBack and signing
-remain deferred; the parallel animation feasibility research stays separate.
+open with these deferrals recorded on the issue/board. Signing remains deferred;
+TalkBack was subsequently removed from scope on 16 December. The parallel
+animation feasibility research stays separate.
 
-The operator explicitly deferred attended TalkBack for this batch on
-15 December. Automated semantics checks do not pass physical TalkBack acceptance.
+The operator explicitly deferred attended TalkBack on 15 December, then removed
+it from app requirements and acceptance gates on 16 December. It is not a pending
+M6 requirement. Existing semantic labels and the other accessibility requirements
+remain in place; no TalkBack validation pass is claimed.
 No existing app data is removed or migrated by the test setup. Device integration
 must use an isolated synthetic-test package and must never uninstall the main app.
 
@@ -100,7 +103,8 @@ unavailable or deferred checks explicitly and leave their issues open.
 
 ## Continued QA work
 
-The operator deferred signing as well as attended TalkBack. The
+On 15 December, the operator deferred signing as well as attended TalkBack;
+the TalkBack requirement was removed on 16 December. The
 [pilot runbook](m6-pilot-runbook.md) is a preparation document; these deferrals
 do not pass the remaining acceptance gates. The parallel themed-animation
 feasibility investigation is separate from this baseline.
@@ -111,7 +115,8 @@ Previous/Next now wrap. The extended registration/navigation/recovery/empty/erro
 tests passed after the fix, including six Play/registration/roster empty/error
 checks. Presentation checks at all three sizes also pass
 text-contrast and Android touch-target guidelines and keyboard traversal to
-Controls after the toolbar hides. Physical TalkBack remains untested.
+Controls after the toolbar hides. Physical TalkBack was not tested and is no
+longer required following the 16 December scope change.
 
 The new soak fixture uses an imported 100 MiB encrypted MP4, consisting of the
 original moving 1280×720 H.264 clip plus an ISO BMFF free box. It does not imply
@@ -241,7 +246,7 @@ test. Raw release logs and backup attempts remain local under `.project-setup`.
 
 ## Remaining M6 gates
 
-WP21 still needs the operator-deferred attended TalkBack rehearsal. Following
+WP21 still needs recorded hands-on controls and enlarged-text rehearsal. Following
 the continuation below, WP22 retains attended release split-screen, secure screen
 lock/unlock and physical Bluetooth-disconnect checks, OEM transfer behaviour and
 review of the decoder memory budget. M5's passing attended interruption runs
@@ -255,7 +260,8 @@ these results. iOS remains in the project scope and unvalidated in this batch.
 
 ## Automated release continuation — 15 December 2026
 
-The continued #22 batch keeps signing and attended TalkBack deferred. Its native
+The 15 December #22 batch kept signing and attended TalkBack deferred; TalkBack
+was removed from requirements on 16 December. Its native
 test control is compiled only when `RUFFLE_M6_RELEASE_ISOLATED=1`, checks the
 exact isolated application ID, and is absent from the ordinary release source
 set. It never changes device credentials or another application's Keystore.
@@ -473,5 +479,27 @@ fatal/Flutter error markers. It is left installed and open for the operator's
 manual rehearsal. Existing test/research packages were untouched. Screenshot
 and raw process logs remain ignored and local. This deployment is not final
 signed pilot delivery or a version-to-version update-preservation acceptance.
-TalkBack, signing, decoder-budget review and further worst-case checks stay
-explicitly deferred, with remaining attended/OEM acceptance open on #22.
+Signing, decoder-budget review and further worst-case checks stay explicitly
+deferred, with remaining attended/OEM acceptance open on #22. TalkBack was
+removed from app requirements on 16 December and is no longer an acceptance gate.
+
+## Requirements/status review — 16 December 2026
+
+The operator removed TalkBack from app requirements altogether. WP21, shared
+AC15, the technical design, implementation/project plans and runbook reflect
+this authorised scope change. Existing semantic labels remain; historical
+TalkBack observations and optional legacy probes are not acceptance requirements.
+VoiceOver remains an iOS requirement; this Android batch does not validate it.
+
+GitHub is the operator-designated source of test status. Both the GitHub
+connector and a direct API read of #22 showed all 13 manual result fields blank,
+all manual checkboxes unchecked and zero comments (last issue update
+15 December 2026, 17:14 UTC, before this scope update). No reported manual
+failure is therefore available to reproduce or fix, and none is marked passed.
+The existing manual checklist stays open. Signing, decoder-budget review and
+further worst-case automated checks remain explicitly deferred.
+
+This documentation/requirements-only revision passes Flutter analysis with no
+issues, project-manifest JSON validation (26 work items, TalkBack absent from
+work summaries/acceptance text and iOS VoiceOver retained), and `git diff --check`.
+Runtime code and the installed manual-test APK are unchanged by this revision.

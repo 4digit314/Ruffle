@@ -12,6 +12,12 @@
 
 ## 1. Intended outcome and authorisation
 
+**Approved scope amendment — 16 December 2026:** the operator removed TalkBack
+from the app requirements and acceptance gates. WP21 and AC15 below reflect
+that change. Layout, 200% text, contrast, keyboard, reduced motion and labelled
+controls remain required. VoiceOver remains an iOS acceptance requirement.
+Earlier records of deferred TalkBack testing are historical, not outstanding work.
+
 **Approval record:** The user replied “implementation plan approved” on 9 December 2026. The proposal wording below is retained as the approved baseline; the separate approval gate is now satisfied. GitHub setup is proceeding under that authorisation. Application implementation has not started.
 
 Deliver an offline tablet raffle app with authenticated event administration, restricted guest entry, fair draws without duplicate tickets, recoverable progress, encrypted local records/media and an accessible full-screen presentation. Accept the first Android pilot on the user's Samsung Galaxy Tab S10+ using its actual installed firmware. The initial distribution path is a local signed APK, not a store listing.
@@ -104,7 +110,7 @@ Priority: **P0** required for correct/secure operation or feasibility; **P1** re
 | WP18 | P4 | Settings/Media | P1 | Add home/event media assignments, single/ordered/random modes, dwell/crop, settings groups, bundled licensed assets and immutable event snapshots. | WP17, WP10 | 2–3 |
 | WP19 | P4 | UX/Raffle | P1 | Build adaptive half-wheel, readable winner/counter, visual sample segments, reduced-motion path and sound cue from committed results only. | WP14, WP15, WP17, WP18 | 3–5 |
 | WP20 | P4 | UX/Platform | P0 | Integrate preparation, Play/Pause/Resume/Stop, toolbar gesture plus accessible controls, interruption handling, audio routing and restoration. | WP19, WP09 | 3–4 |
-| WP21 | P5 | UX | P1 | Verify/fix phone/tablet resizing, 200% text, TalkBack, focus/keyboard, contrast, error/empty states and rehearsal UX on Tab S10+. | WP11, WP12, WP20 | 2–3 |
+| WP21 | P5 | UX | P1 | Verify/fix phone/tablet resizing, 200% text, focus/keyboard, contrast, error/empty states and rehearsal UX on Tab S10+. | WP11, WP12, WP20 | 2–3 |
 | WP22 | P5 | Quality | P0 | Run encrypted integration/recovery/offline/security matrix, maximum-size load and 30-minute thermal/frame/memory session; resolve acceptance defects. | WP21, WP15 | 4–6 |
 | WP23 | P5 | Release | P0 | Deliver signed local APK, checksum/version, synthetic rehearsal data guidance, install/update smoke evidence and pilot runbook; user acceptance on Tab S10+. | WP22 | 1–2 |
 | WP24 | P6 | iOS/Platform | P0 | Productionise iOS key/media/device adapters, UI surface, permission strings, interruption/background handling and signing/build reproducibility. | WP04, WP20 | 4–6 |
@@ -147,7 +153,7 @@ Review estimates after WP03/WP04. If encrypted byte-source playback requires a m
 | AC12 | Wheel/video/celebration run together with bounded memory and measured target latency; media failure falls back without affecting draw identity. | WP17, WP19, WP22 |
 | AC13 | Pause/Resume/Stop/Back, device rotation, split-screen, background, screen lock, audio/Bluetooth disconnect and denied DND preserve winners and restore only supported owned changes. | WP09, WP20, WP22 |
 | AC14 | Event-local date works across zones/DST; current start time ignored; unstarted past event excluded; existing unfinished run has separate permitted Resume entry. | WP10, WP13, WP15 |
-| AC15 | TalkBack/VoiceOver, 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled. | WP21, WP25 |
+| AC15 | 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled. VoiceOver additionally applies on iOS. | WP21, WP25 |
 | AC16 | Cold/warm timings, draw p95, 100k initialisation and 30-minute frame/memory/thermal results are captured with exact build/device settings; failures are resolved or specifically reviewed. | WP22, WP25 |
 | AC17 | APK installs locally and updates over prior same-ID/same-signature build without erasing test events; data remains offline and unbacked-up under tested routes; recorded checksum matches installed artifact. | WP23 |
 | AC18 | iPad passes applicable AC01–AC16; manual-only controls are labelled honestly; iOS evidence is not inferred from Android results. | WP04, WP24, WP25 |
