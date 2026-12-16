@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ruffle/features/media/application/host_motion.dart';
+import 'package:ruffle/features/media/application/winter_scene_contract.dart';
 import 'package:ruffle/features/media/presentation/host_rig.dart';
 
 void main() {
@@ -48,8 +49,8 @@ void main() {
     }
     for (var t = 0; t < 60; t++) {
       expect(
-        winterHostMoment(t.toDouble(), 314),
-        winterHostMoment(t + 8 * 60 * 60.0, 314),
+        winterAmbientTimeline.moment(t.toDouble(), 314),
+        winterAmbientTimeline.moment(t + 8 * 60 * 60.0, 314),
       );
     }
   });

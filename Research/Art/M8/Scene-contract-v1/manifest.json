@@ -1,0 +1,314 @@
+{
+  "contractVersion": 1,
+  "scope": "RUFFLE-ME-M8-04",
+  "reviewOnly": true,
+  "guides": "Gold rectangles: advisory quiet regions; circle: responsive host anchor. Not app controls.",
+  "records": [
+    {
+      "preset": "ruffle.winter.v1.evening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "sheet": "evening-640x400.png",
+      "particles": 120,
+      "rig": 1,
+      "skin": "inkWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 314,
+        "host": 314,
+        "overlay": 21372
+      },
+      "palette": {
+        "sky": 4279708745,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.evening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "sheet": "evening-400x640.png",
+      "particles": 120,
+      "rig": 1,
+      "skin": "inkWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 314,
+        "host": 314,
+        "overlay": 21372
+      },
+      "palette": {
+        "sky": 4279708745,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.evening",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "sheet": "evening-320x400.png",
+      "particles": 120,
+      "rig": 1,
+      "skin": "inkWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 314,
+        "host": 314,
+        "overlay": 21372
+      },
+      "palette": {
+        "sky": 4279708745,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.blue-hour",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "sheet": "blueHour-640x400.png",
+      "particles": 80,
+      "rig": 1,
+      "skin": "penInk",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 271,
+        "host": 271,
+        "overlay": 21321
+      },
+      "palette": {
+        "sky": 4281355368,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.blue-hour",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "sheet": "blueHour-400x640.png",
+      "particles": 80,
+      "rig": 1,
+      "skin": "penInk",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 271,
+        "host": 271,
+        "overlay": 21321
+      },
+      "palette": {
+        "sky": 4281355368,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.blue-hour",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "sheet": "blueHour-320x400.png",
+      "particles": 80,
+      "rig": 1,
+      "skin": "penInk",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 271,
+        "host": 271,
+        "overlay": 21321
+      },
+      "palette": {
+        "sky": 4281355368,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.quiet-night",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "sheet": "quietNight-640x400.png",
+      "particles": 48,
+      "rig": 1,
+      "skin": "pencilWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 161,
+        "host": 161,
+        "overlay": 21223
+      },
+      "palette": {
+        "sky": 4279311413,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.quiet-night",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "sheet": "quietNight-400x640.png",
+      "particles": 48,
+      "rig": 1,
+      "skin": "pencilWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 161,
+        "host": 161,
+        "overlay": 21223
+      },
+      "palette": {
+        "sky": 4279311413,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    },
+    {
+      "preset": "ruffle.winter.v1.quiet-night",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "sheet": "quietNight-320x400.png",
+      "particles": 48,
+      "rig": 1,
+      "skin": "pencilWash",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "seeds": {
+        "weather": 161,
+        "host": 161,
+        "overlay": 21223
+      },
+      "palette": {
+        "sky": 4279311413,
+        "ink": 4280695888,
+        "snow": 4292667370,
+        "wash": 4285632163,
+        "light": 4294956941,
+        "accent": 4293315214
+      },
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "runtimeMediaBytesAdded": 0,
+      "validationErrors": []
+    }
+  ]
+}

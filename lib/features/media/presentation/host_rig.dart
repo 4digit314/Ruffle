@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../application/host_motion.dart';
+import '../application/scene_contract.dart';
+import '../application/winter_scene_contract.dart';
 
 /// Original jointed artwork: parts include overlap beyond their pivots.
 /// One selected skin is recorded once; its native pictures are explicitly freed.
@@ -659,11 +661,14 @@ void paintHost(
   Canvas canvas,
   Size viewport,
   HostArtwork artwork,
-  HostPose pose,
-) {
+  HostPose pose, {
+  SceneGeometry? geometry,
+}) {
   final scale = math.min(viewport.width, viewport.height) / 1050;
   canvas.save();
-  canvas.translate(viewport.width * .82, viewport.height * .78);
+  final layout = geometry ?? winterGeometry;
+  final anchor = layout.project(layout.anchors[SceneAnchor.host]!, viewport);
+  canvas.translate(anchor.dx, anchor.dy);
   canvas.scale(scale);
   canvas.drawOval(const Rect.fromLTWH(-33, 82, 75, 8), artwork.shadowPaint);
   if (pose.opacity < .999) {
