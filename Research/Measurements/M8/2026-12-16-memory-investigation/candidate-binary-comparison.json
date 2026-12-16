@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "dartBinaryChangedForCachedDrawing": true,
+    "dartBinaryUnchangedForComposeOnlyCorrection": true,
+    "androidDexChangedForComposeCorrection": true
+  },
+  "entriesSha256": {
+    "20261216-032652": {
+      "classes.dex": "2353910f416f263a63fe4159ea1e54a01c896b7c1412601c34dc5560785320ad",
+      "classes2.dex": "87ffcff6c52fd4d685cf3cd1105a6590a89171d34f3545e3f514ed895180958d",
+      "classes3.dex": "035ab9c439624d3e6d6d1d9bcccdee930c57beed97e1bc43a831f41425e46f62",
+      "classes4.dex": "755fc768ec6de5ed43e48acd9ed7b2e8e644e73a54610b6aad59e1d7855d50b3",
+      "classes7.dex": "69cf070d52e7b64c8661d789d02572c180a7827079aad640db8442d218eb4de8",
+      "classes8.dex": "98190b48822d58307cb21a922e1a750675b4a1e9b90bb20ff9da47070df21104",
+      "classes9.dex": "aebf018b9265cfa2d11d78dad9972255e86862434503d7876e00c7395f504f7d",
+      "classes6.dex": "cd3c12c9e61004f809ea9c0320ee586d2ead599d3fefba7e202abda7b76eee81",
+      "lib/arm64-v8a/libapp.so": "0b4f5452108291289dfc0e72ab5d3d3dbc63a678aa0e86d770c129e408204004",
+      "classes5.dex": "3d2f0a3a4dee7d319d69a706decc6239401717c866ed3b68d0a17cec87394a8c"
+    },
+    "20261216-040321": {
+      "classes.dex": "2353910f416f263a63fe4159ea1e54a01c896b7c1412601c34dc5560785320ad",
+      "classes2.dex": "87ffcff6c52fd4d685cf3cd1105a6590a89171d34f3545e3f514ed895180958d",
+      "classes3.dex": "035ab9c439624d3e6d6d1d9bcccdee930c57beed97e1bc43a831f41425e46f62",
+      "classes4.dex": "755fc768ec6de5ed43e48acd9ed7b2e8e644e73a54610b6aad59e1d7855d50b3",
+      "classes7.dex": "69cf070d52e7b64c8661d789d02572c180a7827079aad640db8442d218eb4de8",
+      "classes8.dex": "98190b48822d58307cb21a922e1a750675b4a1e9b90bb20ff9da47070df21104",
+      "classes9.dex": "aebf018b9265cfa2d11d78dad9972255e86862434503d7876e00c7395f504f7d",
+      "classes6.dex": "cd3c12c9e61004f809ea9c0320ee586d2ead599d3fefba7e202abda7b76eee81",
+      "classes5.dex": "3d2f0a3a4dee7d319d69a706decc6239401717c866ed3b68d0a17cec87394a8c",
+      "lib/arm64-v8a/libapp.so": "081470e9c497efb121d7bc24a9e9d87a3dd44e4beff493dc5799994ea1c7e59a"
+    },
+    "20261216-041423": {
+      "classes.dex": "2353910f416f263a63fe4159ea1e54a01c896b7c1412601c34dc5560785320ad",
+      "classes2.dex": "87ffcff6c52fd4d685cf3cd1105a6590a89171d34f3545e3f514ed895180958d",
+      "classes3.dex": "035ab9c439624d3e6d6d1d9bcccdee930c57beed97e1bc43a831f41425e46f62",
+      "classes4.dex": "755fc768ec6de5ed43e48acd9ed7b2e8e644e73a54610b6aad59e1d7855d50b3",
+      "classes7.dex": "69cf070d52e7b64c8661d789d02572c180a7827079aad640db8442d218eb4de8",
+      "classes8.dex": "98190b48822d58307cb21a922e1a750675b4a1e9b90bb20ff9da47070df21104",
+      "classes9.dex": "aebf018b9265cfa2d11d78dad9972255e86862434503d7876e00c7395f504f7d",
+      "classes5.dex": "3d2f0a3a4dee7d319d69a706decc6239401717c866ed3b68d0a17cec87394a8c",
+      "lib/arm64-v8a/libapp.so": "081470e9c497efb121d7bc24a9e9d87a3dd44e4beff493dc5799994ea1c7e59a",
+      "classes6.dex": "2b10c1da3acf866c51fd90a460c4589ce8df550dc324ad7baaf058e526a9d3c0"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "run": "20261216-024816",
+  "completed30Minutes": false,
+  "intentionalInterruption": "Rejected for continuing graphics growth; HOME then returned to M8 to let failure/teardown run. Not a passing sustained trial.",
+  "lastValidSeconds": 410.302,
+  "startPssMiB": 359.44921875,
+  "lastPssMiB": 571.8642578125,
+  "startGraphicsMiB": 170.556640625,
+  "lastGraphicsMiB": 355.271484375,
+  "cpuPercentOneCore": 78.55750154764051,
+  "restoration": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "apkBytes": 57300327,
+  "apkSha256": "c7dfa78ce4fce7678542519dc569fe6c9a5b826ce061dda7d7f19fce7590fc4a"
+}

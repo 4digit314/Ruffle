@@ -1,0 +1,102 @@
+[
+  {
+    "nearSampleSeconds": 650.427,
+    "memory": {
+      "type": "MemoryUsage",
+      "heapUsage": 13249728,
+      "heapCapacity": 14356480,
+      "externalUsage": 2144
+    },
+    "dartVmAllocations": {
+      "children": [
+        {
+          "name": "Profiler",
+          "description": "Samples from the Dart VM's profiler",
+          "size": 19681280,
+          "children": []
+        },
+        {
+          "name": "Timeline",
+          "description": "Timeline events from dart:developer and Dart_RecordTimelineEvent",
+          "size": 3690496,
+          "children": []
+        },
+        {
+          "name": "Zone",
+          "description": "Arena allocation in the Dart VM",
+          "size": 262144,
+          "children": []
+        },
+        {
+          "name": "Page Cache",
+          "description": "Cached heap regions",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "IsolateGroup vm-service",
+          "description": "Dart heap capacity",
+          "size": 5767168,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 3956640,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 1810528,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "IsolateGroup main",
+          "description": "Dart heap capacity",
+          "size": 14356480,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 13420880,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 935600,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "name": "Dart VM",
+      "description": "",
+      "size": 43757568
+    },
+    "timeline": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": [
+        "Dart",
+        "Embedder",
+        "GC",
+        "Microtask"
+      ]
+    }
+  }
+]

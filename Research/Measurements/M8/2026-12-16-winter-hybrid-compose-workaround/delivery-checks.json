@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-16",
+  "ownerArtworkApproval": "recorded",
+  "flutterAnalysis": "passed; no issues",
+  "fullFlutterSuiteTestsPassedAcrossRunAndCorrectedRerun": 194,
+  "initialFullRun": {
+    "passed": 191,
+    "environmentFailures": 3,
+    "reason": "Child crash tests could not find flutter on PATH"
+  },
+  "correctedFailedTestRerun": {
+    "passed": 3,
+    "failed": 0,
+    "setup": "RUFFLE_FLUTTER_COMMAND set to the established SDK executable"
+  },
+  "androidJUnitTests": 10,
+  "androidJUnitFailures": 0,
+  "androidJUnitErrors": 0,
+  "measuredSourceFilesUnchanged": true,
+  "approvedReviewArtifactsUnchanged": true,
+  "memoryScreenPassed": true,
+  "releaseApkSha256": "16f98d5178dc69061d7457b53da38bf66d4678b4c5eccebe1ec711c97f5172f4",
+  "noSourcePortraitsSdkKeysDatabasesOrRawLogsInDelivery": true,
+  "m6Scope": "excluded",
+  "historicalMeasurementAndPublicationReceipts": "Preserved unchanged; their pending/uncommitted state predates owner approval",
+  "generatedSvgFormatting": {
+    "trailingWhitespaceRemoved": true,
+    "svgPathCoordinatesUnchanged": true,
+    "files": 5
+  }
+}

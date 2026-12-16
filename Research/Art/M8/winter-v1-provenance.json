@@ -1,0 +1,60 @@
+{
+  "pack": "ruffle.winter.v1",
+  "revision": "winter-host-v1-owner-approved",
+  "milestone": "RUFLE-M8",
+  "issues": [
+    43,
+    44,
+    45,
+    57
+  ],
+  "artApproval": "approved by owner on 2026-12-16: implemented host likeness/style and winter artwork",
+  "presets": [
+    {
+      "key": "ruffle.winter.v1.evening",
+      "seed": 314,
+      "particles": 120,
+      "hostDirection": "01"
+    },
+    {
+      "key": "ruffle.winter.v1.blue-hour",
+      "seed": 271,
+      "particles": 80,
+      "hostDirection": "02"
+    },
+    {
+      "key": "ruffle.winter.v1.quiet-night",
+      "seed": 161,
+      "particles": 48,
+      "hostDirection": "04"
+    }
+  ],
+  "durationsSeconds": {
+    "ambientCycle": 60,
+    "intro": 6,
+    "celebration": 3
+  },
+  "renderers": {
+    "Flutter": "scenery, host, UI, fallback snow",
+    "ComposeCanvas": "Android snow only"
+  },
+  "sources": [
+    "lib/features/media/application/winter_theme.dart",
+    "lib/features/media/application/winter_clock.dart",
+    "lib/features/media/application/host_motion.dart",
+    "lib/features/media/presentation/host_rig.dart",
+    "lib/features/media/presentation/winter_scene.dart",
+    "android/app/src/main/kotlin/com/example/ruffle/WinterEffects.kt"
+  ],
+  "provenance": "Original procedural geometry and articulated drawings authored for Ruffle; privately supplied MR1/MR2/MR3 likeness references and retained generated concept directions documented in Host/README.md. No source photos, website imagery, TV graphics, music or third-party artwork packaged.",
+  "runtimeExternalArtworkBytes": 0,
+  "decodedHostBudgetBytes": 4194304,
+  "loadedHostTextures": 21,
+  "audio": "none",
+  "networkRequired": false,
+  "optionalMP4": "not produced or required for this procedural pack",
+  "poster": "same procedural geometry frozen, no separate raster required",
+  "packageCost": "Universal release M8 67,814,090 bytes versus accepted M5 66,609,290: +1,204,800 bytes (1.149 MiB, 1.81%) for the whole M8 implementation batch with identical Flutter engine binaries. See Research/Measurements/M8/2026-12-16-memory-investigation/release-package-cost.json. Zero external artwork bytes is not zero APK growth; final multi-theme library ceiling remains #54.",
+  "validation": "Passing 1800.489-second 60 Hz hybrid screen and final functional smoke; owner art acceptance recorded. See docs/m8-delivery-acceptance.md. Wider library #54/#55 and physical iPad #56 remain separate.",
+  "approvalRecord": "Research/Art/M8/owner-approval-2026-12-16.json"
+}

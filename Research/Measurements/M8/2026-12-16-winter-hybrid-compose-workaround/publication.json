@@ -1,0 +1,30 @@
+{
+  "comments": {
+    "57": "https://github.com/4digit314/Ruffle/issues/57#issuecomment-7759693652",
+    "44": "https://github.com/4digit314/Ruffle/issues/44#issuecomment-7759694042",
+    "55": "https://github.com/4digit314/Ruffle/issues/55#issuecomment-7759694438",
+    "43": "https://github.com/4digit314/Ruffle/issues/43#issuecomment-7759696294"
+  },
+  "issuesClosed": [],
+  "artApproval": "pending",
+  "verifiedIssueState": [
+    {
+      "issue": 44,
+      "state": "OPEN",
+      "milestone": "RUFLE-M8 - Animation and video content creation",
+      "projectStatus": "Blocked"
+    },
+    {
+      "issue": 45,
+      "state": "OPEN",
+      "milestone": "RUFLE-M8 - Animation and video content creation",
+      "projectStatus": "In review"
+    },
+    {
+      "issue": 57,
+      "state": "OPEN",
+      "milestone": "RUFLE-M8 - Animation and video content creation",
+      "projectStatus": "In review"
+    }
+  ]
+}

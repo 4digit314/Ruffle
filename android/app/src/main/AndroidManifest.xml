@@ -8,6 +8,8 @@
         android:label="ruffle"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- M8 uses standard platform-view composition. Experimental HCPP
+             showed sustained graphics growth with the moving Flutter overlay. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

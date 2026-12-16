@@ -47,6 +47,7 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
   final pointers = <int, Offset>{};
   double pull = 0;
   String? celebrated;
+  int backgroundCelebration = 0;
   static const interruptions = MethodChannel('ruffle/media_interruption');
   @override
   void initState() {
@@ -315,13 +316,15 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
                 options: snapshot.options,
                 paused: !running,
                 revealing: busy || snapshot.pendingDrawId != null,
+                celebration: backgroundCelebration,
               ),
             Padding(
               padding: const EdgeInsets.only(top: 64),
-              child: Center(
+              child: Align(
+                alignment: Alignment.bottomCenter,
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(24),
-                  child: Card(
+                  child: _RafflePanel(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Column(
@@ -332,7 +335,11 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
                           else ...[
                             Text(
                               snapshot.eventName,
-                              style: Theme.of(context).textTheme.headlineMedium,
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    shadows: _raffleTextShadows,
+                                  ),
                               textAlign: TextAlign.center,
                             ),
                             if (snapshot.options.counterCorner.startsWith(
@@ -395,7 +402,10 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
                                 FilledButton(
                                   onPressed: busy
                                       ? null
-                                      : () => perform(controller.acknowledge),
+                                      : () => perform(() async {
+                                          await controller.acknowledge();
+                                          backgroundCelebration++;
+                                        }),
                                   child: const Text('Acknowledge result'),
                                 )
                               else if (running)
@@ -485,4 +495,49 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
       ),
     ),
   );
+}
+
+const _raffleTextShadows = [
+  Shadow(color: Colors.black, blurRadius: 3, offset: Offset(0, 1)),
+  Shadow(color: Colors.black, blurRadius: 2, offset: Offset(0, -1)),
+];
+
+/// Keeps the scene visible while retaining readable, scrollable raffle controls.
+class _RafflePanel extends StatelessWidget {
+  const _RafflePanel({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        textTheme: theme.textTheme.apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.white,
+            textStyle: theme.textTheme.labelLarge?.copyWith(
+              shadows: _raffleTextShadows,
+            ),
+          ),
+        ),
+      ),
+      child: Card(
+        color: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        elevation: 0,
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(
+            color: Colors.white,
+            shadows: _raffleTextShadows,
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
 }

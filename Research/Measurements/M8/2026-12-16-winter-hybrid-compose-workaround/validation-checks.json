@@ -1,0 +1,14 @@
+{
+  "flutterAnalyze": "passed; no issues",
+  "focusedTests": 10,
+  "mediaSnapshotRegressions": 12,
+  "androidJUnitSuites": 3,
+  "androidJUnitTests": 10,
+  "androidJUnitFailures": 0,
+  "androidJUnitErrors": 0,
+  "androidCommand": ":app:testDebugUnitTest -Ptarget-platform=android-arm64 --offline --console=plain; no lock updates",
+  "runtimeSourceChangedAfterMeasuredCapture": false,
+  "gitDiffCheck": "passed",
+  "physicalIPad": "not available; #56 remains open",
+  "existingAuthenticationAndImportedVideoFullRegression": "not exercised by this winter smoke; #55 remains open"
+}

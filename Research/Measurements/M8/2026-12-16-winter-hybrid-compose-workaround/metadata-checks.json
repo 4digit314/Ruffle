@@ -1,0 +1,12 @@
+{
+  "appRuntimeSourceUnchangedSinceCapture": true,
+  "sampleProfilerFlagsAllFalse": true,
+  "profilerAllocationAllZero": true,
+  "aggregatePointCount": 3,
+  "noForcedGcOrHeapSnapshot": true,
+  "instrumentation": "Read-only VM aggregate points during startup/warm-up, near 10 minutes and near end; standard profile build/VM service and fixed frame timing ring retained.",
+  "runnerPreStartGuard": true,
+  "sourceArchivePreserved": true,
+  "appRuntimeChangedDuringMeasurement": false,
+  "composeNaNFrameRateLogLinesWholeLaunch": 0
+}

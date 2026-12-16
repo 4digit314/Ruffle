@@ -1,0 +1,81 @@
+{
+  "sampledNativeViewsContinuouslyActive": true,
+  "sampledNativeDrawsMonotonicallyAdvance": true,
+  "allRefreshSamples60Hz": true,
+  "meanNativeDrawHz": 29.881464026756834,
+  "medianIntervalCpuPercentOneCore": 76.66303250908425,
+  "maxIntervalCpuPercentOneCore": 79.08568028560096,
+  "devicePreferencesRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "flutterTimingWindowFrames": 4096,
+  "flutterFrameTimingScope": "Normal Flutter pipeline; native compositor deadlines excluded; p95 uses final bounded window",
+  "largestThermalSampleGapSeconds": 16.852462000009837,
+  "first5MinutesMedianPssMiB": 372.39013671875,
+  "last5MinutesMedianPssMiB": 378.845703125,
+  "last10MinutesPssSlopeMiBPerMinute": 0.21218257807650734,
+  "firstToLast5MinuteMedianDeltaMiB": 6.45556640625,
+  "memoryScreenCriterion": "Engineering screen fixed before retest: <=5 MiB first/last 5-minute median increase and <=0.2 MiB/min final 10-minute slope after documented warm-up. Not a proof of leak absence.",
+  "memoryScreenPassed": false,
+  "hostCache": {
+    "images": 21,
+    "pictures": 0,
+    "decodedBytes": 3053304,
+    "sameCacheAtEnd": true
+  },
+  "hcppSupported": false,
+  "warmupSeconds": 120,
+  "memoryCategoriesMiB": {
+    "graphics": {
+      "start": 184.8876953125,
+      "end": 185.3095703125,
+      "sampledMin": 184.8876953125,
+      "sampledMax": 185.3095703125,
+      "final10MinuteSlopeMiBPerMinute": 0.0
+    },
+    "native-heap": {
+      "start": 56.625,
+      "end": 62.69140625,
+      "sampledMin": 56.625,
+      "sampledMax": 63.62109375,
+      "final10MinuteSlopeMiBPerMinute": -0.029667666730089175
+    },
+    "java-heap": {
+      "start": 16.21875,
+      "end": 34.54296875,
+      "sampledMin": 11.328125,
+      "sampledMax": 34.62890625,
+      "final10MinuteSlopeMiBPerMinute": 0.24104250724205642
+    },
+    "private-other": {
+      "start": 43.328125,
+      "end": 43.1953125,
+      "sampledMin": 43.16796875,
+      "sampledMax": 43.33203125,
+      "final10MinuteSlopeMiBPerMinute": 0.00037878202783239636
+    },
+    "code": {
+      "start": 48.45703125,
+      "end": 48.4453125,
+      "sampledMin": 48.4375,
+      "sampledMax": 48.45703125,
+      "final10MinuteSlopeMiBPerMinute": 0.0
+    },
+    "stack": {
+      "start": 1.26953125,
+      "end": 1.28125,
+      "sampledMin": 1.25390625,
+      "sampledMax": 1.2890625,
+      "final10MinuteSlopeMiBPerMinute": 0.0002369010671071883
+    },
+    "system": {
+      "start": 13.185546875,
+      "end": 13.3251953125,
+      "sampledMin": 13.185546875,
+      "sampledMax": 13.3271484375,
+      "final10MinuteSlopeMiBPerMinute": 0.00019205446960048132
+    }
+  }
+}
