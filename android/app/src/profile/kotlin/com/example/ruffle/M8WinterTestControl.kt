@@ -21,7 +21,8 @@ object M8WinterTestControl {
         fun snapshot(): Map<String, Any?> {
             val memory = Debug.MemoryInfo().also { Debug.getMemoryInfo(it) }
             @Suppress("DEPRECATION") val refresh = activity.windowManager.defaultDisplay.refreshRate
-            return mapOf("views" to effects.snapshot(), "elapsedMs" to SystemClock.elapsedRealtime(),
+            return mapOf("views" to effects.snapshot(), "inMultiWindow" to activity.isInMultiWindowMode,
+                "deviceLocked" to activity.getSystemService(android.app.KeyguardManager::class.java).isDeviceLocked, "elapsedMs" to SystemClock.elapsedRealtime(),
                 "cpuMs" to Process.getElapsedCpuTime(), "pssKiB" to memory.totalPss,
                 "memoryKiB" to memory.memoryStats.mapValues { it.value.toLongOrNull() ?: 0L },
                 "nativeHeapAllocatedKiB" to Debug.getNativeHeapAllocatedSize() / 1024,

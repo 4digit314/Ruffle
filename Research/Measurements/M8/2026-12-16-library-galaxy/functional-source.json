@@ -1,0 +1,11 @@
+{
+  "baseCommit": "a0bc1108343ca13c80cc23ffd16a772e1fcbfe8b",
+  "scope": "Final unattended library plus attended paired split functional harness. Production lib, main Android code, approved artwork/rig/contract and locked dependencies unchanged. Separate from measured sustained APK.",
+  "hashes": {
+    "integration_test/m8_library_checks.dart": "82a084e13f3e73cce58530aa575c6a97eb7d354ab655f3dc06f13d2691d81287",
+    "integration_test/m8_winter_test.dart": "56132e6e343af6493c5f569fce417f175a2316ee8aa4cbf2071e5eb1677dfdb6",
+    "android/app/src/profile/kotlin/com/example/ruffle/M8WinterTestControl.kt": "6a66249dd02533a8864b0d39c5414c9a519bd6c4c0b27eaae4ff0cdfa3211c50",
+    "tool/run_m8_winter.py": "dbc3ed7289b1b17f5c4e5c98c6ecb27ae2227da45eb089d9b90732ed57b81b68",
+    "tool/run_m8_library.py": "730616a1c1afcf2385f1ffeb3582af7b26922229934cbe9cc7ae57bdeb6857db"
+  }
+}

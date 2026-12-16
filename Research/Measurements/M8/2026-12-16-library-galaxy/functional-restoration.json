@@ -1,0 +1,29 @@
+{
+  "runner": {
+    "networkBaseline": {
+      "wifi_on": "2",
+      "mobile_data": "1"
+    },
+    "scope": "Isolated M8 profile functional harness; real production widgets/renderers and synthetic encrypted state. Not final signed-release or M6 acceptance.",
+    "networkSettingsDuringOffline": {
+      "wifi_on": "0",
+      "mobile_data": "1"
+    },
+    "wifiDisabledVerified": true,
+    "offlineDefaultNetworkAbsent": true,
+    "freshIsolatedInstall": true,
+    "functionalExitCode": 0,
+    "apkSha256": "effa3b347cf8c59a63f97eca2360e9068d8abb591300c01e1594137dd58422c7",
+    "networkRestored": {
+      "wifi_on": true,
+      "mobile_data": true
+    },
+    "isolatedAppRemoved": true,
+    "otherRufflePackageInventoryUnchanged": true
+  },
+  "displayRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  }
+}

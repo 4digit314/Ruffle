@@ -1,0 +1,20 @@
+{
+  "model": "SM-X826B",
+  "android": "16",
+  "sdk": "36",
+  "firmware": "BP4A.251205.006.X826BXXSBDZI2",
+  "securityPatch": "2026-09-05",
+  "power": {
+    "AC powered": "false",
+    "USB powered": "true",
+    "Wireless powered": "false",
+    "level": "96",
+    "temperature": "233"
+  },
+  "phase": "Integrated library winter hybrid",
+  "sourceBase": "a0bc1108343ca13c80cc23ffd16a772e1fcbfe8b",
+  "requestedMeasurementSeconds": 900,
+  "warmupSeconds": 120,
+  "physicalIOS": "Separate open gate #56",
+  "M6": "No M6 app-data or worktree operations"
+}

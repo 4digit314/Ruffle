@@ -21,6 +21,7 @@ import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 import 'event_management_ui_test.dart' as fixture;
+import 'm8_library_checks.dart';
 
 const control = MethodChannel('ruffle/m8_test');
 void event(String name, [Map<String, dynamic> data = const {}]) {
@@ -105,6 +106,10 @@ void main() {
     }
 
     try {
+      if (const bool.fromEnvironment('RUFFLE_M8_LIBRARY')) {
+        await checkLibrary(tester, smoke);
+        await admin.authenticate();
+      }
       for (final preset in WinterPreset.values) {
         await preview(preset);
         final first = await waitForNative();
@@ -198,7 +203,18 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       for (final orientation in ['portrait', 'landscape']) {
         event('orientation', {'name': orientation});
-        await tester.pump(const Duration(seconds: 2));
+        // Screenshot transfer and host ADB rotation are asynchronous. Wait for
+        // the actual viewport rather than racing a fixed two-second delay.
+        var rotated = false;
+        for (var attempt = 0; attempt < 120; attempt++) {
+          await tester.pump(const Duration(milliseconds: 250));
+          final size = tester.view.physicalSize;
+          rotated = orientation == 'landscape'
+              ? size.width > size.height
+              : size.height > size.width;
+          if (rotated) break;
+        }
+        expect(rotated, isTrue, reason: 'Actual Android viewport must rotate');
         await preview(WinterPreset.blueHour);
         await tester.pump(const Duration(seconds: 2));
         final data = await waitForNative();
@@ -214,6 +230,7 @@ void main() {
         await tester.pump(const Duration(seconds: 2));
       }
       await tester.pumpWidget(const SizedBox());
+      await admin.authenticate();
       final date = DateTime.now().toUtc().toIso8601String().substring(0, 10);
       await db.adminMutations.execute((tx) async {
         await tx.execute(
@@ -328,6 +345,59 @@ void main() {
         frames.map((f) => f.rasterDuration.inMicroseconds),
       );
       report['timingsWindowFrames'] = frames.length;
+      if (const bool.fromEnvironment('RUFFLE_M8_LIBRARY') ||
+          const bool.fromEnvironment('RUFFLE_M8_PAIRED_SPLIT')) {
+        const paired = bool.fromEnvironment('RUFFLE_M8_PAIRED_SPLIT');
+        // Samsung may retain freeform mode for this task, so do this after
+        // fullscreen orientation checks and the separate live-driver interval.
+        event(paired ? 'pairedSplitReady' : 'multiWindow');
+        var observed = false;
+        for (var i = 0; i < (paired ? 6000 : 80); i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+          final layout = await snapshot();
+          if (layout['inMultiWindow'] == true &&
+              views(layout).length == 1 &&
+              views(layout).single['active'] == true) {
+            observed = true;
+            break;
+          }
+        }
+        expect(observed, isTrue);
+        expect(tester.takeException(), isNull);
+        final resizedBefore = await snapshot();
+        await tester.pump(const Duration(seconds: 2));
+        final resizedAfter = await snapshot();
+        expect(views(resizedAfter).single['active'], true);
+        expect(
+          views(resizedAfter).single['draws'],
+          greaterThan(views(resizedBefore).single['draws']),
+        );
+        await tester.tap(find.text('Spin'));
+        await waitFor(find.text('Acknowledge result'));
+        await tester.pump(const Duration(seconds: 1));
+        expect(views(await snapshot()).single['active'], false);
+        await tester.tap(find.text('Acknowledge result'));
+        await waitFor(find.text('Spin'));
+        await tester.pump(const Duration(seconds: 1));
+        expect(views(await snapshot()).single['active'], true);
+        smoke[paired ? 'realAndroidPairedSplit' : 'realAndroidMultiWindow'] = {
+          'observed': observed,
+          'kind': paired
+              ? 'Attended pair; confirm task mode in host receipt'
+              : 'Samsung freeform mode 5; not a paired split-screen test',
+          'nativeDrawsAndRevealAcknowledgePassed': true,
+          'logicalWidth':
+              tester.view.physicalSize.width / tester.view.devicePixelRatio,
+          'logicalHeight':
+              tester.view.physicalSize.height / tester.view.devicePixelRatio,
+        };
+        if (paired) {
+          event(
+            'pairedSplitObserved',
+            smoke['realAndroidPairedSplit'] as Map<String, dynamic>,
+          );
+        }
+      }
       binding.reportData = report;
       event('complete', {
         'seconds': clock.elapsedMilliseconds / 1000,

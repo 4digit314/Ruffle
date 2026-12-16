@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "scope": "Focused fully-live functional run; no ambient resource claims. Earlier paired-stage deferral is superseded by this completed native split-screen result.",
+  "entry": "Samsung Recents > isolated M8 task > Open in split screen view > Settings; focus Ruffle pane. Observed UI operated with ADB; raw UI dumps/screenshots remain local.",
+  "tasks": {
+    "ruffle": {
+      "mode": "multi-window",
+      "bounds": [
+        0,
+        0,
+        1392,
+        1656
+      ],
+      "stage": "main/left"
+    },
+    "settings": {
+      "mode": "multi-window",
+      "bounds": [
+        1408,
+        0,
+        2800,
+        1656
+      ],
+      "stage": "side/right"
+    }
+  },
+  "sharedSplitRootVerified": true,
+  "differentStagesVerified": true,
+  "nonOverlappingTaskBoundsVerified": true,
+  "widgetChecks": {
+    "observed": true,
+    "kind": "Attended pair; confirm task mode in host receipt",
+    "nativeDrawsAndRevealAcknowledgePassed": true,
+    "logicalWidth": 696.0,
+    "logicalHeight": 828.0
+  },
+  "freshOfflineInstall": true,
+  "offlineDefaultNetworkAbsent": true,
+  "apkSha256": "5e8933b1053794aed7be6f78729f44a9f747d6b94654676c9a45599782cbf4cc",
+  "apkBytes": 70338606,
+  "radioRestored": {
+    "wifi_on": true,
+    "mobile_data": true
+  },
+  "displayRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "isolatedAppRemoved": true,
+  "otherRufflePackageInventoryUnchanged": true,
+  "parserReplay": "Final stricter parser replays the exact captured native tasks successfully; earlier floating/fullscreen, overlap, different-root, same-stage and missing-partner controls rejected. Task summary bounds are used instead of embedded Settings activity bounds.",
+  "measuredHostRunnerSha256": "3d4d3933d0ecc592b5fc702fced2d9275b66e6e508cc53bf3235d5535edea12a"
+}

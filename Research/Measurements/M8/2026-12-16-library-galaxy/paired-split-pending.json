@@ -1,0 +1,41 @@
+{
+  "pairedSplitScreen": "Pending at explicit owner request; no paired split-screen pass claimed",
+  "completedBeforeWait": [
+    "library checkpoint",
+    "winter three-preset/lifecycle/native fallback/reduced motion",
+    "actual portrait and landscape assertions",
+    "real transparent panel committed draw and acknowledgement",
+    "separate 15-second fully-live interval; not ambient performance evidence"
+  ],
+  "overallFunctionalRun": "Incomplete at manual stage; not reported as full test pass",
+  "apkSha256": "cf3b008e566c0af5fd6e305627172e7c81123d7af0d35c39b89486e7b694ef3c",
+  "cleanup": {
+    "networkBaseline": {
+      "wifi_on": "2",
+      "mobile_data": "1"
+    },
+    "scope": "Isolated M8 profile functional harness; real production widgets/renderers and synthetic encrypted state. Not final signed-release or M6 acceptance.",
+    "networkSettingsDuringOffline": {
+      "wifi_on": "0",
+      "mobile_data": "1"
+    },
+    "wifiDisabledVerified": true,
+    "offlineDefaultNetworkAbsent": true,
+    "freshIsolatedInstall": true,
+    "functionalExitCode": 1,
+    "apkSha256": "cf3b008e566c0af5fd6e305627172e7c81123d7af0d35c39b89486e7b694ef3c",
+    "networkRestored": {
+      "wifi_on": true,
+      "mobile_data": true
+    },
+    "isolatedAppRemoved": true,
+    "otherRufflePackageInventoryUnchanged": true
+  },
+  "displayRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "ownerInstruction": "Leave this check pending",
+  "status": "Historical incomplete stage; superseded by passing paired-split.json after owner requested continuation to completion."
+}
