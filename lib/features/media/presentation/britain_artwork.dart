@@ -193,15 +193,21 @@ final class BritainArtwork {
     }
     if (scene == BritainPreset.stately) {
       final p = ((t - 18) / 8).clamp(0.0, 1.0);
-      if (t <= 26) {
+      // Return from offscreen before wrap, meeting the parked start frame
+      // with zero speed. The car must not pop back into view at time zero.
+      final arrival = ((t - 54) / 6).clamp(0.0, 1.0);
+      final arrivalEase = arrival * arrival * (3 - 2 * arrival);
+      if (t <= 26 || t >= 54) {
         c.save();
         c.translate(
           s.width *
-              (.86 +
-                  p * .35 -
-                  (t >= 10 && t < 14
-                      ? .42 * math.sin((t - 10) / 4 * math.pi)
-                      : 0)),
+              (t >= 54
+                  ? .86 + .35 * (1 - arrivalEase)
+                  : .86 +
+                        p * .35 -
+                        (t >= 10 && t < 14
+                            ? .42 * math.sin((t - 10) / 4 * math.pi)
+                            : 0)),
           s.height * .82,
         );
         c.scale(s.shortestSide / 1050);

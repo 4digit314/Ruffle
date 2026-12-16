@@ -2,15 +2,15 @@
   "workItem": "RUFFLE-ME-M8-06",
   "milestone": "RUFLE-M8",
   "base": "ddb61def8804217acfd9519d5e0f18bd0fe0e0f0",
-  "sourceState": "Owner-approved London/Britain authoring source and review exports prepared for commit, push and a PR for #48. Separate from M6; production bundling remains #54.",
+  "sourceState": "Owner-approved Britain authoring source and review exports for PR #61. Owner instructed review, fixes, merge and closure of #48 on 16 December 2026. Production bundling remains #54; M6 separate.",
   "artApproval": "Owner explicitly approved the six London/Britain individual sub-themes and British travel montage review set on 16 December 2026 and authorised commit/push/PR. Approved host reused unchanged (#45/#58).",
   "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Generic English estate and Welsh castle do not assert a named real site. Scottish plaid is invented, not a named clan tartan.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
   "costs": {
-    "runtimeSourceUTF8Bytes": 39524,
-    "runtimeSourceGzipBytes": 10648,
+    "runtimeSourceUTF8Bytes": 39907,
+    "runtimeSourceGzipBytes": 10790,
     "newBundledMediaBytes": 0,
-    "reviewExportBytes": 3797289,
+    "reviewExportBytes": 3799194,
     "ownedHostTextures": 21,
     "ownedHostDecodedBytes": 3053304,
     "ownedPictures": 9,
@@ -22,8 +22,8 @@
   },
   "validation": {
     "flutterAnalysis": "passed",
-    "relevantTestsPassed": 38,
-    "britainTestsPassed": 11,
+    "relevantTestsPassed": 39,
+    "britainTestsPassed": 12,
     "previewExporter": "passed",
     "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
   },
@@ -69,7 +69,7 @@
     },
     {
       "path": "lib/features/media/presentation/britain_artwork.dart",
-      "sha256": "b0198f7e2e16ef10f63e2ab45244ac1f37f8105bd681495937501085dc690104"
+      "sha256": "8a6d76edf0a36b9883ab867248ac701fc76c7c7a8ddc3adaa06c5c3fdff73d09"
     },
     {
       "path": "lib/features/media/presentation/britain_scene.dart",
@@ -77,7 +77,7 @@
     },
     {
       "path": "test/britain_theme_test.dart",
-      "sha256": "3f1075aeafbdec9f133eaac5234cdd6385f39c87f1b79961a3c1710b946bfbee"
+      "sha256": "e23247e1cbdfc3eab06197eccd14d86cfa0018de985ce765f84e3b306542bf05"
     },
     {
       "path": "tool/britain_preview_test.dart",
@@ -107,8 +107,8 @@
   "reviewExports": [
     {
       "path": "british-montage-review.gif",
-      "bytes": 548764,
-      "sha256": "360b02efc6fd49a71ffd7e6843516f038167bcb76d279958990dae5a3478c823"
+      "bytes": 548636,
+      "sha256": "47f1b7f9c2d3073944061ff0609015c7cebe5a41401a6bc50f091460948a787e"
     },
     {
       "path": "edinburgh-320x400.png",
@@ -212,23 +212,23 @@
     },
     {
       "path": "stately-320x400.png",
-      "bytes": 74455,
-      "sha256": "20d1f1ed2cc967ddbae37d68a798b59a04dd874d532ef48bf65544c2c2917bd5"
+      "bytes": 74555,
+      "sha256": "94e19881e533fea363ec22e8ad2d1df8a9929a50e2343221fc6c8ca9f00e8792"
     },
     {
       "path": "stately-400x640.png",
-      "bytes": 97885,
-      "sha256": "c97abd8422783bbe1a3ef9cfcef7084a40c6ac1b03087ca68763f1ea3b82f182"
+      "bytes": 98178,
+      "sha256": "e7f07d461661fff8e9de24f99d4db88e0ef31cabd5e0ec0090de7e3b5a38b60c"
     },
     {
       "path": "stately-640x400.png",
-      "bytes": 99634,
-      "sha256": "e231a0e7780e1eb866013869a484df99f98bb319523e0987f35530daaefb410e"
+      "bytes": 100036,
+      "sha256": "4cd2467d179c3186e1f86b9b8f875a97d2b8f0a397397bb2f45253cdb761dd55"
     },
     {
       "path": "stately-journey-review.gif",
-      "bytes": 382906,
-      "sha256": "e0966706a900f0b018c7ca85e580d9f209a0aa267fc2c8afc5abb53114f1a9ad"
+      "bytes": 384144,
+      "sha256": "faf7b2ddb4f4ea1b29177afae5ed3c4ccd80d091c0dc653d38bd1f45ca03353a"
     },
     {
       "path": "stPauls-320x400.png",
@@ -290,5 +290,6 @@
       "bytes": 92568,
       "sha256": "e6444c8b5c0ee00965beffd6e514edf08ba5cf2559263cff6c7b87111dcabef2"
     }
-  ]
+  ],
+  "reviewFix": "Rendered regression reproduced car reappearing at the ambient wrap (1303 changed foreground pixels). Car now returns during 54–60 s and meets the parked start with zero speed. All 14 approved posters remain byte-identical; review motion/role evidence refreshed."
 }

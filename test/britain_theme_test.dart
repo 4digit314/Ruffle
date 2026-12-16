@@ -108,6 +108,61 @@ void main() {
       expect(britainPose(BritainPreset.stately, role, 0).opacity, 1);
     }
   });
+  testWidgets('stately car returns continuously before the ambient loop seam', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final art = BritainArtwork();
+      await art.prepare();
+      Future<List<int>> pixels(double seconds) async {
+        final recorder = ui.PictureRecorder();
+        art.paint(
+          Canvas(recorder),
+          const Size(640, 400),
+          BritainPreset.stately,
+          SceneRole.ambient,
+          seconds,
+        );
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(640, 400);
+        try {
+          final data = (await image.toByteData(
+            format: ui.ImageByteFormat.rawRgba,
+          ))!;
+          return data.buffer
+              .asUint8List(data.offsetInBytes, data.lengthInBytes)
+              .toList();
+        } finally {
+          image.dispose();
+          picture.dispose();
+        }
+      }
+
+      try {
+        final end = await pixels(59.999999);
+        final start = await pixels(0);
+        var changed = 0;
+        // Foreground car region only; clouds, train and host have separate loops.
+        for (var y = 298; y < 344; y++) {
+          for (var x = 490; x < 615; x++) {
+            final i = (y * 640 + x) * 4;
+            if ((end[i] - start[i]).abs() > 3 ||
+                (end[i + 1] - start[i + 1]).abs() > 3 ||
+                (end[i + 2] - start[i + 2]).abs() > 3) {
+              changed++;
+            }
+          }
+        }
+        expect(
+          changed,
+          lessThan(20),
+          reason: 'car must not pop into view at wrap',
+        );
+      } finally {
+        art.dispose();
+      }
+    });
+  });
   testWidgets(
     'bounded pictures survive montage frames and resize then dispose',
     (tester) async {

@@ -26,6 +26,8 @@ The [M8 scene/timeline/overlay contract v1](docs/m8-scene-contract-v1.md) define
 
 The [approved Christmas content](docs/m8-christmas-content.md) and [artwork review set](Research/Art/M8/Christmas-v1/README.md) deliver #47 through PR #60 using the shared contract and unchanged host. Production catalogue packaging, Galaxy profiling and physical iPad validation remain #54–#56; M6 stays separate.
 
+The [approved London/Britain content](docs/m8-britain-content.md) and [artwork review set](Research/Art/M8/Britain-v1/README.md) deliver #48 through PR #61 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54–#56, separately from M6.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links
