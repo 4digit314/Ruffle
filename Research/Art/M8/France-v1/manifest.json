@@ -1,0 +1,1606 @@
+{
+  "workItem": "RUFFLE-ME-M8-09",
+  "contractVersion": 1,
+  "artApproval": "Owner approved the revised French artwork and all four lighting options on 16 December 2026 and explicitly authorised commit, push and a PR for #51.",
+  "lightingOptions": [
+    "daylight",
+    "sunset",
+    "earlyEvening",
+    "lateEvening"
+  ],
+  "motionLighting": {
+    "montage": "sunset",
+    "chateau": "earlyEvening",
+    "harvest": "sunset"
+  },
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.france.v1.eiffel-tower",
+      "sheet": "eiffel-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5101,
+        "host": 23458,
+        "overlay": 21951
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower",
+      "sheet": "eiffel-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5101,
+        "host": 23458,
+        "overlay": 21951
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower",
+      "sheet": "eiffel-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5101,
+        "host": 23458,
+        "overlay": 21951
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard",
+      "sheet": "louvre-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5102,
+        "host": 23457,
+        "overlay": 21948
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard",
+      "sheet": "louvre-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5102,
+        "host": 23457,
+        "overlay": 21948
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard",
+      "sheet": "louvre-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5102,
+        "host": 23457,
+        "overlay": 21948
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe",
+      "sheet": "arc-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5103,
+        "host": 23456,
+        "overlay": 21949
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe",
+      "sheet": "arc-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5103,
+        "host": 23456,
+        "overlay": 21949
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe",
+      "sheet": "arc-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5103,
+        "host": 23456,
+        "overlay": 21949
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau",
+      "sheet": "loire-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5104,
+        "host": 23487,
+        "overlay": 21922
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau",
+      "sheet": "loire-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5104,
+        "host": 23487,
+        "overlay": 21922
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau",
+      "sheet": "loire-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5104,
+        "host": 23487,
+        "overlay": 21922
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provence-market",
+      "sheet": "provence-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5105,
+        "host": 23486,
+        "overlay": 21923
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provence-market",
+      "sheet": "provence-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5105,
+        "host": 23486,
+        "overlay": 21923
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provence-market",
+      "sheet": "provence-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5105,
+        "host": 23486,
+        "overlay": 21923
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest",
+      "sheet": "harvest-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5106,
+        "host": 23485,
+        "overlay": 21920
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest",
+      "sheet": "harvest-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5106,
+        "host": 23485,
+        "overlay": 21920
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest",
+      "sheet": "harvest-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5106,
+        "host": 23485,
+        "overlay": 21920
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival",
+      "sheet": "festival-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5107,
+        "host": 23484,
+        "overlay": 21921
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival",
+      "sheet": "festival-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5107,
+        "host": 23484,
+        "overlay": 21921
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival",
+      "sheet": "festival-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5107,
+        "host": 23484,
+        "overlay": 21921
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5108,
+        "host": 23483,
+        "overlay": 21926
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5108,
+        "host": 23483,
+        "overlay": 21926
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5108,
+        "host": 23483,
+        "overlay": 21926
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ],
+  "lightingRecords": [
+    {
+      "preset": "eiffel",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "eiffel",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "louvre",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "arc",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "arc",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "arc",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "arc",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "loire",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "loire",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "loire",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "loire",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "provence",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "provence",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "provence",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "provence",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "harvest",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "harvest",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "harvest",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "harvest",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 206104
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 233560
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 232384
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 235016
+    }
+  ]
+}
