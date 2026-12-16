@@ -11,6 +11,7 @@ import 'britain_artwork.dart';
 class BritainScene extends StatefulWidget {
   const BritainScene({
     this.preset = BritainPreset.westminster,
+    this.timeOfDay = BritainTimeOfDay.daylight,
     this.paused = false,
     this.reducedMotion = false,
     this.revealing = false,
@@ -18,6 +19,7 @@ class BritainScene extends StatefulWidget {
     super.key,
   });
   final BritainPreset preset;
+  final BritainTimeOfDay timeOfDay;
   final bool paused, reducedMotion, revealing;
   final int celebration;
   @override
@@ -29,7 +31,8 @@ class _BritainSceneState extends State<BritainScene>
   final time = WinterClock();
   final artwork = BritainArtwork();
   late BritainPreset preset;
-  BritainPreset? pending;
+  late BritainTimeOfDay lighting;
+  ({BritainPreset preset, BritainTimeOfDay lighting})? pending;
   int previousFrame = 0;
   bool foreground = true;
 
@@ -37,6 +40,7 @@ class _BritainSceneState extends State<BritainScene>
   void initState() {
     super.initState();
     preset = widget.preset;
+    lighting = widget.timeOfDay;
     WidgetsBinding.instance.addObserver(this);
     foreground =
         WidgetsBinding.instance.lifecycleState == null ||
@@ -65,8 +69,9 @@ class _BritainSceneState extends State<BritainScene>
     }
   }
 
-  void select(BritainPreset next) {
-    preset = next;
+  void select(({BritainPreset preset, BritainTimeOfDay lighting}) next) {
+    preset = next.preset;
+    lighting = next.lighting;
     previousFrame = 0;
     time.reset();
   }
@@ -104,12 +109,12 @@ class _BritainSceneState extends State<BritainScene>
   @override
   void didUpdateWidget(BritainScene old) {
     super.didUpdateWidget(old);
-    if (widget.preset == preset) {
+    if (widget.preset == preset && widget.timeOfDay == lighting) {
       pending = null;
     } else if (widget.revealing || pending != null) {
-      pending = widget.preset;
+      pending = (preset: widget.preset, lighting: widget.timeOfDay);
     } else {
-      select(widget.preset);
+      select((preset: widget.preset, lighting: widget.timeOfDay));
     }
     if (old.celebration != widget.celebration) {
       time.celebrate();
@@ -145,6 +150,7 @@ class _BritainSceneState extends State<BritainScene>
                 preset,
                 time,
                 static: staticMode,
+                timeOfDay: lighting,
               ),
             ),
           ),
@@ -182,11 +188,13 @@ class BritainFramePainter extends CustomPainter {
     this.preset,
     this.time, {
     required this.static,
+    this.timeOfDay = BritainTimeOfDay.daylight,
   }) : super(repaint: time);
   final BritainArtwork artwork;
   final BritainPreset preset;
   final WinterClock time;
   final bool static;
+  final BritainTimeOfDay timeOfDay;
   SceneRole get role => static
       ? SceneRole.poster
       : time.celebrationProgress != null
@@ -209,11 +217,13 @@ class BritainFramePainter extends CustomPainter {
     role,
     seconds,
     ambientSeconds: ambientSeconds,
+    timeOfDay: timeOfDay,
   );
   @override
   bool shouldRepaint(BritainFramePainter old) =>
       old.artwork != artwork ||
       old.preset != preset ||
       old.static != static ||
+      old.timeOfDay != timeOfDay ||
       old.time != time;
 }
