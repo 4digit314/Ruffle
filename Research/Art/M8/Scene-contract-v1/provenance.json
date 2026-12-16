@@ -1,0 +1,93 @@
+{
+  "scope": "RUFFLE-ME-M8-04",
+  "milestone": "RUFLE-M8",
+  "base": "e19e0b992616a6a19fd3ff5c053a25f37e8d246e",
+  "approval": "docs/m8-delivery-acceptance.md (#44/#45 original implemented winter and host approved 2026-12-16)",
+  "rights": "Original Ruffle procedural artwork from the approved delivery. No new external artwork, source portraits, music or runtime fonts. Preview label font used locally only; font data not distributed.",
+  "runtimeMediaBytesAdded": 0,
+  "reviewExportsBundled": false,
+  "nativeDependenciesChanged": false,
+  "binarySize": "Not measured for this contract extraction; final packaged-library APK remains #54/#55. Zero media bytes does not mean zero compiled Dart bytes.",
+  "sources": [
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "755b1e634fce8c11f16869b19a14ca181dff03614f1ce935b7d84cdf151f2086"
+    },
+    {
+      "path": "lib/features/media/application/winter_scene_contract.dart",
+      "sha256": "43be6c6c2190f48b3cad81de327ac8989c8236fd2a1c1620bfdac009bbb62b43"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/application/winter_theme.dart",
+      "sha256": "ca69fd1a9952541a083ab2be1e6ed8e7dec6f2b391c044072ab24dbbcbfab9f0"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    },
+    {
+      "path": "lib/features/media/presentation/winter_scene.dart",
+      "sha256": "76b22d1378430352855ba7311164f7c5cdff1904e5abf90c83263c9be3d84350"
+    },
+    {
+      "path": "tool/scene_contract_preview_test.dart",
+      "sha256": "c88b7e9f6a78b1166b1e3591217e667af14b35f1293e682049f02ea74b1e084e"
+    }
+  ],
+  "reviewExports": [
+    {
+      "path": "blueHour-320x400.png",
+      "bytes": 90003,
+      "sha256": "25662922bc12b7dd446eb0b1405f1776cee15f2c423a66b1abcfebc7ca9bcf42"
+    },
+    {
+      "path": "blueHour-400x640.png",
+      "bytes": 106810,
+      "sha256": "acbaa5e5f704e0efdeecf25b7c3e0a1e03922a1dd241298c7052afeb0f484013"
+    },
+    {
+      "path": "blueHour-640x400.png",
+      "bytes": 148751,
+      "sha256": "3edbd69830a1fe13c40ed2adfd1ad0a0a8b169f6e80b319471c7ad1e998ffeb3"
+    },
+    {
+      "path": "evening-320x400.png",
+      "bytes": 112470,
+      "sha256": "8b616f6a208d1cf1a59d91fc167452e2f3d052ae1be183516b38f1eb6d535c3b"
+    },
+    {
+      "path": "evening-400x640.png",
+      "bytes": 129043,
+      "sha256": "8a2531bf6d145c7a7282e097d40047daab0b5e27775957eeda218993c44ac399"
+    },
+    {
+      "path": "evening-640x400.png",
+      "bytes": 175640,
+      "sha256": "d197c30aad5bdad66ed6b237c61230862819014c0d1914a362fe5ae3f06356ca"
+    },
+    {
+      "path": "quietNight-320x400.png",
+      "bytes": 78544,
+      "sha256": "4f4b2a01befd6476d734ae9568be222a607a0d3536cd1e0808bf9f173dac1dbc"
+    },
+    {
+      "path": "quietNight-400x640.png",
+      "bytes": 93363,
+      "sha256": "b6c445909920eea023598fef151fda9574e3cfdc2da940f0f874a9a99aecc9d1"
+    },
+    {
+      "path": "quietNight-640x400.png",
+      "bytes": 137150,
+      "sha256": "3d0f1f64cf564eef69dd4469f6f9a5f9a60ee312dfdc6cf8d8bfc3d7229e7cc1"
+    }
+  ],
+  "sourceHashEncoding": "SHA-256 of Git blob bytes: UTF-8 with CRLF normalized to LF"
+}

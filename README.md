@@ -22,6 +22,8 @@ M8 theme content starts with winter, separately from M6. See the [approved conte
 
 The [winter delivery acceptance](docs/m8-delivery-acceptance.md), [implementation/validation record](docs/m8-winter-start.md), [approved host rig](Research/Art/M8/Host/Rig-review-v1/README.md) and [memory investigation](Research/Measurements/M8/2026-12-16-memory-investigation/README.md) track #44/#45/#57. The owner approved the implemented host and winter artwork on 16 December 2026; the corrected 30-minute hybrid test passed the unchanged memory screen. This completes the winter/host batch, with the wider M8 library, M6 and physical iPad acceptance remaining separate.
 
+The [M8 scene/timeline/overlay contract v1](docs/m8-scene-contract-v1.md) defines reusable authoring metadata, renderer roles, composition compatibility and deterministic contact-sheet tooling for #46, using the accepted winter scene and host rig.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links

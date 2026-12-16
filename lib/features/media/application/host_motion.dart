@@ -116,19 +116,3 @@ final class HostPose {
     );
   }
 }
-
-/// Fixed story slots repeat exactly, independently of raffle randomness.
-({HostAction action, double phase}) winterHostMoment(
-  double seconds,
-  int variation,
-) {
-  final t = seconds % 60;
-  if (t >= 12 && t < 18) return (action: HostAction.wave, phase: (t - 12) / 6);
-  if (t >= 36 && t < 44) {
-    return (
-      action: variation.isEven ? HostAction.gift : HostAction.wave,
-      phase: (t - 36) / 8,
-    );
-  }
-  return (action: HostAction.idle, phase: (t % 4) / 4);
-}

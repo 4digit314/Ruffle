@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../application/winter_theme.dart';
 import '../application/winter_clock.dart';
-import '../application/host_motion.dart';
+import '../application/winter_scene_contract.dart';
 import 'host_rig.dart';
 
 /// Flutter scenery/host + one bounded Compose snow layer on Android.
@@ -45,7 +45,7 @@ class _WinterSceneState extends State<WinterScene> with WidgetsBindingObserver {
         WidgetsBinding.instance.lifecycleState == null ||
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     time = WinterClock();
-    artwork = HostArtwork(HostSkin.values[widget.preset.index]);
+    artwork = HostArtwork(winterScenePreset(widget.preset).skin);
     prepareArtwork(artwork);
     snow = winterSnow(widget.preset);
   }
@@ -63,7 +63,7 @@ class _WinterSceneState extends State<WinterScene> with WidgetsBindingObserver {
       snow = winterSnow(widget.preset);
       time.reset();
       artwork.dispose();
-      artwork = HostArtwork(HostSkin.values[widget.preset.index]);
+      artwork = HostArtwork(winterScenePreset(widget.preset).skin);
       prepareArtwork(artwork);
       nativeReady = false;
       nativeFailed = false;
@@ -171,7 +171,9 @@ class _WinterSceneState extends State<WinterScene> with WidgetsBindingObserver {
                 fit: StackFit.expand,
                 children: [
                   RepaintBoundary(
-                    child: CustomPaint(painter: _WinterScenery(widget.preset)),
+                    child: CustomPaint(
+                      painter: WinterSceneryPainter(widget.preset),
+                    ),
                   ),
                   if (!compose || !nativeReady)
                     CustomPaint(
@@ -251,21 +253,23 @@ class WinterSnowPainter extends CustomPainter {
       old.snow != snow || old.static != static;
 }
 
-class _WinterScenery extends CustomPainter {
-  const _WinterScenery(this.preset);
+class WinterSceneryPainter extends CustomPainter {
+  const WinterSceneryPainter(this.preset);
   final WinterPreset preset;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = Color(preset.sky));
-    final scale = math.max(size.width / 1920, size.height / 1080);
+    final scale = winterGeometry.coverScale(size);
     canvas.save();
     canvas.translate(
-      (size.width - 1920 * scale) / 2,
-      (size.height - 1080 * scale) / 2,
+      (size.width - winterGeometry.artworkSize.width * scale) *
+          winterGeometry.camera.x,
+      (size.height - winterGeometry.artworkSize.height * scale) *
+          winterGeometry.camera.y,
     );
     canvas.scale(scale);
     final ink = Paint()
-      ..color = const Color(0xff263c50)
+      ..color = const Color(WinterColors.ink)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
     void shape(List<Offset> points, int color) {
@@ -297,7 +301,7 @@ class _WinterScenery extends CustomPainter {
       Offset(1340, 730),
       Offset(1630, 320),
       Offset(2040, 800),
-    ], 0xff718ea3);
+    ], WinterColors.wash);
     shape(const [
       Offset(172, 420),
       Offset(300, 235),
@@ -317,7 +321,7 @@ class _WinterScenery extends CustomPainter {
       ..lineTo(1920, 1080)
       ..lineTo(0, 1080)
       ..close();
-    canvas.drawPath(ground, Paint()..color = const Color(0xffdce7ea));
+    canvas.drawPath(ground, Paint()..color = const Color(WinterColors.snow));
     for (final x in [80.0, 240.0, 430.0, 1510.0, 1720.0, 1860.0]) {
       shape([
         Offset(x - 12, 870),
@@ -359,7 +363,7 @@ class _WinterScenery extends CustomPainter {
     for (final x in [635.0, 775.0]) {
       canvas.drawRect(
         Rect.fromLTWH(x, 700, 38, 45),
-        Paint()..color = const Color(0xffffd78d),
+        Paint()..color = const Color(WinterColors.light),
       );
       canvas.drawLine(Offset(x + 19, 700), Offset(x + 19, 745), ink);
     }
@@ -374,7 +378,7 @@ class _WinterScenery extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WinterScenery old) => old.preset != preset;
+  bool shouldRepaint(WinterSceneryPainter old) => old.preset != preset;
 }
 
 class WinterHostPainter extends CustomPainter {
@@ -390,30 +394,16 @@ class WinterHostPainter extends CustomPainter {
   final bool static;
   @override
   void paint(Canvas canvas, Size size) {
-    final frozen = static || artwork.cacheFailed;
-    final moment = winterHostMoment(frozen ? 0 : time.seconds, variation);
-    final celebration = frozen ? null : time.celebrationProgress;
-    final pose = frozen
-        ? const HostPose()
-        : celebration != null
-        ? HostPose.at(HostAction.gift, celebration)
-        : time.introVisible.value
-        ? HostPose.at(HostAction.exitDoor, time.introProgress)
-        : HostPose.at(moment.action, moment.phase);
-    paintHost(canvas, size, artwork, pose);
-    if (celebration != null) {
-      final paint = Paint()
-        ..color = const Color(0xffe6ca8e)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      for (var i = 0; i < 8; i++) {
-        final x = size.width * (.72 + i * .025);
-        final y =
-            size.height *
-            (.65 - .1 * math.sin(celebration * math.pi) + i % 2 * .02);
-        canvas.drawLine(Offset(x, y), Offset(x + 5, y + 7), paint);
-      }
-    }
+    paintWinterHostFrame(
+      canvas,
+      size,
+      artwork,
+      seconds: time.seconds,
+      variation: variation,
+      static: static,
+      celebrationProgress: time.celebrationProgress,
+      introProgress: time.introVisible.value ? time.introProgress : null,
+    );
   }
 
   @override
@@ -422,4 +412,40 @@ class WinterHostPainter extends CustomPainter {
       old.time != time ||
       old.static != static ||
       old.variation != variation;
+}
+
+/// Same host, staging and celebration strokes in runtime and offline previews.
+void paintWinterHostFrame(
+  Canvas canvas,
+  Size size,
+  HostArtwork artwork, {
+  required double seconds,
+  required int variation,
+  bool static = false,
+  double? introProgress,
+  double? celebrationProgress,
+}) {
+  final frozen = static || artwork.cacheFailed;
+  final celebration = frozen ? null : celebrationProgress;
+  final pose = winterScenePose(
+    seconds: seconds,
+    visualSeed: variation,
+    poster: frozen,
+    celebrationProgress: celebration,
+    introProgress: introProgress,
+  );
+  paintHost(canvas, size, artwork, pose);
+  if (celebration != null) {
+    final paint = Paint()
+      ..color = const Color(WinterColors.accent)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (var i = 0; i < 8; i++) {
+      final x = size.width * (.72 + i * .025);
+      final y =
+          size.height *
+          (.65 - .1 * math.sin(celebration * math.pi) + i % 2 * .02);
+      canvas.drawLine(Offset(x, y), Offset(x + 5, y + 7), paint);
+    }
+  }
 }
