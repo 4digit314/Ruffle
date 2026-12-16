@@ -11,10 +11,10 @@
   "references": [],
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
   "costs": {
-    "runtimeSourceUTF8Bytes": 46040,
-    "runtimeSourceGzipBytes": 11372,
+    "runtimeSourceUTF8Bytes": 46251,
+    "runtimeSourceGzipBytes": 11423,
     "newBundledMediaBytes": 0,
-    "reviewExportBytes": 9804200,
+    "reviewExportBytes": 9808094,
     "ownedHostTextures": 21,
     "ownedHostDecodedBytes": 3053304,
     "ownedPictures": 6,
@@ -26,10 +26,11 @@
   },
   "validation": {
     "flutterAnalysis": "passed",
-    "relevantTestsPassed": 68,
-    "finalPackTestsPassed": 16,
+    "relevantTestsPassed": 69,
+    "finalPackTestsPassed": 17,
     "previewExporter": "passed after final composition corrections",
-    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate."
+    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate.",
+    "prReview": "Reproduced montage weather clipping/dissolve defect with a rendered regression; weather now composites inside each scene layer. Regression passes in both directions. Approved static posters and lighting sheets remain byte-identical; exporter and full-cycle GIF refreshed."
   },
   "lighting": {
     "options": [
@@ -49,7 +50,7 @@
     },
     {
       "path": "lib/features/media/presentation/christmas_artwork.dart",
-      "sha256": "58e438ba8fea1569d88b35fa0b472fcfe37a1e51eef6dcf1c9181ee0f45e10d0"
+      "sha256": "2931fd5e5ee22d754697d043444fdc6632b258422040e20a32252ab3de321e3e"
     },
     {
       "path": "lib/features/media/presentation/christmas_scene.dart",
@@ -61,7 +62,7 @@
     },
     {
       "path": "test/christmas_detail_test.dart",
-      "sha256": "bb4e5ca45aae4d455e57c211fecf16f58e0c4a32ae4dd90b15c59f18a330b62c"
+      "sha256": "f1fe2f53746511aa68cabc327428ffdede28f457d8d90c2d51c92d18904ba7ef"
     },
     {
       "path": "tool/christmas_review.dart",
@@ -91,8 +92,8 @@
   "exports": [
     {
       "path": "christmas-montage-review.gif",
-      "bytes": 1043903,
-      "sha256": "881b21c7a83064decf063644a3907aad6312b34771ca3bb25892c9754379faf8"
+      "bytes": 1053228,
+      "sha256": "8f024ee81c0bcb5ecd9e17d3ef7e8e6e271bad33a089b4eb8b3a9e4ce7c9d672"
     },
     {
       "path": "journey-320x400.png",
@@ -151,18 +152,18 @@
     },
     {
       "path": "montage-320x400.png",
-      "bytes": 127198,
-      "sha256": "66945fd79b21bd6e543107ea5e4bfe5750a93e69c7e10ef174807cd07b212bab"
+      "bytes": 125249,
+      "sha256": "bdb097a0c30671795af6b658eaeb98e05a6880db988e763a959d6d5708cc7feb"
     },
     {
       "path": "montage-400x640.png",
-      "bytes": 169891,
-      "sha256": "dc69eac10c3e994cd60aed1d24d7ae948e1aa87543241b15b581c50fc6915719"
+      "bytes": 168443,
+      "sha256": "ebbc0986f7b8d3e977fe1b8aa7ac8e32209696cc64cc4688ae3df2b1a52405f1"
     },
     {
       "path": "montage-640x400.png",
-      "bytes": 176721,
-      "sha256": "112c6967d0d145dadf7f04b3ef3d641bea74d00a5b7cd42e2b6606b0ae944942"
+      "bytes": 174687,
+      "sha256": "9acde15917fad3dd9982b7488842c491b60e88a89601e49885be4fb7fbd943e1"
     },
     {
       "path": "poster-journey-1280x800.png",

@@ -98,6 +98,7 @@ final class ChristmasArtwork {
         1,
         34,
       );
+      _paintWeather(canvas, size, ChristmasPreset.village, 0, snow);
     } else {
       final story = christmasMoment(
         preset,
@@ -108,6 +109,8 @@ final class ChristmasArtwork {
           ? 34.0
           : story.seconds;
       _paintScene(canvas, size, story.scene, sceneSeconds);
+      final weatherSeconds = role == SceneRole.poster ? 0.0 : worldTime;
+      _paintWeather(canvas, size, story.scene, weatherSeconds, snow);
       if (story.next != null) {
         // Two bounded cached scene layers only during the two-second dissolve.
         canvas.saveLayer(
@@ -115,38 +118,10 @@ final class ChristmasArtwork {
           _effectPaint..color = Color.fromRGBO(255, 255, 255, story.blend),
         );
         _paintScene(canvas, size, story.next!, 0);
+        _paintWeather(canvas, size, story.next!, weatherSeconds, snow);
         canvas.restore();
       }
     }
-    _effectPaint.color = const Color(0x99f4f4e9);
-    final weatherScene =
-        role == SceneRole.poster && preset == ChristmasPreset.montage
-        ? ChristmasPreset.village
-        : christmasMoment(
-            preset,
-            role == SceneRole.poster ? 0 : worldTime,
-          ).scene;
-    canvas.save();
-    if (weatherScene == ChristmasPreset.tree) {
-      // Snow belongs outside the room window, never on the indoor floor/host.
-      canvas.clipRect(
-        Rect.fromLTWH(
-          size.width * .055,
-          size.height * .20,
-          size.width * .25,
-          size.height * .29,
-        ),
-      );
-    }
-    for (final flake in snow) {
-      final p = flake.position(role == SceneRole.poster ? 0 : worldTime);
-      canvas.drawCircle(
-        Offset(p.x * size.width, p.y * size.height),
-        flake.radius * .7,
-        _effectPaint,
-      );
-    }
-    canvas.restore();
     paintHost(
       canvas,
       size,
@@ -164,6 +139,38 @@ final class ChristmasArtwork {
             (.65 - .09 * math.sin(progress * math.pi) + (i ~/ 6) * .03);
         canvas.drawLine(Offset(x, y), Offset(x + 4, y + 6), _linePaint);
       }
+    }
+    canvas.restore();
+  }
+
+  // Weather belongs to each scene layer so room clipping also dissolves.
+  void _paintWeather(
+    Canvas canvas,
+    Size size,
+    ChristmasPreset scene,
+    double seconds,
+    List<WinterFlake> snow,
+  ) {
+    _effectPaint.color = const Color(0x99f4f4e9);
+    canvas.save();
+    if (scene == ChristmasPreset.tree) {
+      // Snow belongs outside the room window, never on the indoor floor/host.
+      canvas.clipRect(
+        Rect.fromLTWH(
+          size.width * .055,
+          size.height * .20,
+          size.width * .25,
+          size.height * .29,
+        ),
+      );
+    }
+    for (final flake in snow) {
+      final p = flake.position(seconds);
+      canvas.drawCircle(
+        Offset(p.x * size.width, p.y * size.height),
+        flake.radius * .7,
+        _effectPaint,
+      );
     }
     canvas.restore();
   }

@@ -178,4 +178,78 @@ void main() {
       }
     });
   });
+  testWidgets('montage snow dissolves with outdoor scenes in both directions', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final art = ChristmasArtwork();
+      await art.prepare();
+      Future<List<int>> pixels(
+        ChristmasPreset preset,
+        double seconds,
+        bool snow,
+      ) async {
+        final recorder = ui.PictureRecorder();
+        art.paint(
+          Canvas(recorder),
+          const Size(320, 200),
+          preset,
+          SceneRole.ambient,
+          seconds,
+          snow ? const [WinterFlake(.90, .92, 3, 0)] : const [],
+        );
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(320, 200);
+        try {
+          final data = (await image.toByteData(
+            format: ui.ImageByteFormat.rawRgba,
+          ))!;
+          return data.buffer
+              .asUint8List(data.offsetInBytes, data.lengthInBytes)
+              .toList();
+        } finally {
+          image.dispose();
+          picture.dispose();
+        }
+      }
+
+      Future<int> snowDifference(ChristmasPreset preset, double seconds) async {
+        final withSnow = await pixels(preset, seconds, true);
+        final withoutSnow = await pixels(preset, seconds, false);
+        var difference = 0;
+        // Clear foreground floor away from the window and every actor.
+        for (var y = 178; y < 191; y++) {
+          for (var x = 270; x < 298; x++) {
+            for (var channel = 0; channel < 3; channel++) {
+              final i = (y * 320 + x) * 4 + channel;
+              difference += (withSnow[i] - withoutSnow[i]).abs();
+            }
+          }
+        }
+        return difference;
+      }
+
+      try {
+        for (final sample in [
+          (19.0, ChristmasPreset.journey),
+          (59.0, ChristmasPreset.village),
+        ]) {
+          final leaf = await snowDifference(sample.$2, sample.$1);
+          expect(leaf, greaterThan(0));
+          final montage = await snowDifference(
+            ChristmasPreset.montage,
+            sample.$1,
+          );
+          expect(
+            montage / leaf,
+            closeTo(.5, .08),
+            reason:
+                'weather must share the half-dissolved outdoor layer at ${sample.$1}s',
+          );
+        }
+      } finally {
+        art.dispose();
+      }
+    });
+  });
 }
