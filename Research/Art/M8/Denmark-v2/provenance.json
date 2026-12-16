@@ -1,0 +1,596 @@
+{
+  "workItem": "RUFFLE-ME-M8-08",
+  "issue": 50,
+  "milestone": "RUFLE-M8",
+  "base": "fb978c5326d1f123f81d3418975a5d48bf2e985f",
+  "sourceState": "Owner-approved revised artwork and lighting for independent M8 delivery. No shared contract, host rig or M6 changes. Production catalogue #54 and device gates #55/#56 remain separate.",
+  "artApproval": "Owner approved all revised Denmark individual scenes, montage and four lighting options on 16 December 2026, then instructed board update and continuation. Approved host #45/#58 reused unchanged; M6 separate.",
+  "changes": "Nyhavn gable cornices, roof courses, lintels, quay bollards, rigging and hull planks; Round Tower brick courses and cylindrical shading, adjoining church detail; Amalienborg palace masonry, dormers and cornices; coast grass and lighthouse gallery rails. All four palaces and the octagonal courtyard remain visible. Harbour lamp feet sit on the bank.",
+  "rights": "New original procedural Ruffle artwork; references inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font data not distributed. Contemporary clothing and original generic coast/community setting; no universal national costume, named festival performance or lighthouse-replica claim.",
+  "referenceBoundary": "Original v1 references retained as context; no downloaded/traced imagery or additional costume claims. Site facts inform original simplified geometry, not an exact survey or replica.",
+  "references": [
+    {
+      "url": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-gdk474735",
+      "use": "Nyhavn coloured houses, historic harbour and canal-tour context. Original compressed gables, moored sailboat and unbranded canal boat."
+    },
+    {
+      "url": "https://www.rundetaarn.dk/en/front-page/",
+      "use": "Round Tower / spiral ramp / rooftop observatory context; original brick-cylinder and adjoining church-wing silhouette, no copied monogram."
+    },
+    {
+      "url": "https://www.rundetaarn.dk/en/event/experience-the-secrets-of-the-trinitatis-complex/",
+      "use": "Round Tower and Trinitatis Church form a complex. Simplified adjoining wing rather than an invented detached setting."
+    },
+    {
+      "url": "https://www.kongehuset.dk/en/palaces-and-the-royal-yacht/amalienborg/",
+      "use": "Four palaces around an octagonal courtyard, with equestrian centre. Original compressed courtyard diagram and abstract horse/rider, no traced sculpture or royal insignia."
+    },
+    {
+      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/hirtshals-fyr-lighthouse-gdk594892",
+      "use": "Danish coast and lighthouse context only. The artwork is a representative invented coast/lighthouse, not a Hirtshals replica."
+    },
+    {
+      "url": "https://denmark.dk/people-and-culture/biking",
+      "use": "Everyday cycling culture; original town cyclists and ordinary contemporary clothing, no national folk-costume claim."
+    },
+    {
+      "url": "https://denmark.dk/people-and-culture/danish-traditions",
+      "use": "Saint Hans community-bonfire context; original evening gathering and optional visual guitarist. No copied song or lyrics, no claim of mandatory costume."
+    },
+    {
+      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/sankt-hans-aften-midsummer-celebrations-gdk1100650",
+      "use": "Sankt Hans Aften midsummer gathering context. Gentle bonfire motif; no copied festival imagery or recorded audio."
+    }
+  ],
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 51685,
+    "runtimeSourceGzipBytes": 12913,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 12154667,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 8,
+    "approximatePictureCommandBytesRange": [
+      150160,
+      190272
+    ],
+    "costBoundary": "Source gzip is not compiled APK size. Test-renderer picture commands exclude process, GPU and compositor costs. Review exports are outside runtime assets."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 67,
+    "finalPackTestsPassed": 15,
+    "previewExporter": "passed after final composition corrections",
+    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate."
+  },
+  "lighting": {
+    "options": [
+      "daylight",
+      "sunset",
+      "earlyEvening",
+      "lateEvening"
+    ],
+    "switching": "Fixed selection independent of clock. Reveal defers changes until moving loop wrap, or immediately after reveal in static mode. Cache replacement stays bounded.",
+    "motionReviews": "daylight",
+    "illumination": "Warm selected panes, local lamps and gentle reflection strokes where appropriate; no blinking, strobe or accelerated day/night loop."
+  },
+  "sources": [
+    {
+      "path": "lib/features/media/application/denmark_theme.dart",
+      "sha256": "321b1c6d719d9062f2d94b222629a35144fcb91b203092276f1479438d0fdea3"
+    },
+    {
+      "path": "lib/features/media/presentation/denmark_artwork.dart",
+      "sha256": "170ad544799ef1dc6f11110981aebb2da4c30ca7776911a719eb0cd4a582b1f0"
+    },
+    {
+      "path": "lib/features/media/presentation/denmark_scene.dart",
+      "sha256": "5526df99b3247b5ea888a31d7fa18828a3ab1a3d260a45caac83348a1d7406e2"
+    },
+    {
+      "path": "test/denmark_theme_test.dart",
+      "sha256": "41dd94faf3b5d0cec27571706774413639610781b8495d854f78307c145abe17"
+    },
+    {
+      "path": "test/denmark_detail_test.dart",
+      "sha256": "4c50da99ccb100af34293fbe661dca8d6746960695885262656d69ed42b95b07"
+    },
+    {
+      "path": "tool/denmark_review.dart",
+      "sha256": "96a46f6a345d9abf23844ea6b1fd3167793b5f6ba84f84260c36dc3674ef7aba"
+    },
+    {
+      "path": "tool/denmark_detail_preview_test.dart",
+      "sha256": "92465bd0148f49773cd528637a670199a70a7e788b7df7bd483599faf7117dbf"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "amalienborg-320x400.png",
+      "bytes": 67876,
+      "sha256": "6d6b178e8aad086423de33312332bcfea8eb483095533366bd538b6da837e241"
+    },
+    {
+      "path": "amalienborg-400x640.png",
+      "bytes": 98847,
+      "sha256": "0776571b9f99ac23cbd4b53e0d7e7355bf80f28a0edbb98868dcad3d20a66cf5"
+    },
+    {
+      "path": "amalienborg-640x400.png",
+      "bytes": 113030,
+      "sha256": "49f43cfb20d97368a4e5a24aa7d3a85a59823e4c60bcee8fe37267d0dac1b725"
+    },
+    {
+      "path": "coast-320x400.png",
+      "bytes": 68240,
+      "sha256": "71b814e15bf19a7dfb5993f161c84f331fe5785fe6cea35751ef86495a8d3c96"
+    },
+    {
+      "path": "coast-400x640.png",
+      "bytes": 97947,
+      "sha256": "3bb8dbd56722150f87a35ef1f0c050559aaef8bcb2b17390eb683c855825e7a7"
+    },
+    {
+      "path": "coast-640x400.png",
+      "bytes": 103098,
+      "sha256": "b82f82d29cb86c082594ce75443665d997a3e19fd3ca95e7c221da176863842b"
+    },
+    {
+      "path": "cycling-320x400.png",
+      "bytes": 83061,
+      "sha256": "8d40eeba7e029c8c158fbd67d96f101b04e4aaece3a807ca49fee8082fdbea7d"
+    },
+    {
+      "path": "cycling-400x640.png",
+      "bytes": 116411,
+      "sha256": "9bcf82b867c09146e1ab8da7cc868d1c977bbccd62a87833e34d08436beba4c5"
+    },
+    {
+      "path": "cycling-640x400.png",
+      "bytes": 131698,
+      "sha256": "8fd5428008d854948dbf3e45b0f9c0f0de0086d7312bce58d80d5c24aba0b5b2"
+    },
+    {
+      "path": "danish-montage-review.gif",
+      "bytes": 741267,
+      "sha256": "ad6f7d913c0d836034ca0d2b8efb6cd794bf38cc15d6d9bbb3f86d912612896f"
+    },
+    {
+      "path": "lighting-amalienborg-400x640.png",
+      "bytes": 141440,
+      "sha256": "1b5e2f283b5f9d1c4b7e617223f0c2e1b8dab7f1f70e2d0564f63c51d8436ebc"
+    },
+    {
+      "path": "lighting-amalienborg-640x400.png",
+      "bytes": 182733,
+      "sha256": "eddca0e61b7c2d5d4dec6c1356791c35c3d7de0d09e5c2e52074cd96a3051580"
+    },
+    {
+      "path": "lighting-coast-400x640.png",
+      "bytes": 115321,
+      "sha256": "d51766a7b42d8a518c369423e55d056ae664514dff0558da4f42114e5dbcfb32"
+    },
+    {
+      "path": "lighting-coast-640x400.png",
+      "bytes": 126789,
+      "sha256": "14a2a8c37a08b5b869348c8d51f3243bf456e5ea69a9e248e73d9812701818d7"
+    },
+    {
+      "path": "lighting-cycling-400x640.png",
+      "bytes": 147141,
+      "sha256": "f727495cfc24a77cb5f3df28c52ec8eb66277d89f74b84026ce72dc93364ff88"
+    },
+    {
+      "path": "lighting-cycling-640x400.png",
+      "bytes": 174980,
+      "sha256": "1ea4ac4ddd9d161bc345dffc7bba4ab841bbf00603a9ab66aecb73a5e7bf5bf4"
+    },
+    {
+      "path": "lighting-midsummer-400x640.png",
+      "bytes": 157879,
+      "sha256": "a22f2e54b1197ee7410ad5a5e1a9c1afde895bb1fd55695a1c6232bdf9537c32"
+    },
+    {
+      "path": "lighting-midsummer-640x400.png",
+      "bytes": 183050,
+      "sha256": "ce9e9e101b75a0b1802f0cff00ce97ec392d92c9eef19ffc02024b3dc6efe25a"
+    },
+    {
+      "path": "lighting-montage-400x640.png",
+      "bytes": 180446,
+      "sha256": "00f6551cad2dd59fe31e028cecead1e2d9556368a013327da32a2c6499f67a48"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 157219,
+      "sha256": "3a4671090a232eb4336b6eea1c56b92b3854a8f59e1680812ebb727e57ffaa82"
+    },
+    {
+      "path": "lighting-nyhavn-400x640.png",
+      "bytes": 155436,
+      "sha256": "65029d94ac2742780c84ea856583b1c51e389c1c55d27ba7888511600398770d"
+    },
+    {
+      "path": "lighting-nyhavn-640x400.png",
+      "bytes": 204696,
+      "sha256": "c3ed6b5a69786e5ff700fdb1458ad10f4d317eca22746f0cd0af1c48b02212f2"
+    },
+    {
+      "path": "lighting-roundTower-400x640.png",
+      "bytes": 134079,
+      "sha256": "7cb9abeca7153fe550f56e84cc1f70f0e340af7b3892d82cb11cdbeb7681a4c9"
+    },
+    {
+      "path": "lighting-roundTower-640x400.png",
+      "bytes": 175355,
+      "sha256": "7cb43506ad04f046ac548e82dbcbf46c98b8588685756989cd25a8ad5506cafb"
+    },
+    {
+      "path": "midsummer-320x400.png",
+      "bytes": 79543,
+      "sha256": "3b332230037ba60d8b4045d02d54436ce7de0d07b7ea78acbb41997eb35bbdea"
+    },
+    {
+      "path": "midsummer-400x640.png",
+      "bytes": 113063,
+      "sha256": "f2b37ea2213d31ba43271158bc2a03c37383e48825e26a17cede08fd3db99b4d"
+    },
+    {
+      "path": "midsummer-640x400.png",
+      "bytes": 127041,
+      "sha256": "bb7971f209c7c6bf076145dfa42b48bbbe19463b937e61e9eb5d9dd28dd672ce"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 110106,
+      "sha256": "42c02728abdb961504728c0d5704ae7fe6de20581e76f4005b7c09090966b525"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 157850,
+      "sha256": "0443bbd0bb12adacf15524a2003f1299fc7a3a6ed3b5566f523454561483ae35"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 185680,
+      "sha256": "9a3a573f42dabcdb921689b9bf572ec2fe6afa3faf5a9004464335e6df2b0421"
+    },
+    {
+      "path": "nyhavn-320x400.png",
+      "bytes": 73846,
+      "sha256": "2bac64f1e429047652e23bd3f6e95502e96b4022fdd39e78cf07712355337f0f"
+    },
+    {
+      "path": "nyhavn-400x640.png",
+      "bytes": 105794,
+      "sha256": "55be3ce6c6c8abee2abdc874811fd558f9a29a82bd3ee569a189f5eb28744cfa"
+    },
+    {
+      "path": "nyhavn-640x400.png",
+      "bytes": 127293,
+      "sha256": "c0db588466f70184e96b784ed09d71562cdfdd1978a7c17494d47de049deeaee"
+    },
+    {
+      "path": "nyhavn-arrival-review.gif",
+      "bytes": 307675,
+      "sha256": "80fb2ca8a41b57a6a3eeab4a5cc9b82d1c590aa82e55c304fc4f8743c1f6da1e"
+    },
+    {
+      "path": "poster-amalienborg-1280x800.png",
+      "bytes": 115782,
+      "sha256": "eb926b783000e4b603e485d50a32f0ea862080ee08d0640b7610f1cc0013bbc7"
+    },
+    {
+      "path": "poster-amalienborg-800x1280.png",
+      "bytes": 101267,
+      "sha256": "cc61b4f4bde3fd0b4cf4ccbf1ef1ccf0b3b6bf523d593181e5e6ec68ae1dd394"
+    },
+    {
+      "path": "poster-amalienborg-earlyEvening-1280x800.png",
+      "bytes": 105916,
+      "sha256": "f64dd43e6430c8fe0814ecb22b151090a8f178bd8407aa01e64e4708f3a1c5b8"
+    },
+    {
+      "path": "poster-amalienborg-earlyEvening-800x1280.png",
+      "bytes": 79552,
+      "sha256": "4836abcf874407118b5a83e6f1375b6cdd6e66fd1b946cc1d7929628dacfc317"
+    },
+    {
+      "path": "poster-amalienborg-lateEvening-1280x800.png",
+      "bytes": 106529,
+      "sha256": "12cf426efa5b81025f99d0fcb62a48eaeeb46710b2bc4289017bb734080f7f2d"
+    },
+    {
+      "path": "poster-amalienborg-lateEvening-800x1280.png",
+      "bytes": 79876,
+      "sha256": "f699a80a75d22039cb2a976896cbef64c0d44e03034be88e9c44fc0f5da533f1"
+    },
+    {
+      "path": "poster-amalienborg-sunset-1280x800.png",
+      "bytes": 150406,
+      "sha256": "c02c096b3c559585bae0a5cc27f578a481c9dad272769c44c22c4e5d86ab6393"
+    },
+    {
+      "path": "poster-amalienborg-sunset-800x1280.png",
+      "bytes": 121714,
+      "sha256": "0aa212041854baf7dc47260d02b8b3ad5fda4140358ef64025ee640dd637deed"
+    },
+    {
+      "path": "poster-coast-1280x800.png",
+      "bytes": 94308,
+      "sha256": "1fba9ff57641d3fa7ac2a4191f31f1d064232c65b07ad24921f3a70d810eaf8a"
+    },
+    {
+      "path": "poster-coast-800x1280.png",
+      "bytes": 89480,
+      "sha256": "077b0df366cc60bf4ece170008c040aad1fc44da8345b20ee6b00197389a0197"
+    },
+    {
+      "path": "poster-coast-earlyEvening-1280x800.png",
+      "bytes": 61458,
+      "sha256": "f8caeceb216ad309a1c470707f990d608915a2906848806aecf2f742ac3bde9b"
+    },
+    {
+      "path": "poster-coast-earlyEvening-800x1280.png",
+      "bytes": 54706,
+      "sha256": "cf5f2881c0cc08e2967cb7453b140833bb84038dc5914fe40065f938fbdb687f"
+    },
+    {
+      "path": "poster-coast-lateEvening-1280x800.png",
+      "bytes": 61032,
+      "sha256": "048ca0438c8603a823a3e285ab3b3d24c75b8210459f7ef85656362f6764cf31"
+    },
+    {
+      "path": "poster-coast-lateEvening-800x1280.png",
+      "bytes": 54161,
+      "sha256": "6b8d2ed0a17cf8528e6940f0d22e7d1ea68830ebf8459ba664cca0b6cd897950"
+    },
+    {
+      "path": "poster-coast-sunset-1280x800.png",
+      "bytes": 107258,
+      "sha256": "9bc17a2fe14709a5e0dba95db76bcc15c45b2e4ba5f7ff0cb390e917ff469a41"
+    },
+    {
+      "path": "poster-coast-sunset-800x1280.png",
+      "bytes": 99028,
+      "sha256": "a6fba38b25783d97398bfa108c54cfd746d6ab20a75d9175f9d47ca31996f215"
+    },
+    {
+      "path": "poster-cycling-1280x800.png",
+      "bytes": 110782,
+      "sha256": "ef68e25268721c5bd915a4bf40e96526c06c282a04e55c7c4e8d089829dfda26"
+    },
+    {
+      "path": "poster-cycling-800x1280.png",
+      "bytes": 104259,
+      "sha256": "0d0a2fbbb561ee2b7c95c50ba1837adaed169315b9cbc261ca295b5899e39d2b"
+    },
+    {
+      "path": "poster-cycling-earlyEvening-1280x800.png",
+      "bytes": 98418,
+      "sha256": "52d6d7bc391bd74d0d7cf5a479d9d4f54612fb7f324c9331ff6fc7226d569d30"
+    },
+    {
+      "path": "poster-cycling-earlyEvening-800x1280.png",
+      "bytes": 82775,
+      "sha256": "b38d1cb7219f5ffa69e125e22434f9cd420b411abaae8baaba04efee310d991f"
+    },
+    {
+      "path": "poster-cycling-lateEvening-1280x800.png",
+      "bytes": 98617,
+      "sha256": "a0abd938c4ac26977a52635f5ef1896de47acb969d826bcd50f8ce282f3c6d52"
+    },
+    {
+      "path": "poster-cycling-lateEvening-800x1280.png",
+      "bytes": 81807,
+      "sha256": "4811efbeca57731f5f72f3ca59fdeda1161f3a306e62001015f3f8221e4bf452"
+    },
+    {
+      "path": "poster-cycling-sunset-1280x800.png",
+      "bytes": 138874,
+      "sha256": "fb315c307f3bba5362f5d347ac4ddb98d34bae7887ef7a4e43be53ef9976d120"
+    },
+    {
+      "path": "poster-cycling-sunset-800x1280.png",
+      "bytes": 122239,
+      "sha256": "c8e9c4af90549c99edf31323b3f3b58c3e540a502d2e69a0a043b7c716c1f24a"
+    },
+    {
+      "path": "poster-midsummer-1280x800.png",
+      "bytes": 118959,
+      "sha256": "5b681e59fc55616499601c1bf80906906b76e4a3b318df7a16bd4ca2c5350a8a"
+    },
+    {
+      "path": "poster-midsummer-800x1280.png",
+      "bytes": 107858,
+      "sha256": "0a459d01fb393939cb1f0d573f9d9e959f9de2380544fa09749fdaa83eb697bd"
+    },
+    {
+      "path": "poster-midsummer-earlyEvening-1280x800.png",
+      "bytes": 104750,
+      "sha256": "d9bb99b5de82aa82adac098cae6ccfead42dabcec19e19a45b5354e53b9f9122"
+    },
+    {
+      "path": "poster-midsummer-earlyEvening-800x1280.png",
+      "bytes": 86673,
+      "sha256": "e3c79b7074d86ff30f941196f77907d38fb5a28b96ab9c372bfb30012f05fdd6"
+    },
+    {
+      "path": "poster-midsummer-lateEvening-1280x800.png",
+      "bytes": 103829,
+      "sha256": "e016c9a08be3fcb647ef85ac96889caa4ef5c759b57c7dccc2b3546004f6729b"
+    },
+    {
+      "path": "poster-midsummer-lateEvening-800x1280.png",
+      "bytes": 85700,
+      "sha256": "2abd411da2566f7e63d5c1c2a0efd6ff970b8fc794daead093bf9da35760cc61"
+    },
+    {
+      "path": "poster-midsummer-sunset-1280x800.png",
+      "bytes": 145519,
+      "sha256": "0dde878c50f5e92d6c83c2649af9462b19a8995b25c0d3882602851fb453cab8"
+    },
+    {
+      "path": "poster-midsummer-sunset-800x1280.png",
+      "bytes": 132695,
+      "sha256": "9591952d33a1781a51a209da981b91d5335768c17b8fa6872db6b203b70a7f55"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 100950,
+      "sha256": "b38890643955950d2033063c62186667beb7c0467b8eaed93b7433b2a06ad647"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 116641,
+      "sha256": "979fe0fe9bb8f45cf4af9eaf1f7dfd1103e0d86a8883e98e1c2f41323c8659ad"
+    },
+    {
+      "path": "poster-montage-earlyEvening-1280x800.png",
+      "bytes": 101056,
+      "sha256": "38a1a6c762339889bd4ca9bc44bbf02015724e394116303699abc4ae8ba7a789"
+    },
+    {
+      "path": "poster-montage-earlyEvening-800x1280.png",
+      "bytes": 114217,
+      "sha256": "3470e554e063405d43d51ce12b6ca5f5df2e36273e966abbb502e43fca3e2254"
+    },
+    {
+      "path": "poster-montage-lateEvening-1280x800.png",
+      "bytes": 99780,
+      "sha256": "1a91d8fcc1b45325f1325d502a94a8d72fd4d743d340faedd4c7461154d62fb0"
+    },
+    {
+      "path": "poster-montage-lateEvening-800x1280.png",
+      "bytes": 113507,
+      "sha256": "76cb81449ca6fe0b5f67742d153e0c634294570e5fdb290a91667350cfee4fe5"
+    },
+    {
+      "path": "poster-montage-sunset-1280x800.png",
+      "bytes": 109135,
+      "sha256": "39e4876131b9c7ef5cec7b66f7f9f90d77f043339ea1b417a2d1a2f4b344bf65"
+    },
+    {
+      "path": "poster-montage-sunset-800x1280.png",
+      "bytes": 128603,
+      "sha256": "ebcde3add35bc08fcd00123ad7c3bb79c798dc97e6718a4580cd40ed245babc8"
+    },
+    {
+      "path": "poster-nyhavn-1280x800.png",
+      "bytes": 119069,
+      "sha256": "845a1864917362ec7ac1c159a55411a51dfceb820dca446d8f3b255f0a442713"
+    },
+    {
+      "path": "poster-nyhavn-800x1280.png",
+      "bytes": 104412,
+      "sha256": "0730db8b6e688fbd25e35c4f6dfa0158a9f0b18afc871f5f74f4d4724ffb14a7"
+    },
+    {
+      "path": "poster-nyhavn-earlyEvening-1280x800.png",
+      "bytes": 116846,
+      "sha256": "aea4e8997ba5fb544f2fcde994dc5d25344eeb3728340c999d044469bde6a12a"
+    },
+    {
+      "path": "poster-nyhavn-earlyEvening-800x1280.png",
+      "bytes": 86719,
+      "sha256": "e5de84bf8a6b37115a27064ccd7692c67dabdc1e07beddaaa5a108642bd15e07"
+    },
+    {
+      "path": "poster-nyhavn-lateEvening-1280x800.png",
+      "bytes": 116254,
+      "sha256": "fa02efacbc8eb705ef1e1e3a5f669a1e504f263b8b933b2e4e5a4749f1607d12"
+    },
+    {
+      "path": "poster-nyhavn-lateEvening-800x1280.png",
+      "bytes": 85999,
+      "sha256": "45278fe4bca1e3416a49c9b8bf1f64eccc6079b584ab079ba5c479cc562eaf35"
+    },
+    {
+      "path": "poster-nyhavn-sunset-1280x800.png",
+      "bytes": 157362,
+      "sha256": "3bf6f7aa2985a4869d84a2f686a62794d79307986d29e1a502a9e4e58b0f6fc6"
+    },
+    {
+      "path": "poster-nyhavn-sunset-800x1280.png",
+      "bytes": 126727,
+      "sha256": "669db8eb2cd2be7fe00ccccf4928624f7d0021fa724e9d350cf1fca030aea0e8"
+    },
+    {
+      "path": "poster-roundTower-1280x800.png",
+      "bytes": 128063,
+      "sha256": "1b2398f81393cc999120f839fdfe0345525c4c0bed686c9d53f391bc680abb5a"
+    },
+    {
+      "path": "poster-roundTower-800x1280.png",
+      "bytes": 101710,
+      "sha256": "e4d70dd819d04d8d7dc398d56dd84f11db261c454c0bd3b37d7fc69ff7773701"
+    },
+    {
+      "path": "poster-roundTower-earlyEvening-1280x800.png",
+      "bytes": 113187,
+      "sha256": "e371cd31149782db88795e1d4f5c56529f44e1d6b7574f3bcf5cf54cf22954e7"
+    },
+    {
+      "path": "poster-roundTower-earlyEvening-800x1280.png",
+      "bytes": 79120,
+      "sha256": "af60804f69fbb1be1d9da94fb79844e740a053a79c766d5439e4d63b0a95e626"
+    },
+    {
+      "path": "poster-roundTower-lateEvening-1280x800.png",
+      "bytes": 111737,
+      "sha256": "f5402629a7c4404007666442fb67e4570e7ef60287b239c9ccce71172e9d4b36"
+    },
+    {
+      "path": "poster-roundTower-lateEvening-800x1280.png",
+      "bytes": 78469,
+      "sha256": "385f9fa46c35e373c1c6b0356f3ca14270caa0316f109a89c751fd89fd3677b3"
+    },
+    {
+      "path": "poster-roundTower-sunset-1280x800.png",
+      "bytes": 156253,
+      "sha256": "9070de6ab44231d1814e2edbca2a46b0a0998a1d7000692a2fbc266bf34a262c"
+    },
+    {
+      "path": "poster-roundTower-sunset-800x1280.png",
+      "bytes": 121622,
+      "sha256": "6469c8e48cb09ce10e68ca0bb0f5ea963d973c695ef58b1afceb0a1d8c67a6e5"
+    },
+    {
+      "path": "roundTower-320x400.png",
+      "bytes": 62308,
+      "sha256": "2b0e09ae04d5550b124b3b813d6b3b3900935c25662f7397cfe22139ba296ccf"
+    },
+    {
+      "path": "roundTower-400x640.png",
+      "bytes": 91331,
+      "sha256": "4fed5150836167e80a7465b2da2e7ae638637d7d96a65eed5515b340b0f12286"
+    },
+    {
+      "path": "roundTower-640x400.png",
+      "bytes": 107944,
+      "sha256": "3028d3b94ff59a7c04b03fd058bc3afbd866f87dd4fc2e12de82834f6901b2ad"
+    },
+    {
+      "path": "town-cycling-review.gif",
+      "bytes": 753489,
+      "sha256": "9ae199524eb57831aec3daa53e6392cbdb2cefd6f31b797c357fcea7c80b8b49"
+    }
+  ]
+}

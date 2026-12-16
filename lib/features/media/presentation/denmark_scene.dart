@@ -11,6 +11,7 @@ import 'denmark_artwork.dart';
 class DenmarkScene extends StatefulWidget {
   const DenmarkScene({
     this.preset = DenmarkPreset.nyhavn,
+    this.timeOfDay = DenmarkTimeOfDay.daylight,
     this.paused = false,
     this.reducedMotion = false,
     this.revealing = false,
@@ -18,6 +19,7 @@ class DenmarkScene extends StatefulWidget {
     super.key,
   });
   final DenmarkPreset preset;
+  final DenmarkTimeOfDay timeOfDay;
   final bool paused, reducedMotion, revealing;
   final int celebration;
   @override
@@ -29,7 +31,8 @@ class _DenmarkSceneState extends State<DenmarkScene>
   final time = WinterClock();
   final artwork = DenmarkArtwork();
   late DenmarkPreset preset;
-  DenmarkPreset? pending;
+  late DenmarkTimeOfDay lighting;
+  ({DenmarkPreset preset, DenmarkTimeOfDay lighting})? pending;
   int previousFrame = 0;
   bool foreground = true;
 
@@ -37,6 +40,7 @@ class _DenmarkSceneState extends State<DenmarkScene>
   void initState() {
     super.initState();
     preset = widget.preset;
+    lighting = widget.timeOfDay;
     WidgetsBinding.instance.addObserver(this);
     foreground =
         WidgetsBinding.instance.lifecycleState == null ||
@@ -65,8 +69,9 @@ class _DenmarkSceneState extends State<DenmarkScene>
     }
   }
 
-  void select(DenmarkPreset next) {
-    preset = next;
+  void select(({DenmarkPreset preset, DenmarkTimeOfDay lighting}) next) {
+    preset = next.preset;
+    lighting = next.lighting;
     previousFrame = 0;
     time.reset();
   }
@@ -104,12 +109,12 @@ class _DenmarkSceneState extends State<DenmarkScene>
   @override
   void didUpdateWidget(DenmarkScene old) {
     super.didUpdateWidget(old);
-    if (widget.preset == preset) {
+    if (widget.preset == preset && widget.timeOfDay == lighting) {
       pending = null;
     } else if (widget.revealing || pending != null) {
-      pending = widget.preset;
+      pending = (preset: widget.preset, lighting: widget.timeOfDay);
     } else {
-      select(widget.preset);
+      select((preset: widget.preset, lighting: widget.timeOfDay));
     }
     if (old.celebration != widget.celebration) {
       time.celebrate();
@@ -145,6 +150,7 @@ class _DenmarkSceneState extends State<DenmarkScene>
                 preset,
                 time,
                 static: staticMode,
+                timeOfDay: lighting,
               ),
             ),
           ),
@@ -182,11 +188,13 @@ class DenmarkFramePainter extends CustomPainter {
     this.preset,
     this.time, {
     required this.static,
+    this.timeOfDay = DenmarkTimeOfDay.daylight,
   }) : super(repaint: time);
   final DenmarkArtwork artwork;
   final DenmarkPreset preset;
   final WinterClock time;
   final bool static;
+  final DenmarkTimeOfDay timeOfDay;
   SceneRole get role => static
       ? SceneRole.poster
       : time.celebrationProgress != null
@@ -209,11 +217,13 @@ class DenmarkFramePainter extends CustomPainter {
     role,
     seconds,
     ambientSeconds: ambientSeconds,
+    timeOfDay: timeOfDay,
   );
   @override
   bool shouldRepaint(DenmarkFramePainter old) =>
       old.artwork != artwork ||
       old.preset != preset ||
       old.static != static ||
+      old.timeOfDay != timeOfDay ||
       old.time != time;
 }

@@ -24,6 +24,7 @@ final class DenmarkArtwork {
   final _scenery = <DenmarkPreset, ui.Picture>{};
   final _effect = Paint();
   Size? _size;
+  DenmarkTimeOfDay? _lighting;
   bool _disposed = false;
   int sceneryBuilds = 0;
   int get pictureCount => _scenery.length + (_disposed ? 0 : 2);
@@ -41,16 +42,17 @@ final class DenmarkArtwork {
     return recorder.endRecording();
   }
 
-  void _prepareSize(Size size) {
+  void _prepareSize(Size size, DenmarkTimeOfDay lighting) {
     assert(!_disposed);
-    if (_size == size) return;
+    if (_size == size && _lighting == lighting) return;
     for (final p in _scenery.values) {
       p.dispose();
     }
     _scenery.clear();
     _size = size;
+    _lighting = lighting;
     for (final scene in denmarkLeaves) {
-      _scenery[scene] = _record((c) => _background(c, size, scene));
+      _scenery[scene] = _record((c) => _background(c, size, scene, lighting));
       sceneryBuilds++;
     }
   }
@@ -62,9 +64,10 @@ final class DenmarkArtwork {
     SceneRole role,
     double seconds, {
     double? ambientSeconds,
+    DenmarkTimeOfDay timeOfDay = DenmarkTimeOfDay.daylight,
   }) {
     if (size.isEmpty) return;
-    _prepareSize(size);
+    _prepareSize(size, timeOfDay);
     final world = role == SceneRole.poster ? 0.0 : ambientSeconds ?? seconds;
     c.save();
     c.clipRect(Offset.zero & size);
@@ -82,7 +85,7 @@ final class DenmarkArtwork {
           size.height * (.04 + (i ~/ columns) * (portrait ? .23 : .30)),
         );
         c.clipRect(Offset.zero & card);
-        _background(c, card, denmarkLeaves[i]);
+        _background(c, card, denmarkLeaves[i], timeOfDay);
         _motion(c, card, denmarkLeaves[i], 0);
         c.drawRect(
           Offset.zero & card,
@@ -143,7 +146,7 @@ final class DenmarkArtwork {
   }
 
   static double _unit(Size s) =>
-      math.min(s.shortestSide / 700, s.width * .46 / 440);
+      math.min(s.shortestSide / 700, s.width * .44 / 500);
   void _motion(Canvas c, Size s, DenmarkPreset scene, double seconds) {
     final t = seconds % 60;
     for (var i = 0; i < 3; i++) {
@@ -222,29 +225,20 @@ final class DenmarkArtwork {
     }
   }
 
-  static void _background(Canvas c, Size s, DenmarkPreset scene) {
-    final evening = scene == DenmarkPreset.midsummer;
-    c.drawRect(
+  static void _background(
+    Canvas c,
+    Size s,
+    DenmarkPreset scene,
+    DenmarkTimeOfDay lighting,
+  ) {
+    _sky(c, s, lighting);
+    c.saveLayer(
       Offset.zero & s,
       Paint()
-        ..shader = ui.Gradient.linear(
-          Offset.zero,
-          Offset(0, s.height),
-          evening
-              ? const [Color(0xff82969d), Color(0xffe8d4b8)]
-              : const [Color(0xffd8e3df), Color(_paper)],
+        ..colorFilter = ColorFilter.mode(
+          lighting.materialTint,
+          BlendMode.modulate,
         ),
-    );
-    final grain = Paint()..color = const Color(0x157b715c);
-    for (var i = 0; i < 100; i++) {
-      final x = ((i * 73) % 101) / 101 * s.width,
-          y = ((i * 29) % 97) / 97 * s.height;
-      c.drawLine(Offset(x, y), Offset(x + 6, y - 1), grain);
-    }
-    c.drawCircle(
-      Offset(s.width * .86, s.height * .16),
-      s.shortestSide * .04,
-      Paint()..color = const Color(0x99e2c47c),
     );
     final water = scene == DenmarkPreset.nyhavn || scene == DenmarkPreset.coast;
     c.drawRect(
@@ -399,6 +393,61 @@ final class DenmarkArtwork {
       .82,
       (c) => _person(c, scene == DenmarkPreset.midsummer ? _red : _pine),
     );
+    _details(c, s, scene);
+    c.restore();
+    _illumination(c, s, scene, lighting);
+  }
+
+  static void _sky(Canvas c, Size s, DenmarkTimeOfDay lighting) {
+    c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, s.height * .76),
+          [lighting.skyTop, lighting.horizon],
+          [0, 1],
+        ),
+    );
+    // Quiet, fixed celestial light: time of day never follows the 60 s clock.
+    if (lighting == DenmarkTimeOfDay.daylight ||
+        lighting == DenmarkTimeOfDay.sunset) {
+      final center = Offset(
+        s.width * .66,
+        s.height * (lighting == DenmarkTimeOfDay.sunset ? .58 : .22),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .18,
+        Paint()
+          ..shader = ui.Gradient.radial(center, s.shortestSide * .18, [
+            const Color(0x55ffe0a6),
+            const Color(0x00ffe0a6),
+          ]),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .034,
+        Paint()..color = const Color(0xffffdfaa),
+      );
+    } else {
+      c.drawCircle(
+        Offset(s.width * .86, s.height * .18),
+        s.shortestSide * .019,
+        Paint()..color = const Color(0xffe6e5d7),
+      );
+      if (lighting.isNight) {
+        for (var i = 0; i < 22; i++) {
+          final x = ((i * 43 + 17) % 97) / 97 * s.width;
+          final y = (.05 + ((i * 29) % 83) / 83 * .34) * s.height;
+          c.drawCircle(
+            Offset(x, y),
+            i.isEven ? .8 : .5,
+            Paint()..color = const Color(0x999faec7),
+          );
+        }
+      }
+    }
   }
 
   static void _at(
@@ -475,6 +524,7 @@ final class DenmarkArtwork {
     int color,
   ) {
     _box(c, Rect.fromLTWH(x, -height, width, height), color);
+    _masonry(c, Rect.fromLTWH(x, -height, width, height), course: 12);
     _shape(
       c,
       _poly([
@@ -491,6 +541,52 @@ final class DenmarkArtwork {
       }
     }
     _box(c, Rect.fromLTWH(x + width * .39, -32, width * .22, 32), 0xff6c7870);
+
+    for (final yy in [-height + 2, -height + 7, -12.0]) {
+      _detailLine(
+        c,
+        Offset(x - 1, yy),
+        Offset(x + width + 1, yy),
+        0xffe9dbc0,
+        1.8,
+      );
+    }
+    for (var row = 0; row < 3; row++) {
+      final y = -height - 5 - row * 8.0, half = width * .43 - row * width * .1;
+      _detailLine(
+        c,
+        Offset(x + width / 2 - half, y),
+        Offset(x + width / 2 + half, y),
+        0xffb48a6f,
+        .8,
+      );
+    }
+    _detailLine(
+      c,
+      Offset(x + width * .73, -height - 17),
+      Offset(x + width * .73, -height - 35),
+      0xffb4a58c,
+      4,
+    );
+    for (var row = 0; row < rows; row++) {
+      for (var col = 0; col < 2; col++) {
+        final xx = x + 8 + col * (width / 2), yy = -height + 12 + row * 34;
+        _detailLine(
+          c,
+          Offset(xx - 2, yy - 3),
+          Offset(xx + 13, yy - 3),
+          0xffe9dcc3,
+          1.8,
+        );
+        _detailLine(
+          c,
+          Offset(xx - 2, yy + 23),
+          Offset(xx + 13, yy + 23),
+          0xffa89e86,
+          1.5,
+        );
+      }
+    }
   }
 
   static void _nyhavn(Canvas c) {
@@ -521,6 +617,44 @@ final class DenmarkArtwork {
     _line(c, const Offset(-106, -61), const Offset(-155, 36), _ink, 1);
     _line(c, const Offset(-106, -61), const Offset(-66, 35), _ink, 1);
     _line(c, const Offset(-148, 31), const Offset(-64, 31), _paper, 2);
+
+    for (var i = 0; i < 8; i++) {
+      final x = -185 + i * 51.0;
+      _detailLine(c, Offset(x, 3), Offset(x, 15), 0xff4d605e, 4);
+      _detailLine(c, Offset(x - 5, 2), Offset(x + 5, 2), 0xff586c68, 3);
+      if (i < 7) {
+        _detailLine(c, Offset(x, 9), Offset(x + 50, 9), 0xff8e8067, .8);
+      }
+    }
+    for (var i = 0; i < 5; i++) {
+      _detailLine(
+        c,
+        Offset(-151 + i * 18.0, 47),
+        Offset(-144 + i * 17.0, 59),
+        0xffc0a184,
+        .8,
+      );
+    }
+    _detailLine(
+      c,
+      const Offset(-106, -59),
+      const Offset(-87, 34),
+      0xffb8bfb0,
+      .8,
+    );
+    _detailLine(
+      c,
+      const Offset(-157, 40),
+      const Offset(-60, 40),
+      0xffb1b5a4,
+      1,
+    );
+    for (var i = 0; i < 4; i++) {
+      c.drawOval(
+        Rect.fromLTWH(-148 + i * 23.0, 49, 6, 9),
+        Paint()..color = const Color(0xffdfd6bb),
+      );
+    }
   }
 
   static void _roundTower(Canvas c) {
@@ -532,6 +666,18 @@ final class DenmarkArtwork {
       _roof,
     );
     _box(c, const Rect.fromLTWH(-112, -285, 140, 285), 0xffc7a77b);
+    c.drawRect(
+      const Rect.fromLTWH(-112, -285, 140, 285),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(-112, 0),
+          const Offset(28, 0),
+          const [Color(0x557f684d), Color(0x00ffffff), Color(0x557f684d)],
+          [0, .44, 1],
+        ),
+    );
+    _masonry(c, const Rect.fromLTWH(-111, -284, 138, 284), course: 8);
+
     c.drawOval(
       const Rect.fromLTWH(-112, -306, 140, 42),
       Paint()..color = const Color(0xffd7bd93),
@@ -574,10 +720,42 @@ final class DenmarkArtwork {
         ..close(),
       0xff7b7f6a,
     );
+
+    for (var i = 0; i < 14; i++) {
+      final x = -105 + i * 9.0;
+      _detailLine(c, Offset(x, -315), Offset(x, -331), 0xffa8aea0, .8);
+    }
+    _detailLine(
+      c,
+      const Offset(-42, -376),
+      const Offset(-42, -342),
+      0xffb4c5b3,
+      1.4,
+    );
+    for (var i = 0; i < 4; i++) {
+      final x = 44 + i * 34.0;
+      _window(c, x, -109, 16, 49);
+      _detailLine(c, Offset(x - 2, -112), Offset(x + 18, -112), 0xffe2d2b2, 2);
+    }
+    c.save();
+    c.clipPath(
+      _poly(const [Offset(14, -128), Offset(88, -191), Offset(198, -128)]),
+    );
+    for (var row = 0; row < 4; row++) {
+      _detailLine(
+        c,
+        Offset(28 + row * 10.0, -136 - row * 11.0),
+        Offset(183 - row * 16.0, -136 - row * 11.0),
+        0xffc19574,
+        .8,
+      );
+    }
+    c.restore();
   }
 
   static void _palace(Canvas c) {
     _box(c, const Rect.fromLTWH(-92, -85, 184, 85), _stone);
+    _masonry(c, const Rect.fromLTWH(-92, -85, 184, 85));
     _shape(
       c,
       _poly(const [
@@ -602,6 +780,26 @@ final class DenmarkArtwork {
     _box(c, const Rect.fromLTWH(-10, -31, 20, 31), 0xff677769);
     for (final x in [-24.0, 20.0]) {
       _line(c, Offset(x, -95), Offset(x, -2), _paper, 4);
+    }
+
+    for (var row = 0; row < 3; row++) {
+      _detailLine(
+        c,
+        Offset(-93 + row * 7.0, -91 - row * 11.0),
+        Offset(94 - row * 7.0, -91 - row * 11.0),
+        0xffa7b1a3,
+        .8,
+      );
+    }
+    for (final x in [-74.0, -46.0, 48.0, 76.0]) {
+      _detailLine(c, Offset(x, -120), Offset(x, -136), 0xffb7ad95, 4);
+    }
+    for (final y in [-80.0, -42.0, -4.0]) {
+      _detailLine(c, Offset(-92, y), Offset(92, y), 0xffe3d8bb, 2);
+    }
+    for (var i = 0; i < 6; i++) {
+      final x = -80 + i * 29.0;
+      _detailLine(c, Offset(x - 2, -78), Offset(x + 16, -78), 0xffaa9f87, 1.5);
     }
   }
 
@@ -653,6 +851,11 @@ final class DenmarkArtwork {
     _line(c, const Offset(-3, -64), const Offset(-3, -88), _pine, 8);
     _oval(c, const Rect.fromLTWH(-10, -100, 14, 14), _pine);
     _line(c, const Offset(-27, -62), const Offset(-39, -49), _pine, 4);
+
+    for (var i = 0; i < 7; i++) {
+      final y = -64 + i * 22.0;
+      _detailLine(c, Offset(-125, y), Offset(132, y), 0x44878c7d, .7);
+    }
   }
 
   static void _lighthouse(Canvas c) {
@@ -683,6 +886,29 @@ final class DenmarkArtwork {
     _box(c, const Rect.fromLTWH(-12, -38, 24, 38), 0xff718074);
     _gable(c, 67, 103, 71, 0xffd1c5a5);
     _line(c, const Offset(-60, 9), const Offset(186, 9), 0xffb7ad88, 7);
+
+    for (var i = 0; i < 5; i++) {
+      final y = -254 + i * 47.0;
+      _detailLine(
+        c,
+        Offset(-28 - i * 2.0, y),
+        Offset(28 + i * 2.0, y),
+        0xffc1bba4,
+        1,
+      );
+    }
+    for (var i = 0; i < 9; i++) {
+      final x = -39 + i * 9.5;
+      _detailLine(c, Offset(x, -278), Offset(x, -292), 0xff596c64, 1);
+    }
+    _detailLine(
+      c,
+      const Offset(-41, -293),
+      const Offset(41, -293),
+      0xff6b8176,
+      2,
+    );
+    _detailLine(c, const Offset(-7, -36), const Offset(-7, -2), 0xffbec2a9, 1);
   }
 
   static void _town(Canvas c) {
@@ -840,6 +1066,227 @@ final class DenmarkArtwork {
     _line(c, const Offset(-17, -123), const Offset(17, -123), _roof, 7);
     _line(c, const Offset(-20, -76), const Offset(-27, -41), coat, 8);
     _line(c, const Offset(20, -76), const Offset(27, -41), coat, 8);
+  }
+
+  static void _detailLine(
+    Canvas c,
+    Offset a,
+    Offset b,
+    int color, [
+    double width = 1,
+  ]) {
+    c.drawLine(
+      a,
+      b,
+      Paint()
+        ..color = Color(color)
+        ..strokeWidth = width
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  static void _masonry(Canvas c, Rect wall, {double course = 13}) {
+    c.save();
+    c.clipRect(wall);
+    for (var row = 0; row < wall.height / course; row++) {
+      final y = wall.top + row * course;
+      _detailLine(
+        c,
+        Offset(wall.left, y),
+        Offset(wall.right, y),
+        0x497b7569,
+        .7,
+      );
+      for (var col = 0; col < wall.width / 26 + 1; col++) {
+        final x = wall.left + col * 26 + (row.isEven ? 0 : 13);
+        _detailLine(c, Offset(x, y), Offset(x, y + course), 0x397b7569, .6);
+      }
+    }
+    c.restore();
+  }
+
+  static void _pane(Canvas c, double x, double y, double w, double h) {
+    final at = Offset(x + w / 2, y + h / 2), r = math.max(w, h) * .8;
+    c.drawCircle(
+      at,
+      r,
+      Paint()
+        ..shader = ui.Gradient.radial(at, r, [
+          const Color(0x20ffd490),
+          const Color(0x00ffd490),
+        ]),
+    );
+    c.drawRect(
+      Rect.fromLTWH(x + 1, y + 1, w - 2, h - 2),
+      Paint()..color = const Color(0xffedc382),
+    );
+    _detailLine(
+      c,
+      Offset(x + w / 2, y),
+      Offset(x + w / 2, y + h),
+      0xff8c806f,
+      .8,
+    );
+    _detailLine(
+      c,
+      Offset(x, y + h * .45),
+      Offset(x + w, y + h * .45),
+      0xffa39476,
+      .8,
+    );
+  }
+
+  static void _details(Canvas c, Size s, DenmarkPreset scene) {
+    if (scene == DenmarkPreset.coast) {
+      for (var i = 0; i < 22; i++) {
+        final x = s.width * (.025 + i * .027),
+            y = s.height * (.82 + (i % 3) * .008);
+        _detailLine(
+          c,
+          Offset(x, y),
+          Offset(x - 3, y - s.shortestSide * .018),
+          0xff8a9474,
+          1,
+        );
+        _detailLine(
+          c,
+          Offset(x, y),
+          Offset(x + 4, y - s.shortestSide * .022),
+          0xff9da17b,
+          1,
+        );
+      }
+    }
+  }
+
+  static void _illumination(
+    Canvas c,
+    Size s,
+    DenmarkPreset scene,
+    DenmarkTimeOfDay light,
+  ) {
+    if (!light.lampsOn) return;
+    c.save();
+    c.translate(s.width * .23, s.height * .73);
+    c.scale(_unit(s));
+    void gable(double x, double width, double height) {
+      final rows = math.min(3, ((height - 33) / 34).floor() + 1);
+      for (var row = 0; row < rows; row++) {
+        for (var col = 0; col < 2; col++) {
+          if ((row + col) % 3 != 0) {
+            _pane(
+              c,
+              x + 8 + col * (width / 2),
+              -height + 12 + row * 34,
+              11,
+              21,
+            );
+          }
+        }
+      }
+    }
+
+    switch (scene) {
+      case DenmarkPreset.nyhavn:
+        for (var i = 0; i < 6; i++) {
+          gable(-193 + i * 66.0, 61, 143 + (i % 3) * 20.0);
+        }
+      case DenmarkPreset.roundTower:
+        for (var i = 0; i < 5; i++) {
+          _pane(c, -82, -263 + i * 47.0, 16, 29);
+        }
+        for (var i = 0; i < 4; i++) {
+          if (i.isOdd) _pane(c, 44 + i * 34.0, -109, 16, 49);
+        }
+      case DenmarkPreset.amalienborg:
+        for (var i = 0; i < 4; i++) {
+          c.save();
+          c.translate(i.isEven ? -119.0 : 119.0, i < 2 ? -127.0 : 6.0);
+          c.scale(.67);
+          for (var row = 0; row < 2; row++) {
+            for (final j in [0, 1, 4, 5]) {
+              _pane(c, -80 + j * 29.0, -75 + row * 37, 13, 26);
+            }
+          }
+          c.restore();
+        }
+      case DenmarkPreset.coast:
+        _pane(c, -22, -307, 44, 26);
+        gable(67, 103, 71);
+      case DenmarkPreset.cycling:
+        for (var i = 0; i < 4; i++) {
+          gable(-195 + i * 96.0, 85, 113 + (i % 2) * 34.0);
+        }
+      case DenmarkPreset.midsummer:
+        gable(-190, 99, 114);
+        gable(-70, 96, 143);
+        gable(49, 121, 123);
+      case DenmarkPreset.montage:
+        break;
+    }
+    c.restore();
+    if (scene != DenmarkPreset.coast) _lamps(c, s, light);
+    if (scene == DenmarkPreset.nyhavn) {
+      for (var i = 0; i < 8; i++) {
+        final x = s.width * (.04 + i * .055);
+        _detailLine(
+          c,
+          Offset(x, s.height * .78),
+          Offset(x + s.width * .026, s.height * .78),
+          0x77d5b382,
+          1.7,
+        );
+        _detailLine(
+          c,
+          Offset(x + 3, s.height * .80),
+          Offset(x + s.width * .018, s.height * .80),
+          0x44d5b382,
+          1,
+        );
+      }
+    }
+  }
+
+  static void _lamps(Canvas c, Size s, DenmarkTimeOfDay light) {
+    for (final x in [.045, .49]) {
+      final bottom = Offset(s.width * x, s.height * .885),
+          top = bottom - Offset(0, s.shortestSide * .145);
+      final r = s.shortestSide * .065;
+      c.drawCircle(
+        top,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(top, r, [
+            const Color(0x65ffd392),
+            const Color(0x00ffd392),
+          ]),
+      );
+      c.drawOval(
+        Rect.fromCenter(center: bottom, width: r * 1.6, height: r * .18),
+        Paint()..color = const Color(0x40f5c27b),
+      );
+      _detailLine(c, bottom, top, 0xff35454b, s.shortestSide * .003);
+      final rect = Rect.fromCenter(
+        center: top,
+        width: s.shortestSide * .018,
+        height: s.shortestSide * .024,
+      );
+      c.drawRect(rect, Paint()..color = const Color(0xffffdba0));
+      c.drawRect(
+        rect,
+        Paint()
+          ..color = const Color(0xff35454b)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+      _detailLine(
+        c,
+        rect.topLeft - const Offset(2, 0),
+        rect.topRight + const Offset(2, 0),
+        0xff35454b,
+        1.5,
+      );
+    }
   }
 
   void dispose() {
