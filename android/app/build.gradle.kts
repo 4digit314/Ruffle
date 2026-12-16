@@ -2,12 +2,22 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+val m8Target = providers.gradleProperty("target").orNull?.replace('\\', '/')
+if (m8Target?.endsWith("integration_test/m8_winter_test.dart") == true ||
+    m8Target?.endsWith("integration_test/m8_winter_probe.dart") == true) {
+    check(providers.environmentVariable("RUFFLE_M8_ISOLATED").orNull == "1") {
+        "M8 test entry points require RUFFLE_M8_ISOLATED=1; do not replace the main/M6 application."
+    }
 }
 
 android {
     namespace = "com.example.ruffle"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    buildFeatures { compose = true }
     androidResources { noCompress += listOf("gif", "png", "mp4", "wav") }
 
     compileOptions {
@@ -32,6 +42,12 @@ android {
 
     buildTypes {
         getByName("profile") {
+            if (providers.environmentVariable("RUFFLE_M8_ISOLATED").orNull == "1") {
+                check(System.getenv().none { (key, value) ->
+                    (key.startsWith("RUFFLE_WP") || key == "RUFFLE_M5_ISOLATED") && value == "1"
+                })
+                applicationIdSuffix = ".m8test"
+            }
             if (providers.environmentVariable("RUFFLE_M5_ISOLATED").orNull == "1") {
                 check(System.getenv().none { (key, value) -> key.startsWith("RUFFLE_WP") && value == "1" })
                 applicationIdSuffix = ".m5test"
@@ -116,6 +132,9 @@ flutter {
 }
 
 dependencies {
+    implementation(platform("androidx.compose:compose-bom:2025.08.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.foundation:foundation")
     implementation("androidx.media3:media3-exoplayer:1.11.1")
     implementation("androidx.media3:media3-ui:1.11.1")
     testImplementation("junit:junit:4.13.2")

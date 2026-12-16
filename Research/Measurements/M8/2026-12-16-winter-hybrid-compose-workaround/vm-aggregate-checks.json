@@ -1,0 +1,347 @@
+[
+  {
+    "utc": "2026-12-16T04:15:25.132219+00:00",
+    "nearSampleSeconds": null,
+    "memory": {
+      "type": "MemoryUsage",
+      "heapUsage": 20091968,
+      "heapCapacity": 21172224,
+      "externalUsage": 2176
+    },
+    "timeline": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": [
+        "Dart",
+        "Embedder",
+        "GC",
+        "Microtask"
+      ]
+    },
+    "profilerFlags": [
+      {
+        "name": "profile_period",
+        "value": "1000"
+      },
+      {
+        "name": "profiler",
+        "value": "false"
+      },
+      {
+        "name": "sample_buffer_duration",
+        "value": "0"
+      }
+    ],
+    "dartVmAllocations": {
+      "children": [
+        {
+          "name": "Profiler",
+          "description": "Samples from the Dart VM's profiler",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "Timeline",
+          "description": "Timeline events from dart:developer and Dart_RecordTimelineEvent",
+          "size": 3690496,
+          "children": []
+        },
+        {
+          "name": "Zone",
+          "description": "Arena allocation in the Dart VM",
+          "size": 458752,
+          "children": []
+        },
+        {
+          "name": "Page Cache",
+          "description": "Cached heap regions",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "IsolateGroup vm-service",
+          "description": "Dart heap capacity",
+          "size": 5242880,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 3432048,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 1810832,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "IsolateGroup main",
+          "description": "Dart heap capacity",
+          "size": 21172224,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 20375376,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 796848,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "name": "Dart VM",
+      "description": "",
+      "size": 30564352
+    }
+  },
+  {
+    "utc": "2026-12-16T04:27:32.942303+00:00",
+    "nearSampleSeconds": 640.34,
+    "memory": {
+      "type": "MemoryUsage",
+      "heapUsage": 11574000,
+      "heapCapacity": 12259328,
+      "externalUsage": 2144
+    },
+    "timeline": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": [
+        "Dart",
+        "Embedder",
+        "GC",
+        "Microtask"
+      ]
+    },
+    "profilerFlags": [
+      {
+        "name": "profile_period",
+        "value": "1000"
+      },
+      {
+        "name": "profiler",
+        "value": "false"
+      },
+      {
+        "name": "sample_buffer_duration",
+        "value": "0"
+      }
+    ],
+    "dartVmAllocations": {
+      "children": [
+        {
+          "name": "Profiler",
+          "description": "Samples from the Dart VM's profiler",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "Timeline",
+          "description": "Timeline events from dart:developer and Dart_RecordTimelineEvent",
+          "size": 3690496,
+          "children": []
+        },
+        {
+          "name": "Zone",
+          "description": "Arena allocation in the Dart VM",
+          "size": 458752,
+          "children": []
+        },
+        {
+          "name": "Page Cache",
+          "description": "Cached heap regions",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "IsolateGroup vm-service",
+          "description": "Dart heap capacity",
+          "size": 5242880,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 3434656,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 1808224,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "IsolateGroup main",
+          "description": "Dart heap capacity",
+          "size": 12259328,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 11845184,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 414144,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "name": "Dart VM",
+      "description": "",
+      "size": 21651456
+    }
+  },
+  {
+    "utc": "2026-12-16T04:45:06.354362+00:00",
+    "nearSampleSeconds": 1690.408,
+    "memory": {
+      "type": "MemoryUsage",
+      "heapUsage": 12997216,
+      "heapCapacity": 13832192,
+      "externalUsage": 2144
+    },
+    "timeline": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": [
+        "Dart",
+        "Embedder",
+        "GC",
+        "Microtask"
+      ]
+    },
+    "profilerFlags": [
+      {
+        "name": "profile_period",
+        "value": "1000"
+      },
+      {
+        "name": "profiler",
+        "value": "false"
+      },
+      {
+        "name": "sample_buffer_duration",
+        "value": "0"
+      }
+    ],
+    "dartVmAllocations": {
+      "children": [
+        {
+          "name": "Profiler",
+          "description": "Samples from the Dart VM's profiler",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "Timeline",
+          "description": "Timeline events from dart:developer and Dart_RecordTimelineEvent",
+          "size": 3690496,
+          "children": []
+        },
+        {
+          "name": "Zone",
+          "description": "Arena allocation in the Dart VM",
+          "size": 458752,
+          "children": []
+        },
+        {
+          "name": "Page Cache",
+          "description": "Cached heap regions",
+          "size": 0,
+          "children": []
+        },
+        {
+          "name": "IsolateGroup vm-service",
+          "description": "Dart heap capacity",
+          "size": 5767168,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 3961456,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 1805712,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "IsolateGroup main",
+          "description": "Dart heap capacity",
+          "size": 13832192,
+          "children": [
+            {
+              "name": "Used",
+              "description": "",
+              "size": 13120080,
+              "children": []
+            },
+            {
+              "name": "Free",
+              "description": "",
+              "size": 712112,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "name": "Dart VM",
+      "description": "",
+      "size": 23748608
+    }
+  }
+]

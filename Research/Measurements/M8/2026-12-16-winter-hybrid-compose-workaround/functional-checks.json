@@ -1,0 +1,46 @@
+{
+  "scope": "Separate functional smoke; fullyLive CPU/memory excluded from ambient evidence",
+  "standardCompositionNoHcppOptIn": true,
+  "presets": {
+    "ruffle.winter.v1.evening": {
+      "particles": 120,
+      "active": true,
+      "drawsAdvanced": true
+    },
+    "ruffle.winter.v1.blue-hour": {
+      "particles": 80,
+      "active": true,
+      "drawsAdvanced": true
+    },
+    "ruffle.winter.v1.quiet-night": {
+      "particles": 48,
+      "active": true,
+      "drawsAdvanced": true
+    }
+  },
+  "pause": true,
+  "resume": true,
+  "backgroundRoundTripCompleted": true,
+  "backgroundNativeInactiveAtSnapshot": true,
+  "reducedMotion": true,
+  "adapterLossFallback": true,
+  "portraitNativeSize": [
+    1752.0,
+    2800.0
+  ],
+  "landscapeNativeSize": [
+    2800.0,
+    1752.0
+  ],
+  "transparentBottomPanel": true,
+  "committedSyntheticDrawCount": 1,
+  "hasSavedResult": true,
+  "revealAcknowledgementAssertionsPassed": true,
+  "devicePreferencesRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "apkBytes": 65101133,
+  "apkSha256": "1e59361c5702d8c0dd8097211004dbb736a07723107b77bad6dc2647ef572e12"
+}

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/app/database_provider.dart';
 import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
+import 'package:ruffle/features/raffle/presentation/media_surface.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 import 'guest_recovery_ui_test.dart' as fixtures;
@@ -95,6 +96,10 @@ void main() {
         isNotNull,
       );
       expect(find.text('$winningTicket'), findsNothing);
+      expect(
+        tester.widget<MediaSurface>(find.byType(MediaSurface)).celebration,
+        1,
+      );
       Focus.of(tester.element(find.text('Spin'))).requestFocus();
       await tester.pump();
       await tester.sendKeyRepeatEvent(LogicalKeyboardKey.space);
@@ -103,6 +108,30 @@ void main() {
       await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
       final result = await tester.runAsync(() => db.results.read(run));
       expect(result!.draws, hasLength(1));
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      for (final size in [const Size(600, 800), const Size(800, 1280)]) {
+        tester.view.physicalSize = size;
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(2)),
+                child: child!,
+              ),
+              home: const PresentationScreen(runId: run),
+            ),
+          ),
+        );
+        await waitFor(find.text('Spin'));
+        await tester.ensureVisible(find.text('Spin'));
+        await tester.pump();
+        expect(find.text('Spin').hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
     },
   );
 }

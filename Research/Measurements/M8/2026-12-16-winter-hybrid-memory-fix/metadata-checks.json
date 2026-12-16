@@ -1,0 +1,9 @@
+{
+  "appRuntimeSourceUnchangedSinceCapture": true,
+  "sampleProfilerFlagsAllFalse": true,
+  "profilerAllocationAllZero": true,
+  "aggregatePointCount": 4,
+  "noForcedGcOrHeapSnapshot": true,
+  "instrumentation": "Read-only VM aggregate points during warm-up, near 10 minutes and near end; standard profile build/VM service and fixed frame timing ring retained.",
+  "runnerMaintenanceDuringMeasurement": "Host-only guard to ignore events before start; no app/runtime changes. Captured APK/source identity preserved rather than rewritten."
+}

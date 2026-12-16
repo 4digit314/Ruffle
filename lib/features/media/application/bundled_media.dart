@@ -7,6 +7,24 @@ final class BundledMedia {
   final String? asset;
   static const catalog = [
     BundledMedia(
+      'ruffle.winter.v1.evening',
+      'Winter · snowy evening',
+      BundledMediaKind.animation,
+      null,
+    ),
+    BundledMedia(
+      'ruffle.winter.v1.blue-hour',
+      'Winter · blue hour',
+      BundledMediaKind.animation,
+      null,
+    ),
+    BundledMedia(
+      'ruffle.winter.v1.quiet-night',
+      'Winter · quiet night',
+      BundledMediaKind.animation,
+      null,
+    ),
+    BundledMedia(
       'ruffle.still',
       'Midnight glow',
       BundledMediaKind.image,

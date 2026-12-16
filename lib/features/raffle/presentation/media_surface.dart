@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/application_database.dart';
 import '../../../platform/media_playback.dart';
 import '../../media/application/bundled_media.dart';
+import '../../media/application/winter_theme.dart';
+import '../../media/presentation/winter_scene.dart';
 import '../application/media_playlist.dart';
 import '../application/presentation_options.dart';
 import '../application/presentation_snapshot.dart';
@@ -24,6 +26,7 @@ class MediaSurface extends StatefulWidget {
     this.options = const PresentationOptions(),
     this.paused = false,
     this.revealing = false,
+    this.celebration = 0,
     super.key,
   });
   final ApplicationDatabase db;
@@ -32,6 +35,7 @@ class MediaSurface extends StatefulWidget {
   final List<PresentationMedia> entries;
   final PresentationOptions options;
   final bool paused, revealing;
+  final int celebration;
   @override
   State<MediaSurface> createState() => _MediaSurfaceState();
 }
@@ -63,10 +67,12 @@ class _MediaSurfaceState extends State<MediaSurface>
               if (widget.position != null)
                 PresentationMedia(widget.position!, null, null, 'video', null)
               else
-                const PresentationMedia(
+                PresentationMedia(
                   0,
                   null,
-                  'ruffle.still',
+                  widget.runId.isEmpty
+                      ? 'ruffle.winter.v1.evening'
+                      : 'ruffle.still',
                   'bundled',
                   null,
                 ),
@@ -263,6 +269,16 @@ class _MediaSurfaceState extends State<MediaSurface>
       excludeFromSemantics: true,
     );
     if (failed || current?.bundledKey == 'ruffle.still') return still();
+    final winter = WinterPreset.lookup(current?.bundledKey);
+    if (winter != null) {
+      orbit.stop();
+      return WinterScene(
+        preset: winter,
+        paused: frozen,
+        reducedMotion: widget.options.reducedMotion,
+        celebration: widget.celebration,
+      );
+    }
     if (video && Platform.isAndroid) {
       return const AndroidView(
         viewType: 'ruffle/media_surface',

@@ -18,9 +18,13 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 
 ## Project tracking
 
+M8 theme content starts with winter, separately from M6. See the [approved content implementation plan](Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md) and [parent issue #43](https://github.com/4digit314/Ruffle/issues/43). The owner approved the broader theme backlog and its publication to Ruffle-Project.
+
+The [winter delivery acceptance](docs/m8-delivery-acceptance.md), [implementation/validation record](docs/m8-winter-start.md), [approved host rig](Research/Art/M8/Host/Rig-review-v1/README.md) and [memory investigation](Research/Measurements/M8/2026-12-16-memory-investigation/README.md) track #44/#45/#57. The owner approved the implemented host and winter artwork on 16 December 2026; the corrected 30-minute hybrid test passed the unchanged memory screen. This completes the winter/host batch, with the wider M8 library, M6 and physical iPad acceptance remaining separate.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
-- [Milestones](https://github.com/4digit314/Ruffle/milestones) — seven delivery gates
-- [Work items](https://github.com/4digit314/Ruffle/issues) — 26 prioritised packages with 50 native dependency links
+- [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
+- [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links
 
 See the project and work items for current review and merge status. Android evidence does not establish iOS parity or completion of the M6 pilot gate.
 

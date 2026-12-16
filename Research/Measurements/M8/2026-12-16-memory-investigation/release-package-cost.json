@@ -1,0 +1,50 @@
+{
+  "scope": "M8 whole implementation batch versus archived accepted M5 universal release; not a per-preset cost",
+  "releaseCommandVerified": "flutter build apk --release --no-pub; no dependency lock updates",
+  "baselineM5": {
+    "bytes": 66609290,
+    "sha256": "b1c4d0e45654fdedbe93dbed1966ef561c1fc464c548f0772fa1bdf4dd7b12c3",
+    "flutterLibraries": [
+      "lib/arm64-v8a/libapp.so",
+      "lib/arm64-v8a/libflutter.so",
+      "lib/armeabi-v7a/libapp.so",
+      "lib/armeabi-v7a/libflutter.so",
+      "lib/x86_64/libapp.so",
+      "lib/x86_64/libflutter.so"
+    ],
+    "engineHashes": {
+      "lib/arm64-v8a/libflutter.so": "7943327e64da2b468f4890064bb6618045a53b1f6b988255b45b7c7c894d5a6f",
+      "lib/armeabi-v7a/libflutter.so": "37404f1755ec8232f0670e52363e043913d957c40984ca7f4ab5f2d12f33edf6",
+      "lib/x86_64/libflutter.so": "758aedf8e49527ba75a5fbe25c3627af46ab04df016821d4ff4cf32a73029488"
+    },
+    "privateOrReviewMediaEntries": []
+  },
+  "candidateM8": {
+    "bytes": 67814090,
+    "sha256": "16f98d5178dc69061d7457b53da38bf66d4678b4c5eccebe1ec711c97f5172f4",
+    "flutterLibraries": [
+      "lib/arm64-v8a/libapp.so",
+      "lib/arm64-v8a/libflutter.so",
+      "lib/armeabi-v7a/libapp.so",
+      "lib/armeabi-v7a/libflutter.so",
+      "lib/x86_64/libapp.so",
+      "lib/x86_64/libflutter.so"
+    ],
+    "engineHashes": {
+      "lib/arm64-v8a/libflutter.so": "7943327e64da2b468f4890064bb6618045a53b1f6b988255b45b7c7c894d5a6f",
+      "lib/armeabi-v7a/libflutter.so": "37404f1755ec8232f0670e52363e043913d957c40984ca7f4ab5f2d12f33edf6",
+      "lib/x86_64/libflutter.so": "758aedf8e49527ba75a5fbe25c3627af46ab04df016821d4ff4cf32a73029488"
+    },
+    "privateOrReviewMediaEntries": []
+  },
+  "deltaBytes": 1204800,
+  "deltaMiB": 1.14898681640625,
+  "deltaPercent": 1.8087567064594134,
+  "sameEngineAllAbis": true,
+  "applicationId": "com.example.ruffle",
+  "debuggable": "false",
+  "hcppManifestOptInPresent": false,
+  "definedTestClassesFound": [],
+  "releaseMappingTestClassMatches": [],
+  "installation": "Build/inspection only. Not installed over the M6 or main app."
+}

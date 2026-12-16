@@ -1,0 +1,64 @@
+{
+  "model": "SM-X826B",
+  "mode": "probe",
+  "binding": "WidgetsFlutterBinding",
+  "requestedSeconds": 1800,
+  "seconds": 1800.264,
+  "warmupSeconds": 120,
+  "hcppSupported": false,
+  "hostCache": {
+    "images": 21,
+    "pictures": 0,
+    "decodedBytes": 3053304,
+    "sameCacheAtEnd": true
+  },
+  "hcppCliOptIn": false,
+  "dartSamplingProfilerDisabled": true,
+  "cpuPercentOneCoreBasis": 76.6279879103195,
+  "pssMiB": {
+    "start": 363.9716796875,
+    "median": 375.490234375,
+    "end": 388.791015625,
+    "sampledMin": 360.77734375,
+    "sampledMax": 389.1484375
+  },
+  "processSamples": 182,
+  "allRefreshSamples60Hz": true,
+  "thermalStatuses": [
+    0
+  ],
+  "directThermalSamples": 176,
+  "directThermalErrors": [],
+  "directThermalCoverageSeconds": [
+    0.10996299999533221,
+    1791.5532581000007
+  ],
+  "temperatures": {
+    "AP": {
+      "observedMaxC": 26.7,
+      "lastActiveC": 26.7
+    },
+    "BAT": {
+      "observedMaxC": 22.6,
+      "lastActiveC": 22.6
+    },
+    "SKIN": {
+      "observedMaxC": 26.8,
+      "lastActiveC": 26.8
+    }
+  },
+  "apkBytes": 57300327,
+  "apkSha256": "86d2eccabbfc79f87ba3b391c9b578fed66701917a52f0ff070310e40deca16b",
+  "nativeDraws": 53793,
+  "flutterFrames": 77151,
+  "flutterFramesOver16667us": 3888,
+  "buildP95ms": 0.891,
+  "rasterP95ms": 4.131,
+  "finalWindow": {
+    "seconds": 590.063,
+    "cpuPercentOneCoreBasis": 76.22186105551441,
+    "pssMiBStart": 366.30078125,
+    "pssMiBEnd": 388.791015625,
+    "pssMiBMedian": 377.771484375
+  }
+}

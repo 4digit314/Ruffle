@@ -1,0 +1,42 @@
+{
+  "run": "20261216-025850",
+  "completed30Minutes": false,
+  "intentionalInterruption": "Standard composition isolated graphics growth; remaining PSS rise prompted profiler-disabled control. Diagnostic partial, not acceptance.",
+  "lastValidSeconds": 790.656,
+  "cpuPercentOneCore": 79.54824854298204,
+  "pssMiB": {
+    "start": 370.7646484375,
+    "end": 394.046875,
+    "min": 369.828125,
+    "max": 403.97265625
+  },
+  "memoryCategoriesMiBStart": {
+    "summary.code": 47.67578125,
+    "summary.stack": 1.2734375,
+    "summary.graphics": 185.1533203125,
+    "summary.java-heap": 16.1875,
+    "summary.native-heap": 58.74609375,
+    "summary.system": 13.185546875,
+    "summary.total-pss": 370.7646484375,
+    "summary.private-other": 48.54296875,
+    "summary.total-swap": 6.28125
+  },
+  "memoryCategoriesMiBEnd": {
+    "summary.code": 47.6640625,
+    "summary.stack": 1.2890625,
+    "summary.graphics": 185.1572265625,
+    "summary.java-heap": 24.2265625,
+    "summary.native-heap": 59.5234375,
+    "summary.system": 13.3076171875,
+    "summary.total-pss": 394.046875,
+    "summary.private-other": 62.87890625,
+    "summary.total-swap": 6.28125
+  },
+  "restoration": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "apkBytes": 57300327,
+  "apkSha256": "c86a12604b663b4d3e0ad9d1d1fd0db979ca54addd66f752050cc941d5e39a2a"
+}
