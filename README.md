@@ -24,6 +24,8 @@ The [winter delivery acceptance](docs/m8-delivery-acceptance.md), [implementatio
 
 The [M8 scene/timeline/overlay contract v1](docs/m8-scene-contract-v1.md) defines reusable authoring metadata, renderer roles, composition compatibility and deterministic contact-sheet tooling for #46, using the accepted winter scene and host rig.
 
+The [approved Christmas content](docs/m8-christmas-content.md) and [artwork review set](Research/Art/M8/Christmas-v1/README.md) deliver #47 through PR #60 using the shared contract and unchanged host. Production catalogue packaging, Galaxy profiling and physical iPad validation remain #54–#56; M6 stays separate.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links

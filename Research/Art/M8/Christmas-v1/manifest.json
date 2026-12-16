@@ -1,0 +1,638 @@
+{
+  "workItem": "RUFFLE-ME-M8-05",
+  "contractVersion": 1,
+  "artApproval": "owner approved 16 December 2026; commit/push/PR explicitly authorised",
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.christmas.v1.tree-gifts",
+      "sheet": "tree-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 1225,
+        "host": 19590,
+        "overlay": 23684
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts",
+      "sheet": "tree-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 1225,
+        "host": 19590,
+        "overlay": 23684
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts",
+      "sheet": "tree-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 1225,
+        "host": 19590,
+        "overlay": 23684
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey",
+      "sheet": "journey-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2412,
+        "host": 16675,
+        "overlay": 20769
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.35,
+          "y": 0.76,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey",
+      "sheet": "journey-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2412,
+        "host": 16675,
+        "overlay": 20769
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.35,
+          "y": 0.76,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey",
+      "sheet": "journey-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2412,
+        "host": 16675,
+        "overlay": 20769
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.35,
+          "y": 0.76,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village",
+      "sheet": "village-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2512,
+        "host": 16799,
+        "overlay": 20893
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.43,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village",
+      "sheet": "village-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2512,
+        "host": 16799,
+        "overlay": 20893
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.43,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village",
+      "sheet": "village-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 2512,
+        "host": 16799,
+        "overlay": 20893
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.43,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 3125,
+        "host": 17530,
+        "overlay": 21624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 3125,
+        "host": 17530,
+        "overlay": 21624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 3125,
+        "host": 17530,
+        "overlay": 21624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 72,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 6,
+      "approximatePictureCommandBytes": 49720,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.82,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.82,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ]
+}
