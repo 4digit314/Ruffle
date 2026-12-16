@@ -5,7 +5,7 @@ import 'host_motion.dart';
 import 'scene_contract.dart';
 import 'winter_theme.dart';
 
-/// Authoring content, not registered in the production catalogue before review.
+/// Approved authoring content; production catalogue packaging remains #54.
 enum ChristmasPreset {
   tree(
     'ruffle.christmas.v1.tree-gifts',

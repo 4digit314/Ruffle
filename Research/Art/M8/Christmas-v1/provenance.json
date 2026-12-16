@@ -2,13 +2,13 @@
   "workItem": "RUFFLE-ME-M8-05",
   "milestone": "RUFLE-M8",
   "base": "66780ec3024dbfe6007bd473ea6ad41750f2e8ee",
-  "sourceState": "Owner-approved Christmas authoring source and review exports prepared for commit, push and PR for #47. Production bundling remains #54.",
+  "sourceState": "Owner-approved Christmas authoring source and review exports for PR #60; owner instructed review/fix/merge and closure of #47 on 16 December 2026. Production bundling remains #54.",
   "artApproval": "Owner explicitly approved the new tree, table, gifts, Santa, sleigh, two reindeer, lit houses, residents, lamps and festive montage on 16 December 2026 and authorised commit/push/PR. Approved host reused unchanged (#45/#58).",
   "rights": "New original procedural Ruffle artwork drawn in the listed source. No downloaded images, copied TV material/music, stock assets, portrait photographs or incidental branding. No runtime audio or fonts. Review labels use local Segoe UI; font data not distributed.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports are byte-exact.",
   "costs": {
-    "runtimeSourceUTF8Bytes": 32228,
-    "runtimeSourceGzipBytes": 8654,
+    "runtimeSourceUTF8Bytes": 32477,
+    "runtimeSourceGzipBytes": 8715,
     "newBundledMediaBytes": 0,
     "reviewExportBytes": 3323529,
     "ownedHostTextures": 21,
@@ -23,7 +23,7 @@
   "sources": [
     {
       "path": "lib/features/media/application/christmas_theme.dart",
-      "sha256": "6f432ef60e98419adced6efd9639d27ca1160f115db2c123157f4891c95d810f"
+      "sha256": "bafd6580e8d4db7e542d0228a29574e319de3445b386de64243c58a604ac2e0a"
     },
     {
       "path": "lib/features/media/presentation/christmas_artwork.dart",
@@ -31,11 +31,11 @@
     },
     {
       "path": "lib/features/media/presentation/christmas_scene.dart",
-      "sha256": "db6d88af4a9919932dfcde04edf557963ab07c241a7f88efcc22bf47c0210154"
+      "sha256": "6cb0eea7c43897e645cd056ce86a562d82cc747a33932c9f9513051c4d1a2fd4"
     },
     {
       "path": "test/christmas_theme_test.dart",
-      "sha256": "a67f16636bcda9df59ba424734c163ccc6ec4b06ae082d174e3177d5be2457c6"
+      "sha256": "ba47ffac6a04867b69d01cdcd16f37012668c439d76eb68e04ec468cf61dbda1"
     },
     {
       "path": "tool/christmas_preview_test.dart",

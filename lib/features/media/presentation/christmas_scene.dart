@@ -80,6 +80,14 @@ class _ChristmasSceneState extends State<ChristmasScene>
       MediaQuery.disableAnimationsOf(context) ||
       artwork.host.cacheFailed;
   void sync() {
+    // Static posters have no loop boundary. Reveal remains the transition gate.
+    if (pending != null && !widget.revealing && staticMode) {
+      final next = pending!;
+      setState(() {
+        pending = null;
+        select(next);
+      });
+    }
     if (foreground &&
         !widget.paused &&
         !widget.revealing &&

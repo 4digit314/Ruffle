@@ -47,7 +47,7 @@ void main() {
       );
     },
   );
-  test('four original content sets validate, without replacing winter or publishing unreviewed art', () {
+  test('four original content sets validate, without replacing winter or registering the production catalogue', () {
     expect(ChristmasPreset.values.length, 4);
     expect(christmasContent.values.map((p) => p.key).toSet().length, 4);
     for (final preset in ChristmasPreset.values) {
@@ -254,6 +254,41 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('queued preset applies after reveal without a moving clock', (
+    tester,
+  ) async {
+    Future<void> scene({required bool revealing, required bool reduced}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            home: ChristmasScene(
+              preset: revealing || reduced
+                  ? ChristmasPreset.journey
+                  : ChristmasPreset.tree,
+              revealing: revealing,
+              reducedMotion: reduced,
+            ),
+          ),
+        );
+    ChristmasFramePainter painter() =>
+        tester
+                .widget<CustomPaint>(
+                  find.byWidgetPredicate(
+                    (w) =>
+                        w is CustomPaint && w.painter is ChristmasFramePainter,
+                  ),
+                )
+                .painter!
+            as ChristmasFramePainter;
+    await scene(revealing: false, reduced: false);
+    await scene(revealing: true, reduced: true);
+    expect(painter().preset, ChristmasPreset.tree);
+    await scene(revealing: false, reduced: true);
+    expect(painter().preset, ChristmasPreset.journey);
+    expect(painter().role, SceneRole.poster);
+    expect(painter().time.isAnimating, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('review controls fit a narrow viewport at 200 percent text', (
     tester,
   ) async {
