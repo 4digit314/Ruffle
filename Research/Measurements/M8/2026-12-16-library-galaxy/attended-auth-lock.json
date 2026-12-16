@@ -1,0 +1,10 @@
+{
+  "scope": "Completed attended library segment from a run whose later orientation stage failed. This is not a full-run pass. Repeated unattended checks are recorded separately.",
+  "apkSha256": "02adf4604613550ac70aec011ffc22fdc8e56688387e4b4931ce66f93f977379",
+  "physicalScreenLockObservedNativeSuspended": true,
+  "userUnlockedAndHybridResumed": true,
+  "productionPlatformCredentialAuthenticationSucceeded": true,
+  "adminRelockAsserted": true,
+  "evidence": "Physical-lock event, Android authentication-success callback, and libraryComplete marker reached after all corresponding Dart assertions. Raw logs remain local.",
+  "credentialDataRecorded": false
+}

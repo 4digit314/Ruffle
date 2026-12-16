@@ -1,0 +1,15 @@
+{
+  "baseCommit": "a0bc1108343ca13c80cc23ffd16a772e1fcbfe8b",
+  "hashes": {
+    "integration_test/m8_winter_test.dart": "109e008e80ead4fe57e72407a2642d2bdf950241dcd82ea4ada82f5e1e822445",
+    "android/app/src/profile/kotlin/com/example/ruffle/M8WinterTestControl.kt": "6a66249dd02533a8864b0d39c5414c9a519bd6c4c0b27eaae4ff0cdfa3211c50",
+    "tool/run_m8_winter.py": "23e6a0da29cce11f8f41b222b72c16597f74b90eec7b377163be3031002968d7",
+    "tool/run_m8_library.py": "e2e5980b6b6d099ad07d8fb6e6631d1fc86670b60c668062af3aa33ea04568d2"
+  },
+  "dartDefines": {
+    "RUFFLE_M8_SECONDS": 15,
+    "RUFFLE_M8_PAIRED_SPLIT": true,
+    "RUFFLE_M8_LIBRARY": false
+  },
+  "sourceNote": "Dart/native profile sources match the successful focused run. Host task parser was strengthened afterward and replayed against the exact captured task dump plus negative controls; measured host runner hash is preserved in paired-split.json. Production runtime and approved rig/contract unchanged."
+}

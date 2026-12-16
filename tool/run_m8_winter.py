@@ -20,6 +20,9 @@ parser.add_argument('--gradle-cache', required=True)
 parser.add_argument('--seconds', type=int, default=60)
 parser.add_argument('--mode', choices=('smoke', 'probe'), default='smoke')
 parser.add_argument('--allow-foreground-handoff', action='store_true')
+parser.add_argument('--paired-split', action='store_true', help='Wait for an attended real Android split-screen pair at the end of smoke.')
+parser.add_argument('--attended-auth', action='store_true', help='Request real Galaxy admin credential approval during library smoke.')
+parser.add_argument('--library', action='store_true', help='Add packaged-library functional checks to the separate smoke phase.')
 parser.add_argument('--enable-hcpp', action='store_true', help='Isolated diagnostic opt-in to supported Vulkan/API34+ SurfaceControl composition.')
 parser.add_argument('--no-dart-profiler', action='store_true', help='Disable VM CPU sampling for resource measurement; Android process CPU counters remain active.')
 args = parser.parse_args()
@@ -68,6 +71,41 @@ done = threading.Event()
 start_time = [None]
 thermals = []
 errors = []
+
+def paired_tasks(raw):
+    # Inspect only the two acceptance tasks; do not export other app inventory.
+    result = {}
+    blocks = re.split(r'(?m)(?=^\s*\* Task\{)', raw)
+    for key, target in (('ruffle', package), ('settings', 'com.android.settings')):
+        for block in blocks:
+            header = block.splitlines()[0] if block.splitlines() else ''
+            if target not in header or 'visible=true' not in header:
+                continue
+            mode = re.search(r'\bmode=([^ }]+)', header)
+            # Use task summary bounds, not an embedded Settings activity's rectangle.
+            bounds = re.search(r'(?m)^\s*bounds=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', block)
+            root_id = re.search(r'\brootTaskId=(\d+)', header)
+            stage = re.search(r'\bstage=([^ }]+)', header)
+            if mode and bounds and root_id and stage:
+                result[key] = {'mode': mode[1], 'bounds': list(map(int, bounds.groups())),
+                               'rootTaskId': int(root_id[1]), 'stage': stage[1]}
+                break
+    return result
+
+
+def confirmed_pair(tasks):
+    if set(tasks) != {'ruffle', 'settings'}:
+        return False
+    accepted = ('multi-window', 'split-screen-primary', 'split-screen-secondary')
+    if any(t['mode'] not in accepted for t in tasks.values()):
+        return False
+    if (tasks['ruffle']['rootTaskId'] != tasks['settings']['rootTaskId']
+            or tasks['ruffle']['stage'] == tasks['settings']['stage']):
+        return False
+    a, b = tasks['ruffle']['bounds'], tasks['settings']['bounds']
+    return (a[2] > a[0] and a[3] > a[1] and b[2] > b[0] and b[3] > b[1]
+            and (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]))
+
 
 def thermal_sampler():
     with (run / 'thermal.jsonl').open('w', encoding='utf-8') as output:
@@ -119,6 +157,18 @@ try:
                      '--target=integration_test/m8_winter_test.dart', '--keep-app-running']
                     if args.mode == 'smoke' else ['run', '--no-pub', '--profile',
                      '--target=integration_test/m8_winter_probe.dart'])
+    if args.library:
+        if args.mode != 'smoke':
+            raise ValueError('Library functional checks require smoke mode.')
+        flutter_args.append('--dart-define=RUFFLE_M8_LIBRARY=true')
+    if args.paired_split:
+        if args.mode != 'smoke':
+            raise ValueError('Paired split is a separate functional smoke check.')
+        flutter_args.append('--dart-define=RUFFLE_M8_PAIRED_SPLIT=true')
+    if args.attended_auth:
+        if not args.library:
+            raise ValueError('Attended auth requires library smoke.')
+        flutter_args.append('--dart-define=RUFFLE_M8_ATTENDED_AUTH=true')
     if args.enable_hcpp:
         flutter_args.append('--enable-hcpp')
     if args.no_dart_profiler:
@@ -152,6 +202,29 @@ try:
                     adb('shell', 'am', 'start', '-n', package + '/com.example.ruffle.MainActivity')
                 elif name == 'orientation' and record['name'] in ('portrait', 'landscape'):
                     adb('shell', 'wm', 'user-rotation', 'lock', '0' if record['name'] == 'portrait' else '1')
+                elif name == 'pairedSplitReady':
+                    print('M8 PAIRED SPLIT READY: place the isolated M8 app beside Settings in Samsung split-screen.', flush=True)
+                elif name == 'pairedSplitObserved':
+                    raw = adb('shell', 'dumpsys', 'activity', 'activities')
+                    tasks = paired_tasks(raw)
+                    receipt = {'tasks': {key: {k: v for k, v in task.items() if k != 'rootTaskId'} for key, task in tasks.items()}, 'pairedSplitConfirmed': confirmed_pair(tasks), 'widgetChecks': record}
+                    (run / 'paired-split.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+                    if not receipt['pairedSplitConfirmed']:
+                        raise RuntimeError('Multi-window observed but a paired split-screen task mode was not confirmed.')
+                    print('M8 paired split-screen task and resize/reveal checks confirmed.', flush=True)
+                elif name == 'multiWindow':
+                    adb('shell', 'am', 'start', '--windowingMode', '5', '-n', package + '/com.example.ruffle.MainActivity')
+                elif name == 'lockReady':
+                    print('M8 lock check: please unlock the Galaxy after it wakes.', flush=True)
+                    adb('shell', 'input', 'keyevent', '223')
+                    time.sleep(2)
+                    adb('shell', 'input', 'keyevent', '224')
+                elif name == 'libraryComplete':
+                    checkpoint = json.loads(adb('shell', 'cat', '/sdcard/Android/data/' + package + '/files/m8-probe-report.json'))
+                    (run / 'library-checkpoint.json').write_text(json.dumps(checkpoint, indent=2) + '\n', encoding='utf-8')
+                    print('M8 functional: ' + json.dumps(record), flush=True)
+                elif name in ('libraryProgress', 'authenticationReady', 'lockObserved'):
+                    print('M8 functional: ' + json.dumps(record), flush=True)
                 elif name == 'backgroundResult':
                     print('M8 background result: ' + json.dumps(record), flush=True)
                 elif name == 'start':

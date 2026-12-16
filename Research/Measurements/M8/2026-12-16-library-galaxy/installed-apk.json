@@ -1,0 +1,6 @@
+{
+  "package": "com.example.ruffle.m8test",
+  "sha256": "11c7be1e212a769cfe8d327062ca2d65858aa3be7ae515906a661b9bed1da067",
+  "matchesMeasuredAPK": true,
+  "verificationPoint": "After complete 900-second interval, before replacing the isolated app"
+}

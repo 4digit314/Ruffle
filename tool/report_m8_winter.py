@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 
-def export(run: Path, output: Path):
+def export(run: Path, output: Path, minimum_seconds: int = 1800):
     report = json.loads((run / 'report.json').read_text(encoding='utf-8'))
     summary = json.loads((run / 'summary.json').read_text(encoding='utf-8'))
     restoration = json.loads((run / 'display-restored.json').read_text(encoding='utf-8'))
@@ -136,7 +136,9 @@ def export(run: Path, output: Path):
         'last10MinutesPssSlopeMiBPerMinute': slope,
         'firstToLast5MinuteMedianDeltaMiB': delta,
         'memoryScreenCriterion': 'Engineering screen fixed before retest: <=5 MiB first/last 5-minute median increase and <=0.2 MiB/min final 10-minute slope after documented warm-up. Not a proof of leak absence.',
-        'memoryScreenPassed': process[-1]['seconds'] >= 1800 and delta <= 5 and slope <= .2,
+        'minimumRequiredSeconds': minimum_seconds,
+        'durationAuthority': 'User explicitly shortened #55 sustained interval to 15 minutes' if minimum_seconds == 900 else 'Original 30-minute M8 procedure',
+        'memoryScreenPassed': process[-1]['seconds'] >= minimum_seconds and delta <= 5 and slope <= .2,
         'hostCache': report.get('hostCache'),
         'hcppSupported': report.get('hcppSupported'),
         'warmupSeconds': report.get('warmupSeconds', 5),
@@ -161,5 +163,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--minimum-seconds', type=int, choices=(900, 1800), default=1800, help='Use 900 only for the owner-approved shortened #55 run; historical trials retain 1800.')
     args = parser.parse_args()
-    export(args.run, args.output)
+    export(args.run, args.output, args.minimum_seconds)

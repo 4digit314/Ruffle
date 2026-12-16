@@ -1,0 +1,17 @@
+{
+  "scope": "Original #43 scene; normal binding and real timers. Short regression evidence, not a renderer ranking or production performance comparison.",
+  "apkSha256": "7ae3abe01ecf1230eca79fef85fc44f6f9e1cee8a4cb63019f8c9471d8dda8a3",
+  "modeOrder": [
+    "flutter",
+    "compose",
+    "video"
+  ],
+  "passed": true,
+  "displayRestored": {
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true,
+    "rotation": true
+  },
+  "labRemoved": true,
+  "otherRufflePackageInventoryUnchanged": true
+}
