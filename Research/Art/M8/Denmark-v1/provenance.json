@@ -1,0 +1,301 @@
+{
+  "workItem": "RUFFLE-ME-M8-08",
+  "milestone": "RUFLE-M8",
+  "base": "1329a96dc91c644bc79f2499141fa1ed4656d3fb",
+  "sourceState": "Owner-approved Danish authoring source and review exports for PR #63. Owner instructed review, fixes, merge and closure of #50 on 16 December 2026. Production bundling remains #54; M6 separate.",
+  "artApproval": "Owner approved the six Danish individual sub-themes and travel montage on 16 December 2026 and explicitly authorised commit, push and a PR for #50. Approved host #45/#58 reused unchanged.",
+  "rights": "New original procedural Ruffle artwork; references inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font data not distributed. Contemporary clothing and original generic coast/community setting; no universal national costume, named festival performance or lighthouse-replica claim.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 38164,
+    "runtimeSourceGzipBytes": 10164,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 4544861,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 8,
+    "approximatePictureCommandBytesRange": [
+      96864,
+      96864
+    ],
+    "costBoundary": "Source gzip is not compiled APK cost. Picture bytes are Flutter command estimates, excluding process/GPU/compositor costs. No fresh APK/device measurements or production catalogue registration."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 65,
+    "denmarkTestsPassed": 13,
+    "finalDenmarkAfterCompositionCorrections": "13 passed",
+    "previewExporter": "passed after final composition corrections",
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates.",
+    "prReview": "Fresh formatting verification, Flutter analysis and all 65 relevant tests passed. Ten source hashes, all 38 export hashes, source/gzip costs and three complete 60-second GIFs verified. README delivery link added; no runtime/artwork changes required."
+  },
+  "referencesChecked": "16 December 2026",
+  "references": [
+    {
+      "url": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-gdk474735",
+      "use": "Nyhavn coloured houses, historic harbour and canal-tour context. Original compressed gables, moored sailboat and unbranded canal boat."
+    },
+    {
+      "url": "https://www.rundetaarn.dk/en/front-page/",
+      "use": "Round Tower / spiral ramp / rooftop observatory context; original brick-cylinder and adjoining church-wing silhouette, no copied monogram."
+    },
+    {
+      "url": "https://www.rundetaarn.dk/en/event/experience-the-secrets-of-the-trinitatis-complex/",
+      "use": "Round Tower and Trinitatis Church form a complex. Simplified adjoining wing rather than an invented detached setting."
+    },
+    {
+      "url": "https://www.kongehuset.dk/en/palaces-and-the-royal-yacht/amalienborg/",
+      "use": "Four palaces around an octagonal courtyard, with equestrian centre. Original compressed courtyard diagram and abstract horse/rider, no traced sculpture or royal insignia."
+    },
+    {
+      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/hirtshals-fyr-lighthouse-gdk594892",
+      "use": "Danish coast and lighthouse context only. The artwork is a representative invented coast/lighthouse, not a Hirtshals replica."
+    },
+    {
+      "url": "https://denmark.dk/people-and-culture/biking",
+      "use": "Everyday cycling culture; original town cyclists and ordinary contemporary clothing, no national folk-costume claim."
+    },
+    {
+      "url": "https://denmark.dk/people-and-culture/danish-traditions",
+      "use": "Saint Hans community-bonfire context; original evening gathering and optional visual guitarist. No copied song or lyrics, no claim of mandatory costume."
+    },
+    {
+      "url": "https://www.visitdenmark.com/denmark/plan-your-trip/sankt-hans-aften-midsummer-celebrations-gdk1100650",
+      "use": "Sankt Hans Aften midsummer gathering context. Gentle bonfire motif; no copied festival imagery or recorded audio."
+    }
+  ],
+  "sources": [
+    {
+      "path": "lib/features/media/application/denmark_theme.dart",
+      "sha256": "e674956861ebdb2f75930aa894c5b429279f2a784a753fe99081ba064f0a1e27"
+    },
+    {
+      "path": "lib/features/media/presentation/denmark_artwork.dart",
+      "sha256": "cca62c08610b1f4cb6f80b024bbbe55f14bad0dd3a3e609e0d2c354f2f264a8f"
+    },
+    {
+      "path": "lib/features/media/presentation/denmark_scene.dart",
+      "sha256": "678f2474673b887120e949b8940c35fbdf5253be188aa91b7b780c1803711c21"
+    },
+    {
+      "path": "test/denmark_theme_test.dart",
+      "sha256": "41dd94faf3b5d0cec27571706774413639610781b8495d854f78307c145abe17"
+    },
+    {
+      "path": "tool/denmark_preview_test.dart",
+      "sha256": "da13023cc59c08a54f2d09f45192e1c5d1d80e31782d3859be1589f76871b1da"
+    },
+    {
+      "path": "tool/denmark_review.dart",
+      "sha256": "caa6ae6123c646b1627836c1034cc26be7eaee478d2fb315d38169ecde914fef"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "Research/Art/M8/Denmark-v1/amalienborg-320x400.png",
+      "bytes": 67550,
+      "sha256": "fbc21a7a4c2b221651aa20490a8b7ac269c862c552da41b15c16f1dbb16dfdc8"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/amalienborg-400x640.png",
+      "bytes": 94374,
+      "sha256": "0724e5cbac42b7ac57924e6a976367864057a397751c8747f5d36ac87b75f04b"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/amalienborg-640x400.png",
+      "bytes": 92469,
+      "sha256": "84c7cc7f493cb0cd98ad1d691dedd108224fbfc2edbf127854dd0711ca161214"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/coast-320x400.png",
+      "bytes": 62989,
+      "sha256": "fc184f3aa9ae3aee53e1fde05cc916a6862e3a183480a3a709c2d7a86c46f528"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/coast-400x640.png",
+      "bytes": 87244,
+      "sha256": "87b1ab8a1b719e3d0966c6f1f08bd2eb2acc4b03bb41b52b71ee6b308d3080be"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/coast-640x400.png",
+      "bytes": 89917,
+      "sha256": "3f591f974aacd50187e06b4ec431ff49bd51e1e5f5acc4124a5fbd5a156b1f04"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/cycling-320x400.png",
+      "bytes": 82006,
+      "sha256": "a36c19506cf6c7a4f1637a228a248e5ff6171edac1ceed40cf2e2fc48b46881d"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/cycling-400x640.png",
+      "bytes": 109249,
+      "sha256": "9363beece7996da5e38a1ea79202f5756ee589d1c94e28754fc8efdb291aa41a"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/cycling-640x400.png",
+      "bytes": 114902,
+      "sha256": "9062eb4a5730fd60b97a32ed37a9b5698d353832e9047c6a9d132a8345fb4e03"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/danish-montage-review.gif",
+      "bytes": 639917,
+      "sha256": "75869852e3af750e3c1824bab939a394a7e1134ca3f833e849229835b3197f73"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/midsummer-320x400.png",
+      "bytes": 77262,
+      "sha256": "052ba28823fb4a5ee368af925e6de081d4bc65682dd993e8f8556846d2aaf598"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/midsummer-400x640.png",
+      "bytes": 105529,
+      "sha256": "00a4cf075cc3e2c2eec786656f83b621f6cd494fe4d7213e75ffc0d9c09231b8"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/midsummer-640x400.png",
+      "bytes": 112483,
+      "sha256": "7b127e68bdc27fbafc3b4c9d231322ea7af5bbc39a4f03fa4a2f9896ea3bd652"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/montage-320x400.png",
+      "bytes": 113417,
+      "sha256": "0d4e8a1ca2a2ed53d3fc3613affe1f516de150c5334674bf21cb842ae0885661"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/montage-400x640.png",
+      "bytes": 158065,
+      "sha256": "e39eb0e1fa3b0764a25dc8d6b956733bd6647decb10ee8fe88183477090e4b26"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/montage-640x400.png",
+      "bytes": 163309,
+      "sha256": "934fc507edca11e9651a48cee0c6d99f21679f22f9b958467dddb5b811d19fc3"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/nyhavn-320x400.png",
+      "bytes": 71650,
+      "sha256": "e46b6a8e56c7e92dbd1394295aa8e627e5a148ba572329ba8a9fe8f59a03d83e"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/nyhavn-400x640.png",
+      "bytes": 96941,
+      "sha256": "9370259e7acdc7e5fcba028ae802c5ad35d0da93d129bbc1ab51a45927bd6e0a"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/nyhavn-640x400.png",
+      "bytes": 102957,
+      "sha256": "5c742b844f58e16505252b02f198c8d7376ebf2109129369f2dc9f77215da193"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/nyhavn-arrival-review.gif",
+      "bytes": 292127,
+      "sha256": "f8f62f0a52da2040cc4f3926816d10a36943cb9ef99a4fa066ce7b751808f257"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-amalienborg-1280x800.png",
+      "bytes": 62042,
+      "sha256": "3885045248043555bc60156a0b8d933042805f73b8b75312285eb6a062b37b47"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-amalienborg-800x1280.png",
+      "bytes": 59848,
+      "sha256": "66c982036b41a6e53fe5322b8d5be3ba4980ed6d952ba00c823670175530eb97"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-coast-1280x800.png",
+      "bytes": 51658,
+      "sha256": "ac5466495a0c4c93ec3aff84edbcfda9c10f382bf26200737de63d36f4c062af"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-coast-800x1280.png",
+      "bytes": 50296,
+      "sha256": "296b8c8705412afedc0ef4318df09a8ad7426264f86e15e07d2f263982d0b304"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-cycling-1280x800.png",
+      "bytes": 64654,
+      "sha256": "41464541981e1b634c2f85defb5329ae1e6606b7929fac31787d67673468b645"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-cycling-800x1280.png",
+      "bytes": 63663,
+      "sha256": "9de914ebc3454d12dc4788f22e366072e03591ab6c37a4e74d91a4fb507a64db"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-midsummer-1280x800.png",
+      "bytes": 74641,
+      "sha256": "0277600e3b6031e8064259219c8dd853339afcbb935b9ccb061d39515ff0174d"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-midsummer-800x1280.png",
+      "bytes": 70183,
+      "sha256": "60a3408ef538f84c4f12f12e4f5452617f86fb0f5f866429c21914fe85d939aa"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-montage-1280x800.png",
+      "bytes": 86676,
+      "sha256": "d4726291126906368c1050434f6559cb2f76c45830123a27d4cc86d2d6f4fb68"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-montage-800x1280.png",
+      "bytes": 98096,
+      "sha256": "3bf8803ddbcc096a95f37831a20eb283c1dd29b606fe630b2cea3c74b037d636"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-nyhavn-1280x800.png",
+      "bytes": 64505,
+      "sha256": "d85aaa7569e8d513463fb7ddc86bb8d0f2b43da643c158248765f444c5fa70c4"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-nyhavn-800x1280.png",
+      "bytes": 58581,
+      "sha256": "0c18251cc5f5a64d15ee1729f9128d852a2a6e9d2b51e9b13d173f6119f7cdda"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-roundTower-1280x800.png",
+      "bytes": 52643,
+      "sha256": "7aad84d74c4401aa0e7504e3d8dd93d48c2e6b2a0c5d83887400c63033651554"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/poster-roundTower-800x1280.png",
+      "bytes": 50339,
+      "sha256": "b006908fffca6133ec26b0f1cca34f136b90ed2efaef947eb0a250d6e005f0ad"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/roundTower-320x400.png",
+      "bytes": 60289,
+      "sha256": "e4ac3ae4a392272de4447aeed4eb8b4faafcf1e9253ba941a2f33bf37333a62b"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/roundTower-400x640.png",
+      "bytes": 83848,
+      "sha256": "33ba340eab85ac9185cd19abe7284cc5e1a117258e8651d4106b3fed22c90488"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/roundTower-640x400.png",
+      "bytes": 84664,
+      "sha256": "ceb00c94e9df72461b5e055852007a06e8a716a7eed0f057888fadb874c5a1c5"
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v1/town-cycling-review.gif",
+      "bytes": 673878,
+      "sha256": "3a7bd6b7dba7aa1ff936d71f78016dca82927bccfc30b38725ee62724adc1ca9"
+    }
+  ]
+}
