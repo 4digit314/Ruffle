@@ -1,3 +1,5 @@
+import 'theme_library.dart';
+
 enum BundledMediaKind { image, animation, video, sound }
 
 final class BundledMedia {
@@ -5,7 +7,7 @@ final class BundledMedia {
   final String key, title;
   final BundledMediaKind kind;
   final String? asset;
-  static const catalog = [
+  static final List<BundledMedia> catalog = List.unmodifiable([
     BundledMedia(
       'ruffle.winter.v1.evening',
       'Winter · snowy evening',
@@ -54,7 +56,10 @@ final class BundledMedia {
       BundledMediaKind.sound,
       'assets/media/celebration.wav',
     ),
-  ];
+    for (final entry in ThemeLibrary.entries)
+      if (entry.family != ThemeFamily.winter)
+        BundledMedia(entry.key, entry.title, BundledMediaKind.animation, null),
+  ]);
   static BundledMedia? lookup(String? key) {
     for (final item in catalog) {
       if (item.key == key) return item;

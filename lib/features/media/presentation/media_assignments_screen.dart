@@ -6,6 +6,8 @@ import '../../../app/database_provider.dart';
 import '../../../app/providers.dart';
 import '../../raffle/application/media_defaults_service.dart';
 import '../application/bundled_media.dart';
+import '../application/theme_library.dart';
+import 'theme_library_picker.dart';
 
 /// Changes references only. Imported Ready bytes remain immutable and retained.
 class MediaAssignmentsScreen extends ConsumerStatefulWidget {
@@ -40,7 +42,8 @@ class _MediaAssignmentsState extends ConsumerState<MediaAssignmentsScreen> {
     }
     choices = [
       for (final item in BundledMedia.catalog)
-        if (item.kind != BundledMediaKind.sound)
+        if (item.kind != BundledMediaKind.sound &&
+            ThemeLibrary.lookup(item.key) == null)
           ('bundled:${item.key}', item.title),
       for (final item in assets)
         (
@@ -233,6 +236,30 @@ class _MediaAssignmentsState extends ConsumerState<MediaAssignmentsScreen> {
                                 ),
                               ),
                             ),
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.landscape),
+                            label: const Text('Browse built-in themes'),
+                            onPressed: busy
+                                ? null
+                                : () async {
+                                    final entry = await showDialog<ThemeEntry>(
+                                      context: context,
+                                      builder: (_) =>
+                                          const ThemeLibraryPicker(),
+                                    );
+                                    if (!mounted || entry == null) return;
+                                    setState(
+                                      () => entries.add(
+                                        DefaultEventMedia(
+                                          role: 'background',
+                                          position: entries.length,
+                                          bundledKey: entry.key,
+                                          dwellMs: 60000,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                          ),
                           DropdownButton<String>(
                             hint: const Text('Add background'),
                             isExpanded: true,

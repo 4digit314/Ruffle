@@ -1,0 +1,131 @@
+{
+  "workItem": "RUFFLE-ME-M8-12",
+  "milestone": "RUFLE-M8",
+  "configuration": "flutter build apk --release; lib/main.dart; universal armeabi-v7a/arm64-v8a/x86_64; unchanged locked toolchain and debug release signing. Build only, no install.",
+  "baseCommit": "28e661a9442a9684b1e5bb6796b97e6f35276cfe",
+  "baselineAPKBytes": 67846858,
+  "baselineAPKSha256": "8f69de0d2dcb2eb490b48ed62e8b6d5ba3eced7c67e96d10ad001497311ab569",
+  "packagedAPKBytes": 74074583,
+  "packagedAPKSha256": "4f05422c311a50156c8403a1e7fc0ab51d25cd33d6bd5df249e388bbbd2c8a4c",
+  "apkDeltaBytes": 6227725,
+  "libraryAssetBytes": 4208275,
+  "libraryAssetCompressedBytes": 4043683,
+  "libraryAssetFiles": 194,
+  "basePresets": 50,
+  "fixedChoices": 191,
+  "newMP4Bytes": 0,
+  "nativeDependenciesAdded": 0,
+  "nativeBinaryAndDexFilesCompared": 13,
+  "changedNativeBinaryOrDexFiles": [],
+  "aot": [
+    {
+      "abi": "arm64-v8a",
+      "baselineBytes": 7668696,
+      "packagedBytes": 8324056,
+      "deltaBytes": 655360
+    },
+    {
+      "abi": "armeabi-v7a",
+      "baselineBytes": 8454728,
+      "packagedBytes": 9208392,
+      "deltaBytes": 753664
+    },
+    {
+      "abi": "x86_64",
+      "baselineBytes": 7930840,
+      "packagedBytes": 8651736,
+      "deltaBytes": 720896
+    }
+  ],
+  "packs": [
+    {
+      "family": "winter",
+      "basePresets": 3,
+      "fixedChoices": 3,
+      "sourceUTF8Bytes": 18448,
+      "sourceGzipBytes": 5494,
+      "posterAPKBytes": 71463,
+      "posterAPKCompressedBytes": 71463,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "christmas",
+      "basePresets": 4,
+      "fixedChoices": 16,
+      "sourceUTF8Bytes": 46251,
+      "sourceGzipBytes": 11423,
+      "posterAPKBytes": 435017,
+      "posterAPKCompressedBytes": 435017,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "britain",
+      "basePresets": 7,
+      "fixedChoices": 28,
+      "sourceUTF8Bytes": 54985,
+      "sourceGzipBytes": 13937,
+      "posterAPKBytes": 487770,
+      "posterAPKCompressedBytes": 487770,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "estonia",
+      "basePresets": 8,
+      "fixedChoices": 32,
+      "sourceUTF8Bytes": 54252,
+      "sourceGzipBytes": 13179,
+      "posterAPKBytes": 505166,
+      "posterAPKCompressedBytes": 505166,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "denmark",
+      "basePresets": 7,
+      "fixedChoices": 28,
+      "sourceUTF8Bytes": 51685,
+      "sourceGzipBytes": 12913,
+      "posterAPKBytes": 503616,
+      "posterAPKCompressedBytes": 503616,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "france",
+      "basePresets": 8,
+      "fixedChoices": 32,
+      "sourceUTF8Bytes": 59400,
+      "sourceGzipBytes": 15181,
+      "posterAPKBytes": 751496,
+      "posterAPKCompressedBytes": 751496,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "germany",
+      "basePresets": 8,
+      "fixedChoices": 32,
+      "sourceUTF8Bytes": 59024,
+      "sourceGzipBytes": 14792,
+      "posterAPKBytes": 744449,
+      "posterAPKCompressedBytes": 744449,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "christmasLocations",
+      "basePresets": 5,
+      "fixedChoices": 20,
+      "sourceUTF8Bytes": 25159,
+      "sourceGzipBytes": 6562,
+      "posterAPKBytes": 522122,
+      "posterAPKCompressedBytes": 522122,
+      "newVideoBytes": 0
+    }
+  ],
+  "checks": "All 191 embedded PNG hashes match the package manifest; existing assets/media files unchanged; authoring/research/build files excluded.",
+  "limits": "Source gzip is not compiled APK cost. Whole APK delta includes AOT for all three ABIs, icons, manifests, ZIP/signature overhead. No fresh-install device, sustained thermal/memory or physical iOS result is implied. #55/#56 stay open; M6 separate.",
+  "ceilingApproval": "Owner approved the integration and size limits on 16 December 2026: 6 MiB compressed library assets, 8 MiB matching universal APK increase, 80 MiB universal APK total; existing 5 MiB per-pack provisional budget retained.",
+  "approvedCeilingsBytes": {
+    "compressedLibraryAssets": 6291456,
+    "matchingUniversalAPKIncrease": 8388608,
+    "universalAPKTotal": 83886080,
+    "perProceduralPack": 5242880
+  }
+}

@@ -1,0 +1,3829 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "key": "ruffle.winter.v1.evening",
+      "baseKey": "ruffle.winter.v1.evening",
+      "family": "winter",
+      "lighting": null,
+      "title": "Winter · snowy evening",
+      "thumbnail": "assets/themes/posters/ruffle.winter.v1.evening.png",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "Research/Art/M8/winter-v1-provenance.json",
+      "authoredProvenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26703,
+      "thumbnailSha256": "b92e974a60b131b6a703765cf56a7e0922659ddeef7f8500546545215c8447c3"
+    },
+    {
+      "key": "ruffle.winter.v1.blue-hour",
+      "baseKey": "ruffle.winter.v1.blue-hour",
+      "family": "winter",
+      "lighting": null,
+      "title": "Winter · blue hour",
+      "thumbnail": "assets/themes/posters/ruffle.winter.v1.blue-hour.png",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "Research/Art/M8/winter-v1-provenance.json",
+      "authoredProvenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23282,
+      "thumbnailSha256": "9a985b482627a006b8a1dca64c7b2ae9789bc2ec8aeb595f2f2b33e1f7cc467a"
+    },
+    {
+      "key": "ruffle.winter.v1.quiet-night",
+      "baseKey": "ruffle.winter.v1.quiet-night",
+      "family": "winter",
+      "lighting": null,
+      "title": "Winter · quiet night",
+      "thumbnail": "assets/themes/posters/ruffle.winter.v1.quiet-night.png",
+      "sourceRevision": "winter-art-rig-v1-approved-2026-12-16",
+      "provenance": "Research/Art/M8/winter-v1-provenance.json",
+      "authoredProvenance": "docs/m8-delivery-acceptance.md; Research/Art/M8/Host/Rig-review-v1/README.md",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21478,
+      "thumbnailSha256": "ed562148600c1de90192fd444e375fbaac4c3ffaf77f6592196038382052bf92"
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts.lighting-daylight",
+      "baseKey": "ruffle.christmas.v1.tree-gifts",
+      "family": "christmas",
+      "lighting": "daylight",
+      "title": "Christmas · tree and gift table · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.tree-gifts.lighting-daylight.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18017,
+      "thumbnailSha256": "7d68b7c4fb6aa30d5045469b163e7c555d02e89b3b8c63399b9cbf1a999b589d"
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts.lighting-sunset",
+      "baseKey": "ruffle.christmas.v1.tree-gifts",
+      "family": "christmas",
+      "lighting": "sunset",
+      "title": "Christmas · tree and gift table · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.tree-gifts.lighting-sunset.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17863,
+      "thumbnailSha256": "7cc2f2fcc24095fbf0d6c5f2927354ffdac7af608b275c33d826eb259fa3c4ab"
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts.lighting-early-evening",
+      "baseKey": "ruffle.christmas.v1.tree-gifts",
+      "family": "christmas",
+      "lighting": "earlyEvening",
+      "title": "Christmas · tree and gift table · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.tree-gifts.lighting-early-evening.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17305,
+      "thumbnailSha256": "86e418cbf5f399b5f03b153cec4231d3c208b977e33a9fd66f3105e7c7484ad7"
+    },
+    {
+      "key": "ruffle.christmas.v1.tree-gifts",
+      "baseKey": "ruffle.christmas.v1.tree-gifts",
+      "family": "christmas",
+      "lighting": "lateEvening",
+      "title": "Christmas · tree and gift table · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.tree-gifts.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17364,
+      "thumbnailSha256": "3e1067c9f28bba0819ddf5758175e86a49cec5a81c9a7d2151eb13ab359af6a0"
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey.lighting-daylight",
+      "baseKey": "ruffle.christmas.v1.santa-journey",
+      "family": "christmas",
+      "lighting": "daylight",
+      "title": "Christmas · Santa and reindeer · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.santa-journey.lighting-daylight.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29329,
+      "thumbnailSha256": "fe4795bf0fcfceb4b6557662402bdd0d22908e67d582eee5445b24228aadb0a7"
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey.lighting-sunset",
+      "baseKey": "ruffle.christmas.v1.santa-journey",
+      "family": "christmas",
+      "lighting": "sunset",
+      "title": "Christmas · Santa and reindeer · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.santa-journey.lighting-sunset.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29951,
+      "thumbnailSha256": "565b11840617e8a01780532d2a5acf38831d1cc8fa3b4755f9511aa69d51077f"
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey.lighting-early-evening",
+      "baseKey": "ruffle.christmas.v1.santa-journey",
+      "family": "christmas",
+      "lighting": "earlyEvening",
+      "title": "Christmas · Santa and reindeer · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.santa-journey.lighting-early-evening.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26278,
+      "thumbnailSha256": "6e1f699ac76b45598ae32b9d982d40a836f0296d06c2a588705a0cb502943096"
+    },
+    {
+      "key": "ruffle.christmas.v1.santa-journey",
+      "baseKey": "ruffle.christmas.v1.santa-journey",
+      "family": "christmas",
+      "lighting": "lateEvening",
+      "title": "Christmas · Santa and reindeer · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.santa-journey.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25585,
+      "thumbnailSha256": "71e738b2e4c2cfac2e8258e5baec46edccaae054779e8dfe101af1a5b9d072b4"
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village.lighting-daylight",
+      "baseKey": "ruffle.christmas.v1.lit-village",
+      "family": "christmas",
+      "lighting": "daylight",
+      "title": "Christmas · lantern village · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.lit-village.lighting-daylight.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 28804,
+      "thumbnailSha256": "93a5c87b3f086ee2ee38d8557c49b8d92462959bc4cf79c6d5f402b84925d4a0"
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village.lighting-sunset",
+      "baseKey": "ruffle.christmas.v1.lit-village",
+      "family": "christmas",
+      "lighting": "sunset",
+      "title": "Christmas · lantern village · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.lit-village.lighting-sunset.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29474,
+      "thumbnailSha256": "39f8b976333e315cce0c01d54cc4758de0a9cdb4a6da823cbad56891544ffdb4"
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village.lighting-early-evening",
+      "baseKey": "ruffle.christmas.v1.lit-village",
+      "family": "christmas",
+      "lighting": "earlyEvening",
+      "title": "Christmas · lantern village · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.lit-village.lighting-early-evening.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26198,
+      "thumbnailSha256": "0c7bb7fe2960b23e54e1fd0e403e40a58e0dd632a05f70104ca61c37b4da668d"
+    },
+    {
+      "key": "ruffle.christmas.v1.lit-village",
+      "baseKey": "ruffle.christmas.v1.lit-village",
+      "family": "christmas",
+      "lighting": "lateEvening",
+      "title": "Christmas · lantern village · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.lit-village.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25677,
+      "thumbnailSha256": "1512f39cc188728f7a342ff381e827b5263b5e3487dc6cfe483bf0039ebd0faf"
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage.lighting-daylight",
+      "baseKey": "ruffle.christmas.v1.festive-montage",
+      "family": "christmas",
+      "lighting": "daylight",
+      "title": "Christmas · festive postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.festive-montage.lighting-daylight.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 37607,
+      "thumbnailSha256": "b1ffea381b3d00089e2faa4f55c706a48d6d98af7ef2607b074b0414061fcf59"
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage.lighting-sunset",
+      "baseKey": "ruffle.christmas.v1.festive-montage",
+      "family": "christmas",
+      "lighting": "sunset",
+      "title": "Christmas · festive postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.festive-montage.lighting-sunset.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 37743,
+      "thumbnailSha256": "477779d0757c7700096ae6d6798b8812476abc0e9a034069478bce4800a5e2e4"
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage.lighting-early-evening",
+      "baseKey": "ruffle.christmas.v1.festive-montage",
+      "family": "christmas",
+      "lighting": "earlyEvening",
+      "title": "Christmas · festive postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.festive-montage.lighting-early-evening.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 34317,
+      "thumbnailSha256": "b61e9ef385493234a273ac23759a8483f8751e9228306dda939443a2ef509267"
+    },
+    {
+      "key": "ruffle.christmas.v1.festive-montage",
+      "baseKey": "ruffle.christmas.v1.festive-montage",
+      "family": "christmas",
+      "lighting": "lateEvening",
+      "title": "Christmas · festive postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas.v1.festive-montage.png",
+      "sourceRevision": "christmas-original-cutouts-v1",
+      "provenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 33505,
+      "thumbnailSha256": "832febae0342f79edb2f97be8115db4b1118ac50e219618e470b0999ce68ffff"
+    },
+    {
+      "key": "ruffle.britain.v1.westminster",
+      "baseKey": "ruffle.britain.v1.westminster",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Britain · Westminster / Elizabeth Tower · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.westminster.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17039,
+      "thumbnailSha256": "44108ba7031e4aa09b9de0ed5b443f738a1cbec4fe42df0c6ae5102c6f8be511"
+    },
+    {
+      "key": "ruffle.britain.v1.westminster.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.westminster",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Britain · Westminster / Elizabeth Tower · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.westminster.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20257,
+      "thumbnailSha256": "2c8369616ff3e5d4e15ae31337b7f0f9f2f259eccc1ccdb6e3bef43198266fd1"
+    },
+    {
+      "key": "ruffle.britain.v1.westminster.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.westminster",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Britain · Westminster / Elizabeth Tower · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.westminster.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16758,
+      "thumbnailSha256": "3a332a89bb2eb33b8d6b39bafd71530041a6df19e3f11f3430123030028abf14"
+    },
+    {
+      "key": "ruffle.britain.v1.westminster.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.westminster",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Britain · Westminster / Elizabeth Tower · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.westminster.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16918,
+      "thumbnailSha256": "63f7d99983f474e7e43d3da5e5eca2aa7b7b90ec71837ae92e8d28724f88a579"
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls",
+      "baseKey": "ruffle.britain.v1.st-pauls",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Britain · St Paul’s Cathedral · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.st-pauls.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16876,
+      "thumbnailSha256": "cbc2202398d869d2bf4d835c44e2d446fcce043b482683afccf5e1567d8f7a8d"
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.st-pauls",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Britain · St Paul’s Cathedral · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.st-pauls.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19143,
+      "thumbnailSha256": "143044e9ca8464d5bcac53235460d537a20a133fa7d11dad594b34f36883c00a"
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.st-pauls",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Britain · St Paul’s Cathedral · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.st-pauls.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15522,
+      "thumbnailSha256": "af6224d4482cb7cc5ef960fb05924be4ef688a2ac2eebfc21d2d8cccea194b30"
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.st-pauls",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Britain · St Paul’s Cathedral · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.st-pauls.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15514,
+      "thumbnailSha256": "a00625f06ad3a547088e42d241a7f2c0cb9bca556e126746d1faf485df9f584f"
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge",
+      "baseKey": "ruffle.britain.v1.tower-bridge",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Britain · Tower Bridge · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.tower-bridge.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17442,
+      "thumbnailSha256": "4d0d107a047f75f9a6b0df5c0d6a2f433085a2aab5dfe245df5f5be2c2e84ae2"
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.tower-bridge",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Britain · Tower Bridge · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.tower-bridge.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19495,
+      "thumbnailSha256": "164bfb51fa1a376f3eafb4984d2bb946a647c25d80c949f03965a7ae9153f077"
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.tower-bridge",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Britain · Tower Bridge · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.tower-bridge.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15817,
+      "thumbnailSha256": "790a516eba0e1e6a3765badb5646630610701872c7ce50f783e18a295b0f87e9"
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.tower-bridge",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Britain · Tower Bridge · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.tower-bridge.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15340,
+      "thumbnailSha256": "e2863f82c4c07ebc3a874acf8480138fe6bea187f7e5bc564a27986b0ca955e1"
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail",
+      "baseKey": "ruffle.britain.v1.stately-rail",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "England · stately house and rail journey · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.stately-rail.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17974,
+      "thumbnailSha256": "2daeea1a878500d94ff57372f5930da8d23d2259cf4e3eaa97ab41027edd2219"
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.stately-rail",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "England · stately house and rail journey · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.stately-rail.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20734,
+      "thumbnailSha256": "908407a670746474313e7af27b2600b109ecd673eae554059b3606d25e892640"
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.stately-rail",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "England · stately house and rail journey · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.stately-rail.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17311,
+      "thumbnailSha256": "519b633c50ec9709734a7879adbf051b9a6d428e2ae88b9e1fb6dd922ff9ebe0"
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.stately-rail",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "England · stately house and rail journey · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.stately-rail.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17391,
+      "thumbnailSha256": "2516150b86f373eac43393bdde25f230773a19552194d7ba27c073a382114c6e"
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh",
+      "baseKey": "ruffle.britain.v1.edinburgh",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Scotland · Edinburgh celebration · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.edinburgh.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18045,
+      "thumbnailSha256": "f20bb3652d5363eba107943532da2a52e5600f035916a31676c0db50dfa29999"
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.edinburgh",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Scotland · Edinburgh celebration · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.edinburgh.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19979,
+      "thumbnailSha256": "4bdf26f7c2db9ce8bffa40afb806512ef192884be01c72d74f2696c136d0fdbf"
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.edinburgh",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Scotland · Edinburgh celebration · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.edinburgh.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16539,
+      "thumbnailSha256": "7c70a4cf039a49eb279198c03d29a40cdb48407eca67ebb128094188f1ba02e5"
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.edinburgh",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Scotland · Edinburgh celebration · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.edinburgh.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16550,
+      "thumbnailSha256": "3c93df5462d319927c46f0ac7cf1d58e63442981a28b85c90a95f389f64a8960"
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp",
+      "baseKey": "ruffle.britain.v1.welsh-castle-harp",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Wales · castle and harp celebration · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.welsh-castle-harp.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16316,
+      "thumbnailSha256": "0d4d3342db152bf61b832addab0beed4cd19cfc54f5b7e6e68a13085e8efc28c"
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.welsh-castle-harp",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Wales · castle and harp celebration · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.welsh-castle-harp.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18261,
+      "thumbnailSha256": "868481272e9b37935488283704d17032a2818e0a6da3987c85207471e9e1a0e6"
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.welsh-castle-harp",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Wales · castle and harp celebration · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.welsh-castle-harp.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 14829,
+      "thumbnailSha256": "bc294851f770969c6b4f0f5c121b23018adf0ffcf6eed9736b6b9b4d491267ea"
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.welsh-castle-harp",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Wales · castle and harp celebration · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.welsh-castle-harp.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15120,
+      "thumbnailSha256": "13b3c0aa7cfcb6eaeae0e8fc57cf023068e5a0fcf75f05c902d512a2b32a2578"
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage",
+      "baseKey": "ruffle.britain.v1.travel-montage",
+      "family": "britain",
+      "lighting": "daylight",
+      "title": "Britain · travel postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.travel-montage.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17220,
+      "thumbnailSha256": "4a3d405d90165aaf84a34f543e6825ef1cc206091314af26bd18bf7db0365158"
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage.lighting-sunset",
+      "baseKey": "ruffle.britain.v1.travel-montage",
+      "family": "britain",
+      "lighting": "sunset",
+      "title": "Britain · travel postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.travel-montage.lighting-sunset.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18943,
+      "thumbnailSha256": "3875376bccb6109492deeb674eabd2fecbd90a70baacfeb32b8e08c44e972179"
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage.lighting-early-evening",
+      "baseKey": "ruffle.britain.v1.travel-montage",
+      "family": "britain",
+      "lighting": "earlyEvening",
+      "title": "Britain · travel postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.travel-montage.lighting-early-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16713,
+      "thumbnailSha256": "ca0bc2357140edcd1cf03248c7863a8673c293c3bc1ad290fbdee86291f28710"
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage.lighting-late-evening",
+      "baseKey": "ruffle.britain.v1.travel-montage",
+      "family": "britain",
+      "lighting": "lateEvening",
+      "title": "Britain · travel postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.britain.v1.travel-montage.lighting-late-evening.png",
+      "sourceRevision": "britain-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Britain-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19724,
+      "thumbnailSha256": "44cf3cca5c6a59c7cbbacd6aa4fd4fc70bc07c3288d5a52ec12ee0220c0b3ff9"
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square",
+      "baseKey": "ruffle.estonia.v1.old-town-square",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Tallinn / Raekoja plats · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.old-town-square.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17084,
+      "thumbnailSha256": "0647fbb4ef2568ca171065b19feb45ffcbdecaa13af3863aacb2ab7ec3c14f72"
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.old-town-square",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Tallinn / Raekoja plats · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.old-town-square.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19888,
+      "thumbnailSha256": "70c31cdaa0e3410ab3cf144ca428fbb33193fe7f7bfb04d735ba0189210c4d21"
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.old-town-square",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Tallinn / Raekoja plats · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.old-town-square.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16078,
+      "thumbnailSha256": "2b9c35b6c069014192b13bdfb2c232377232896bba6ab62e94ccc683a2d4aad1"
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.old-town-square",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Tallinn / Raekoja plats · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.old-town-square.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16039,
+      "thumbnailSha256": "dbed6703e64ff91dd0c2ff519ef4473f39545ab1804a3179daf50aeb6e1e14a6"
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste",
+      "baseKey": "ruffle.estonia.v1.niguliste",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Niguliste · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.niguliste.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15874,
+      "thumbnailSha256": "2863cef63e4b98bd8e63015996ba0a90f80c23379ec3aa4300b9c0157213d2be"
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.niguliste",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Niguliste · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.niguliste.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18819,
+      "thumbnailSha256": "b3aea7e66a58c45d98a54f3630414175e683316943028654f9483a6cb016fe9a"
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.niguliste",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Niguliste · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.niguliste.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15112,
+      "thumbnailSha256": "e4feea417ed6b22326ecf542b629500aa860d1bd70e6af72d38550cf912543da"
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.niguliste",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Niguliste · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.niguliste.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15235,
+      "thumbnailSha256": "e3661b188e854556216791ac7f90f3be6ee3f7f07055b25fce29a23f6a74158a"
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower",
+      "baseKey": "ruffle.estonia.v1.tv-tower",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Tallinn TV Tower · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.tv-tower.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 13939,
+      "thumbnailSha256": "4941e31ff1964a79c92db8117ea1b332d7fa15b02d25a0bd16ee82042ec7f882"
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.tv-tower",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Tallinn TV Tower · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.tv-tower.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 14121,
+      "thumbnailSha256": "af66e2565263d89faf799f8a933c7dca8a393e24b5c3ce4aa6ab98047317cd48"
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.tv-tower",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Tallinn TV Tower · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.tv-tower.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 10132,
+      "thumbnailSha256": "3500c320fcc731ec237707cf99db6ff2e67aa52bb6af51f4ec7287a18731a262"
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.tv-tower",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Tallinn TV Tower · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.tv-tower.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 10151,
+      "thumbnailSha256": "a91d471ce290ff917030a5acd0ef92a0ddbcfc03f229496269d149826c115183"
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast",
+      "baseKey": "ruffle.estonia.v1.saaremaa-coast",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Saaremaa / windmill and ferry · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.saaremaa-coast.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16246,
+      "thumbnailSha256": "e134598c1fc1e5847fcda869408ba344772947f0c099e7926406d95b312485d1"
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.saaremaa-coast",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Saaremaa / windmill and ferry · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.saaremaa-coast.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16586,
+      "thumbnailSha256": "7a4101f72cb769886331682056fa67ed5a8d0b31d5b66355c6ecee84336d4783"
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.saaremaa-coast",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Saaremaa / windmill and ferry · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.saaremaa-coast.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12499,
+      "thumbnailSha256": "e8150990c2b84d92b0df9294da2ee614ab867f400e3c98f60d5ecbf6df4b4379"
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.saaremaa-coast",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Saaremaa / windmill and ferry · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.saaremaa-coast.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12553,
+      "thumbnailSha256": "4a898b41b7720dedd8f47a046f86f19877d0e6f1feda65b4d69f1c871021bcaa"
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community",
+      "baseKey": "ruffle.estonia.v1.kihnu-community",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Kihnu community · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.kihnu-community.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16298,
+      "thumbnailSha256": "b5a842b9a0333e9b513ce0ca6ef70740338287f01c1d26e788b869895ac647be"
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.kihnu-community",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Kihnu community · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.kihnu-community.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16536,
+      "thumbnailSha256": "0cd82eadba4641cc8aef902ff133f789d2a01a81ad14298e77f9f747527922be"
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.kihnu-community",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Kihnu community · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.kihnu-community.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12545,
+      "thumbnailSha256": "853274615a26f3bdcb4c472f50edce459eb99f545f244b59e25be3c5372df348"
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.kihnu-community",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Kihnu community · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.kihnu-community.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12506,
+      "thumbnailSha256": "3fd9f1ed9c18cfe9d6837a005c9e096b39bdae5d238c904a216a89132598b5a6"
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration",
+      "baseKey": "ruffle.estonia.v1.seto-celebration",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Setomaa / Seto celebration · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.seto-celebration.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15949,
+      "thumbnailSha256": "46fcd94c81217e5465923cf2f217853ad31eacd54fc1227a6c15a4b226bc0b15"
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.seto-celebration",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Setomaa / Seto celebration · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.seto-celebration.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16525,
+      "thumbnailSha256": "92aa84fe45afb5ace13dfa5cc6226c44c76de4650bb3c097775d8bce2b3e3237"
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.seto-celebration",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Setomaa / Seto celebration · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.seto-celebration.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12477,
+      "thumbnailSha256": "870ac2f9d1cfdf826da6730ff989f97b1c876bf407f23d929834a64aaae5381b"
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.seto-celebration",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Setomaa / Seto celebration · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.seto-celebration.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12583,
+      "thumbnailSha256": "14ad0a92bfc792af63dbf59727a524f42bcc67df366c2acee1e6ddf01495a691"
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance",
+      "baseKey": "ruffle.estonia.v1.song-dance",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · Song and Dance Celebration · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.song-dance.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20588,
+      "thumbnailSha256": "da0aadd33158d685a1c42756f398d0805441cfb3b671bd0675191820f11d7bc2"
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.song-dance",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · Song and Dance Celebration · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.song-dance.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20392,
+      "thumbnailSha256": "84b843692081f0b88a9fbb27048a1c0df153d2431750c4f8c0cf3a0d7e6f89e3"
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.song-dance",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · Song and Dance Celebration · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.song-dance.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16311,
+      "thumbnailSha256": "1060b69cc970dee791417e7d423ed142d05e6ce10051b467f09f929bca5bbd11"
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.song-dance",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · Song and Dance Celebration · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.song-dance.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15960,
+      "thumbnailSha256": "54319740e1f6e1341d9756ed60df5976442f10cb0fa74a48f5a455aad84480cb"
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage",
+      "baseKey": "ruffle.estonia.v1.travel-montage",
+      "family": "estonia",
+      "lighting": "daylight",
+      "title": "Estonia · travel postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.travel-montage.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18787,
+      "thumbnailSha256": "ee6abb75a878f7e6b2188f02e73f76c1056f259007dbb5648d9141554316011e"
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage.lighting-sunset",
+      "baseKey": "ruffle.estonia.v1.travel-montage",
+      "family": "estonia",
+      "lighting": "sunset",
+      "title": "Estonia · travel postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.travel-montage.lighting-sunset.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19955,
+      "thumbnailSha256": "01527ed0b5bb4330fcf4023534cb406ab572fcb122f00ed7266f07978aecf616"
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage.lighting-early-evening",
+      "baseKey": "ruffle.estonia.v1.travel-montage",
+      "family": "estonia",
+      "lighting": "earlyEvening",
+      "title": "Estonia · travel postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.travel-montage.lighting-early-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17045,
+      "thumbnailSha256": "a0c4991c16542291494952ae0cd85bca59cc4c01567ada3ae908ec797712ea4d"
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage.lighting-late-evening",
+      "baseKey": "ruffle.estonia.v1.travel-montage",
+      "family": "estonia",
+      "lighting": "lateEvening",
+      "title": "Estonia · travel postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.estonia.v1.travel-montage.lighting-late-evening.png",
+      "sourceRevision": "estonia-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Estonia-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20353,
+      "thumbnailSha256": "51bfbfe9514f7ea26dc37c6b2f10deb99071d721d884e7bcbbe56ad91a95acd7"
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal",
+      "baseKey": "ruffle.denmark.v1.nyhavn-canal",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · Nyhavn canal · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.nyhavn-canal.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20886,
+      "thumbnailSha256": "d492ee10391b27ab1201291aab2d01db7138dc5e36082d8d565935d325e6a7e7"
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.nyhavn-canal",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · Nyhavn canal · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.nyhavn-canal.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24068,
+      "thumbnailSha256": "465a9427f1d6df72e6ca06e93c0c45e6019aa5cba9da45ef91b828cd61618cd6"
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.nyhavn-canal",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · Nyhavn canal · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.nyhavn-canal.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20301,
+      "thumbnailSha256": "7c2833c5d63b508bf8f446e842f9e5e3de9917c6c77724937f9c73887f9e4263"
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.nyhavn-canal",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · Nyhavn canal · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.nyhavn-canal.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20370,
+      "thumbnailSha256": "edf0b5102848c7ebf500f391f49862dfbc6f0ca3269063e80c5b03c365ea933e"
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower",
+      "baseKey": "ruffle.denmark.v1.round-tower",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · Round Tower · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.round-tower.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16856,
+      "thumbnailSha256": "aa6a93f190940496eab562e994c808915c2a66790b271a34636a9f63c9604bfa"
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.round-tower",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · Round Tower · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.round-tower.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19606,
+      "thumbnailSha256": "806aae022d7d20be817e08ab22e56faa316d9c76da1a0b177db3401ccb67d6e0"
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.round-tower",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · Round Tower · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.round-tower.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15993,
+      "thumbnailSha256": "f1516c066402dfe8376e7d96666f8499cd146ffed6832f3e098e8ecfe29ab626"
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.round-tower",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · Round Tower · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.round-tower.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15839,
+      "thumbnailSha256": "fe5c912bfd6c379ea9f3db42edea07891c234260f4f4cbf03bce56fa67736094"
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival",
+      "baseKey": "ruffle.denmark.v1.amalienborg-arrival",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · Amalienborg arrival · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.amalienborg-arrival.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18378,
+      "thumbnailSha256": "5c35d7d25ca8f857a5b0ac4e82acc3848ba8614d9fa38991024a6c9a1e164f13"
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.amalienborg-arrival",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · Amalienborg arrival · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.amalienborg-arrival.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20773,
+      "thumbnailSha256": "421c79dd7f813c4f0c38140b888e1a7e1c30efabb07207a590d515e5f5d731ba"
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.amalienborg-arrival",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · Amalienborg arrival · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.amalienborg-arrival.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17014,
+      "thumbnailSha256": "d542be332953596d727ae1d4c0d2761b0fb56e2a1278fe022545355dd7082c74"
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.amalienborg-arrival",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · Amalienborg arrival · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.amalienborg-arrival.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17078,
+      "thumbnailSha256": "8784ce73f7b3ad30eef962606e3d5c4196f700f56a4e1dcdf9b6a1976241cc5d"
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse",
+      "baseKey": "ruffle.denmark.v1.coast-lighthouse",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · coast and lighthouse · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.coast-lighthouse.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16074,
+      "thumbnailSha256": "1d47387288425fa68fa679dd2b13425dbae233b60d7fe659cf99bbcd18d56ba9"
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.coast-lighthouse",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · coast and lighthouse · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.coast-lighthouse.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16677,
+      "thumbnailSha256": "3b6a24b4c1006589d52e007d0bcd709c521076960007989f4fecff5270a617c5"
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.coast-lighthouse",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · coast and lighthouse · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.coast-lighthouse.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12637,
+      "thumbnailSha256": "28012947a05fc61930462caa5da5944956669439d107b535da776f7027a3fa83"
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.coast-lighthouse",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · coast and lighthouse · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.coast-lighthouse.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 12653,
+      "thumbnailSha256": "640f6cc87931acd601171fd4f26b27bca99e24d68cdbf865f6f9fb85b2d3fefc"
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling",
+      "baseKey": "ruffle.denmark.v1.town-cycling",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · town cycling · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.town-cycling.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17926,
+      "thumbnailSha256": "9269ab75f81d671a08401643e008975f5163c7012e3093ace4b2a0a6711f478b"
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.town-cycling",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · town cycling · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.town-cycling.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20301,
+      "thumbnailSha256": "4dec1c48b8b95ae0108790a2dc315a5b4ca783566dd5b31a72278d5e07720435"
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.town-cycling",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · town cycling · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.town-cycling.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16558,
+      "thumbnailSha256": "2a57e343a156bcbb77fc8b38fb5a1a0162dc14fb1ad6fcf940279cfc2ad546d6"
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.town-cycling",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · town cycling · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.town-cycling.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16670,
+      "thumbnailSha256": "2f7272d491250c0d177fac762cdcd4a679302580b752c88eebad61d580260c57"
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square",
+      "baseKey": "ruffle.denmark.v1.midsummer-square",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · midsummer community · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.midsummer-square.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19944,
+      "thumbnailSha256": "ec6ff34fdc0dc90494db9dcbe41c0a418e8671eedf978985185220641d80b9d2"
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.midsummer-square",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · midsummer community · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.midsummer-square.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22026,
+      "thumbnailSha256": "557dbadfd566660c8de9c7450fb40236ef55bc7f4cfcd094749f6623599e9ebd"
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.midsummer-square",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · midsummer community · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.midsummer-square.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18476,
+      "thumbnailSha256": "744a134a5178d56ee13f57604835a5cfda9401a8ec2ece6d750b8738dca978b4"
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.midsummer-square",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · midsummer community · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.midsummer-square.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18282,
+      "thumbnailSha256": "ac568980d5ff3f5f045467729e6d4ce745ddb7d48f801b6428bc2e6158c39e83"
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage",
+      "baseKey": "ruffle.denmark.v1.travel-montage",
+      "family": "denmark",
+      "lighting": "daylight",
+      "title": "Denmark · travel postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.travel-montage.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16411,
+      "thumbnailSha256": "5eae1682dbe9ae2fb7423284b4569edfc4688825434b7b96d7e3c7aac90b41fb"
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage.lighting-sunset",
+      "baseKey": "ruffle.denmark.v1.travel-montage",
+      "family": "denmark",
+      "lighting": "sunset",
+      "title": "Denmark · travel postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.travel-montage.lighting-sunset.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17599,
+      "thumbnailSha256": "7b1a13cbb11f6bd4ba0dc630ba286f2731e0b5249126786475ba0930e3a9a5d0"
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage.lighting-early-evening",
+      "baseKey": "ruffle.denmark.v1.travel-montage",
+      "family": "denmark",
+      "lighting": "earlyEvening",
+      "title": "Denmark · travel postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.travel-montage.lighting-early-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16647,
+      "thumbnailSha256": "c1ab4cda4836fce9d35a989f9e238e9bb1c6d22980ef89280bf4701d123fbdcf"
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage.lighting-late-evening",
+      "baseKey": "ruffle.denmark.v1.travel-montage",
+      "family": "denmark",
+      "lighting": "lateEvening",
+      "title": "Denmark · travel postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.denmark.v1.travel-montage.lighting-late-evening.png",
+      "sourceRevision": "denmark-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Denmark-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17573,
+      "thumbnailSha256": "4b47387f74d9188806e650a8cd7a9c0d23032bb1b6d1cec13cf0471a52a8c8ec"
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower",
+      "baseKey": "ruffle.france.v1.eiffel-tower",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Eiffel Tower · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.eiffel-tower.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25133,
+      "thumbnailSha256": "d9c8bbf79f6d906d00e0b5d1ed31e82ba0cbaf0ee26866b76f03511da6ca4deb"
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower.lighting-sunset",
+      "baseKey": "ruffle.france.v1.eiffel-tower",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Eiffel Tower · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.eiffel-tower.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25281,
+      "thumbnailSha256": "8f043910c70ad9e766ffd7f9685bd5de8c6ee89ac3bbe57a1d72954b94dcb655"
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.eiffel-tower",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Eiffel Tower · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.eiffel-tower.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21130,
+      "thumbnailSha256": "6e1349ce4e02a04de743a21a65a381070fc9ead3368d2e8ee4bfbb19b3b60486"
+    },
+    {
+      "key": "ruffle.france.v1.eiffel-tower.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.eiffel-tower",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Eiffel Tower · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.eiffel-tower.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20369,
+      "thumbnailSha256": "35f7c529b12095657f67b8b607d7161b013e66c60df911d0670e97a641ea20fe"
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard",
+      "baseKey": "ruffle.france.v1.louvre-courtyard",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Louvre courtyard · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.louvre-courtyard.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 31370,
+      "thumbnailSha256": "4cb81438d2af938008dc62aba3041d7052db963303538e414a5683e0e2899beb"
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard.lighting-sunset",
+      "baseKey": "ruffle.france.v1.louvre-courtyard",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Louvre courtyard · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.louvre-courtyard.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 32745,
+      "thumbnailSha256": "0560e2fb012b979e5c607ed8d092bcff04c812d7f8311c6615b0e3d2e999b5b6"
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.louvre-courtyard",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Louvre courtyard · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.louvre-courtyard.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 28556,
+      "thumbnailSha256": "23e35cc3412259d2909b9679f8d5fca866089a4a0df1df60f0a5cac7bfe29e9a"
+    },
+    {
+      "key": "ruffle.france.v1.louvre-courtyard.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.louvre-courtyard",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Louvre courtyard · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.louvre-courtyard.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 28291,
+      "thumbnailSha256": "f88be26d2e5e6df6879df442af5d98dc083026442b424da410d7aeaf161b27b5"
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe",
+      "baseKey": "ruffle.france.v1.arc-de-triomphe",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Arc de Triomphe · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.arc-de-triomphe.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19433,
+      "thumbnailSha256": "4bbfb34408c736383ed62eb142e122697a4bdaeaecd5d1d1b40fbb369b7d27d5"
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe.lighting-sunset",
+      "baseKey": "ruffle.france.v1.arc-de-triomphe",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Arc de Triomphe · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.arc-de-triomphe.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20637,
+      "thumbnailSha256": "36b5694312ce4d50d9e9e829b795898b81ddf1ed3b452af4f428d8e65a2033ae"
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.arc-de-triomphe",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Arc de Triomphe · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.arc-de-triomphe.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16702,
+      "thumbnailSha256": "7b3ec78062907ae936eb476d321b7068fee91176eb37c515ef8bbbca9cd8005b"
+    },
+    {
+      "key": "ruffle.france.v1.arc-de-triomphe.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.arc-de-triomphe",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Arc de Triomphe · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.arc-de-triomphe.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 16953,
+      "thumbnailSha256": "9eb0b82d7e6bdc429832c06f9579f4432bd38064bd3a6b867a28a9783a90d6e2"
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau",
+      "baseKey": "ruffle.france.v1.loire-chateau",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Loire château arrival · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-chateau.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24174,
+      "thumbnailSha256": "bd71c0a8f7eb158b47e24758b69a4920ad3afca330fff6dea1a12b16ab6d8756"
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau.lighting-sunset",
+      "baseKey": "ruffle.france.v1.loire-chateau",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Loire château arrival · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-chateau.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25903,
+      "thumbnailSha256": "be09f414c9e5bc4959dd6b080100ebab04f88394c9baa746eede86b7b47de167"
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.loire-chateau",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Loire château arrival · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-chateau.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22171,
+      "thumbnailSha256": "bb32382dae9cdf554983e9ac91584696a205cd5822fe77a8c6415bf1b9acd0b5"
+    },
+    {
+      "key": "ruffle.france.v1.loire-chateau.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.loire-chateau",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Loire château arrival · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-chateau.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22387,
+      "thumbnailSha256": "a949267a8782620ac8bc25096b4ea76a55889851ca63f8faa95dd14d50ac2353"
+    },
+    {
+      "key": "ruffle.france.v1.provence-market",
+      "baseKey": "ruffle.france.v1.provence-market",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Provence market and lavender · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provence-market.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22110,
+      "thumbnailSha256": "1f8df53b194af373f081134394cf5be60c34af9d9a216871f9990db79851bdb6"
+    },
+    {
+      "key": "ruffle.france.v1.provence-market.lighting-sunset",
+      "baseKey": "ruffle.france.v1.provence-market",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Provence market and lavender · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provence-market.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22731,
+      "thumbnailSha256": "b354ed227e7116e136aa2582a4557f62d6e37191f2a7a129940a86dd82603112"
+    },
+    {
+      "key": "ruffle.france.v1.provence-market.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.provence-market",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Provence market and lavender · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provence-market.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18573,
+      "thumbnailSha256": "ef8a876fc4d9f21ca7f2a5dc40fada36f173bae00391d3a041e7a3f19e19dc92"
+    },
+    {
+      "key": "ruffle.france.v1.provence-market.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.provence-market",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Provence market and lavender · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provence-market.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19101,
+      "thumbnailSha256": "9b16c4304ac293c179d97138e85e89e38600625768a775f9a949d61e565d070d"
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest",
+      "baseKey": "ruffle.france.v1.loire-harvest",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Loire vineyard harvest · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-harvest.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23005,
+      "thumbnailSha256": "ba0f47616e44bc709f8466908fded84d25bb3e9bea368e441ee286f9fd7e3e39"
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest.lighting-sunset",
+      "baseKey": "ruffle.france.v1.loire-harvest",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Loire vineyard harvest · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-harvest.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23550,
+      "thumbnailSha256": "8e3edf0b37c1ce450e67ba293c1150aef1e7c3042bd6b8f2295e4638a6e0b9bf"
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.loire-harvest",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Loire vineyard harvest · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-harvest.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19677,
+      "thumbnailSha256": "d3e7a3f7e19b093759d891c4365a8b86792e92a4eeb9de2e722e46a3fe89e197"
+    },
+    {
+      "key": "ruffle.france.v1.loire-harvest.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.loire-harvest",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Loire vineyard harvest · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.loire-harvest.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19048,
+      "thumbnailSha256": "99cc74c1cd27deaec5417915c99a48bdf82c25d6b55b2d71fb893ddec6f729bd"
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival",
+      "baseKey": "ruffle.france.v1.provencal-festival",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · Provençal music and food table · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provencal-festival.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20955,
+      "thumbnailSha256": "819320c6722170255022b980bc509150c3ee081649e7d5e3014a1769a26676e2"
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival.lighting-sunset",
+      "baseKey": "ruffle.france.v1.provencal-festival",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · Provençal music and food table · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provencal-festival.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21962,
+      "thumbnailSha256": "9b32aab6c371a2372e91dc5b8ca2cca708fe2d88eaf3acd4282e428704c93158"
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.provencal-festival",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · Provençal music and food table · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provencal-festival.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18025,
+      "thumbnailSha256": "f2937ab4bbdd8e72261fb463b2bb4c69b98e8133461ec89f3c73dc0613740cd6"
+    },
+    {
+      "key": "ruffle.france.v1.provencal-festival.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.provencal-festival",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · Provençal music and food table · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.provencal-festival.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 18331,
+      "thumbnailSha256": "e5b43e9d1f05fa1f4cfa0e1c1fea24f02a06f7be2184005e5069bffe61094e7f"
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage",
+      "baseKey": "ruffle.france.v1.travel-montage",
+      "family": "france",
+      "lighting": "daylight",
+      "title": "France · travel postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.travel-montage.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 33160,
+      "thumbnailSha256": "11aa17cd60f611d6c2ad11a987984d672fde3f70a249ed5e812b8fa0955b66fe"
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage.lighting-sunset",
+      "baseKey": "ruffle.france.v1.travel-montage",
+      "family": "france",
+      "lighting": "sunset",
+      "title": "France · travel postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.travel-montage.lighting-sunset.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 30541,
+      "thumbnailSha256": "c04e7d44a83d75223135b8f2ad53beb86c87884b018f3ef2bbfb48cb471f76e5"
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage.lighting-early-evening",
+      "baseKey": "ruffle.france.v1.travel-montage",
+      "family": "france",
+      "lighting": "earlyEvening",
+      "title": "France · travel postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.travel-montage.lighting-early-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 28032,
+      "thumbnailSha256": "7207714a81e1318c5d1ab02c054face9a037db499b36988efe9852042dc708c1"
+    },
+    {
+      "key": "ruffle.france.v1.travel-montage.lighting-late-evening",
+      "baseKey": "ruffle.france.v1.travel-montage",
+      "family": "france",
+      "lighting": "lateEvening",
+      "title": "France · travel postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.france.v1.travel-montage.lighting-late-evening.png",
+      "sourceRevision": "france-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/France-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 31460,
+      "thumbnailSha256": "42aaace85cc88a987f97781e66b56292a92e8aecb8086fb40b23eee3bf289f2c"
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "baseKey": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Berlin / Brandenburg Gate · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.berlin-brandenburg-gate.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19268,
+      "thumbnailSha256": "a32b38835c01c11bca10a68ca8434281a8a20a7b4781184f33fe2e31c9272dbf"
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Berlin / Brandenburg Gate · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.berlin-brandenburg-gate.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 19314,
+      "thumbnailSha256": "efc959e1ae0dbf0e2b7bf3b5e4c56d850fbc2622719c9c42503cb97c6b197573"
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Berlin / Brandenburg Gate · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.berlin-brandenburg-gate.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15688,
+      "thumbnailSha256": "32210c4ddd62f8b7ef88f6a74f39fa185307bae34cfbc41c784f693dbb4a0d81"
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Berlin / Brandenburg Gate · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.berlin-brandenburg-gate.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 15682,
+      "thumbnailSha256": "6f865bf5288d9d2bcc0ef7f6997634bb3cfd4d5775456606c9c4e36b4cead453"
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz",
+      "baseKey": "ruffle.germany.v1.munich-marienplatz",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Munich / Marienplatz · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.munich-marienplatz.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26302,
+      "thumbnailSha256": "8a70e1798fd6add4030d8169d12a8885ab025b00598e82a8f199cbe2af0fd259"
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.munich-marienplatz",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Munich / Marienplatz · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.munich-marienplatz.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26178,
+      "thumbnailSha256": "1a569b8278094a2397e2899709c790e7ba4e1087ad20309cdac007509721216f"
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.munich-marienplatz",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Munich / Marienplatz · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.munich-marienplatz.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22170,
+      "thumbnailSha256": "0dd22d8dccd37eb22ebede57b62c9de8862443135e0908b5b3781e2bba3f217e"
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.munich-marienplatz",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Munich / Marienplatz · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.munich-marienplatz.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21987,
+      "thumbnailSha256": "3c42aaa97eceded611b6918c975bc442d3c27f7d23879d5d9d5888a7648fb80f"
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "baseKey": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Stuttgart / Schlossplatz · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.stuttgart-schlossplatz.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21214,
+      "thumbnailSha256": "7af9daade58f82ee275c6d937cbcab48a46c5df15f610cf81994f15a64ee63a1"
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Stuttgart / Schlossplatz · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.stuttgart-schlossplatz.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21408,
+      "thumbnailSha256": "d498d2d9d980bdefc057996c05c987969d1e46001468321229acb860a43819a2"
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Stuttgart / Schlossplatz · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.stuttgart-schlossplatz.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17821,
+      "thumbnailSha256": "9a4e26f19e7f7cf2dc90adcba04983c07b65997db1bc7ba6d1f6ef2314fcf072"
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Stuttgart / Schlossplatz · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.stuttgart-schlossplatz.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 17920,
+      "thumbnailSha256": "8b5279923537a5a71dacef3ac5e45a3170b8e590ceb91f31f62c1b5e7f2d726e"
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "baseKey": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Cologne / cathedral and Rhine · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.cologne-cathedral-rhine.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26962,
+      "thumbnailSha256": "88d3df2c62b416624515f7da78792964d16bb8007b11e9ff4515cca4e255b1d9"
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Cologne / cathedral and Rhine · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.cologne-cathedral-rhine.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 27030,
+      "thumbnailSha256": "ba699075505af7108d0c66fd7a2277acf3fc75a89b427b254e0771d8e2f6fc8f"
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Cologne / cathedral and Rhine · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.cologne-cathedral-rhine.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23140,
+      "thumbnailSha256": "dc8af2a6a74a9afd15f45a486cb1fff65d68d2d05542ee88bfc46b7d926ef7d1"
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Cologne / cathedral and Rhine · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.cologne-cathedral-rhine.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23052,
+      "thumbnailSha256": "a1255b73680ed9796f864273b549d45624bb29ec3ddcd9469b2c8d7e5b98b10a"
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade",
+      "baseKey": "ruffle.germany.v1.bonn-cultural-promenade",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Bonn / cultural promenade · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bonn-cultural-promenade.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 23971,
+      "thumbnailSha256": "3b756158bf560a76f365288a8881be0cd0542e08f55eda12898ff76a2c86d549"
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.bonn-cultural-promenade",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Bonn / cultural promenade · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bonn-cultural-promenade.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24331,
+      "thumbnailSha256": "18c5e3276e52bdf4b151f65093c0224d6246c1fcf44be5be411f0a73cf64c8a2"
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.bonn-cultural-promenade",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Bonn / cultural promenade · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bonn-cultural-promenade.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20667,
+      "thumbnailSha256": "dd58101dc4804c0af1e936c6376e9edd35ab62a87abfbef770464c65e1be9fcb"
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.bonn-cultural-promenade",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Bonn / cultural promenade · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bonn-cultural-promenade.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20155,
+      "thumbnailSha256": "fc4fde32e60211ffa3f4b949aae8e32b27d50fb8408cbd0585338a9ae374572f"
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall",
+      "baseKey": "ruffle.germany.v1.bamberg-river-town-hall",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Bamberg / river town hall · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bamberg-river-town-hall.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24179,
+      "thumbnailSha256": "1ece43a8abafb4e67cc8bc23cf3f331bcd33c92f470a9300c8510ea8d0ed2381"
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.bamberg-river-town-hall",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Bamberg / river town hall · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bamberg-river-town-hall.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24515,
+      "thumbnailSha256": "e63c19354d831d855d434b963edfd6e59f7001df904b43b8c8b570faf9087690"
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.bamberg-river-town-hall",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Bamberg / river town hall · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bamberg-river-town-hall.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20755,
+      "thumbnailSha256": "25fafcdc7644926f4a7d4f5cb5acdb805ebe6f4c17991f1fed393f13b746e746"
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.bamberg-river-town-hall",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Bamberg / river town hall · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bamberg-river-town-hall.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 20785,
+      "thumbnailSha256": "78bbb00b79ddca0a77ae3812ac7cedcc12cd963543ebc08899d7ed4bb6a9ebfa"
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden",
+      "baseKey": "ruffle.germany.v1.bavarian-garden",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · Bavarian food and beer garden · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bavarian-garden.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25318,
+      "thumbnailSha256": "724b97cdaf82a11aa3c5d47e61b8c24f03c2dd6140f67d61aa53e772c2ea4701"
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.bavarian-garden",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · Bavarian food and beer garden · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bavarian-garden.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 25560,
+      "thumbnailSha256": "5e7c03dcd0d95e753288e51a23d4eb3a7027750f3707c61096ba2bc5b9427498"
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.bavarian-garden",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · Bavarian food and beer garden · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bavarian-garden.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21719,
+      "thumbnailSha256": "5e4a1548052034bda620be5dd04a22514f4f0f4ee7b16ee2e4879aa0d3cf2907"
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.bavarian-garden",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · Bavarian food and beer garden · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.bavarian-garden.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21296,
+      "thumbnailSha256": "1bd9136a2c4bad7cb4787ecb0fd1cd0aa3b69c4fbe88cca70ba54a43cf51c8dc"
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage",
+      "baseKey": "ruffle.germany.v1.travel-montage",
+      "family": "germany",
+      "lighting": "daylight",
+      "title": "Germany · rail travel postcards · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.travel-montage.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 33364,
+      "thumbnailSha256": "010f9dd9268afd091092f307d2e7c2e5f6e51a35964cab215e71f7fdf1679f68"
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage.lighting-sunset",
+      "baseKey": "ruffle.germany.v1.travel-montage",
+      "family": "germany",
+      "lighting": "sunset",
+      "title": "Germany · rail travel postcards · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.travel-montage.lighting-sunset.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 30896,
+      "thumbnailSha256": "d211a2b05b89578c9f6c3a3b554f90ba8352b72cfd89f82b130c3ef6e42f7724"
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage.lighting-early-evening",
+      "baseKey": "ruffle.germany.v1.travel-montage",
+      "family": "germany",
+      "lighting": "earlyEvening",
+      "title": "Germany · rail travel postcards · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.travel-montage.lighting-early-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29245,
+      "thumbnailSha256": "28b65e0f3e168ba6c2be008dfce22e79f32da1a8ed6b794fede8c96df3ab7b55"
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage.lighting-late-evening",
+      "baseKey": "ruffle.germany.v1.travel-montage",
+      "family": "germany",
+      "lighting": "lateEvening",
+      "title": "Germany · rail travel postcards · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.germany.v1.travel-montage.lighting-late-evening.png",
+      "sourceRevision": "germany-original-ink-wash-v1",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 32557,
+      "thumbnailSha256": "b37d0074aeeedfaa078011f616ee412fe8340038fbe8a92e997e959b92298d99"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london.lighting-daylight",
+      "baseKey": "ruffle.christmas-locations.v1.london",
+      "family": "christmasLocations",
+      "lighting": "daylight",
+      "title": "Christmas · London / Tower Bridge · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.london.lighting-daylight.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22813,
+      "thumbnailSha256": "71e0aaedf79b6881760861c93ea140070d438d52317c984ae425f2d970fe7505"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london.lighting-sunset",
+      "baseKey": "ruffle.christmas-locations.v1.london",
+      "family": "christmasLocations",
+      "lighting": "sunset",
+      "title": "Christmas · London / Tower Bridge · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.london.lighting-sunset.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24966,
+      "thumbnailSha256": "8cb97ad4e01b11356b5576d7b1591a09f602d48dc4b4027e18929ef5939ff08c"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "baseKey": "ruffle.christmas-locations.v1.london",
+      "family": "christmasLocations",
+      "lighting": "earlyEvening",
+      "title": "Christmas · London / Tower Bridge · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.london.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22500,
+      "thumbnailSha256": "a8626ea398cd384b9dbcd28ecbd18492421e95235d8a36ec0f451d4ed4106710"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london.lighting-late-evening",
+      "baseKey": "ruffle.christmas-locations.v1.london",
+      "family": "christmasLocations",
+      "lighting": "lateEvening",
+      "title": "Christmas · London / Tower Bridge · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.london.lighting-late-evening.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21846,
+      "thumbnailSha256": "6a172e724e5441e78de03dab0587f545e3ffd46c4e42235c89196b41fc9de555"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn.lighting-daylight",
+      "baseKey": "ruffle.christmas-locations.v1.tallinn",
+      "family": "christmasLocations",
+      "lighting": "daylight",
+      "title": "Christmas · Tallinn / Raekoja plats · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.tallinn.lighting-daylight.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22781,
+      "thumbnailSha256": "759456c5c5482bd7fc8ca93359ae38d3d00a9446c7f825aec3b44b4ca1cd7218"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn.lighting-sunset",
+      "baseKey": "ruffle.christmas-locations.v1.tallinn",
+      "family": "christmasLocations",
+      "lighting": "sunset",
+      "title": "Christmas · Tallinn / Raekoja plats · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.tallinn.lighting-sunset.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 24893,
+      "thumbnailSha256": "6c046e56214848a83c67362f5fe86b5d55d60df1472fb23780e2358a512fa1ad"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "baseKey": "ruffle.christmas-locations.v1.tallinn",
+      "family": "christmasLocations",
+      "lighting": "earlyEvening",
+      "title": "Christmas · Tallinn / Raekoja plats · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.tallinn.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 22267,
+      "thumbnailSha256": "5c5bdec8f46e876f0623704cde85b3b1d82e58dd9ca18f1c032bcda5871ab1b8"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn.lighting-late-evening",
+      "baseKey": "ruffle.christmas-locations.v1.tallinn",
+      "family": "christmasLocations",
+      "lighting": "lateEvening",
+      "title": "Christmas · Tallinn / Raekoja plats · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.tallinn.lighting-late-evening.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 21881,
+      "thumbnailSha256": "0f55c64a2cb0097244ea06df2dcab9d302de2ae4e2b046569aedbe10ea8d4728"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen.lighting-daylight",
+      "baseKey": "ruffle.christmas-locations.v1.copenhagen",
+      "family": "christmasLocations",
+      "lighting": "daylight",
+      "title": "Christmas · Copenhagen / Nyhavn · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.copenhagen.lighting-daylight.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26412,
+      "thumbnailSha256": "55b345f7ae7b2cd604a44b6b44fe6b57f1586bf7733f8242c3000c4fb21130d8"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen.lighting-sunset",
+      "baseKey": "ruffle.christmas-locations.v1.copenhagen",
+      "family": "christmasLocations",
+      "lighting": "sunset",
+      "title": "Christmas · Copenhagen / Nyhavn · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.copenhagen.lighting-sunset.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29530,
+      "thumbnailSha256": "55f4d4e4a1374ed0f6fc9c84ccb3ba7300615de77e49105d347d602f108eb9ed"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "baseKey": "ruffle.christmas-locations.v1.copenhagen",
+      "family": "christmasLocations",
+      "lighting": "earlyEvening",
+      "title": "Christmas · Copenhagen / Nyhavn · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.copenhagen.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 27033,
+      "thumbnailSha256": "21e62027db89eb3b1831e1c7adcb8e63769fb2e147473aa73e24f336264d9e42"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen.lighting-late-evening",
+      "baseKey": "ruffle.christmas-locations.v1.copenhagen",
+      "family": "christmasLocations",
+      "lighting": "lateEvening",
+      "title": "Christmas · Copenhagen / Nyhavn · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.copenhagen.lighting-late-evening.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26873,
+      "thumbnailSha256": "b6512753d79731f254fbad50f8cf12130c55f74eca3ec51c3e95e916a9ac583d"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france.lighting-daylight",
+      "baseKey": "ruffle.christmas-locations.v1.france",
+      "family": "christmasLocations",
+      "lighting": "daylight",
+      "title": "Christmas · France / Loire château · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.france.lighting-daylight.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 28561,
+      "thumbnailSha256": "ba3aa11d80164effce179fd646ccfa38dac492fce48e172885ecbeb61bcf4491"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france.lighting-sunset",
+      "baseKey": "ruffle.christmas-locations.v1.france",
+      "family": "christmasLocations",
+      "lighting": "sunset",
+      "title": "Christmas · France / Loire château · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.france.lighting-sunset.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 29992,
+      "thumbnailSha256": "58907b2f171e0e2bd72e1ae719c6630b793e6e18be905fe5b638ce80781722d7"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "baseKey": "ruffle.christmas-locations.v1.france",
+      "family": "christmasLocations",
+      "lighting": "earlyEvening",
+      "title": "Christmas · France / Loire château · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.france.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26353,
+      "thumbnailSha256": "3032442e33a96661e0d0ecd9263b09ec9e58572a975c226bfb414cc7e71d476f"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france.lighting-late-evening",
+      "baseKey": "ruffle.christmas-locations.v1.france",
+      "family": "christmasLocations",
+      "lighting": "lateEvening",
+      "title": "Christmas · France / Loire château · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.france.lighting-late-evening.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 26380,
+      "thumbnailSha256": "7fc5757df2037741d81e085accb7db80b8ffb86091e51094ea8db167f774696c"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany.lighting-daylight",
+      "baseKey": "ruffle.christmas-locations.v1.germany",
+      "family": "christmasLocations",
+      "lighting": "daylight",
+      "title": "Christmas · Germany / Munich · Daylight",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.germany.lighting-daylight.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 31533,
+      "thumbnailSha256": "9c213ffe8eb14f7d18c94e259986c9a76c178dac83053ba48456f4d46ec3b2f5"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany.lighting-sunset",
+      "baseKey": "ruffle.christmas-locations.v1.germany",
+      "family": "christmasLocations",
+      "lighting": "sunset",
+      "title": "Christmas · Germany / Munich · Sunset",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.germany.lighting-sunset.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 30750,
+      "thumbnailSha256": "76151d2fac7019a900513037ef4365ba5110fc4edcf5390b0524658ee8f196a2"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "baseKey": "ruffle.christmas-locations.v1.germany",
+      "family": "christmasLocations",
+      "lighting": "earlyEvening",
+      "title": "Christmas · Germany / Munich · Early evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.germany.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 27584,
+      "thumbnailSha256": "5c825de7d7bd9820df92781506e5e92a9216f912face9b50d2c3483fdeb2cab6"
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany.lighting-late-evening",
+      "baseKey": "ruffle.christmas-locations.v1.germany",
+      "family": "christmasLocations",
+      "lighting": "lateEvening",
+      "title": "Christmas · Germany / Munich · Late evening",
+      "thumbnail": "assets/themes/posters/ruffle.christmas-locations.v1.germany.lighting-late-evening.png",
+      "sourceRevision": "christmas-location-overlay-original-v1",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "authoredProvenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rigVersion": 1,
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "thumbnailBytes": 27174,
+      "thumbnailSha256": "35c6942ec8b528168d485cf6692d46a5b23301555d42aeb0c30fd66c58863b46"
+    }
+  ],
+  "workItem": "RUFFLE-ME-M8-12",
+  "sourceRights": "assets/themes/sources-rights.v1.json",
+  "keyPolicy": "Exact compiled keys only. Authored base keys retain their approved default lighting; other fixed lighting choices have explicit lighting suffixes. No saved key is renamed or reinterpreted.",
+  "costBoundary": "Posters are bundled 320x200 thumbnails; runtime posters and short roles are procedural. No new MP4 or native dependency. Source gzip is not APK cost; final APK comparison is in the M8 library delivery record."
+}

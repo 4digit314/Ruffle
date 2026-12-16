@@ -38,6 +38,8 @@ The [Approved German content](docs/m8-germany-content.md) and [artwork/lighting 
 
 The [Christmas/location compositions](docs/m8-christmas-locations.md) and [artwork/lighting review set](Research/Art/M8/Christmas-locations-v1/README.md) prepare the five representative combinations for #53 using the finalized shared contract and unchanged approved host. Owner approved the compositions and four lighting options on 16 December 2026; production packaging and device validation remain #54-#56, separately from M6.
 
+The [offline theme library integration](docs/m8-theme-library.md), [picker review](Research/Art/M8/Library-v1/README.md) and [measured package costs](Research/Measurements/M8/2026-12-16-library-package/README.md) prepare #54: 50 approved presets, 191 fixed lighting choices, stable saved keys and production Home/event selection. Owner approved the integration and total size limits on 16 December 2026; PR review/merge, Galaxy #55, physical iPad #56 and M6 stay separate.
+
 - [Ruffle-Project](https://github.com/users/4digit314/projects/6) — personal project
 - [Milestones](https://github.com/4digit314/Ruffle/milestones) — delivery gates
 - [Work items](https://github.com/4digit314/Ruffle/issues) — current packages and native dependency links

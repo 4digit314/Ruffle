@@ -8,8 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/application_database.dart';
 import '../../../platform/media_playback.dart';
 import '../../media/application/bundled_media.dart';
-import '../../media/application/winter_theme.dart';
-import '../../media/presentation/winter_scene.dart';
+import '../../media/application/theme_library.dart';
+import '../../media/presentation/bundled_theme_scene.dart';
 import '../application/media_playlist.dart';
 import '../application/presentation_options.dart';
 import '../application/presentation_snapshot.dart';
@@ -41,7 +41,7 @@ class MediaSurface extends StatefulWidget {
 }
 
 class _MediaSurfaceState extends State<MediaSurface>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   MediaPlayback? player;
   late final MediaPlaylist<PresentationMedia> playlist;
   late final AnimationController orbit;
@@ -52,10 +52,19 @@ class _MediaSurfaceState extends State<MediaSurface>
   Duration left = Duration.zero;
   bool failed = false, video = false, deferred = false;
   int epoch = 0, resumeMs = 0;
-  bool get frozen => widget.paused || widget.revealing;
+  bool foreground = true, tickerEnabled = true, started = false;
+  late bool previousFrozen, previousSuspended;
+  bool get suspended => widget.paused || !foreground || !tickerEnabled;
+  bool get frozen => suspended || widget.revealing;
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    foreground =
+        WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+    previousFrozen = frozen;
+    previousSuspended = suspended;
     orbit = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 20),
@@ -81,7 +90,7 @@ class _MediaSurfaceState extends State<MediaSurface>
       identity: (item) => item.assetId ?? item.bundledKey ?? item.position,
     );
     current = playlist.advance();
-    if (!widget.paused) unawaited(open());
+    if (!suspended) unawaited(open());
   }
 
   void discardPlayer() {
@@ -104,6 +113,7 @@ class _MediaSurfaceState extends State<MediaSurface>
         );
 
   Future<void> open({bool resume = false}) async {
+    started = true;
     final token = ++epoch;
     timer?.cancel();
     clock.reset();
@@ -139,7 +149,7 @@ class _MediaSurfaceState extends State<MediaSurface>
           await playback.play(source);
         }
         if (resumeMs > 0) await playback.seek(resumeMs);
-        if (widget.paused) await playback.pause();
+        if (suspended) await playback.pause();
       } else if (item.assetId != null) {
         final source = await sourceFor(item, videoOnly: false);
         try {
@@ -149,7 +159,7 @@ class _MediaSurfaceState extends State<MediaSurface>
             offset < source.byteLength;
             offset += 256 * 1024
           ) {
-            if (!mounted || token != epoch || widget.paused) return;
+            if (!mounted || token != epoch || suspended) return;
             bytes.add(
               await source.read(
                 offset,
@@ -181,6 +191,7 @@ class _MediaSurfaceState extends State<MediaSurface>
     if (frozen || widget.options.mode == MediaSelectionMode.single || failed) {
       return;
     }
+    timer?.cancel();
     clock.start();
     timer = Timer(left, advance);
   }
@@ -212,19 +223,36 @@ class _MediaSurfaceState extends State<MediaSurface>
   @override
   void didUpdateWidget(MediaSurface old) {
     super.didUpdateWidget(old);
-    if (frozen && !(old.paused || old.revealing)) {
+    reconcile();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    tickerEnabled = TickerMode.valuesOf(context).enabled;
+    reconcile();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    setState(() => foreground = state == AppLifecycleState.resumed);
+    reconcile();
+  }
+
+  void reconcile() {
+    if (frozen && !previousFrozen) {
       timer?.cancel();
       clock.stop();
       left = left - clock.elapsed;
       if (left.isNegative) left = Duration.zero;
       clock.reset();
     }
-    if (widget.paused && !old.paused) {
+    if (suspended && !previousSuspended) {
       ++epoch;
       orbit.stop();
       if (video) unawaited(pauseVideo());
-    } else if (!widget.paused && old.paused) {
-      if (failed) {
+    } else if (!suspended && previousSuspended) {
+      if (!started || failed) {
         unawaited(open());
       } else if (video) {
         unawaited(open(resume: true));
@@ -232,13 +260,15 @@ class _MediaSurfaceState extends State<MediaSurface>
         unawaited(open(resume: true));
       }
     }
-    if (!frozen && (old.paused || old.revealing)) {
+    if (!frozen && previousFrozen) {
       if (deferred) {
         advance();
       } else if (!video) {
         schedule();
       }
     }
+    previousFrozen = frozen;
+    previousSuspended = suspended;
   }
 
   Future<void> pauseVideo() async {
@@ -248,11 +278,12 @@ class _MediaSurfaceState extends State<MediaSurface>
       await playback.pause();
       resumeMs = await playback.position();
     } catch (_) {}
-    if (widget.paused && identical(playback, player)) discardPlayer();
+    if (suspended && identical(playback, player)) discardPlayer();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     ++epoch;
     timer?.cancel();
     discardPlayer();
@@ -269,12 +300,13 @@ class _MediaSurfaceState extends State<MediaSurface>
       excludeFromSemantics: true,
     );
     if (failed || current?.bundledKey == 'ruffle.still') return still();
-    final winter = WinterPreset.lookup(current?.bundledKey);
-    if (winter != null) {
+    final theme = ThemeLibrary.lookup(current?.bundledKey);
+    if (theme != null) {
       orbit.stop();
-      return WinterScene(
-        preset: winter,
-        paused: frozen,
+      return BundledThemeScene(
+        entry: theme,
+        paused: suspended,
+        revealing: widget.revealing,
         reducedMotion: widget.options.reducedMotion,
         celebration: widget.celebration,
       );
@@ -287,7 +319,7 @@ class _MediaSurfaceState extends State<MediaSurface>
     }
     if (image != null) {
       return TickerMode(
-        enabled: !widget.paused,
+        enabled: !suspended,
         child: Image.memory(
           image!,
           gaplessPlayback: true,

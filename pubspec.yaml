@@ -32,6 +32,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/media/
+    - assets/themes/
+    - assets/themes/posters/
 
 hooks:
   user_defines:

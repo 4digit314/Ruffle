@@ -25,7 +25,7 @@ void main() {
         expect(p.renderers.nativeEffectLayers, 0);
         expect(p.particles, 0);
         expect(p.snowAllowed, isFalse);
-        expect(BundledMedia.lookup(p.key), isNull);
+        expect(BundledMedia.lookup(p.key), isNotNull);
         expect(p.timelines[SceneRole.ambient]!.seconds, 60);
         expect(p.timelines[SceneRole.intro]!.seconds, 6);
         expect(p.timelines[SceneRole.celebration]!.seconds, 3);
