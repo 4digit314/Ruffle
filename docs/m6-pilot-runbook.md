@@ -1,13 +1,13 @@
 # Android local pilot runbook
 
-Status: preparation only, 15 December 2026. Signing is explicitly deferred by
+Status: preparation only, updated 16 December 2026. Signing is explicitly deferred by
 the operator. No accepted signed pilot is delivered by this document. The
 current normal release uses a provisional application ID and debug key.
 
 The [M6 validation record](m6-android-validation.md) now contains passing
 30-minute profile-load and installed isolated-release storage, recovery and
 startup results. Those synthetic APKs are acceptance probes; use a separately
-accepted final artifact for the installation/update steps below. Attended
+accepted final artifact for the installation/update steps below.
 Remaining release acceptance and signing still prevent pilot sign-off.
 The operator removed TalkBack from app requirements on 16 December 2026;
 it is no longer an outstanding rehearsal or pilot gate.
@@ -75,6 +75,15 @@ Keep signing material, device identifiers and event data outside the repository.
 Update acceptance requires two builds with the final same ID and certificate,
 with synthetic data created in the older build. Installing the same current
 APK twice does not establish version-to-version update acceptance.
+
+A guarded isolated rehearsal is available in `scripts/Test-M6Update.ps1` with
+`tool/m6_update_probe.dart`. It checks a version-code 1 → 2 replacement and a
+cold relaunch using the existing provisional/debug signing configuration.
+It preserves synthetic encrypted event/guest/media/settings and draw state,
+including an unacknowledged winner, without touching the ordinary manual-test
+app. See the [M6 validation record](m6-android-validation.md) for execution results.
+This supports the installation/update procedure; final stable-ID/signing
+acceptance remains deferred under #23.
 
 ## Synthetic rehearsal
 

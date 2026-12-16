@@ -503,3 +503,91 @@ This documentation/requirements-only revision passes Flutter analysis with no
 issues, project-manifest JSON validation (26 work items, TalkBack absent from
 work summaries/acceptance text and iOS VoiceOver retained), and `git diff --check`.
 Runtime code and the installed manual-test APK are unchanged by this revision.
+
+## Versioned update rehearsal — 16 December 2026
+
+The remaining #23 installation/update work can be rehearsed while final signing
+stays deferred. `tool/m6_update_probe.dart` uses the real Ruffle bootstrap,
+production encrypted store/key adapter and presentation stack inside the
+guarded `com.example.ruffle.m6release` package. Synthetic administrator
+authentication provisions a small fixture: one event, ten tickets, three prizes,
+two guests, an encrypted original bundled PNG, saved media/settings, one
+acknowledged result and a second unacknowledged winner. It explicitly Stops
+before the update, preserving that pending winner and releasing owned window
+settings. Both builds use the same source/schema with different fixture stages
+and version codes. This does not test an historical release migration or updating
+during an active presentation. Direct synthetic provisioning bypasses media
+import validation, and synthetic authentication does not pass credential UX.
+
+Build two ordinary all-ABI release-mode probe APKs with
+`RUFFLE_M6_RELEASE_ISOLATED=1` and `--target=tool/m6_update_probe.dart`:
+
+| APK | Flutter build arguments | Saved local artifact |
+| --- | --- | --- |
+| Old | `--build-number=1 --dart-define=RUFFLE_M6_UPDATE_STAGE=seed` | `.project-setup/m6-update-v1.apk` |
+| New | `--build-number=2 --dart-define=RUFFLE_M6_UPDATE_STAGE=verify` | `.project-setup/m6-update-v2.apk` |
+
+Both use `flutter build apk --release --no-pub`; strict dependency locks and the
+existing debug signing configuration are retained. Clear the isolation flag
+after building. Invoke `scripts/Test-M6Update.ps1` with local `-Adb`, `-Aapt`,
+`-ApkSigner`, `-OldApk` and `-NewApk` paths. It requires the exact isolated ID,
+versions 1 → 2, valid matching certificates, one authorised device and an absent
+isolated test package. The runner installs v1, waits for the seeded checkpoint,
+force-stops it, replaces it using `install -r` with no intermediate uninstall or
+clear-data, verifies installed version 2, and repeats verification after a cold
+relaunch. It removes only the owned isolated package afterwards and checks the
+ordinary Ruffle base-APK hash is unchanged. If ordinary Ruffle was initially
+foreground, it is returned to the foreground. Research packages are not targeted.
+
+The verification compares ordered event/range/guest/media/settings/run/pool/draw
+and idempotency records, encrypted-media content hash, frozen snapshot and key
+envelope hash with the pre-update checkpoint. Resume must reuse the existing
+run, display the same pending result and load the encrypted image; Stop must
+retain the same logical records. The checkpoint, APKs and process logs remain
+ignored local synthetic fixtures. This is a small update smoke test, with no
+decoder-budget or worst-case load measurement. Final stable-identity/signing
+and versioned pilot acceptance remain deferred under #23.
+
+### Update rehearsal result
+
+The installed release-mode rehearsal passes on the Galaxy Tab S10+
+(SM-X826B), Android 16, on 16 December 2026. Version 1 seeds two guests, two
+durable draws from ten tickets, eight remaining tickets and one pending winner.
+Version 2 passes the exact ordered-record/hash comparison, resumes the same run
+and pending result, loads its encrypted image and Stops without changing those
+records. A separate cold process repeats the same verification successfully.
+The host verifies installed version codes, valid matching signing certificates,
+and absence of the isolated package after cleanup. The ordinary package was
+absent before and after the isolated run; no research package was targeted.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Version 1 / seed | 66855118 | `43e7f4a6bb9ec45371eceb1f612d0e10c8c002085304951a2b15138112f2ca00` |
+| Version 2 / verify | 66773202 | `a52b57fcadcbbbdbb5c6ca6a6f6436464ad3fefc3130abbceda73daff0fe7fb3` |
+
+Flutter analysis reports no issues; both ordinary all-ABI release probe builds,
+PowerShell parse check and the installed update/cold-relaunch run pass. The
+observer handles Flutter's ResizeImage wrapper around MemoryImage; its initial
+direct-provider check timed out after the data-preservation comparisons passed.
+The corrected device run above is the acceptance evidence. The fixture also
+reauthenticates its inspector after Play intentionally locks Admin. No app defect
+or manual-test pass is inferred from these probe corrections.
+
+Local logs, artifact metadata and synthetic checkpoints remain ignored. No
+schema/history migration, media-import validation, physical credential rehearsal,
+final signing, decoder-budget review or worst-case load acceptance is claimed.
+#23 remains open for stable identity/signing, #21/#22 acceptance and the final
+pilot installation/update and operator handover.
+
+### Manual-test installation refreshed — 16 December 2026
+
+The ordinary `com.example.ruffle` package was absent at the start of this
+rehearsal. After the isolated test cleanup, the previously verified Winter glow
+manual artifact (source `1630572`, version 0.1.0+1, 66,674,890 bytes,
+SHA-256 `e6423da04dc0ceb80790afde8031993e62f7781898c8e152d3b1f63870bad0cc`)
+was installed with `install -r` and launched successfully. The installed base-APK
+hash matches the artifact; the fresh process has no fatal/Flutter startup markers.
+A local screenshot confirms Home and Winter glow are visible. No ordinary-app
+uninstall or data clear was performed; this does not establish recovery of any
+prior records from the absent installation. The manual results in #22 remain
+blank and unchecked at review. Research packages were not targeted.
