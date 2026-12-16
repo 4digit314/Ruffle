@@ -2,7 +2,7 @@
   "workItem": "RUFFLE-ME-M8-07",
   "milestone": "RUFLE-M8",
   "base": "2bfd817cdb546c15e30027e4d93724c841fcfb59",
-  "sourceState": "Owner-approved Tallinn/Estonia authoring source and review exports for the #49 PR on branch codex/m8-estonia-content. Production bundling remains #54; M6 separate.",
+  "sourceState": "Owner-approved Tallinn/Estonia authoring source and review exports for PR #62. Owner instructed review, fixes, merge and closure of #49 on 16 December 2026. Production bundling remains #54; M6 separate.",
   "artApproval": "Owner approved the seven Tallinn/Estonia individual sub-themes and travel montage on 16 December 2026 and explicitly authorised commit, push and a PR for #49. Approved host #45/#58 reused unchanged.",
   "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Regional dress is simplified original festive illustration, not an ethnographic replica or universal/status-coded costume.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
@@ -26,7 +26,8 @@
     "estoniaTestsPassed": 13,
     "finalEstoniaAfterShorelineCorrection": "13 passed",
     "previewExporter": "passed after shoreline correction",
-    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates.",
+    "prReview": "Fresh formatting verification, Flutter analysis and all 52 relevant tests passed. Ten source hashes, all 42 export hashes, source/gzip costs and two complete 60-second GIFs verified. README delivery link added; no runtime/artwork changes required."
   },
   "referencesChecked": "16 December 2026",
   "references": [

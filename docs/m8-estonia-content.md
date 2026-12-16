@@ -73,4 +73,9 @@ Visual inspection covered all seven landmark/cultural compositions, portrait Kih
 
 Three runtime source files: **40,923 normalized UTF-8 bytes / 10,482 gzip bytes**. New bundled media: **0 bytes**. Review-only 40 PNGs and two GIFs: **5,016,084 bytes**. Nine pictures: approximately **124,480 command bytes** on the Flutter test renderer. Approved host cache: **21 textures / 3,053,304 decoded bytes**. These exclude process/GPU/compositor costs; source gzip does not measure compiled APK cost. No new APK delta, total library size or sustained runtime/thermal measurement is claimed.
 
-The owner approved the concrete [art review pack](../Research/Art/M8/Estonia-v1/README.md) on 16 December 2026 and authorised commit/push/PR, satisfying the art gate in the [approved plan](../Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md). #49 remains open until the authoring PR is reviewed and merged. Production packaging/UI is #54, Galaxy/native compatibility and sustained profiling #55, physical iPad #56. Existing winter/Christmas/Britain/shared source and M6 remain untouched.
+The owner approved the concrete [art review pack](../Research/Art/M8/Estonia-v1/README.md) on 16 December 2026 and authorised commit/push/PR, satisfying the art gate in the [approved plan](../Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md). #49 is delivered by PR #62 as the content-authoring batch. Production packaging/UI is #54, Galaxy/native compatibility and sustained profiling #55, physical iPad #56. Existing winter/Christmas/Britain/shared source and M6 remain untouched.
+
+
+## PR #62 review
+
+Owner requested review, fixes, merge and closure of #49 on 16 December 2026. Review found no blocking runtime defects; the main README now links to this delivery and the approved artwork. Fresh formatting verification and Flutter analysis passed, and all 52 relevant tests passed again. Verified ten normalized source hashes, all 42 byte-exact exports, recorded source/gzip costs and both 120-frame / 60-second GIFs. No runtime/artwork/shared-contract changes were needed; packaging and physical-device gates above remain open.
