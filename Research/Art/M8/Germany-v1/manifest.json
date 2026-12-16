@@ -1,0 +1,1891 @@
+{
+  "workItem": "RUFFLE-ME-M8-10",
+  "contractVersion": 1,
+  "artApproval": "owner approved German artwork and all lighting options on 16 December 2026",
+  "lightingOptions": [
+    "daylight",
+    "sunset",
+    "earlyEvening",
+    "lateEvening"
+  ],
+  "motionLighting": {
+    "montage": "sunset",
+    "cologne": "earlyEvening",
+    "berlin": "sunset"
+  },
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "sheet": "berlin-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5201,
+        "host": 23582,
+        "overlay": 20500
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "sheet": "berlin-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5201,
+        "host": 23582,
+        "overlay": 20500
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.berlin-brandenburg-gate",
+      "sheet": "berlin-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5201,
+        "host": 23582,
+        "overlay": 20500
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz",
+      "sheet": "munich-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5202,
+        "host": 23581,
+        "overlay": 20503
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz",
+      "sheet": "munich-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5202,
+        "host": 23581,
+        "overlay": 20503
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.munich-marienplatz",
+      "sheet": "munich-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5202,
+        "host": 23581,
+        "overlay": 20503
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "sheet": "stuttgart-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5203,
+        "host": 23580,
+        "overlay": 20502
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "sheet": "stuttgart-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5203,
+        "host": 23580,
+        "overlay": 20502
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.stuttgart-schlossplatz",
+      "sheet": "stuttgart-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5203,
+        "host": 23580,
+        "overlay": 20502
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "sheet": "cologne-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5204,
+        "host": 23579,
+        "overlay": 20497
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "sheet": "cologne-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5204,
+        "host": 23579,
+        "overlay": 20497
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.cologne-cathedral-rhine",
+      "sheet": "cologne-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5204,
+        "host": 23579,
+        "overlay": 20497
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade",
+      "sheet": "bonn-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5205,
+        "host": 23578,
+        "overlay": 20496
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade",
+      "sheet": "bonn-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5205,
+        "host": 23578,
+        "overlay": 20496
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bonn-cultural-promenade",
+      "sheet": "bonn-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5205,
+        "host": 23578,
+        "overlay": 20496
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall",
+      "sheet": "bamberg-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5206,
+        "host": 23577,
+        "overlay": 20499
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall",
+      "sheet": "bamberg-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5206,
+        "host": 23577,
+        "overlay": 20499
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bamberg-river-town-hall",
+      "sheet": "bamberg-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5206,
+        "host": 23577,
+        "overlay": 20499
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden",
+      "sheet": "festival-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5207,
+        "host": 23576,
+        "overlay": 20498
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden",
+      "sheet": "festival-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5207,
+        "host": 23576,
+        "overlay": 20498
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.bavarian-garden",
+      "sheet": "festival-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5207,
+        "host": 23576,
+        "overlay": 20498
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5208,
+        "host": 23575,
+        "overlay": 20509
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5208,
+        "host": 23575,
+        "overlay": 20509
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.germany.v1.travel-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5208,
+        "host": 23575,
+        "overlay": 20509
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.804,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ],
+  "lightingRecords": [
+    {
+      "preset": "berlin",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "berlin",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "munich",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "stuttgart",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "cologne",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "bonn",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "bamberg",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "festival",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 162040
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 168496
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 167320
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 169952
+    }
+  ]
+}

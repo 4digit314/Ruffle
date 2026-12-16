@@ -1,0 +1,655 @@
+{
+  "workItem": "RUFFLE-ME-M8-10",
+  "milestone": "RUFLE-M8",
+  "base": "3983da1fbc397808dd45a57a546bb88f9b06e321",
+  "sourceState": "Owner-approved German artwork/lighting and code for #52. Production packaging #54; M6 separate.",
+  "artApproval": "Owner approved the German artwork and all four lighting options on 16 December 2026 and explicitly authorised commit, push and a PR for #52.",
+  "rights": "Original procedural Ruffle artwork. Context references only; no downloaded photos/graphics, tracing, copied TV graphics/music, stock assets, private portraits, branded trains or third-party fonts in runtime. Local Segoe UI used only for review labels; font bytes not distributed. Architecture and attire are interpretive compressed drawings, not replicas or clearance claims. Original Bamberg painted shapes do not reproduce the facade frescoes.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 59030,
+    "runtimeSourceGzipBytes": 14792,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 15572551,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 8,
+    "approximatePictureCommandBytesRange": [
+      162040,
+      169952
+    ],
+    "costBoundary": "Source gzip is not compiled APK cost. Picture command estimates exclude process/GPU/compositor costs. No fresh APK/device measurements or production catalogue registration."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 107,
+    "germanyTestsPassed": 17,
+    "previewExporter": "passed, every composition in four fixed lighting options and landscape/portrait",
+    "motion": "three 120-frame / 60-second GIFs; montage and Berlin sunset, Cologne early evening",
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+  },
+  "referencesChecked": "16 December 2026",
+  "references": [
+    {
+      "url": "https://www.visitberlin.de/en/brandenburg-gate",
+      "use": "Six Doric columns per row and quadriga context; original compressed open-column drawing and invented sculptural marks."
+    },
+    {
+      "url": "https://www.muenchen.de/en/sights/attractions/new-town-hall",
+      "use": "Marienplatz Neo-Gothic tower, clock and Glockenspiel context; no copied clock figures or facade sculpture."
+    },
+    {
+      "url": "https://www.stuttgart.de/tourismus/sehenswuerdigkeiten/schlossplatz",
+      "use": "Schlossplatz green space and palace context."
+    },
+    {
+      "url": "https://presse.stuttgart-tourist.de/en/freizeit/stuttgart-instagrammable",
+      "use": "New Palace and Jubilee Column identity; original compressed facade, fountain and winged-column motifs."
+    },
+    {
+      "url": "https://www.cologne-tourism.com/arts-culture/sights/detail/cologne-cathedral",
+      "use": "Gothic cathedral context; original twin-spire/tracery drawing, no traced stained glass, sculpture or logo."
+    },
+    {
+      "url": "https://www.bonn.de/de/bonn-erleben/aktiv-und-unterwegs/parks-und-gaerten/alter-zoll",
+      "use": "Rhine terrace, chestnuts and concert setting. Original invented pavilion and contemporary violinist; no claim that this pavilion or Beethoven monument stands at this spot."
+    },
+    {
+      "url": "https://en.bamberg.info/poi/altes_rathaus-4656/",
+      "use": "River town hall and painted facades context; original abstract panels instead of copying frescoes."
+    },
+    {
+      "url": "https://www.munich.travel/en/topics/convention-bureau/news-highlights-2024/beer-gardens-and-inns-for-companies",
+      "use": "Bavarian chestnut-shaded garden and snack setting; waistcoat/felt hat are confined to this invented Bavarian gathering, not all-Germany dress. Silent accordionist is an invented guest, not a reconstruction of a named tradition or performance."
+    }
+  ],
+  "sources": [
+    {
+      "path": "lib/features/media/application/germany_theme.dart",
+      "sha256": "be54f11d40961da139f6d1335126d0e1115c0072ea19f7816281c92ad8b93056"
+    },
+    {
+      "path": "lib/features/media/presentation/germany_artwork.dart",
+      "sha256": "04f70da4ad2edfe66903a3e9d90d2dd6fd6bf770516e9750cfb1f2cd8d72834c"
+    },
+    {
+      "path": "lib/features/media/presentation/germany_scene.dart",
+      "sha256": "b8edc3db1d1bb919944bc1b3d3e5b80ec547e5432dcb3289a82f7e0004a3f6cd"
+    },
+    {
+      "path": "test/germany_theme_test.dart",
+      "sha256": "6e4576345c0b4dc456de80c3f0b891676d3115146ee379125f61012e38f926d7"
+    },
+    {
+      "path": "tool/germany_review.dart",
+      "sha256": "2bcba005e79455cb863fc4420e33e9b93dbdb0bd36e3aa24dc49a3aa80f5e91e"
+    },
+    {
+      "path": "tool/germany_preview_test.dart",
+      "sha256": "2a5cd5f7a65e20b6a601660354db0d643babb8dee54621a947f1367c49eb69b9"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "bamberg-320x400.png",
+      "bytes": 85557,
+      "sha256": "8fb37169c61637811069414682df28cf68913ead622db4cce25ee7447135f54c"
+    },
+    {
+      "path": "bamberg-400x640.png",
+      "bytes": 118085,
+      "sha256": "20aecb0db1bb489214739af6fdafaa3901dd0f79f94e6cb86c09b711323a6626"
+    },
+    {
+      "path": "bamberg-640x400.png",
+      "bytes": 138182,
+      "sha256": "42361120299244d57e300203f99b082cd697e1dc01830e9206da1d53b1c88930"
+    },
+    {
+      "path": "berlin-320x400.png",
+      "bytes": 80801,
+      "sha256": "2c06bd1a385ecebb3a3ba51c87fb7d5e5c38929cc31ac8b7ad2f8cba67532931"
+    },
+    {
+      "path": "berlin-400x640.png",
+      "bytes": 113840,
+      "sha256": "35d50ac3d951744321f3bc4fd163f023026b0b3aad18c97cca27aadb9ce9bb27"
+    },
+    {
+      "path": "berlin-640x400.png",
+      "bytes": 124177,
+      "sha256": "ca9eeef4e09976ad1bc334b54e2c556c6e63ed547524da28a758150e9361c88a"
+    },
+    {
+      "path": "berlin-train-review.gif",
+      "bytes": 570728,
+      "sha256": "b90315472a48b8f72ef02fa5f764a509fd5c7fdc34e7308211dd6308765a157b"
+    },
+    {
+      "path": "bonn-320x400.png",
+      "bytes": 86153,
+      "sha256": "53b9521a1a642cbb00d97f4bf5c3d4b124b4ce914e67ccb4f91590e9a735f23e"
+    },
+    {
+      "path": "bonn-400x640.png",
+      "bytes": 119279,
+      "sha256": "fce8177e356847cfb268c7152447086d7ab2364c615c4310972c83362fd43310"
+    },
+    {
+      "path": "bonn-640x400.png",
+      "bytes": 138984,
+      "sha256": "191fb1bd197372dccec36996ce8389cdfcce875190df4c083cef69533d33a01a"
+    },
+    {
+      "path": "cologne-320x400.png",
+      "bytes": 88042,
+      "sha256": "225abdf640fbc398bea17b13d28007035ad226c71dda0cfc6a2b0f1a10f1033f"
+    },
+    {
+      "path": "cologne-400x640.png",
+      "bytes": 123701,
+      "sha256": "330ba1e897e0e1e36f0b7a35cb332644ab3fa2baac238968ed684e88f3b92b7b"
+    },
+    {
+      "path": "cologne-640x400.png",
+      "bytes": 155796,
+      "sha256": "77d0cd60b08f3fe020e9f76c2746b51c6403360da7114927dd0f6f77431376cd"
+    },
+    {
+      "path": "cologne-rhine-review.gif",
+      "bytes": 412429,
+      "sha256": "80d51e27f20e58db2227a0ff285ec248c744589b1a10a5e2870900b4f44f2aa7"
+    },
+    {
+      "path": "festival-320x400.png",
+      "bytes": 86708,
+      "sha256": "312c32a5503ce6e0bdc162ea5987f8294399ac5ebbb5ff759850ffbddf41be21"
+    },
+    {
+      "path": "festival-400x640.png",
+      "bytes": 121041,
+      "sha256": "635a9329f71c306906bc695d72943429f631a2b2c2aae23b2627ffedf018fefd"
+    },
+    {
+      "path": "festival-640x400.png",
+      "bytes": 141950,
+      "sha256": "ca5fb5022ec1f2e353b13679c165d45215a440208e3005464b499f99bd8eca5f"
+    },
+    {
+      "path": "german-rail-montage-review.gif",
+      "bytes": 832748,
+      "sha256": "bf86fd1992312711217c9328f0d7476470fdb4c03388aa2947e60af121adef3f"
+    },
+    {
+      "path": "lighting-bamberg-400x640.png",
+      "bytes": 159831,
+      "sha256": "25866817890217219ec375620d0e455e0edba8fe92368e000d8d9fb88250422d"
+    },
+    {
+      "path": "lighting-bamberg-640x400.png",
+      "bytes": 190304,
+      "sha256": "3a527ebbff10761245168cc60617afcb7bcb87290db770750ada0a1be02db8cb"
+    },
+    {
+      "path": "lighting-berlin-400x640.png",
+      "bytes": 138012,
+      "sha256": "00f7c034469767e110f17a1fb8470963ebdbf07dd9cdab96bcbbef0266f94ea6"
+    },
+    {
+      "path": "lighting-berlin-640x400.png",
+      "bytes": 159365,
+      "sha256": "802e49474c65b6cb586bdc79e0ba5614df6a253d55fa07a9a00285e4214d99b3"
+    },
+    {
+      "path": "lighting-bonn-400x640.png",
+      "bytes": 161119,
+      "sha256": "aa680ace3b7c99472f4376e64c0a3efb8eb83cee7cc2c843ea355640645b2a3f"
+    },
+    {
+      "path": "lighting-bonn-640x400.png",
+      "bytes": 197799,
+      "sha256": "1ad98bcff4e9a57b07ea2c196e31b02a34f3932b96256d107f34f6b2cc184592"
+    },
+    {
+      "path": "lighting-cologne-400x640.png",
+      "bytes": 179544,
+      "sha256": "fdb88f8607e5ac9268a3a73d42224294f9c56a768711d16273150d66e97f5164"
+    },
+    {
+      "path": "lighting-cologne-640x400.png",
+      "bytes": 239118,
+      "sha256": "ab9c4427f1fd5aa138054d768c1015dd835db5a7cc50dd6f862dbe7dd65d5c5a"
+    },
+    {
+      "path": "lighting-festival-400x640.png",
+      "bytes": 170816,
+      "sha256": "4062d9c3f1229df77b72efb31fd53752272595893305797fb29716f91430af38"
+    },
+    {
+      "path": "lighting-festival-640x400.png",
+      "bytes": 208011,
+      "sha256": "0ca487e4e2378ab2d6ae5a9dad9c0727f0a893cb69f13f608c452cbf96b04536"
+    },
+    {
+      "path": "lighting-montage-400x640.png",
+      "bytes": 224618,
+      "sha256": "614905ba25b3599c1bf6d590773b94a9389faaa2f617258f113acdf77f69393a"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 264632,
+      "sha256": "a0e70852f4aaf33ac015364001ebb48f24456cd5609a1f993af543bd45b2a0cc"
+    },
+    {
+      "path": "lighting-munich-400x640.png",
+      "bytes": 166408,
+      "sha256": "adab8ef499b62ae275bf696242f99a7191d5c8c45a26ad6e90b602d386ae6242"
+    },
+    {
+      "path": "lighting-munich-640x400.png",
+      "bytes": 209879,
+      "sha256": "b502fed59bc1f53890fbec4c675515bdda31afa56a2f385730e9ab3125290693"
+    },
+    {
+      "path": "lighting-stuttgart-400x640.png",
+      "bytes": 142552,
+      "sha256": "ba274e724e68f8913ee41803778d410886dd649ac7475f73777cf9e891defa31"
+    },
+    {
+      "path": "lighting-stuttgart-640x400.png",
+      "bytes": 165821,
+      "sha256": "457133023660c3d7c106ad52d71cc7c151c29af658ed19767dc2eeee14407326"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 142586,
+      "sha256": "2cabaa78b5d9d943db09abea5be7b34cf9a2aa4bd61c4d579c96bf88df9a64b9"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 204390,
+      "sha256": "b797ec2e237c8049f6c48611b299da20a53cb936e14205c59075b7ddf2977151"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 258184,
+      "sha256": "b669c7d47827e438a9833951cbf9fab80f35898566e0544da8b9744808da88aa"
+    },
+    {
+      "path": "munich-320x400.png",
+      "bytes": 84362,
+      "sha256": "cc7d3d7b9cc42bbb7b93c5fe8898b7e72c56dedd4923abbaa8d231494695e0d7"
+    },
+    {
+      "path": "munich-400x640.png",
+      "bytes": 116378,
+      "sha256": "70642f2e2eab979eb66b67157e98e8949607ea2ec49815b2ec0d3199825749b8"
+    },
+    {
+      "path": "munich-640x400.png",
+      "bytes": 144831,
+      "sha256": "a9ed093641d37b4f927a50d6426f38ec9ea69fe11c5bdac9278ee9cc1b7089d1"
+    },
+    {
+      "path": "overview-landscape.png",
+      "bytes": 279947,
+      "sha256": "f01473bdcd7042d6e292c5fd2406eb84086cf710d8101834c16e7b26a6271277"
+    },
+    {
+      "path": "overview-portrait.png",
+      "bytes": 215863,
+      "sha256": "97942aea4797f332d0d6fd0cb95763aadc9ec77bdfd3a430db1d7a9ae4f72a2f"
+    },
+    {
+      "path": "poster-bamberg-1280x800.png",
+      "bytes": 123869,
+      "sha256": "93ce985bd2b96dd30d7e39323059f96c3715189dfb5366ebd6b3f70920872877"
+    },
+    {
+      "path": "poster-bamberg-800x1280.png",
+      "bytes": 106256,
+      "sha256": "ec57d7998c343a627a3b2cbd7f595b398ef68cc7dfdd6381ac6362a949970184"
+    },
+    {
+      "path": "poster-bamberg-earlyEvening-1280x800.png",
+      "bytes": 94357,
+      "sha256": "0c4774c1cec94468226f629b3419eed9a7cc38f1ed8b2ae573bedd342f9855f6"
+    },
+    {
+      "path": "poster-bamberg-earlyEvening-800x1280.png",
+      "bytes": 77874,
+      "sha256": "d1a777ff6c707054d349d1c2cefcb137e69af0fc9f95071c0aeff333e7321641"
+    },
+    {
+      "path": "poster-bamberg-lateEvening-1280x800.png",
+      "bytes": 93894,
+      "sha256": "bee730b3c88d6dfe0135355a680f379c5a4a15ce518c6fd31a98b446019f6136"
+    },
+    {
+      "path": "poster-bamberg-lateEvening-800x1280.png",
+      "bytes": 77468,
+      "sha256": "948941aa5ad2389d6a10163c0a871ae61e60cfb1a89d723e3a940725c1b9ab35"
+    },
+    {
+      "path": "poster-bamberg-sunset-1280x800.png",
+      "bytes": 140367,
+      "sha256": "d4d30b6bb01eaa5fe2a3e6c9b2dcdf7dde453865e8a7c474ac1ef1765a78ba6d"
+    },
+    {
+      "path": "poster-bamberg-sunset-800x1280.png",
+      "bytes": 121845,
+      "sha256": "eb6ea9409f50e86b70f95aa2a9444b23f03d19064b65c6c65dd4f810e88d0ff2"
+    },
+    {
+      "path": "poster-berlin-1280x800.png",
+      "bytes": 116618,
+      "sha256": "557e2fe64744c4a919fa80538e71114a9f6959cfcf8c4d58d96cd2dbb13110d2"
+    },
+    {
+      "path": "poster-berlin-800x1280.png",
+      "bytes": 98624,
+      "sha256": "b9c0057c83e21517b456764b28ea958303ef6ab2899bb301e704377e5bf31b76"
+    },
+    {
+      "path": "poster-berlin-earlyEvening-1280x800.png",
+      "bytes": 86840,
+      "sha256": "8693df24354807bc1953be2fb01e78052ede2dba02074863f81739ccf6f98de6"
+    },
+    {
+      "path": "poster-berlin-earlyEvening-800x1280.png",
+      "bytes": 69587,
+      "sha256": "b030806e448a08d2ef6f828901bca1a4a404895bb188d44c9500268ddeba76df"
+    },
+    {
+      "path": "poster-berlin-lateEvening-1280x800.png",
+      "bytes": 86269,
+      "sha256": "b2f151d6bc2ae56b641204518d862d496b8478f024d219f752dfee7a4363d37e"
+    },
+    {
+      "path": "poster-berlin-lateEvening-800x1280.png",
+      "bytes": 68336,
+      "sha256": "ca2ff97e430c53d61a42828fa51f6d6a007c9f1448184f9ef38ec041d255d181"
+    },
+    {
+      "path": "poster-berlin-sunset-1280x800.png",
+      "bytes": 131045,
+      "sha256": "b93385b8f03e6dcef684b42afcf786b0df4cf8af0ccd2aaa2bcf7db432e4ec64"
+    },
+    {
+      "path": "poster-berlin-sunset-800x1280.png",
+      "bytes": 113867,
+      "sha256": "f4b5d7cd7276beede335f86f6aba7c2afc49cffdd794af863a2acf9b2a2ba9d8"
+    },
+    {
+      "path": "poster-bonn-1280x800.png",
+      "bytes": 133678,
+      "sha256": "3e6865154d654511dc41252b583a32ca31d48a3dce9252e9d75c259d5fb6b04e"
+    },
+    {
+      "path": "poster-bonn-800x1280.png",
+      "bytes": 111411,
+      "sha256": "3d64a6f5b7db853def5dbebbb9dbd9f58b5edd6d08a290d0cc780ce234f03b12"
+    },
+    {
+      "path": "poster-bonn-earlyEvening-1280x800.png",
+      "bytes": 104667,
+      "sha256": "d21ea1937330d3e5529c73a6d150ffbca64ccafd9b955e4279fe95c082a650c3"
+    },
+    {
+      "path": "poster-bonn-earlyEvening-800x1280.png",
+      "bytes": 82657,
+      "sha256": "e5b01f7c38a3863953187377340550cf3e1375f5213713736ff49b97222b8bce"
+    },
+    {
+      "path": "poster-bonn-lateEvening-1280x800.png",
+      "bytes": 103349,
+      "sha256": "2a08fabfbc80a58cb502d8c6e3c8fb5c2797d0002a950415556504e382df5a42"
+    },
+    {
+      "path": "poster-bonn-lateEvening-800x1280.png",
+      "bytes": 80569,
+      "sha256": "1251febc5568e3d99b69644435f5b8aa5b9f9b7d79d309652b3da0bed454b290"
+    },
+    {
+      "path": "poster-bonn-sunset-1280x800.png",
+      "bytes": 148597,
+      "sha256": "b35a925168a0fc14eb3a02f427091f07d89e9098bb9a2fbf66e88d1055e4ea55"
+    },
+    {
+      "path": "poster-bonn-sunset-800x1280.png",
+      "bytes": 123763,
+      "sha256": "2a8814f785d3dd54a466bb68a85f65d51e544630e17386e8837c0929a7d2dba5"
+    },
+    {
+      "path": "poster-cologne-1280x800.png",
+      "bytes": 168692,
+      "sha256": "daf7a6db95c148ce72ad674d089416ae7ebb890e9ef7672b2f24193cfcaa2f48"
+    },
+    {
+      "path": "poster-cologne-800x1280.png",
+      "bytes": 124389,
+      "sha256": "9c4465a0bbb009a4252217f29ef19982b49cb27d7aaf0cde470f1cf8f4039447"
+    },
+    {
+      "path": "poster-cologne-earlyEvening-1280x800.png",
+      "bytes": 130727,
+      "sha256": "c8b3c36955fefbff42786bae4e95ac3188f457c84003d05dc66accfc3743d3b9"
+    },
+    {
+      "path": "poster-cologne-earlyEvening-800x1280.png",
+      "bytes": 93249,
+      "sha256": "63c6ca886f873f6d00dadb664c96a8c422a9f86afbbfe3fab8935ba4beedb2e5"
+    },
+    {
+      "path": "poster-cologne-lateEvening-1280x800.png",
+      "bytes": 129680,
+      "sha256": "c4e6c99253097387cff3b927dd1d8ce66c5bf4882a4eaac9e2e75878c641f219"
+    },
+    {
+      "path": "poster-cologne-lateEvening-800x1280.png",
+      "bytes": 92772,
+      "sha256": "a4775c4f02a0ca5046230efee009231ee4aad7810dfbfa5468c67905008836f5"
+    },
+    {
+      "path": "poster-cologne-sunset-1280x800.png",
+      "bytes": 176762,
+      "sha256": "cdf10cfe48783e872a57d8de6fb7985e9c37e75b2b0ac58948abf27d88a66f4c"
+    },
+    {
+      "path": "poster-cologne-sunset-800x1280.png",
+      "bytes": 141964,
+      "sha256": "8d0d150daf1d5df9cba797dbeb4d82106554e2f7c2af9a5f60ce299b9da3da78"
+    },
+    {
+      "path": "poster-festival-1280x800.png",
+      "bytes": 137834,
+      "sha256": "f7c1da13eb9dd89ea6fc0f608e75b7a8d66b34996c84d7de9cad4c9a3ad8e700"
+    },
+    {
+      "path": "poster-festival-800x1280.png",
+      "bytes": 115935,
+      "sha256": "28e26995d48b16be4ec02cd43f40c382305dfcc8ee9a529b6b448343dbf2212b"
+    },
+    {
+      "path": "poster-festival-earlyEvening-1280x800.png",
+      "bytes": 111188,
+      "sha256": "334312bfe3d2ca23028e927435970db351de81d2d863dbf0ec0321293cc6c399"
+    },
+    {
+      "path": "poster-festival-earlyEvening-800x1280.png",
+      "bytes": 88184,
+      "sha256": "87760f41350d2f137a48115740404928761500747104131377d2d0a280aa58c1"
+    },
+    {
+      "path": "poster-festival-lateEvening-1280x800.png",
+      "bytes": 109294,
+      "sha256": "3cde325739e6535f1af27d40a9cafad7165b714ec21292d639113480f5e743b6"
+    },
+    {
+      "path": "poster-festival-lateEvening-800x1280.png",
+      "bytes": 86373,
+      "sha256": "ce0b019a7aa799761b33fe4fb555c4287ce032ebcc08bd56c98cbfe944508948"
+    },
+    {
+      "path": "poster-festival-sunset-1280x800.png",
+      "bytes": 157319,
+      "sha256": "7c972d40159b95991297a0d95dc36e5ece4ed278c73b959972984f63503d1307"
+    },
+    {
+      "path": "poster-festival-sunset-800x1280.png",
+      "bytes": 129849,
+      "sha256": "bd57cffdab2458c1cf6f4d93c27794480ffd5a5bb0064daa12104a46912d0d18"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 166020,
+      "sha256": "76b3b1bb4ce4d0afa9961880c616e41a3bfdd5062290ee6aca1798be32f5bbba"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 140244,
+      "sha256": "e8b92a87ecd3304728274c391c3d0038beb15830ab7896a08b0764703cc0cfd3"
+    },
+    {
+      "path": "poster-montage-earlyEvening-1280x800.png",
+      "bytes": 142015,
+      "sha256": "cacbfedfeecf2523029fcac4b49479da26d1d03de905e243859330b3ddc0b18a"
+    },
+    {
+      "path": "poster-montage-earlyEvening-800x1280.png",
+      "bytes": 126473,
+      "sha256": "79c03bdda6410a7c7ab70bfd8ce820f9f9835f26a46b5213d84d3e4f0d600add"
+    },
+    {
+      "path": "poster-montage-lateEvening-1280x800.png",
+      "bytes": 142098,
+      "sha256": "3b773b2323f41f9f3c790ba845ac0659549c062f1f79916ac446f344ad0cb72d"
+    },
+    {
+      "path": "poster-montage-lateEvening-800x1280.png",
+      "bytes": 123751,
+      "sha256": "b62757955107b212b24d85ee6b2808677c305f6fbb06f16c734a223467ca10fe"
+    },
+    {
+      "path": "poster-montage-sunset-1280x800.png",
+      "bytes": 165330,
+      "sha256": "45c1f2be4a07c14111c4c3848aa09e55a43fa2942097f8dd03bfaf772a9c094b"
+    },
+    {
+      "path": "poster-montage-sunset-800x1280.png",
+      "bytes": 139296,
+      "sha256": "f89e922ee3e4cfb5d7906ff550d849881b7a535eeb130642df6dda2cdc5a1227"
+    },
+    {
+      "path": "poster-munich-1280x800.png",
+      "bytes": 140361,
+      "sha256": "0f8b26fc4a3191a90b343f22224ed0368f2c2cf2554bc43f568bc114b21c503d"
+    },
+    {
+      "path": "poster-munich-800x1280.png",
+      "bytes": 112614,
+      "sha256": "6a6de1dc90bbb437316c8623afede2cb4a45fae3d1e7863ce16db3ffda4e60dc"
+    },
+    {
+      "path": "poster-munich-earlyEvening-1280x800.png",
+      "bytes": 107093,
+      "sha256": "e105f356cb47102ed7437ee6f9a93964512230988efce435df6727f6abb82947"
+    },
+    {
+      "path": "poster-munich-earlyEvening-800x1280.png",
+      "bytes": 82982,
+      "sha256": "fc2184308ba7ce262c377139186efb435bbd34a0ab36d10d6a26353e37d807bd"
+    },
+    {
+      "path": "poster-munich-lateEvening-1280x800.png",
+      "bytes": 106643,
+      "sha256": "df527f7d19d902fafebf250e2e51bddd4f972b7ae3451576311782bbf9af5b12"
+    },
+    {
+      "path": "poster-munich-lateEvening-800x1280.png",
+      "bytes": 82780,
+      "sha256": "c74baa5e7a41d912384c0f03152ae6f1bf57b6cac898f836624872406543cb74"
+    },
+    {
+      "path": "poster-munich-sunset-1280x800.png",
+      "bytes": 152520,
+      "sha256": "5809ddb140a8be73db100393fea41808c787e5d411d440d02a98bc21f54ec8d9"
+    },
+    {
+      "path": "poster-munich-sunset-800x1280.png",
+      "bytes": 129276,
+      "sha256": "7c13259e2422c1bb5029c89c56c1ff8eb0ff2951ab7151dfc56db002a5b4bb3e"
+    },
+    {
+      "path": "poster-stuttgart-1280x800.png",
+      "bytes": 110535,
+      "sha256": "2aafd35e3b53ee38b11807174cc9b877b87c07d6f94fe1e5ecf19c6ed5b20f89"
+    },
+    {
+      "path": "poster-stuttgart-800x1280.png",
+      "bytes": 97792,
+      "sha256": "076addf5db7d27bb88dad01da872f855183213dcc17107c1591bd3b499bb4fa1"
+    },
+    {
+      "path": "poster-stuttgart-earlyEvening-1280x800.png",
+      "bytes": 82801,
+      "sha256": "3e71e76edc1710e57d7c766ba39510769cb372d6710775b343a4b226ebe0e6cc"
+    },
+    {
+      "path": "poster-stuttgart-earlyEvening-800x1280.png",
+      "bytes": 68988,
+      "sha256": "8ac7726e8c9151cd8b1215655a12b3e2a77968e043c8198e9a6e2e1775c364de"
+    },
+    {
+      "path": "poster-stuttgart-lateEvening-1280x800.png",
+      "bytes": 82865,
+      "sha256": "e9e4aa301fde69be74cdecc5ed3b7f8e93fa8e7496c27bf9b36bb710e5357706"
+    },
+    {
+      "path": "poster-stuttgart-lateEvening-800x1280.png",
+      "bytes": 68860,
+      "sha256": "207ee2cc4160df1fba68f6729c1e168c1dc03fd5ad00acc9ed3389ae502f2f89"
+    },
+    {
+      "path": "poster-stuttgart-sunset-1280x800.png",
+      "bytes": 126136,
+      "sha256": "1a7a7295a2f13044159d9086b9b1e4287da46e733ad3096fb6569493d46d3b77"
+    },
+    {
+      "path": "poster-stuttgart-sunset-800x1280.png",
+      "bytes": 110151,
+      "sha256": "24c02ef1f6e3497208b031c829e3d6cde5b6ca1e5768e036cf9a29ce46d59c12"
+    },
+    {
+      "path": "stuttgart-320x400.png",
+      "bytes": 78865,
+      "sha256": "1a89bbbc7bd66e7d86156e9fcd0a42349fd05c9beed96bfc9ef679879fb2ec69"
+    },
+    {
+      "path": "stuttgart-400x640.png",
+      "bytes": 109467,
+      "sha256": "2044b090d12878de330a93061299166bd7b05bb5cdfb844f54275b713c9e2adb"
+    },
+    {
+      "path": "stuttgart-640x400.png",
+      "bytes": 124006,
+      "sha256": "116cecc419c0533f6267da4ea63fd20205a49bbaafed8a9b389649a4f8ed99f4"
+    }
+  ]
+}
