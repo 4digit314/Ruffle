@@ -13,6 +13,7 @@ class ChristmasReview extends StatefulWidget {
 
 class _ChristmasReviewState extends State<ChristmasReview> {
   ChristmasPreset preset = ChristmasPreset.tree;
+  ChristmasTimeOfDay timeOfDay = ChristmasTimeOfDay.lateEvening;
   bool paused = false, reduced = false;
   int celebration = 0;
   @override
@@ -22,6 +23,7 @@ class _ChristmasReviewState extends State<ChristmasReview> {
       children: [
         ChristmasScene(
           preset: preset,
+          timeOfDay: timeOfDay,
           paused: paused,
           reducedMotion: reduced,
           celebration: celebration,
@@ -60,6 +62,30 @@ class _ChristmasReviewState extends State<ChristmasReview> {
                         ],
                         onChanged: (p) {
                           if (p != null) setState(() => preset = p);
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width:
+                          MediaQuery.sizeOf(context).width.clamp(0, 320) - 24,
+                      child: DropdownButton<ChristmasTimeOfDay>(
+                        isExpanded: true,
+                        value: timeOfDay,
+                        dropdownColor: const Color(0xff263c50),
+                        style: const TextStyle(color: Colors.white),
+                        items: [
+                          for (final light in ChristmasTimeOfDay.values)
+                            DropdownMenuItem(
+                              value: light,
+                              child: Text(
+                                light.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (light) {
+                          if (light != null) setState(() => timeOfDay = light);
                         },
                       ),
                     ),

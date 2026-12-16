@@ -30,6 +30,7 @@ final class ChristmasArtwork {
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1.5;
   Size? _size;
+  ChristmasTimeOfDay? _lighting;
   bool _disposed = false;
   int sceneryBuilds = 0;
   int get pictureCount => _scenery.length + (_disposed ? 0 : 3);
@@ -49,20 +50,21 @@ final class ChristmasArtwork {
     return recorder.endRecording();
   }
 
-  void _prepareSize(Size size) {
+  void _prepareSize(Size size, ChristmasTimeOfDay lighting) {
     assert(!_disposed);
-    if (_size == size) return;
+    if (_size == size && _lighting == lighting) return;
     for (final picture in _scenery.values) {
       picture.dispose();
     }
     _scenery.clear();
     _size = size;
+    _lighting = lighting;
     for (final scene in [
       ChristmasPreset.tree,
       ChristmasPreset.journey,
       ChristmasPreset.village,
     ]) {
-      _scenery[scene] = _record((c) => _background(c, size, scene));
+      _scenery[scene] = _record((c) => _background(c, size, scene, lighting));
       sceneryBuilds++;
     }
   }
@@ -76,12 +78,13 @@ final class ChristmasArtwork {
     double seconds,
     List<WinterFlake> snow, {
     double? ambientSeconds,
+    ChristmasTimeOfDay timeOfDay = ChristmasTimeOfDay.lateEvening,
   }) {
     if (size.isEmpty) return;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     final worldTime = ambientSeconds ?? seconds;
-    _prepareSize(size);
+    _prepareSize(size, timeOfDay);
     if (role == SceneRole.poster && preset == ChristmasPreset.montage) {
       // One festive collage, with a large tree, village and the sleigh team.
       // The base host is still drawn exactly once, at its normal scene scale.
@@ -95,6 +98,7 @@ final class ChristmasArtwork {
         1,
         34,
       );
+      _paintWeather(canvas, size, ChristmasPreset.village, 0, snow);
     } else {
       final story = christmasMoment(
         preset,
@@ -105,6 +109,8 @@ final class ChristmasArtwork {
           ? 34.0
           : story.seconds;
       _paintScene(canvas, size, story.scene, sceneSeconds);
+      final weatherSeconds = role == SceneRole.poster ? 0.0 : worldTime;
+      _paintWeather(canvas, size, story.scene, weatherSeconds, snow);
       if (story.next != null) {
         // Two bounded cached scene layers only during the two-second dissolve.
         canvas.saveLayer(
@@ -112,17 +118,9 @@ final class ChristmasArtwork {
           _effectPaint..color = Color.fromRGBO(255, 255, 255, story.blend),
         );
         _paintScene(canvas, size, story.next!, 0);
+        _paintWeather(canvas, size, story.next!, weatherSeconds, snow);
         canvas.restore();
       }
-    }
-    _effectPaint.color = const Color(0x99f4f4e9);
-    for (final flake in snow) {
-      final p = flake.position(role == SceneRole.poster ? 0 : worldTime);
-      canvas.drawCircle(
-        Offset(p.x * size.width, p.y * size.height),
-        flake.radius * .7,
-        _effectPaint,
-      );
     }
     paintHost(
       canvas,
@@ -141,6 +139,38 @@ final class ChristmasArtwork {
             (.65 - .09 * math.sin(progress * math.pi) + (i ~/ 6) * .03);
         canvas.drawLine(Offset(x, y), Offset(x + 4, y + 6), _linePaint);
       }
+    }
+    canvas.restore();
+  }
+
+  // Weather belongs to each scene layer so room clipping also dissolves.
+  void _paintWeather(
+    Canvas canvas,
+    Size size,
+    ChristmasPreset scene,
+    double seconds,
+    List<WinterFlake> snow,
+  ) {
+    _effectPaint.color = const Color(0x99f4f4e9);
+    canvas.save();
+    if (scene == ChristmasPreset.tree) {
+      // Snow belongs outside the room window, never on the indoor floor/host.
+      canvas.clipRect(
+        Rect.fromLTWH(
+          size.width * .055,
+          size.height * .20,
+          size.width * .25,
+          size.height * .29,
+        ),
+      );
+    }
+    for (final flake in snow) {
+      final p = flake.position(seconds);
+      canvas.drawCircle(
+        Offset(p.x * size.width, p.y * size.height),
+        flake.radius * .7,
+        _effectPaint,
+      );
     }
     canvas.restore();
   }
@@ -240,27 +270,23 @@ final class ChristmasArtwork {
     c.restore();
   }
 
-  void _background(Canvas c, Size s, ChristmasPreset scene) {
+  void _background(
+    Canvas c,
+    Size s,
+    ChristmasPreset scene,
+    ChristmasTimeOfDay lighting,
+  ) {
     final room = scene == ChristmasPreset.tree;
-    c.drawRect(
+    _sky(c, s, lighting);
+    if (room) _room(c, s, lighting);
+    c.saveLayer(
       Offset.zero & s,
       Paint()
-        ..shader = ui.Gradient.linear(
-          Offset.zero,
-          Offset(0, s.height),
-          room
-              ? const [Color(0xffe6d3af), Color(0xfff4ead5)]
-              : const [Color(0xff1e3448), Color(0xff577475)],
+        ..colorFilter = ColorFilter.mode(
+          lighting.materialTint,
+          BlendMode.modulate,
         ),
     );
-    // Fixed original paper/ink marks recorded once, not animated grain.
-    final texture = Paint()
-      ..color = room ? const Color(0x147a6253) : const Color(0x128fd4ce);
-    for (var i = 0; i < 85; i++) {
-      final x = ((i * 73) % 101) / 101 * s.width,
-          y = ((i * 29) % 97) / 97 * s.height;
-      c.drawLine(Offset(x, y), Offset(x + 7, y - 1), texture);
-    }
     final floor = Path()
       ..moveTo(0, s.height * .79)
       ..quadraticBezierTo(s.width * .4, s.height * .73, s.width, s.height * .80)
@@ -301,11 +327,6 @@ final class ChristmasArtwork {
         Paint()..color = const Color(0x18ffffff),
       );
     } else {
-      c.drawCircle(
-        Offset(s.width * .84, s.height * .22),
-        s.shortestSide * .045,
-        Paint()..color = const Color(0xffe9dbab),
-      );
       _at(c, s, .08, .77, 1.8, (c) => _tree(c, snow: true));
       _at(c, s, .26, .80, 1.25, (c) => _tree(c, snow: true));
       if (scene == ChristmasPreset.village) {
@@ -327,6 +348,61 @@ final class ChristmasArtwork {
         _at(c, s, .55, .78, .7, (c) => _gifts(c));
       }
       _at(c, s, .73, .82, 1, (c) => _lamp(c));
+    }
+    _details(c, s, scene);
+    c.restore();
+    _illumination(c, s, scene, lighting);
+  }
+
+  static void _sky(Canvas c, Size s, ChristmasTimeOfDay lighting) {
+    c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, s.height * .76),
+          [lighting.skyTop, lighting.horizon],
+          [0, 1],
+        ),
+    );
+    // Quiet, fixed celestial light: time of day never follows the 60 s clock.
+    if (lighting == ChristmasTimeOfDay.daylight ||
+        lighting == ChristmasTimeOfDay.sunset) {
+      final center = Offset(
+        s.width * .66,
+        s.height * (lighting == ChristmasTimeOfDay.sunset ? .58 : .22),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .18,
+        Paint()
+          ..shader = ui.Gradient.radial(center, s.shortestSide * .18, [
+            const Color(0x55ffe0a6),
+            const Color(0x00ffe0a6),
+          ]),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .034,
+        Paint()..color = const Color(0xffffdfaa),
+      );
+    } else {
+      c.drawCircle(
+        Offset(s.width * .86, s.height * .18),
+        s.shortestSide * .019,
+        Paint()..color = const Color(0xffe6e5d7),
+      );
+      if (lighting.isNight) {
+        for (var i = 0; i < 22; i++) {
+          final x = ((i * 43 + 17) % 97) / 97 * s.width;
+          final y = (.05 + ((i * 29) % 83) / 83 * .34) * s.height;
+          c.drawCircle(
+            Offset(x, y),
+            i.isEven ? .8 : .5,
+            Paint()..color = const Color(0x999faec7),
+          );
+        }
+      }
     }
   }
 
@@ -389,41 +465,91 @@ final class ChristmasArtwork {
 
   static void _tree(Canvas c, {bool snow = false}) {
     _box(c, const Rect.fromLTWH(-11, -22, 22, 32), 0xff7c6250);
-    for (var i = 0; i < 4; i++) {
-      final y = -205.0 + i * 43;
-      _shape(
-        c,
-        _poly([
-          Offset(0, y),
-          Offset(-35 - i * 12, y + 75),
-          Offset(42 + i * 12, y + 75),
-        ]),
-        i.isEven ? _pine : 0xff386b5a,
-      );
+    for (var i = 3; i >= 0; i--) {
+      final y = -205.0 + i * 43, w = 35.0 + i * 12;
+      final tier = Path()
+        ..moveTo(0, y)
+        ..cubicTo(-w * .25, y + 27, -w * .58, y + 49, -w - 7, y + 75)
+        ..quadraticBezierTo(-w * .65, y + 79, -w * .36, y + 70)
+        ..quadraticBezierTo(0, y + 83, w * .31, y + 72)
+        ..quadraticBezierTo(w * .70, y + 80, w + 10, y + 75)
+        ..cubicTo(w * .65, y + 45, w * .22, y + 24, 0, y)
+        ..close();
+      _shape(c, tier, i.isEven ? _pine : 0xff386b5a);
+      c.save();
+      c.clipPath(tier);
+      for (var row = 0; row < 8; row++) {
+        final yy = y + 20 + row * 8, half = w * (row + 2) / 10;
+        for (final sign in [-1.0, 1.0]) {
+          c.drawLine(
+            Offset(sign * 2, yy - 7),
+            Offset(sign * half, yy + 7),
+            Paint()
+              ..color = const Color(0x885d8b72)
+              ..strokeWidth = 1.2,
+          );
+          for (var j = 1; j < 5; j++) {
+            final x = sign * half * j / 5;
+            c.drawLine(
+              Offset(x, yy + j * 2),
+              Offset(x + sign * 5, yy + j * 2 + 4),
+              Paint()
+                ..color = const Color(0x88608668)
+                ..strokeWidth = .7,
+            );
+          }
+        }
+      }
+      c.restore();
       if (snow) {
-        c.drawLine(
-          Offset(0, y),
-          Offset(-35 - i * 12, y + 75),
+        c.drawPath(
+          Path()
+            ..moveTo(0, y)
+            ..quadraticBezierTo(-w * .44, y + 47, -w - 4, y + 73),
           Paint()
-            ..color = const Color(0xffe3ece7)
-            ..strokeWidth = 5,
+            ..color = const Color(0xffe6ede7)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 4
+            ..strokeCap = StrokeCap.round,
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(-w * .63, y + 68)
+            ..quadraticBezierTo(-w * .14, y + 78, w * .32, y + 70),
+          Paint()
+            ..color = const Color(0xffd5e4dd)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3,
         );
       } else {
         final ribbon = Path()
-          ..moveTo(-22 - i * 10, y + 51)
-          ..quadraticBezierTo(0, y + 72, 31 + i * 10, y + 58);
+          ..moveTo(-w * .75, y + 51)
+          ..quadraticBezierTo(0, y + 76, w * .82, y + 58);
         c.drawPath(
           ribbon,
           Paint()
             ..color = const Color(_gold)
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 3,
+            ..strokeWidth = 2.3,
         );
-        for (var j = 0; j < 3; j++) {
+        for (var j = 0; j < 5; j++) {
+          final at = Offset(-w * .65 + j * w * .32, y + 53 + (j % 2) * 10);
+          c.drawLine(
+            at - const Offset(0, 5),
+            at,
+            Paint()
+              ..color = const Color(_gold)
+              ..strokeWidth = .7,
+          );
           c.drawCircle(
-            Offset(-20 + j * 22.0, y + 54 + (j % 2) * 8),
-            4.5,
-            Paint()..color = Color(j.isEven ? _red : _paper),
+            at,
+            3.8,
+            Paint()..color = Color(j.isEven ? _red : _gold),
+          );
+          c.drawCircle(
+            at - const Offset(1, 1.3),
+            1,
+            Paint()..color = const Color(0xbbfff0cf),
           );
         }
       }
@@ -450,6 +576,37 @@ final class ChristmasArtwork {
           ..strokeWidth = 3,
       );
       _star(c, Offset(x + 19, y - 4), 7);
+    }
+
+    for (var i = 0; i < 3; i++) {
+      final x = -55 + i * 40.0, y = -30 - (i % 2) * 24.0;
+      c.drawPath(
+        _poly([
+          Offset(x + 38, y),
+          Offset(x + 44, y + 5),
+          Offset(x + 44, y + 35),
+          Offset(x + 38, y + 35),
+        ]),
+        Paint()..color = const Color(0xff8f7860),
+      );
+      for (var j = 0; j < 4; j++) {
+        c.drawCircle(
+          Offset(x + 6 + j * 8, y + 27),
+          1,
+          Paint()..color = const Color(0xaaefdab1),
+        );
+      }
+      final bow = Path()
+        ..moveTo(x + 19, y)
+        ..cubicTo(x - 1, y - 17, x + 5, y - 23, x + 19, y)
+        ..cubicTo(x + 34, y - 23, x + 43, y - 13, x + 19, y);
+      c.drawPath(
+        bow,
+        Paint()
+          ..color = const Color(_gold)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.7,
+      );
     }
   }
 
@@ -497,6 +654,64 @@ final class ChristmasArtwork {
       width: 1,
     );
     _star(c, const Offset(0, -81), 6);
+
+    // Thick snow on eaves, masonry foundation, door boards and shuttered panes.
+    for (var i = 0; i < 5; i++) {
+      final x = -62 + i * 29.0;
+      c.drawLine(
+        Offset(x, -112),
+        Offset(x + 3, -102 - (i % 3) * 3),
+        Paint()
+          ..color = const Color(0xffedf0e3)
+          ..strokeWidth = 2,
+      );
+    }
+    _box(c, const Rect.fromLTWH(38, -170, 17, 37), 0xff987d65);
+    _box(c, const Rect.fromLTWH(34, -174, 25, 6), 0xffecebda);
+    for (var i = 0; i < 6; i++) {
+      final y = -108 + i * 17.0;
+      c.drawLine(
+        Offset(-67, y),
+        Offset(66, y),
+        Paint()
+          ..color = const Color(0x33765e4d)
+          ..strokeWidth = .8,
+      );
+    }
+    for (final x in [-50.0, 28.0]) {
+      for (final dx in [-7.0, 26.0]) {
+        _box(c, Rect.fromLTWH(x + dx, -89, 5, 33), 0xff8b9b81);
+        for (var i = 0; i < 5; i++) {
+          c.drawLine(
+            Offset(x + dx, -84 + i * 6.0),
+            Offset(x + dx + 5, -84 + i * 6.0),
+            Paint()
+              ..color = const Color(0xff5d7468)
+              ..strokeWidth = .7,
+          );
+        }
+      }
+      c.drawLine(
+        Offset(x, -73),
+        Offset(x + 24, -73),
+        Paint()
+          ..color = const Color(0xff8c8069)
+          ..strokeWidth = 1,
+      );
+      _box(c, Rect.fromLTWH(x - 3, -56, 30, 4), 0xffdfdfce);
+    }
+    for (var i = 0; i < 4; i++) {
+      c.drawLine(
+        Offset(-11 + i * 7.0, -61),
+        Offset(-11 + i * 7.0, -2),
+        Paint()
+          ..color = const Color(0xff7d8376)
+          ..strokeWidth = .8,
+      );
+    }
+    c.drawCircle(const Offset(9, -29), 2, Paint()..color = const Color(_gold));
+    _box(c, const Rect.fromLTWH(-74, 1, 148, 6), 0xffaeb9aa);
+    _box(c, const Rect.fromLTWH(-26, 5, 52, 5), 0xffc7d3c7);
   }
 
   static void _lamp(Canvas c) {
@@ -643,6 +858,21 @@ final class ChristmasArtwork {
         ..strokeWidth = 3,
     );
     _star(c, const Offset(-23, 6), 12);
+
+    // Original side-panel scroll and runner joints, within existing cutout bounds.
+    final scroll = Path()
+      ..moveTo(-75, -28)
+      ..cubicTo(-20, -68, 25, -20, 71, -53);
+    c.drawPath(
+      scroll,
+      Paint()
+        ..color = const Color(_gold)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    for (final x in [-62.0, 21.0, 65.0]) {
+      c.drawCircle(Offset(x, -7), 2, Paint()..color = const Color(0xffd0b38b));
+    }
   }
 
   static void _drawDeer(Canvas c) {
@@ -697,6 +927,188 @@ final class ChristmasArtwork {
       4,
       Paint()..color = const Color(0xff765447),
     );
+
+    for (var i = 0; i < 9; i++) {
+      final x = -40 + i * 8.0;
+      c.drawLine(
+        Offset(x, -33),
+        Offset(x + 4, -28 + (i % 2) * 3),
+        Paint()
+          ..color = const Color(0xffc19b73)
+          ..strokeWidth = .8,
+      );
+    }
+    for (var i = 0; i < 3; i++) {
+      c.drawCircle(
+        Offset(38 + i * 5.0, -43 - i * 8),
+        2,
+        Paint()..color = const Color(_gold),
+      );
+    }
+  }
+
+  static void _room(Canvas c, Size s, ChristmasTimeOfDay light) {
+    c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..color = Color.lerp(
+          const Color(0xffebd8b8),
+          light.skyTop,
+          light == ChristmasTimeOfDay.daylight ? .03 : .18,
+        )!,
+    );
+    final frame = Rect.fromLTWH(
+      s.width * .055,
+      s.height * .20,
+      s.width * .25,
+      s.height * .29,
+    );
+    c.drawRRect(
+      RRect.fromRectAndRadius(frame.inflate(5), const Radius.circular(4)),
+      Paint()..color = const Color(0xffa88965),
+    );
+    c.save();
+    c.clipRect(frame);
+    c.translate(frame.left, frame.top);
+    _sky(c, frame.size, light);
+    c.restore();
+    for (final fraction in [.0, .5, 1.0]) {
+      c.drawLine(
+        Offset(frame.left + frame.width * fraction, frame.top),
+        Offset(frame.left + frame.width * fraction, frame.bottom),
+        Paint()
+          ..color = const Color(0xffd7c09d)
+          ..strokeWidth = 3,
+      );
+    }
+    c.drawLine(
+      Offset(frame.left, frame.center.dy),
+      Offset(frame.right, frame.center.dy),
+      Paint()
+        ..color = const Color(0xffd7c09d)
+        ..strokeWidth = 3,
+    );
+    c.drawRect(
+      Rect.fromLTWH(0, s.height * .61, s.width, s.height * .18),
+      Paint()..color = const Color(0xffcdb795),
+    );
+    for (var i = 0; i < 14; i++) {
+      final x = s.width * i / 14;
+      c.drawLine(
+        Offset(x, s.height * .62),
+        Offset(x, s.height * .79),
+        Paint()
+          ..color = const Color(0xffb69b7a)
+          ..strokeWidth = 1,
+      );
+    }
+    c.drawLine(
+      Offset(0, s.height * .61),
+      Offset(s.width, s.height * .61),
+      Paint()
+        ..color = const Color(0xffead5b4)
+        ..strokeWidth = 3,
+    );
+  }
+
+  static void _details(Canvas c, Size s, ChristmasPreset scene) {
+    if (scene == ChristmasPreset.tree) {
+      for (var i = 0; i < 7; i++) {
+        final y = s.height * (.80 + i * .028);
+        c.drawLine(
+          Offset(0, y),
+          Offset(s.width, y),
+          Paint()
+            ..color = const Color(0x447b6653)
+            ..strokeWidth = 1,
+        );
+      }
+    } else {
+      // Small footprints and snowbank contours, kept below the quiet text area.
+      for (var i = 0; i < 13; i++) {
+        final x = s.width * (.17 + i * .035),
+            y = s.height * (.85 + (i % 2) * .012);
+        c.drawOval(
+          Rect.fromCenter(center: Offset(x, y), width: 3, height: 1.5),
+          Paint()..color = const Color(0x4488a39c),
+        );
+      }
+      c.drawPath(
+        Path()
+          ..moveTo(0, s.height * .92)
+          ..quadraticBezierTo(
+            s.width * .2,
+            s.height * .89,
+            s.width * .56,
+            s.height * .94,
+          ),
+        Paint()
+          ..color = const Color(0x447e9e9a)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+    }
+  }
+
+  static void _illumination(
+    Canvas c,
+    Size s,
+    ChristmasPreset scene,
+    ChristmasTimeOfDay light,
+  ) {
+    if (!light.lampsOn) return;
+    if (scene == ChristmasPreset.village) {
+      for (var i = 0; i < 4; i++) {
+        _at(c, s, .14 + i * .145, .78 + (i % 2) * .025, .9, (c) {
+          for (final x in [-50.0, 28.0]) {
+            final at = Offset(x + 12, -73);
+            c.drawCircle(
+              at,
+              25,
+              Paint()
+                ..shader = ui.Gradient.radial(at, 25, [
+                  const Color(0x55ffd490),
+                  const Color(0x00ffd490),
+                ]),
+            );
+            c.drawRect(
+              Rect.fromLTWH(x + 1, -87, 22, 29),
+              Paint()..color = const Color(0xfff0ce8b),
+            );
+            c.drawLine(
+              Offset(x + 12, -88),
+              Offset(x + 12, -57),
+              Paint()
+                ..color = const Color(0xff817962)
+                ..strokeWidth = 1,
+            );
+            c.drawLine(
+              Offset(x, -73),
+              Offset(x + 24, -73),
+              Paint()
+                ..color = const Color(0xff817962)
+                ..strokeWidth = 1,
+            );
+          }
+        });
+      }
+    }
+    if (scene != ChristmasPreset.tree) {
+      final at = Offset(
+        s.width * .73,
+        s.height * .82 - s.shortestSide / 1050 * 151,
+      );
+      final r = s.shortestSide * .065;
+      c.drawCircle(
+        at,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(at, r, [
+            const Color(0x77ffd590),
+            const Color(0x00ffd590),
+          ]),
+      );
+    }
   }
 
   void dispose() {
