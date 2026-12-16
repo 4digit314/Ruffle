@@ -13,9 +13,9 @@
 | Offline production integration (#54) | [Library record](m8-theme-library.md), merged PR #71: 50 base presets, 191 fixed choices, eight families, production Home/event selection, frozen saved references and rights manifests |
 | Galaxy validation (#55) | [Validation](m8-galaxy-validation.md), merged PR #72: full offline library pass, real credential/lock segment, real portrait/landscape/freeform/paired split-screen and restored settings |
 | Original feasibility publication (#43) | [Historical research](../Research/Architecture/Ruffle-Themed-Backgrounds-Research-v1.0.md), [corrected interpretation](winter-background-feasibility.md), [reference lab](../experiments/winter_lab/README.md) and [exact file inventory](../Research/Measurements/M8/2026-12-16-closeout/reference-lab.json) |
-| Physical iPad (#56) | Open/Blocked by explicit owner deferral; no device or native iOS acceptance |
+| Physical iPad (#56) | Open in the deferred RUFLE-M7 iOS Backlog; no device or native iOS acceptance |
 
-All non-iOS child issues #44–#55 and #57 are already closed/Done. The parent checklist is reconciled against these delivered results, retaining its original measurement history. The milestone remains open because deferred #56 remains open; that is not an unfinished active Android content task.
+All non-iOS child issues #44–#55 and #57 are already closed/Done. The parent checklist is reconciled against these delivered results, retaining its original measurement history. The owner moved still-open #56 to the deferred RUFLE-M7 iOS backlog and closed M8. The unperformed iPad acceptance remains unchecked and is neither passed nor waived.
 
 ## Final corrections
 

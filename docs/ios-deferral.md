@@ -10,9 +10,9 @@ All iOS provisioning, adapter implementation, build/signing, simulator/physical-
 | [#24](https://github.com/4digit314/Ruffle/issues/24) | Production iOS security/media/platform adapters | Open; Blocked by owner deferral |
 | [#25](https://github.com/4digit314/Ruffle/issues/25) | Physical iPad parity, recovery and accessibility | Open; Blocked by owner deferral |
 | [#26](https://github.com/4digit314/Ruffle/issues/26) | Cross-platform v1 handover | Open; Blocked by deferred iOS dependencies |
-| [#56](https://github.com/4digit314/Ruffle/issues/56) | M8 physical iPad theme-library validation | Open; Blocked by owner deferral |
+| [#56](https://github.com/4digit314/Ruffle/issues/56) | M8-origin physical iPad theme-library validation | Open; deferred RUFLE-M7 Backlog |
 
-Each issue retains its original scope/unchecked acceptance, with the current decision above it. Each board item has Status **Blocked** and an explicit owner-deferral reason. M7 remains open/deferred; no iOS parity is implied by Android completion.
+Each issue retains its original scope/unchecked acceptance, with the current decision above it. The #4/#24-#26 board items retain Status **Blocked**; #56 has Status **Backlog** in deferred RUFLE-M7. All retain explicit owner-deferral reasons. The owner moved #56 out of M8 and closed completed M8; no unchecked acceptance was passed or waived. M7 remains open/deferred; no iOS parity is implied by Android completion.
 
 The paused `codex/m8-ipad-validation` checkout retains uncommitted local preparation. No iOS build, device installation or physical acceptance occurred. The shared winter safe-area defect discovered during preparation is addressed separately as non-iOS M8 work; the iPad harness is not delivered or resumed.
 
