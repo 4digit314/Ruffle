@@ -25,6 +25,7 @@ final class BritainArtwork {
   final _scenery = <BritainPreset, ui.Picture>{};
   final _effect = Paint();
   Size? _size;
+  BritainTimeOfDay? _lighting;
   bool _disposed = false;
   int sceneryBuilds = 0;
   int get pictureCount => _scenery.length + (_disposed ? 0 : 3);
@@ -44,16 +45,17 @@ final class BritainArtwork {
     return recorder.endRecording();
   }
 
-  void _prepareSize(Size size) {
+  void _prepareSize(Size size, BritainTimeOfDay lighting) {
     assert(!_disposed);
-    if (_size == size) return;
+    if (_size == size && _lighting == lighting) return;
     for (final p in _scenery.values) {
       p.dispose();
     }
     _scenery.clear();
     _size = size;
+    _lighting = lighting;
     for (final scene in britainLeaves) {
-      _scenery[scene] = _record((c) => _background(c, size, scene));
+      _scenery[scene] = _record((c) => _background(c, size, scene, lighting));
       sceneryBuilds++;
     }
   }
@@ -65,9 +67,10 @@ final class BritainArtwork {
     SceneRole role,
     double seconds, {
     double? ambientSeconds,
+    BritainTimeOfDay timeOfDay = BritainTimeOfDay.daylight,
   }) {
     if (size.isEmpty) return;
-    _prepareSize(size);
+    _prepareSize(size, timeOfDay);
     final world = role == SceneRole.poster ? 0.0 : ambientSeconds ?? seconds;
     c.save();
     c.clipRect(Offset.zero & size);
@@ -89,7 +92,7 @@ final class BritainArtwork {
         c.clipRect(Offset.zero & card);
         // Recompose each postcard at its own aspect ratio rather than
         // squeezing a tall viewport or letting vehicles escape its border.
-        _background(c, card, britainLeaves[i]);
+        _background(c, card, britainLeaves[i], timeOfDay);
         if (britainLeaves[i] == BritainPreset.stately) {
           c.save();
           c.translate(card.width * .40, card.height * .69);
@@ -237,25 +240,20 @@ final class BritainArtwork {
     }
   }
 
-  static void _background(Canvas c, Size s, BritainPreset scene) {
-    c.drawRect(
+  static void _background(
+    Canvas c,
+    Size s,
+    BritainPreset scene,
+    BritainTimeOfDay lighting,
+  ) {
+    _sky(c, s, lighting);
+    c.saveLayer(
       Offset.zero & s,
       Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, s.height), const [
-          Color(0xffd5e0dc),
-          Color(_paper),
-        ]),
-    );
-    final texture = Paint()..color = const Color(0x16766655);
-    for (var i = 0; i < 100; i++) {
-      final x = ((i * 73) % 101) / 101 * s.width;
-      final y = ((i * 29) % 97) / 97 * s.height;
-      c.drawLine(Offset(x, y), Offset(x + 6, y - 1), texture);
-    }
-    c.drawCircle(
-      Offset(s.width * .86, s.height * .16),
-      s.shortestSide * .04,
-      Paint()..color = const Color(0x99e2c47c),
+        ..colorFilter = ColorFilter.mode(
+          lighting.materialTint,
+          BlendMode.modulate,
+        ),
     );
     final river =
         scene == BritainPreset.westminster ||
@@ -274,7 +272,7 @@ final class BritainArtwork {
       s,
       .23,
       .73,
-      math.min(1, (s.width * .46 / 440) / (s.shortestSide / 700)),
+      math.min(1, (s.width * .44 / 500) / (s.shortestSide / 700)),
       (c) => _landmark(c, scene),
     );
     if (scene == BritainPreset.stately) {
@@ -338,6 +336,61 @@ final class BritainArtwork {
     if (scene == BritainPreset.stPauls) {
       _at(c, s, .11, .83, .5, (c) => _person(c, _green));
       _at(c, s, .54, .82, .45, (c) => _person(c, _red));
+    }
+    _details(c, s, scene);
+    c.restore();
+    _illumination(c, s, scene, lighting);
+  }
+
+  static void _sky(Canvas c, Size s, BritainTimeOfDay lighting) {
+    c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, s.height * .76),
+          [lighting.skyTop, lighting.horizon],
+          [0, 1],
+        ),
+    );
+    // Quiet, fixed celestial light: time of day never follows the 60 s clock.
+    if (lighting == BritainTimeOfDay.daylight ||
+        lighting == BritainTimeOfDay.sunset) {
+      final center = Offset(
+        s.width * .66,
+        s.height * (lighting == BritainTimeOfDay.sunset ? .58 : .22),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .18,
+        Paint()
+          ..shader = ui.Gradient.radial(center, s.shortestSide * .18, [
+            const Color(0x55ffe0a6),
+            const Color(0x00ffe0a6),
+          ]),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .034,
+        Paint()..color = const Color(0xffffdfaa),
+      );
+    } else {
+      c.drawCircle(
+        Offset(s.width * .86, s.height * .18),
+        s.shortestSide * .019,
+        Paint()..color = const Color(0xffe6e5d7),
+      );
+      if (lighting.isNight) {
+        for (var i = 0; i < 22; i++) {
+          final x = ((i * 43 + 17) % 97) / 97 * s.width;
+          final y = (.05 + ((i * 29) % 83) / 83 * .34) * s.height;
+          c.drawCircle(
+            Offset(x, y),
+            i.isEven ? .8 : .5,
+            Paint()..color = const Color(0x999faec7),
+          );
+        }
+      }
     }
   }
 
@@ -428,6 +481,7 @@ final class BritainArtwork {
 
   static void _westminster(Canvas c) {
     _box(c, const Rect.fromLTWH(-130, -112, 305, 112), _stone);
+    _masonry(c, const Rect.fromLTWH(-130, -112, 305, 112));
     for (var i = 0; i < 15; i++) {
       final x = -122 + i * 20.0;
       _window(c, x, -86, 9, 47);
@@ -477,10 +531,71 @@ final class BritainArtwork {
     _box(c, const Rect.fromLTWH(-60, -355, 20, 20), _stone);
     _line(c, const Offset(-50, -375), const Offset(-50, -393), _ink, 2);
     _line(c, const Offset(-83, -67), const Offset(-17, -67), _gold, 3);
+
+    // Gothic tracery, carved bands, corner pinnacles and clock tracery.
+    for (var i = 0; i < 15; i++) {
+      final x = -122 + i * 20.0;
+      _detailLine(
+        c,
+        Offset(x + 4.5, -84),
+        Offset(x + 4.5, -42),
+        0xffd9c8a4,
+        .8,
+      );
+      _detailLine(c, Offset(x - 3, -32), Offset(x + 12, -32), 0xffe6d4ad, 2);
+      for (final dx in [-3.0, 12.0]) {
+        _detailLine(
+          c,
+          Offset(x + dx, -111),
+          Offset(x + dx, -12),
+          0xffcbb893,
+          1.3,
+        );
+      }
+      _detailLine(c, Offset(x, -124), Offset(x + 6, -135), 0xfff0dcb0, .8);
+    }
+    for (final y in [-224.0, -126.0, -116.0, -70.0, -15.0]) {
+      _detailLine(c, Offset(-83, y), Offset(-17, y), 0xffe3cda0, 3);
+      for (var i = 0; i < 10; i++) {
+        _detailLine(
+          c,
+          Offset(-80 + i * 6.4, y + 3),
+          Offset(-80 + i * 6.4, y + 6),
+          0xff8b7b63,
+          .7,
+        );
+      }
+    }
+    for (final x in [-86.0, -20.0]) {
+      _detailLine(c, Offset(x, -307), Offset(x, -335), 0xffbda47a, 3);
+      _detailLine(c, Offset(x - 4, -320), Offset(x, -335), _ink, 1);
+      _detailLine(c, Offset(x + 4, -320), Offset(x, -335), _ink, 1);
+    }
+    for (var i = 0; i < 60; i++) {
+      final a = i * math.pi / 30;
+      _detailLine(
+        c,
+        Offset(-50 + math.cos(a) * 25, -257 + math.sin(a) * 25),
+        Offset(-50 + math.cos(a) * 26, -257 + math.sin(a) * 26),
+        0xff8c774d,
+        .65,
+      );
+    }
+    for (var i = 0; i < 6; i++) {
+      final x = -72 + i * 9.0;
+      _detailLine(
+        c,
+        Offset(x, -316),
+        Offset(-50 + (x + 50) * .5, -352),
+        0xff8d9d97,
+        1,
+      );
+    }
   }
 
   static void _stPauls(Canvas c) {
     _box(c, const Rect.fromLTWH(-141, -118, 282, 118), 0xffc8c0ab);
+    _masonry(c, const Rect.fromLTWH(-141, -118, 282, 118));
     _box(c, const Rect.fromLTWH(-70, -174, 140, 56), _stone);
     for (var i = 0; i < 9; i++) {
       _window(c, -61 + i * 14, -164, 7, 34);
@@ -539,6 +654,49 @@ final class BritainArtwork {
         0xffc1b6a0,
       );
     }
+
+    // Drum colonnade, whispering-gallery rail, lead courses and portico capitals.
+    for (var i = 0; i < 14; i++) {
+      final x = -72 + i * 11.0;
+      _detailLine(c, Offset(x, -174), Offset(x, -181), 0xffddd8bf, 1.2);
+    }
+    for (final y in [-177.0, -124.0]) {
+      _detailLine(c, Offset(-79, y), Offset(79, y), 0xffdfd6bd, 3);
+    }
+    for (var i = 0; i < 7; i++) {
+      final x = -60 + i * 20.0;
+      _detailLine(c, Offset(x * .25, -250), Offset(x, -180), 0x4478807b, .8);
+    }
+    for (var i = 0; i < 6; i++) {
+      final x = -87 + i * 32.0;
+      for (final dx in [1.5, 4.0, 7.0]) {
+        _detailLine(
+          c,
+          Offset(x + dx, -99),
+          Offset(x + dx, -9),
+          0xffc0bba9,
+          .65,
+        );
+      }
+      for (final dx in [-3.0, 5.0, 13.0]) {
+        _detailLine(
+          c,
+          Offset(x + 5, -107),
+          Offset(x + dx, -114),
+          0xffa89f89,
+          .8,
+        );
+      }
+    }
+    for (var i = 0; i < 9; i++) {
+      _detailLine(
+        c,
+        Offset(-64 + i * 16.0, -121),
+        Offset(-59 + i * 16.0, -132),
+        0xffaea68e,
+        1,
+      );
+    }
   }
 
   static void _bridge(Canvas c) {
@@ -595,11 +753,48 @@ final class BritainArtwork {
         _line(c, Offset(x, -14), Offset(x, -110 + i * 22), 0xff719bab, 2);
       }
     }
+
+    for (final x in [-112.0, 100.0]) {
+      for (final y in [-132.0, -115.0, -60.0, -46.0]) {
+        _detailLine(c, Offset(x - 29, y), Offset(x + 29, y), 0xffe0d1b3, 2);
+      }
+      for (var row = 0; row < 11; row++) {
+        final y = -201 + row * 18.0;
+        for (final dx in [-27.0, 20.0]) {
+          _detailLine(
+            c,
+            Offset(x + dx, y),
+            Offset(x + dx + 6, y),
+            0xffa39980,
+            .7,
+          );
+        }
+      }
+      _detailLine(c, Offset(x - 36, 11), Offset(x + 36, 11), 0xffb2a58a, 7);
+    }
+    for (var i = 0; i < 9; i++) {
+      final x = -90 + i * 19.0;
+      _detailLine(c, Offset(x, -168), Offset(x + 17, -155), 0xffd5e0dc, 1.2);
+      _detailLine(c, Offset(x, -155), Offset(x + 17, -168), 0xff8db5be, 1);
+    }
+    for (var i = 0; i < 31; i++) {
+      final x = -178 + i * 11.8;
+      _detailLine(c, Offset(x, -17), Offset(x, -28), 0xff507784, .8);
+    }
+    _detailLine(
+      c,
+      const Offset(-180, -29),
+      const Offset(180, -29),
+      0xff9cb9be,
+      1.2,
+    );
+    _detailLine(c, const Offset(-88, -2), const Offset(78, -2), 0xffc7cfbc, 1);
   }
 
   static void _stately(Canvas c) {
     // Generic English Palladian-style house, not a named estate or copied facade.
     _box(c, const Rect.fromLTWH(-150, -123, 300, 123), 0xffc7b394);
+    _masonry(c, const Rect.fromLTWH(-150, -123, 300, 123));
     _box(c, const Rect.fromLTWH(-73, -166, 146, 166), 0xffd2c2a5);
     _shape(
       c,
@@ -622,6 +817,40 @@ final class BritainArtwork {
     for (final x in [-178.0, 175.0]) {
       _box(c, Rect.fromLTWH(x - 4, -45, 8, 53), 0xff77674c);
       _oval(c, Rect.fromLTWH(x - 26, -109, 52, 80), _green);
+    }
+
+    for (final y in [-114.0, -68.0, -15.0]) {
+      _detailLine(c, Offset(-149, y), Offset(149, y), 0xffe5d7bc, 2.4);
+    }
+    for (var i = 0; i < 10; i++) {
+      final x = -139 + i * 28.0;
+      _detailLine(
+        c,
+        Offset(x - 2, -112),
+        Offset(x + 16, -112),
+        0xff8c8a7b,
+        1.6,
+      );
+    }
+    for (var i = 0; i < 6; i++) {
+      _detailLine(
+        c,
+        Offset(-71 + i * 25.0, -170),
+        Offset(-61 + i * 25.0, -186),
+        0xffbbb49d,
+        1,
+      );
+    }
+    for (var i = 0; i < 4; i++) {
+      final x = -170 + i * 113.0;
+      _detailLine(c, Offset(x, 32), Offset(x + 41, 32), 0xff6e8367, 5);
+      for (var j = 0; j < 4; j++) {
+        c.drawCircle(
+          Offset(x + 5 + j * 9, 28),
+          2,
+          Paint()..color = const Color(0xffb49080),
+        );
+      }
     }
   }
 
@@ -672,6 +901,7 @@ final class BritainArtwork {
       );
     }
     _box(c, const Rect.fromLTWH(-134, -227, 148, 106), 0xffb5aa92);
+    _masonry(c, const Rect.fromLTWH(-134, -227, 148, 106));
     _shape(
       c,
       _poly(const [
@@ -718,11 +948,31 @@ final class BritainArtwork {
     );
     _line(c, const Offset(39, -326), const Offset(69, -315), _paper, 2);
     _line(c, const Offset(39, -313), const Offset(69, -324), _paper, 2);
+
+    for (var i = 0; i < 11; i++) {
+      final x = -126 + i * 13.0;
+      _detailLine(c, Offset(x, -229), Offset(x + 7, -248), 0xffb08b73, .8);
+    }
+    for (var row = 0; row < 3; row++) {
+      final y = -143 + row * 12.0;
+      _detailLine(c, Offset(-15, y), Offset(138, y - 7), 0xff8b8877, .7);
+    }
+    for (var i = 0; i < 14; i++) {
+      final x = -155 + i * 23.0;
+      _detailLine(
+        c,
+        Offset(x, -37 - i % 3 * 13),
+        Offset(x + 13, -12 - i % 4 * 11),
+        0xff65736e,
+        1.2,
+      );
+    }
   }
 
   static void _castle(Canvas c) {
     // Generic Welsh medieval castle; not an invented named landmark location.
     _box(c, const Rect.fromLTWH(-136, -135, 272, 135), 0xffaaa994);
+    _masonry(c, const Rect.fromLTWH(-136, -135, 272, 135));
     for (final x in [-135.0, 90.0]) {
       _box(c, Rect.fromLTWH(x, -215, 52, 220), 0xffb8b39c);
       for (var i = 0; i < 3; i++) {
@@ -765,6 +1015,27 @@ final class BritainArtwork {
       _oval(c, Rect.fromLTWH(-163 + i * 58, 17, 11, 8), _gold);
       _line(c, Offset(-158 + i * 58, 24), Offset(-158 + i * 58, 43), _green, 2);
     }
+
+    for (final x in [-135.0, 90.0]) {
+      for (var row = 0; row < 12; row++) {
+        final y = -204 + row * 17.0;
+        _detailLine(c, Offset(x + 1, y), Offset(x + 50, y), 0xffa59f89, .7);
+      }
+      _detailLine(c, Offset(x + 3, -220), Offset(x + 49, -220), 0xffe1d5b9, 2);
+    }
+    for (var i = 0; i < 7; i++) {
+      _detailLine(
+        c,
+        Offset(-23 + i * 7.0, -57),
+        Offset(-23 + i * 7.0, 0),
+        0xffa9a48b,
+        1.2,
+      );
+    }
+    for (final y in [-54.0, -37.0, -20.0]) {
+      _detailLine(c, Offset(-24, y), Offset(24, y), 0xff8a8b76, 1);
+    }
+    _detailLine(c, const Offset(-38, 6), const Offset(38, 6), 0xffc9c1a8, 5);
   }
 
   static void _person(Canvas c, int coat, {bool kilt = false}) {
@@ -914,6 +1185,214 @@ final class BritainArtwork {
       _window(c, -36 + i * 16, -27, 10, 10);
     }
     _line(c, const Offset(-45, -34), const Offset(48, -34), _ink, 3);
+  }
+
+  static void _detailLine(
+    Canvas c,
+    Offset a,
+    Offset b,
+    int color, [
+    double width = 1,
+  ]) {
+    c.drawLine(
+      a,
+      b,
+      Paint()
+        ..color = Color(color)
+        ..strokeWidth = width
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  static void _masonry(Canvas c, Rect wall, {double course = 13}) {
+    c.save();
+    c.clipRect(wall);
+    for (var row = 0; row < wall.height / course; row++) {
+      final y = wall.top + row * course;
+      _detailLine(
+        c,
+        Offset(wall.left, y),
+        Offset(wall.right, y),
+        0x497b7569,
+        .7,
+      );
+      for (var col = 0; col < wall.width / 26 + 1; col++) {
+        final x = wall.left + col * 26 + (row.isEven ? 0 : 13);
+        _detailLine(c, Offset(x, y), Offset(x, y + course), 0x397b7569, .6);
+      }
+    }
+    c.restore();
+  }
+
+  static void _pane(Canvas c, double x, double y, double w, double h) {
+    final at = Offset(x + w / 2, y + h / 2), r = math.max(w, h) * .8;
+    c.drawCircle(
+      at,
+      r,
+      Paint()
+        ..shader = ui.Gradient.radial(at, r, [
+          const Color(0x20ffd490),
+          const Color(0x00ffd490),
+        ]),
+    );
+    c.drawRect(
+      Rect.fromLTWH(x + 1, y + 1, w - 2, h - 2),
+      Paint()..color = const Color(0xffedc382),
+    );
+    _detailLine(
+      c,
+      Offset(x + w / 2, y),
+      Offset(x + w / 2, y + h),
+      0xff8c806f,
+      .8,
+    );
+    _detailLine(
+      c,
+      Offset(x, y + h * .45),
+      Offset(x + w, y + h * .45),
+      0xffa39476,
+      .8,
+    );
+  }
+
+  static void _details(Canvas c, Size s, BritainPreset scene) {
+    // Bank paving and reflections stay below the shared quiet area.
+    if (scene == BritainPreset.westminster ||
+        scene == BritainPreset.towerBridge) {
+      for (var i = 0; i < 9; i++) {
+        final x = s.width * (.045 + i * .055);
+        _detailLine(
+          c,
+          Offset(x, s.height * .75),
+          Offset(x + s.width * .025, s.height * .75),
+          0x4498bdc2,
+          1,
+        );
+      }
+    }
+  }
+
+  static void _illumination(
+    Canvas c,
+    Size s,
+    BritainPreset scene,
+    BritainTimeOfDay light,
+  ) {
+    if (!light.lampsOn) return;
+    c.save();
+    c.translate(s.width * .23, s.height * .73);
+    c.scale(math.min(s.shortestSide / 700, s.width * .44 / 500));
+    switch (scene) {
+      case BritainPreset.westminster:
+        // Clock face remains legible; hands are redrawn above its warm wash.
+        c.drawCircle(
+          const Offset(-50, -257),
+          26,
+          Paint()..color = const Color(0xfff0d69b),
+        );
+        for (var i = 0; i < 12; i++) {
+          final a = i * math.pi / 6;
+          _detailLine(
+            c,
+            Offset(-50 + math.cos(a) * 21, -257 + math.sin(a) * 21),
+            Offset(-50 + math.cos(a) * 24, -257 + math.sin(a) * 24),
+            _ink,
+            1,
+          );
+        }
+        _detailLine(
+          c,
+          const Offset(-50, -257),
+          const Offset(-50, -274),
+          _ink,
+          2,
+        );
+        _detailLine(
+          c,
+          const Offset(-50, -257),
+          const Offset(-36, -249),
+          _ink,
+          2,
+        );
+        for (var i = 0; i < 15; i++) {
+          if (i % 3 != 0) _pane(c, -122 + i * 20.0, -86, 9, 47);
+        }
+      case BritainPreset.stPauls:
+        for (var i = 0; i < 9; i++) {
+          if (i % 3 == 0) _pane(c, -61 + i * 14.0, -164, 7, 34);
+        }
+      case BritainPreset.towerBridge:
+        for (final x in [-112.0, 100.0]) {
+          _pane(c, x - 13, -182, 26, 47);
+        }
+        _detailLine(
+          c,
+          const Offset(-91, -169),
+          const Offset(79, -169),
+          0xffe8c78b,
+          1.8,
+        );
+      case BritainPreset.stately:
+        for (var row = 0; row < 2; row++) {
+          for (final i in [0, 1, 2, 7, 8, 9]) {
+            _pane(c, -139 + i * 28.0, -108 + row * 52, 14, 29);
+          }
+        }
+      case BritainPreset.edinburgh:
+        for (var i = 0; i < 6; i++) {
+          if (i.isEven) _pane(c, -122 + i * 23.0, -214, 10, 24);
+        }
+      case BritainPreset.wales:
+        for (final x in [-135.0, 90.0]) {
+          _pane(c, x + 20, -188, 10, 37);
+        }
+      case BritainPreset.montage:
+        break;
+    }
+    c.restore();
+    _lamps(c, s, light);
+  }
+
+  static void _lamps(Canvas c, Size s, BritainTimeOfDay light) {
+    for (final x in [.045, .49]) {
+      final bottom = Offset(s.width * x, s.height * .855),
+          top = bottom - Offset(0, s.shortestSide * .145);
+      final r = s.shortestSide * .065;
+      c.drawCircle(
+        top,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(top, r, [
+            const Color(0x65ffd392),
+            const Color(0x00ffd392),
+          ]),
+      );
+      c.drawOval(
+        Rect.fromCenter(center: bottom, width: r * 1.6, height: r * .18),
+        Paint()..color = const Color(0x40f5c27b),
+      );
+      _detailLine(c, bottom, top, 0xff35454b, s.shortestSide * .003);
+      final rect = Rect.fromCenter(
+        center: top,
+        width: s.shortestSide * .018,
+        height: s.shortestSide * .024,
+      );
+      c.drawRect(rect, Paint()..color = const Color(0xffffdba0));
+      c.drawRect(
+        rect,
+        Paint()
+          ..color = const Color(0xff35454b)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+      _detailLine(
+        c,
+        rect.topLeft - const Offset(2, 0),
+        rect.topRight + const Offset(2, 0),
+        0xff35454b,
+        1.5,
+      );
+    }
   }
 
   void dispose() {

@@ -13,6 +13,7 @@ class BritainReview extends StatefulWidget {
 
 class _BritainReviewState extends State<BritainReview> {
   BritainPreset preset = BritainPreset.westminster;
+  BritainTimeOfDay timeOfDay = BritainTimeOfDay.daylight;
   bool paused = false, reduced = false;
   int celebration = 0;
   @override
@@ -22,6 +23,7 @@ class _BritainReviewState extends State<BritainReview> {
       children: [
         BritainScene(
           preset: preset,
+          timeOfDay: timeOfDay,
           paused: paused,
           reducedMotion: reduced,
           celebration: celebration,
@@ -60,6 +62,30 @@ class _BritainReviewState extends State<BritainReview> {
                         ],
                         onChanged: (p) {
                           if (p != null) setState(() => preset = p);
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width:
+                          MediaQuery.sizeOf(context).width.clamp(0, 320) - 24,
+                      child: DropdownButton<BritainTimeOfDay>(
+                        isExpanded: true,
+                        value: timeOfDay,
+                        dropdownColor: const Color(0xff263c50),
+                        style: const TextStyle(color: Colors.white),
+                        items: [
+                          for (final light in BritainTimeOfDay.values)
+                            DropdownMenuItem(
+                              value: light,
+                              child: Text(
+                                light.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (light) {
+                          if (light != null) setState(() => timeOfDay = light);
                         },
                       ),
                     ),
