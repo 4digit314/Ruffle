@@ -6,7 +6,7 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 
 ## Current delivery scope
 
-All iOS work is indefinitely deferred by owner instruction; no iOS provisioning is planned. Issues #4, #24-#26 and #56 remain open/Blocked, with their original acceptance retained. See the [deferral record](docs/ios-deferral.md). The [M8 non-iOS closeout](docs/m8-closeout.md) records the delivered approved library, Galaxy evidence and final safe-area/reproducibility corrections. M6 remains separately tracked and is not completed by M8. Older per-pack references below describe their delivery-time gates.
+All iOS work is indefinitely deferred by owner instruction; no iOS provisioning is planned. Issues #4 and #24-#26 remain open/Blocked; #56 remains open in the deferred RUFLE-M7 iOS Backlog, with its unperformed acceptance retained. M8 is closed after completion of its non-iOS scope. See the [deferral record](docs/ios-deferral.md). The [M8 non-iOS closeout](docs/m8-closeout.md) records the delivered approved library, Galaxy evidence and final safe-area/reproducibility corrections. M6 remains separately tracked and is not completed by M8. Older per-pack references below describe their delivery-time gates.
 
 ## Design and delivery plan
 
