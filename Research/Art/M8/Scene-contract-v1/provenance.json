@@ -11,11 +11,11 @@
   "sources": [
     {
       "path": "lib/features/media/application/scene_contract.dart",
-      "sha256": "755b1e634fce8c11f16869b19a14ca181dff03614f1ce935b7d84cdf151f2086"
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
     },
     {
       "path": "lib/features/media/application/winter_scene_contract.dart",
-      "sha256": "43be6c6c2190f48b3cad81de327ac8989c8236fd2a1c1620bfdac009bbb62b43"
+      "sha256": "59c8f215d7cb31e9f6a831cc65085d671235aff8b699c457b0130dcc028d44a7"
     },
     {
       "path": "lib/features/media/application/host_motion.dart",

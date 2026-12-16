@@ -63,7 +63,11 @@ ScenePreset winterScenePreset(WinterPreset preset) => ScenePreset(
   key: preset.key,
   sourceRevision: 'winter-art-rig-v1-approved-2026-12-16',
   rigVersion: 1,
-  skin: HostSkin.values[preset.index],
+  skin: switch (preset) {
+    WinterPreset.evening => HostSkin.inkWash,
+    WinterPreset.blueHour => HostSkin.penInk,
+    WinterPreset.quietNight => HostSkin.pencilWash,
+  },
   seeds: SceneSeeds(
     weather: preset.seed,
     host: preset.seed,
@@ -84,7 +88,11 @@ ScenePreset winterScenePreset(WinterPreset preset) => ScenePreset(
     SceneRole.celebration: winterCelebrationTimeline,
     SceneRole.poster: winterPosterTimeline,
   },
-  lighting: SceneLighting.values[preset.index],
+  lighting: switch (preset) {
+    WinterPreset.evening => SceneLighting.evening,
+    WinterPreset.blueHour => SceneLighting.blueHour,
+    WinterPreset.quietNight => SceneLighting.night,
+  },
   snowAllowed: true,
   particles: preset.density,
   compressedArtworkBytes: 0,
@@ -100,12 +108,15 @@ HostPose winterScenePose({
   bool poster = false,
 }) {
   if (poster) return const HostPose();
-  if (celebrationProgress != null) {
-    return HostPose.at(HostAction.gift, celebrationProgress);
-  }
-  if (introProgress != null) {
-    return HostPose.at(HostAction.exitDoor, introProgress);
-  }
-  final moment = winterAmbientTimeline.moment(seconds, visualSeed);
+  final timeline = celebrationProgress != null
+      ? winterCelebrationTimeline
+      : introProgress != null
+      ? winterIntroTimeline
+      : winterAmbientTimeline;
+  final progress = celebrationProgress ?? introProgress;
+  final moment = timeline.moment(
+    progress == null ? seconds : progress.clamp(0.0, 1.0) * timeline.seconds,
+    visualSeed,
+  );
   return HostPose.at(moment.action, moment.phase);
 }

@@ -294,7 +294,8 @@ final class SceneOverlay {
             5 * 1024 * 1024) {
       errors.add('combined artwork budget');
     }
-    final needed = {...requiredAnchors};
+    // Every composition retains the base host, even for an effect-only overlay.
+    final needed = {SceneAnchor.host, ...requiredAnchors};
     for (final action in activities) {
       switch (action) {
         case HostAction.enterDoor || HostAction.exitDoor:

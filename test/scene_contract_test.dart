@@ -7,6 +7,17 @@ import 'package:ruffle/features/media/application/winter_scene_contract.dart';
 import 'package:ruffle/features/media/application/winter_theme.dart';
 
 void main() {
+  test('frozen preset skins and lighting have explicit stable identities', () {
+    final expected = {
+      WinterPreset.evening: (HostSkin.inkWash, SceneLighting.evening),
+      WinterPreset.blueHour: (HostSkin.penInk, SceneLighting.blueHour),
+      WinterPreset.quietNight: (HostSkin.pencilWash, SceneLighting.night),
+    };
+    for (final entry in expected.entries) {
+      final preset = winterScenePreset(entry.key);
+      expect((preset.skin, preset.lighting), entry.value);
+    }
+  });
   test(
     'all accepted keys have complete v1 metadata and immutable collections',
     () {
@@ -67,6 +78,43 @@ void main() {
         ).holdingGift,
         isTrue,
       );
+    },
+  );
+  test(
+    'shared finite role poses preserve approved endpoints and precedence',
+    () {
+      for (var step = 0; step <= 180; step++) {
+        final progress = step / 180;
+        final arrival = winterScenePose(
+          seconds: 40,
+          visualSeed: 314,
+          introProgress: progress,
+        );
+        final expectedArrival = HostPose.at(HostAction.exitDoor, progress);
+        expect(arrival.view, expectedArrival.view);
+        expect(arrival.x, closeTo(expectedArrival.x, 1e-10));
+        expect(arrival.opacity, closeTo(expectedArrival.opacity, 1e-10));
+        final gift = winterScenePose(
+          seconds: 15,
+          visualSeed: 314,
+          introProgress: 0,
+          celebrationProgress: progress,
+        );
+        final expectedGift = HostPose.at(HostAction.gift, progress);
+        expect(gift.holdingGift, isTrue);
+        expect(gift.leftElbow, closeTo(expectedGift.leftElbow, 1e-10));
+        expect(gift.rightShoulder, closeTo(expectedGift.rightShoulder, 1e-10));
+      }
+      final poster = winterScenePose(
+        seconds: 15,
+        visualSeed: 314,
+        introProgress: 0,
+        celebrationProgress: .5,
+        poster: true,
+      );
+      expect(poster.opacity, 1);
+      expect(poster.holdingGift, isFalse);
+      expect(poster.view, HostView.threeQuarter);
     },
   );
   test(
@@ -183,6 +231,45 @@ void main() {
       expect(
         missingPalette.incompatibilities(base),
         contains('overlay palette'),
+      );
+    },
+  );
+  test(
+    'every overlay checks host visibility even without a contextual activity',
+    () {
+      final original = winterScenePreset(WinterPreset.evening);
+      final croppedHost = ScenePreset(
+        key: original.key,
+        sourceRevision: original.sourceRevision,
+        rigVersion: original.rigVersion,
+        skin: original.skin,
+        seeds: original.seeds,
+        palette: original.palette,
+        geometry: SceneGeometry(
+          artworkSize: original.geometry.artworkSize,
+          camera: original.geometry.camera,
+          anchors: {
+            ...original.geometry.anchors,
+            SceneAnchor.host: const ScenePoint(.1, .78, SceneSpace.artwork),
+          },
+          quietRegions: original.geometry.quietRegions,
+        ),
+        timelines: original.timelines,
+        lighting: original.lighting,
+        snowAllowed: original.snowAllowed,
+        particles: original.particles,
+        compressedArtworkBytes: original.compressedArtworkBytes,
+        provenance: original.provenance,
+      );
+      expect(croppedHost.validate(), isEmpty);
+      final lights = overlay();
+      expect(
+        lights.incompatibilities(croppedHost, viewport: const Size(800, 1280)),
+        contains('cropped overlay anchor host'),
+      );
+      expect(
+        lights.incompatibilities(original, viewport: const Size(800, 1280)),
+        isEmpty,
       );
     },
   );

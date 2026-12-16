@@ -72,7 +72,7 @@ Flutter and Compose use the same seeded particle array and 60-second position fo
 ## Overlay approval procedure
 
 1. Declare stable v1 overlay key, rig version, accepted lighting, required palette names and contextual anchors, intended host actions, detailed occupied rectangles, additional particles and artwork bytes.
-2. Reject invalid base metadata, unsupported rig, missing palette/anchor, cropped required anchor, lighting mismatch, prohibited snow, quiet-region overlap or combined budget overflow. A base at 120 snow particles leaves at most 40 for its overlay, not another 160.
+2. Reject invalid base metadata, unsupported rig, missing palette/anchor, cropped required anchor, lighting mismatch, prohibited snow, quiet-region overlap or combined budget overflow. Always check the base host's visibility, including for effect-only overlays that request no contextual activity. A base at 120 snow particles leaves at most 40 for its overlay, not another 160.
 3. Use the existing base rig once. Plan interactions explicitly; a matching anchor alone does not supply a door/car/person asset or a coherent animation.
 4. Review contact sheets, motion seam and live UI; record owner art approval and provenance per final pack. Validate lifecycle/native fallback and performance for the finished composition under #54/#55; retain physical iPad #56 separately.
 
@@ -106,3 +106,9 @@ The accepted #44/#45 Galaxy measurements remain historical evidence for that sou
 - Preview exporter passed and generated nine annotated sheets plus metadata. Landscape/portrait sheets were visually inspected for staging, visible host, greeting/gift variation and stable poster; [review artifacts/provenance](../Research/Art/M8/Scene-contract-v1/README.md).
 - Dart format check passed for all nine changed/new Dart files; `git diff --check` passed.
 - No native source/dependency change, Android build, tablet installation, fresh sustained trial or iOS device test was performed for this contract extraction. Those are not inferred from prior winter measurements.
+
+## PR #59 review and final validation — 16 December 2026
+
+The review reproduced a compatibility defect: an overlay requesting only ground/gift context could pass while an artwork-space base host was cropped from the viewport. The failing regression now passes because host visibility is mandatory whenever viewport compatibility is checked. Frozen preset skin/lighting identities use explicit mappings, and finite role poses now consume their shared timeline definitions instead of duplicating the action selection in the painter helper.
+
+Final whole-workspace Flutter analysis passed. All **24** affected contract/winter/rig/lifecycle/presentation/media tests passed, including dense finite-role endpoint/precedence checks and the cropped-host regression. The preview exporter passed; all nine PNGs are byte-identical to the previously reviewed sheets and the generated metadata is unchanged. Canonical Git-blob source hashes were refreshed in the provenance inventory. Formatting and whitespace checks passed. No blocking review findings remain in this scoped change. No GitHub CI checks are configured for this PR; local validation is recorded above. M6 and the separate #54/#55/#56 gates remain unchanged.
