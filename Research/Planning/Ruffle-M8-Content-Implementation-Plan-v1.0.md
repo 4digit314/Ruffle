@@ -4,6 +4,8 @@
 
 # M8 content implementation plan
 
+Current scope update, 16 December 2026: the owner deferred all iOS work indefinitely, with no provisioning planned. See the [deferral record](../../docs/ios-deferral.md) and [non-iOS closeout](../../docs/m8-closeout.md). The approved historical plan below is retained; physical iPad #56 remains open/Blocked and is not an active delivery commitment. M6 remains separate.
+
 16 December implementation update: the original winter foundation has been extended with the working articulated host, skippable six-second intro and three-second acknowledgement celebration while completing #44/#45. [Rig review](../Art/M8/Host/Rig-review-v1/README.md) and [memory investigation #57](https://github.com/4digit314/Ruffle/issues/57) record the owner-approved implemented artwork and the completed passing 30-minute hybrid memory screen; [delivery acceptance](../../docs/m8-delivery-acceptance.md) records the explicit finalization instruction for #44/#45. The original delivery sequencing below is retained as the approved baseline; it does not mark those gates passed or move work into M6.
 
 15 December 2026. Parent: [RUFFLE-ME-M8-01, #43](https://github.com/4digit314/Ruffle/issues/43). Milestone: [RUFLE-M8](https://github.com/4digit314/Ruffle/milestone/8). This is separate from M6. The owner has authorised starting winter; the owner has approved the wider catalogue and work-item breakdown below for board publication. No M6 acceptance claim or delivery date is added.

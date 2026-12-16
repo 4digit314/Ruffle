@@ -75,3 +75,7 @@ With the local toolchains from [M1](m1-toolchain-baseline.md) configured, the su
 The three-renderer check requires the local archived #43 lab matching `normal-renderers-source.json`, copied under this checkout's ignored `build` directory. Add `tool/m8_three_renderer_probe.dart.in` as its normal entry point and the report-persistence hook, build that isolated lab profile APK, then use `tool/run_m8_renderers.py --android-sdk <sdk> --lab <copy>`. The archive, APKs and raw logs stay local; source and artifact hashes identify the measured copy.
 
 No signed release/store/pilot acceptance or M6 sign-off is implied. Physical iPad validation remains #56; physical TalkBack remains a separate project gate as recorded in the root README. Reduced motion and 200% text checks do not replace screen-reader acceptance.
+
+## Subsequent scope and reproducibility update
+
+The owner subsequently deferred all iOS work indefinitely; see [deferral](ios-deferral.md). [M8 closeout](m8-closeout.md) publishes the original reference lab and a hash-checked preparation command, replacing the earlier requirement for a local-only archive. It also records a later shared safe-area control correction. The APK/source hashes and measurements above continue to identify their original measured runs. No rerun or new physical-device acceptance is implied. M6 remains separate.

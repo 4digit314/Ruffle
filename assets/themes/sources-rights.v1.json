@@ -63,11 +63,11 @@
         },
         {
           "path": "lib/features/media/presentation/winter_scene.dart",
-          "sha256": "76b22d1378430352855ba7311164f7c5cdff1904e5abf90c83263c9be3d84350"
+          "sha256": "310f451d5dee888d2c6110f4a1543d6d6abb2a281ef8bf633d26fd7db969c498"
         }
       ],
-      "sourceUTF8Bytes": 18448,
-      "sourceGzipBytes": 5494,
+      "sourceUTF8Bytes": 18638,
+      "sourceGzipBytes": 5547,
       "entries": 3,
       "basePresets": 3,
       "thumbnailBytes": 71463,

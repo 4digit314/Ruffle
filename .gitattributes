@@ -1,0 +1,2 @@
+# Preserve historical lab byte identities; recognize retained CRLF as line endings.
+experiments/winter_lab/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
