@@ -207,21 +207,25 @@ class _WinterSceneState extends State<WinterScene> with WidgetsBindingObserver {
           ),
         ),
         if (!static)
-          Positioned(
-            left: 12,
-            top: 12,
-            child: ValueListenableBuilder<bool>(
-              valueListenable: time.introVisible,
-              builder: (context, visible, child) => visible
-                  ? TextButton(
-                      onPressed: time.skipIntro,
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        backgroundColor: const Color(0x55202c39),
-                      ),
-                      child: const Text('Skip intro'),
-                    )
-                  : const SizedBox.shrink(),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: time.introVisible,
+                  builder: (context, visible, child) => visible
+                      ? TextButton(
+                          onPressed: time.skipIntro,
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            backgroundColor: const Color(0x55202c39),
+                          ),
+                          child: const Text('Skip intro'),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ),
             ),
           ),
       ],

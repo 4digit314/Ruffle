@@ -4,6 +4,10 @@ An offline raffle app for Android and iOS tablets, with encrypted local storage,
 
 The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). M5 media and presentation implementation is complete for the agreed local/Galaxy batch in [PR #41](https://github.com/4digit314/Ruffle/pull/41), covering encrypted media imports, home/event playlists, frozen settings and committed-result presentation; its scoped acceptance evidence and later project gates are recorded below. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS and TalkBack validation are deferred for the current batch and remain separate project acceptance gates. CI is excluded from this batch.
 
+## Current delivery scope
+
+All iOS work is indefinitely deferred by owner instruction; no iOS provisioning is planned. Issues #4, #24-#26 and #56 remain open/Blocked, with their original acceptance retained. See the [deferral record](docs/ios-deferral.md). The [M8 non-iOS closeout](docs/m8-closeout.md) records the delivered approved library, Galaxy evidence and final safe-area/reproducibility corrections. M6 remains separately tracked and is not completed by M8. Older per-pack references below describe their delivery-time gates.
+
 ## Design and delivery plan
 
 - [Architecture research](Research/Architecture/Ruffle-Architecture-Research-v1.1.md)

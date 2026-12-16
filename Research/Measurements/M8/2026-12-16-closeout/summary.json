@@ -1,0 +1,82 @@
+{
+  "scope": "M8 non-iOS closeout release package; build only, no install/device or M6 acceptance. Existing provisional identity and debug release signing. Historical #55 sustained APK is distinct.",
+  "baseCommit": "93d8fba7eb3da0f8a4513edcaaeadaa3c589536b",
+  "apkBytes": 74074615,
+  "apkSha256": "d3cb1d0fb81d1728a4b533ce4f9c4ac5e0d03b64b66bdfdb93a9763e87c1ab2d",
+  "baselineAPKBytes": 67846858,
+  "baselineAPKSha256": "8f69de0d2dcb2eb490b48ed62e8b6d5ba3eced7c67e96d10ad001497311ab569",
+  "previousLibraryAPKBytes": 74074615,
+  "previousLibraryAPKSha256": "e7bbd4dede0c7e93770376a33aeb5fdf9d91065ff25ac398a8b8ec5adebf9336",
+  "growthFromPreLibraryBaselineBytes": 6227757,
+  "changeFromPreviousLibraryAPKBytes": 0,
+  "libraryFiles": 194,
+  "posterChoices": 191,
+  "libraryCompressedBytes": 4043713,
+  "libraryUncompressedBytes": 4208320,
+  "allCurrentLibraryFilesMatch": true,
+  "all191ApprovedPostersByteIdentical": true,
+  "existingMediaByteIdentical": true,
+  "nativeAndDexFilesCompared": 13,
+  "nativeAndDexFilesByteIdentical": 10,
+  "nativeBuildIdOnlyDifferences": [
+    {
+      "entry": "lib/arm64-v8a/libdartjni.so",
+      "bytes": 131944,
+      "changedBytes": 20,
+      "changedSection": ".note.gnu.build-id",
+      "allOtherBytesIdentical": true,
+      "currentSha256": "1cb5ff2f7f9c06bed0cd4259d35529146961e2bac5eb55d1f8726a4317e5d63a",
+      "previousSha256": "ee83311ff5e712a0b72e441af653e5861dca78f2ea2c06a0f0d45488d44d6ce3"
+    },
+    {
+      "entry": "lib/armeabi-v7a/libdartjni.so",
+      "bytes": 82048,
+      "changedBytes": 20,
+      "changedSection": ".note.gnu.build-id",
+      "allOtherBytesIdentical": true,
+      "currentSha256": "f44a54d38d66904859ec08582ccbb913447c3e072115cfde8de27965dc58dcbf",
+      "previousSha256": "5aa4ad2fb6bad752591afc3b9fb7b6e8d56c37b167c1c1407b172a9bb6125a67"
+    },
+    {
+      "entry": "lib/x86_64/libdartjni.so",
+      "bytes": 117256,
+      "changedBytes": 20,
+      "changedSection": ".note.gnu.build-id",
+      "allOtherBytesIdentical": true,
+      "currentSha256": "f0697e2d57b9325ea5d628252e32473842c138f1b34f83a17c176c8dbf803763",
+      "previousSha256": "69a72c98eb08e3a3318401a6d8d0c8e027131f6f1dab8ae47254c5ce1f1fb743"
+    }
+  ],
+  "archivedLabNotBundled": true,
+  "limitsBytes": {
+    "libraryCompressed": 6291456,
+    "apkGrowth": 8388608,
+    "apkTotal": 83886080
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "applicationHostTests": 316,
+    "standaloneArchiveAnalysis": "passed",
+    "standaloneArchiveFlutterTests": 3,
+    "standaloneArchiveMotionTests": 2,
+    "safeAreaFamilies": 8,
+    "safeAreaViewportSizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        400,
+        768
+      ]
+    ],
+    "textScale": 2,
+    "hashCheckedMeasuredSourceReplay": "passed",
+    "ios": "deferred; no build or device validation",
+    "m6": "separate; no M6 operations"
+  }
+}
