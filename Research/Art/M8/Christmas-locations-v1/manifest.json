@@ -1,0 +1,688 @@
+{
+  "workItem": "RUFFLE-ME-M8-11",
+  "contractVersion": 1,
+  "artApproval": "Owner approved the five Christmas/location compositions and all four lighting options on 16 December 2026 and explicitly authorised commit, push and a PR for #53.",
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "daylight",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 133376,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "daylight",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 133376,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "sunset",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 157664,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "sunset",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 157664,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "earlyEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 156656,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "earlyEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 156656,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "lateEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 158912,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.london",
+      "base": "ruffle.britain.v1.tower-bridge",
+      "overlay": "ruffle.christmas-overlay.v1.london",
+      "lighting": "lateEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 158912,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "daylight",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 153632,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "daylight",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 153632,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "sunset",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 168472,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "sunset",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 168472,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "earlyEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 167296,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "earlyEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 167296,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "lateEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 169928,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.tallinn",
+      "base": "ruffle.estonia.v1.old-town-square",
+      "overlay": "ruffle.christmas-overlay.v1.tallinn",
+      "lighting": "lateEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 169928,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "daylight",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 168112,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "daylight",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 168112,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "sunset",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 213768,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "sunset",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 213768,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "earlyEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 212760,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "earlyEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 212760,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "lateEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 215016,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.copenhagen",
+      "base": "ruffle.denmark.v1.nyhavn-canal",
+      "overlay": "ruffle.christmas-overlay.v1.copenhagen",
+      "lighting": "lateEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 215016,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "daylight",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 224056,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "daylight",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 224056,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "sunset",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 258304,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "sunset",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 258304,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "earlyEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 257128,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "earlyEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 257128,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "lateEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 259760,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.france",
+      "base": "ruffle.france.v1.loire-chateau",
+      "overlay": "ruffle.christmas-overlay.v1.france",
+      "lighting": "lateEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 10,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 259760,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "daylight",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 179992,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "daylight",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 179992,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "sunset",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 193240,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "sunset",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 193240,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "earlyEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 192064,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "earlyEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 192064,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "lateEvening",
+      "viewport": [
+        1280.0,
+        800.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 194696,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    },
+    {
+      "key": "ruffle.christmas-locations.v1.germany",
+      "base": "ruffle.germany.v1.munich-marienplatz",
+      "overlay": "ruffle.christmas-overlay.v1.germany",
+      "lighting": "lateEvening",
+      "viewport": [
+        800.0,
+        1280.0
+      ],
+      "compatibility": [],
+      "particles": 0,
+      "ownedPictures": 9,
+      "overlayPictures": 1,
+      "approximatePictureCommandBytes": 194696,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304
+    }
+  ]
+}
