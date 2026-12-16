@@ -1,0 +1,539 @@
+{
+  "workItem": "RUFFLE-ME-M8-11",
+  "milestone": "RUFLE-M8",
+  "base": "6d0cddd64feefe1be984fa3904568e90ce8cc562",
+  "sourceState": "Owner-approved Christmas/location composition artwork, lighting and code for #53. Existing location artwork and host approvals remain unchanged. Production packaging #54; M6 separate.",
+  "artApproval": "Owner approved the five Christmas/location compositions and all four lighting options on 16 December 2026 and explicitly authorised commit, push and a PR for #53.",
+  "rights": "Original procedural Ruffle artwork/code. Reuses unchanged approved location painters and host rig; new tree/bauble/gift/festoon geometry follows original Christmas visual vocabulary. No downloaded photos/graphics, tracing, copied TV graphics/music, stock assets, private portraits or new branded media. Local Segoe UI used only for review labels; font bytes not distributed. No new architecture/cultural claims; inherited base drawings remain interpretive.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 25159,
+    "runtimeSourceGzipBytes": 6562,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 11675684,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPicturesMaximum": 10,
+    "approximatePictureCommandBytesRange": [
+      133376,
+      259760
+    ],
+    "costBoundary": "Source gzip is not compiled APK cost. Reuses one existing base artwork/host; maximum 9 base pictures plus 1 overlay. Picture estimates exclude process/GPU/compositor costs. No fresh APK or sustained device measurements."
+  },
+  "validation": {
+    "flutterAnalysis": "passed, no issues",
+    "relevantTestsPassed": 122,
+    "compositionTestsPassed": 14,
+    "previewExporter": "passed; 67 PNGs and five complete 120-frame / 60-second GIFs",
+    "coverage": "all five bases, four lighting options, landscape/portrait/split role sheets; quiet/host/musician transparency, loop seam, bounded caches, reveal/lifecycle/failure/rapid-switch/static/celebration checks",
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+  },
+  "references": [
+    {
+      "path": "Research/Art/M8/Christmas-v2/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/Britain-v2/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v2/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/Denmark-v2/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/France-v1/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/Germany-v1/provenance.json",
+      "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+    },
+    {
+      "path": "Research/Art/M8/Host/Rig-review-v1/README.md",
+      "use": "Unchanged approved one-host rig."
+    },
+    {
+      "path": "docs/m8-scene-contract-v1.md",
+      "use": "Finalized version-1 compatibility and timeline rules."
+    }
+  ],
+  "sources": [
+    {
+      "path": "lib/features/media/application/christmas_location_theme.dart",
+      "sha256": "3d9fa8e44fa79c47efd71d515304c6025816d7cb0dd1742815ae13b659e7d8c0",
+      "ownership": "new composition"
+    },
+    {
+      "path": "lib/features/media/presentation/christmas_location_artwork.dart",
+      "sha256": "96e220e439c38bfc2972ee6d9aa684d995292ee6fc9304a3adc8cb2349616813",
+      "ownership": "new composition"
+    },
+    {
+      "path": "lib/features/media/presentation/christmas_location_scene.dart",
+      "sha256": "bd82a0563bea3194eea50adee015fb38dc8ab565c9d5dd7e887ef598e0d8b8ae",
+      "ownership": "new composition"
+    },
+    {
+      "path": "tool/christmas_location_review.dart",
+      "sha256": "76388af52d475e1cb1fd67173a809f4038b50a19e7ec62f369fad7a54bcfa167",
+      "ownership": "new composition"
+    },
+    {
+      "path": "tool/christmas_location_preview_test.dart",
+      "sha256": "5159253fd92a49d9e7b1ce775bedb8fdb6b9793b6ff07cb4d13790b65af7fea5",
+      "ownership": "new composition"
+    },
+    {
+      "path": "test/christmas_location_test.dart",
+      "sha256": "ed160b2e57c08a9b0c93b2a9bb54a4be2dab0d22d412fe023de7466a8d033792",
+      "ownership": "new composition"
+    },
+    {
+      "path": "lib/features/media/application/britain_theme.dart",
+      "sha256": "4447a46334ecca8fbf116262cdf39415f93a2f1661e1a578275fd52ccf9c4395",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/britain_artwork.dart",
+      "sha256": "13c248a7c37113c2f55deee388a56a8fcfc7a930a881c134255b155391bf3ce3",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/estonia_theme.dart",
+      "sha256": "71d2da921d04a4f3f9f6770bb27b8eaa8989be5598ff422cebb57eaa98d48979",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/estonia_artwork.dart",
+      "sha256": "54c055d4315fd9f85f46d432b70d143ee6260167e0a5208a4376aaaa4bab0534",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/denmark_theme.dart",
+      "sha256": "321b1c6d719d9062f2d94b222629a35144fcb91b203092276f1479438d0fdea3",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/denmark_artwork.dart",
+      "sha256": "170ad544799ef1dc6f11110981aebb2da4c30ca7776911a719eb0cd4a582b1f0",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/france_theme.dart",
+      "sha256": "4ebdbdeecf99308696fe08c068df4fb88d6801dbb914090cba0686023093bfd6",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/france_artwork.dart",
+      "sha256": "134b120e5acae62d677696a1b0826fb6f1b536152016109fe1d13e48fb3a3986",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/germany_theme.dart",
+      "sha256": "db5782196fb6fbcb0335946b17854cc6a7c3d06f46bd2e317e545316a9312c15",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/germany_artwork.dart",
+      "sha256": "04f70da4ad2edfe66903a3e9d90d2dd6fd6bf770516e9750cfb1f2cd8d72834c",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/christmas_theme.dart",
+      "sha256": "a07d2c4904ede6f971da51f8358847113c8225486d9b7e5df39e0a8d71a23f2a",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/christmas_artwork.dart",
+      "sha256": "2931fd5e5ee22d754697d043444fdc6632b258422040e20a32252ab3de321e3e",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b",
+      "ownership": "unchanged approved dependency / visual reference"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d",
+      "ownership": "unchanged approved dependency / visual reference"
+    }
+  ],
+  "exports": [
+    {
+      "path": "copenhagen-320x400.png",
+      "bytes": 85711,
+      "sha256": "23d26d8ab8b45072962cbb3fd39b54dd5444f702a21da21725031311ce505378"
+    },
+    {
+      "path": "copenhagen-400x640.png",
+      "bytes": 118948,
+      "sha256": "760ea78a3af800dd2b0a1ef75aa2b46896684df935147818c7d0fb9cbf7d7e76"
+    },
+    {
+      "path": "copenhagen-640x400.png",
+      "bytes": 150899,
+      "sha256": "4f5c204fcd82394e05b860dce64ec5c06fabe1fe92ace299114432d69fa4507e"
+    },
+    {
+      "path": "copenhagen-christmas-review.gif",
+      "bytes": 412422,
+      "sha256": "217d5c352ef085f148979e6ebf48187e5c5b680983539148f2f13119d56fd891"
+    },
+    {
+      "path": "france-320x400.png",
+      "bytes": 86413,
+      "sha256": "96c01ed1296f1729edf5a17496557a883f6552e8eb4c177ae5860bae1bf28a34"
+    },
+    {
+      "path": "france-400x640.png",
+      "bytes": 121570,
+      "sha256": "b237c17991c51ffa9662e0b616fd34c63510fa7d8be2ef3079a0843d6d8fb8f8"
+    },
+    {
+      "path": "france-640x400.png",
+      "bytes": 142999,
+      "sha256": "1bd4df0f23a4b0b161aa7a4ffdb6f21bcb299909103bc823cc8b0cc3e636a88e"
+    },
+    {
+      "path": "france-christmas-review.gif",
+      "bytes": 324651,
+      "sha256": "695e18f0be804c5e698ae4fca754b1569be3e7b499650454bd98082d82bf31c2"
+    },
+    {
+      "path": "germany-320x400.png",
+      "bytes": 84716,
+      "sha256": "4e87e92b4bbb83d689bc983d4d9cbe7fa06f97e96f436b23b27cee41f364a93c"
+    },
+    {
+      "path": "germany-400x640.png",
+      "bytes": 116808,
+      "sha256": "52200632f62711aaf110e521e75bddabcaa6c3f9684097c829108d87e7f700cf"
+    },
+    {
+      "path": "germany-640x400.png",
+      "bytes": 147841,
+      "sha256": "7dd407d3565634484e9abcd4aee6519976abe67b02028a170c7e14a46b47c955"
+    },
+    {
+      "path": "germany-christmas-review.gif",
+      "bytes": 339426,
+      "sha256": "d1011684ae9f3009753d2966f056a8830ce30d73fd6559ba7166340bc30effcd"
+    },
+    {
+      "path": "lighting-copenhagen-400x640.png",
+      "bytes": 200056,
+      "sha256": "c46f86223ed31fdc668d0f668c5f9410e48f6c45d487b1b4c5a4de7265850836"
+    },
+    {
+      "path": "lighting-copenhagen-640x400.png",
+      "bytes": 262091,
+      "sha256": "a6791db0da9054356df7daa84153b7cf4f1c3386bf58c34bd21bba13159e5077"
+    },
+    {
+      "path": "lighting-france-400x640.png",
+      "bytes": 215048,
+      "sha256": "ef25be1921174524c7b5c0d3df1e1fc5ea67f4a92e1529f9278af0653a8da674"
+    },
+    {
+      "path": "lighting-france-640x400.png",
+      "bytes": 255770,
+      "sha256": "58dd32820467f3029707c3c1a3d2a407d4a1d231081bd52658f56e987ccdc5e2"
+    },
+    {
+      "path": "lighting-germany-400x640.png",
+      "bytes": 205591,
+      "sha256": "5f355ad8532febe00c6c43cc7b828fb738edf91ef5b5bda12064a640d42e5db4"
+    },
+    {
+      "path": "lighting-germany-640x400.png",
+      "bytes": 261237,
+      "sha256": "510837e76e5c4d3754b98a59fe414ff21cdb493242f61c0bc9eb357e703f80a3"
+    },
+    {
+      "path": "lighting-london-400x640.png",
+      "bytes": 177425,
+      "sha256": "9877997e219848bff2d43ab8b27c524e49499ebf1989063905b8717bd397325b"
+    },
+    {
+      "path": "lighting-london-640x400.png",
+      "bytes": 217519,
+      "sha256": "aef11150ed7cdc1b672b1ea106ec05ee85612175cef4d8dec99cd109d396a141"
+    },
+    {
+      "path": "lighting-tallinn-400x640.png",
+      "bytes": 178767,
+      "sha256": "2060aa86113066d9f1dd78bbcdb76f830744262b5dab9fef4d3999280e5edef0"
+    },
+    {
+      "path": "lighting-tallinn-640x400.png",
+      "bytes": 219032,
+      "sha256": "c4160fd06742ed1fb7a5ec947c5a6cb92812ebdbfeab4df4a44d8b05a7cbfeaa"
+    },
+    {
+      "path": "london-320x400.png",
+      "bytes": 80215,
+      "sha256": "0a5a42403743666b560e905e22c56ea0a680f3ae1b57e30bbb2bb87674ae5e9e"
+    },
+    {
+      "path": "london-400x640.png",
+      "bytes": 113429,
+      "sha256": "a68186719850e4c4668c4b72134ac95e5d0d74d69c28ab7d9dc64bb779c77dc8"
+    },
+    {
+      "path": "london-640x400.png",
+      "bytes": 133989,
+      "sha256": "beea0d3b2810b060b5615c857d8594363756c52f7432961b4db9d3ce0f93af3c"
+    },
+    {
+      "path": "london-christmas-review.gif",
+      "bytes": 492149,
+      "sha256": "a07a12483315d9f1a92073519566794d8eda4b99e84b1895b235e46e49ca46e0"
+    },
+    {
+      "path": "overview-landscape.png",
+      "bytes": 172274,
+      "sha256": "7490a9208334e244743da29e5283f47e1ad99a216a69c06140116706a8e53826"
+    },
+    {
+      "path": "overview-portrait.png",
+      "bytes": 136079,
+      "sha256": "a8ac3552578e5a674ac5cd65a3c73f46fc0d6bd54aa567b6f5e2d59883c597e3"
+    },
+    {
+      "path": "poster-copenhagen-daylight-1280x800.png",
+      "bytes": 153904,
+      "sha256": "f16c509084640ca160d90d95ae96ae967a9f5279cdc539bd546cf98b04652815"
+    },
+    {
+      "path": "poster-copenhagen-daylight-800x1280.png",
+      "bytes": 129346,
+      "sha256": "356614c6097090ceea7f3d35cef9c94673f687653b0bfd328047e89d6d6a25ff"
+    },
+    {
+      "path": "poster-copenhagen-earlyEvening-1280x800.png",
+      "bytes": 156587,
+      "sha256": "b70e7295f4c7395d24a71990f916c43cb6b95e1bb922763f8758024f06f7658e"
+    },
+    {
+      "path": "poster-copenhagen-earlyEvening-800x1280.png",
+      "bytes": 116246,
+      "sha256": "3bd362d206ea1a4a4181ddfb749801ab20138f29728ea7a3b734c41a99537146"
+    },
+    {
+      "path": "poster-copenhagen-lateEvening-1280x800.png",
+      "bytes": 155232,
+      "sha256": "71bbd0c04e07dd35a19520af72162cb577856aea622246a5325ca95041a75e5b"
+    },
+    {
+      "path": "poster-copenhagen-lateEvening-800x1280.png",
+      "bytes": 115336,
+      "sha256": "355f58673fb8158f2e4453baaafefd86e22a855ce4b8b678b03a65ad7195f722"
+    },
+    {
+      "path": "poster-copenhagen-sunset-1280x800.png",
+      "bytes": 192266,
+      "sha256": "3862f3a8f85d526174cfd5397564a1b19ae3e20e4533792d1412ff67d165d595"
+    },
+    {
+      "path": "poster-copenhagen-sunset-800x1280.png",
+      "bytes": 155747,
+      "sha256": "3a5e572c8efaa693997ce98dcdeeb9b77aad906d1a8314d43183c89711e0e41f"
+    },
+    {
+      "path": "poster-france-daylight-1280x800.png",
+      "bytes": 151517,
+      "sha256": "c68455885ce0123719949d20d3faea99e96e9eff8044e54acd01dd4875907d0b"
+    },
+    {
+      "path": "poster-france-daylight-800x1280.png",
+      "bytes": 137310,
+      "sha256": "019185662bbf3792915e1df4f33b387b4788e70a4fb07d64b96e64ab7b0243c2"
+    },
+    {
+      "path": "poster-france-earlyEvening-1280x800.png",
+      "bytes": 151283,
+      "sha256": "0b9ad32b4a763c6eace08756c2e1befbe0b6f77544fe5942b43af9d7d1475750"
+    },
+    {
+      "path": "poster-france-earlyEvening-800x1280.png",
+      "bytes": 122548,
+      "sha256": "64f3879cb29b51bd604ef600a1de24408bb401f218dddcb9533e4575dc7a8119"
+    },
+    {
+      "path": "poster-france-lateEvening-1280x800.png",
+      "bytes": 150634,
+      "sha256": "b932097e56cc7242d308ab497dc940130adca204ffbd40011b12cda48a01026a"
+    },
+    {
+      "path": "poster-france-lateEvening-800x1280.png",
+      "bytes": 122021,
+      "sha256": "28d09c8a3c987e6e7ef89c6d4dcbe8395b9c4e4d50bedaeb7a8adb3d30206a8d"
+    },
+    {
+      "path": "poster-france-sunset-1280x800.png",
+      "bytes": 191513,
+      "sha256": "d3c741da1e11e24dff89270868d4f17ed1061aaf155894867212ac6f77dfb969"
+    },
+    {
+      "path": "poster-france-sunset-800x1280.png",
+      "bytes": 164062,
+      "sha256": "0016267cb3f1625597be3f35dbc48ab146a18b1f0577fa80487217e37d05f338"
+    },
+    {
+      "path": "poster-germany-daylight-1280x800.png",
+      "bytes": 173519,
+      "sha256": "2f95ef316a13e7f83db58b6ccc0147a86458378e4739e8e4b3ec2a0b67fe5b2b"
+    },
+    {
+      "path": "poster-germany-daylight-800x1280.png",
+      "bytes": 137665,
+      "sha256": "7436757fdabdfa1e0fe3cd3fc3251dff41c3a61e8742ba03fe0b07eb552c7c6d"
+    },
+    {
+      "path": "poster-germany-earlyEvening-1280x800.png",
+      "bytes": 142324,
+      "sha256": "52d195ca06aac5ed7784bac7729829f4e28d3b789f2b70e3039e85cb0df2db4c"
+    },
+    {
+      "path": "poster-germany-earlyEvening-800x1280.png",
+      "bytes": 109765,
+      "sha256": "41a791b8cd8472e27df9011d3ee851dfa5fa2268baf39f58e223b8fe5147feb0"
+    },
+    {
+      "path": "poster-germany-lateEvening-1280x800.png",
+      "bytes": 140200,
+      "sha256": "9867ecf734c90ea3cb24e282002602c7793186ec000a5b4dac170c7d24d8e473"
+    },
+    {
+      "path": "poster-germany-lateEvening-800x1280.png",
+      "bytes": 109530,
+      "sha256": "3f363f1c2cda1fd1409f7f9b4e767a116140948871a935875abb67dafcf67697"
+    },
+    {
+      "path": "poster-germany-sunset-1280x800.png",
+      "bytes": 183299,
+      "sha256": "c7f674af43ce558c17cf3671ce5e5bf4c4352e6d6524c69d6ee4673342bff328"
+    },
+    {
+      "path": "poster-germany-sunset-800x1280.png",
+      "bytes": 156097,
+      "sha256": "95a05e4590e4c2490347193416ea195ac2cc2c981fe57d8b86803b8996999294"
+    },
+    {
+      "path": "poster-london-daylight-1280x800.png",
+      "bytes": 138979,
+      "sha256": "aaf32db15533a6d4ae9edf9f0315fdf5eac3d4a8dbf3e337c162a509b37bf25e"
+    },
+    {
+      "path": "poster-london-daylight-800x1280.png",
+      "bytes": 119678,
+      "sha256": "2bec8faeb22e20e691e7c21de2947dd913e0275b9f75feb27b6579c7532ba217"
+    },
+    {
+      "path": "poster-london-earlyEvening-1280x800.png",
+      "bytes": 128831,
+      "sha256": "ebf218866b7e9750af244d030f96dbe75c6b0cbae8084a7d0f84148057b8279c"
+    },
+    {
+      "path": "poster-london-earlyEvening-800x1280.png",
+      "bytes": 100590,
+      "sha256": "c0fab39105cd3fe68e7edc665c67626b9b80e0fbe937804eb1b0085b4f50fb07"
+    },
+    {
+      "path": "poster-london-lateEvening-1280x800.png",
+      "bytes": 127538,
+      "sha256": "9866795358aedf4534bb48141e83e9a50e05e684ba9d26b698f82faaf470a2ce"
+    },
+    {
+      "path": "poster-london-lateEvening-800x1280.png",
+      "bytes": 99053,
+      "sha256": "8446d5e4fea16a1dd71790a1f717c0f3026383c6cd51dea4ef10aaf12a782996"
+    },
+    {
+      "path": "poster-london-sunset-1280x800.png",
+      "bytes": 166918,
+      "sha256": "6d0cb67cc897bf666bedc520d9447306c0c70d6f7b0b18abeacca91ca1a9a474"
+    },
+    {
+      "path": "poster-london-sunset-800x1280.png",
+      "bytes": 143206,
+      "sha256": "939fbc3e05a7e6c85d77bef26f6dcc966b0ecb05c5bbae23743a82f97777d015"
+    },
+    {
+      "path": "poster-tallinn-daylight-1280x800.png",
+      "bytes": 142782,
+      "sha256": "e2146c1545f9dd26b5b707c964a150de283ccc14a3e0caeb25a0a51326a36039"
+    },
+    {
+      "path": "poster-tallinn-daylight-800x1280.png",
+      "bytes": 121926,
+      "sha256": "fddc6a7ede945f52e2b9f77d903cd1cd982ccf3fef86c1171a2f7be52d2ecd3a"
+    },
+    {
+      "path": "poster-tallinn-earlyEvening-1280x800.png",
+      "bytes": 131010,
+      "sha256": "8c7e48c01e0926a2019da56a727ebbd70e24da8e0dea18e895614b1117db44c8"
+    },
+    {
+      "path": "poster-tallinn-earlyEvening-800x1280.png",
+      "bytes": 102632,
+      "sha256": "39be0ebab832c891582254b6fa900f37b6ecdf2b5a72e7940dfbe4d0ec42ab6f"
+    },
+    {
+      "path": "poster-tallinn-lateEvening-1280x800.png",
+      "bytes": 130412,
+      "sha256": "9e92e9a61db3867277352f1abf2a6288d5b28847cba95b0845d16b47d912d182"
+    },
+    {
+      "path": "poster-tallinn-lateEvening-800x1280.png",
+      "bytes": 102294,
+      "sha256": "1c700a0b2de3c34bb2402d81c18ea6083c02457aaa8d4ad6e241a4685366c2b8"
+    },
+    {
+      "path": "poster-tallinn-sunset-1280x800.png",
+      "bytes": 168882,
+      "sha256": "0eff001aaa8150bec2560fc918676a24a526ab6d2900cd036dd2640c98e0f22f"
+    },
+    {
+      "path": "poster-tallinn-sunset-800x1280.png",
+      "bytes": 146159,
+      "sha256": "252826f05e0ddee4de6ff9a200a608c5da04ee68b9529761b3c2d0f1be2eb07d"
+    },
+    {
+      "path": "tallinn-320x400.png",
+      "bytes": 73969,
+      "sha256": "dcc11f5747ab729725113d497c4a99899e963dfbf7f4f760f257168ede763a11"
+    },
+    {
+      "path": "tallinn-400x640.png",
+      "bytes": 103674,
+      "sha256": "94be6ece9fb4b2acb771cb9af1e0bf357a565e77a1c2e0c187e360d2a40558ce"
+    },
+    {
+      "path": "tallinn-640x400.png",
+      "bytes": 126517,
+      "sha256": "5d757e4b3a946cf0023f55630b466d776d55df53d77d4693aeb9d2b9cc09b697"
+    },
+    {
+      "path": "tallinn-christmas-review.gif",
+      "bytes": 329608,
+      "sha256": "7213ae14d74182044586f337f7feb99e04921292421b520521b1e112a11b0acf"
+    }
+  ]
+}
