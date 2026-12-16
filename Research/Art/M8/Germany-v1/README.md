@@ -53,8 +53,15 @@ The host keeps his approved proportions and joint artwork. The observation deck 
 
 ## Validation and cost boundary
 
-Final Flutter analysis and **107 relevant tests passed: 17 Germany + 90 merged M8 regressions**. Exporter passed; all 106 PNGs and three 60-second GIFs have exact hashes. Seams, cache replacement/disposal, lighting/reveal deferral, lifecycle/static fallback and narrow controls at 200% text are covered. Review exports fill their viewports; actual production control/home/event acceptance remains a packaging/device gate.
+Final Flutter analysis and **108 relevant tests passed: 18 Germany + 90 merged M8 regressions**. Exporter passed; all 106 PNGs and three 60-second GIFs have exact hashes. Seams, cache replacement/disposal, lighting/reveal deferral, lifecycle/static fallback and narrow controls at 200% text are covered. Review exports fill their viewports; actual production control/home/event acceptance remains a packaging/device gate.
 
-Runtime sources: **59,030 normalized UTF-8 bytes / 14,792 gzip bytes**. New bundled media: **0 bytes**. Review-only exports: **15,572,551 bytes**. Eight pictures: approximately **162,040-169,952 command bytes**. Host: **21 textures / 3,053,304 decoded bytes**. These exclude process/GPU/compositor costs and do not measure compiled APK size or sustained runtime performance.
+Runtime sources: **59,024 normalized UTF-8 bytes / 14,792 gzip bytes**. New bundled media: **0 bytes**. Review-only exports: **15,572,551 bytes**. Eight pictures: approximately **162,040-169,952 command bytes**. Host: **21 textures / 3,053,304 decoded bytes**. These exclude process/GPU/compositor costs and do not measure compiled APK size or sustained runtime performance.
 
 Production catalogue #54, Galaxy/native/sustained profiling #55 and physical iPad #56 remain separate gates. No build/install or M6 app/data operation occurred. The [approved M8 plan](../../../Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md) requires: “Commit only original approved artwork/code, sanitised aggregate evidence and redistribution manifests.” The owner approved this concrete German pack and its lighting options on 16 December 2026 and authorised commit/push/PR.
+
+
+## PR #69 review - 16 December 2026
+
+Review found that every German preset referenced a malformed provenance path. Corrected it to the real German redistribution manifest and added a regression that resolves and parses the manifest for every preset. That regression failed before the correction and now passes.
+
+Fresh Flutter analysis and all 108 relevant tests passed (18 Germany + 90 merged M8 regressions). The exporter passed and reproduced all 106 approved PNGs and all three complete 120-frame / 60-second GIFs byte-for-byte. Source hashes and source/gzip costs were refreshed; exact approved artwork/export hashes and cache costs remain unchanged. No unresolved blocking findings remain. Shared host/schema/clock, other packs and M6 files remain unchanged. Production #54-#56 gates stay separate.

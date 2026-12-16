@@ -177,7 +177,7 @@ final Map<GermanyPreset, ScenePreset> germanyContent = Map.unmodifiable({
       snowAllowed: false,
       particles: 0,
       compressedArtworkBytes: 0,
-      provenance: 'Resestuttgarth/Art/M8/Germany-v1/provenance.json',
+      provenance: 'Research/Art/M8/Germany-v1/provenance.json',
       renderers: const SceneRenderers(nativeEffectLayers: 0),
     ),
 });

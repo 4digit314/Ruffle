@@ -51,7 +51,7 @@ $env:RUFFLE_REVIEW_FONT = 'C:/Windows/Fonts/segoeui.ttf' # optional local label 
 flutter test --no-pub tool/germany_preview_test.dart
 ```
 
-Locked dependency restoration passed; dependencies/lockfile unchanged. Final Flutter analysis and **107 relevant tests passed: 17 Germany + 90 merged M8 regressions**. German coverage includes all definitions/catalogue isolation, every montage stage/dissolve and eight-hour deterministic repetition, approved host visibility/gift, bounded train route, actual rendered train visibility and loop seam, rendered montage seam, rendered deck support in three aspect ratios, bounded cache replacement/resize/disposal, all lighting variants/opaque edges/deterministic round trips, reveal-safe switching, pending host preparation disposal, pause/reveal/background/ticker/reduced motion, static preparation failure, intro skip, celebration/ambient continuity and narrow controls at 200% text.
+Locked dependency restoration passed; dependencies/lockfile unchanged. Final Flutter analysis and **108 relevant tests passed: 18 Germany + 90 merged M8 regressions**. German coverage includes all definitions/catalogue isolation, every montage stage/dissolve and eight-hour deterministic repetition, approved host visibility/gift, bounded train route, actual rendered train visibility and loop seam, rendered montage seam, rendered deck support in three aspect ratios, bounded cache replacement/resize/disposal, all lighting variants/opaque edges/deterministic round trips, reveal-safe switching, pending host preparation disposal, pause/reveal/background/ticker/reduced motion, static preparation failure, intro skip, celebration/ambient continuity and narrow controls at 200% text.
 
 The exporter passed: **106 PNGs** (24 role sheets, 64 full-size posters, 16 four-lighting comparisons and two labelled overviews), plus 360 motion frames under ignored `build/m8-germany-preview/`. Role sheets use landscape 640x400, portrait 400x640 and split 320x400. Full posters use 1280x800 and 800x1280 in every lighting. It checks opaque image-edge pixels and releases resources. Each `montage-frames/`, `berlin-frames/`, `cologne-frames/` contains 120 PNGs at 2 fps for 60 seconds. Encoding example, repeated for each sequence:
 
@@ -65,6 +65,13 @@ Live review: `flutter run -t tool/germany_review.dart` on an isolated developmen
 
 ## Cost and approval boundary
 
-Three runtime files: **59,030 normalized UTF-8 bytes / 14,792 gzip bytes**. New bundled media: **0 bytes**. Review-only 106 PNGs and three GIFs: **15,572,551 bytes**. Eight pictures: approximately **162,040-169,952 command bytes** across all lighting options. Host cache: **21 textures / 3,053,304 decoded bytes**. These exclude process/GPU/compositor costs; source gzip does not measure compiled APK size. No fresh APK delta, total library size or sustained runtime/thermal measurement is claimed.
+Three runtime files: **59,024 normalized UTF-8 bytes / 14,792 gzip bytes**. New bundled media: **0 bytes**. Review-only 106 PNGs and three GIFs: **15,572,551 bytes**. Eight pictures: approximately **162,040-169,952 command bytes** across all lighting options. Host cache: **21 textures / 3,053,304 decoded bytes**. These exclude process/GPU/compositor costs; source gzip does not measure compiled APK size. No fresh APK delta, total library size or sustained runtime/thermal measurement is claimed.
 
 The [approved M8 plan](../Research/Planning/Ruffle-M8-Content-Implementation-Plan-v1.0.md) requires: “Commit only original approved artwork/code, sanitised aggregate evidence and redistribution manifests.” The owner approved this concrete German pack and its lighting options on 16 December 2026 and authorised commit/push/PR. Issue #52 stays open, board In review. Production packaging/UI is #54, Galaxy/native compatibility and sustained profiling #55, physical iPad #56. No device build/install, event snapshot, assignment change or M6 app/data operation occurred.
+
+
+## PR #69 review - 16 December 2026
+
+Review found that every German preset referenced a malformed provenance path. Corrected it to the real German redistribution manifest and added a regression that resolves and parses the manifest for every preset. That regression failed before the correction and now passes.
+
+Fresh Flutter analysis and all 108 relevant tests passed (18 Germany + 90 merged M8 regressions). The exporter passed and reproduced all 106 approved PNGs and all three complete 120-frame / 60-second GIFs byte-for-byte. Source hashes and source/gzip costs were refreshed; exact approved artwork/export hashes and cache costs remain unchanged. No unresolved blocking findings remain. Shared host/schema/clock, other packs and M6 files remain unchanged. Production #54-#56 gates stay separate.

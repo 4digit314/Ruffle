@@ -7,7 +7,7 @@
   "rights": "Original procedural Ruffle artwork. Context references only; no downloaded photos/graphics, tracing, copied TV graphics/music, stock assets, private portraits, branded trains or third-party fonts in runtime. Local Segoe UI used only for review labels; font bytes not distributed. Architecture and attire are interpretive compressed drawings, not replicas or clearance claims. Original Bamberg painted shapes do not reproduce the facade frescoes.",
   "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
   "costs": {
-    "runtimeSourceUTF8Bytes": 59030,
+    "runtimeSourceUTF8Bytes": 59024,
     "runtimeSourceGzipBytes": 14792,
     "newBundledMediaBytes": 0,
     "reviewExportBytes": 15572551,
@@ -22,11 +22,12 @@
   },
   "validation": {
     "flutterAnalysis": "passed",
-    "relevantTestsPassed": 107,
-    "germanyTestsPassed": 17,
+    "relevantTestsPassed": 108,
+    "germanyTestsPassed": 18,
     "previewExporter": "passed, every composition in four fixed lighting options and landscape/portrait",
     "motion": "three 120-frame / 60-second GIFs; montage and Berlin sunset, Cologne early evening",
-    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates.",
+    "pr69Review": "Corrected malformed preset provenance path. New regression failed before the fix and passes after it. Fresh exporter reproduces all 106 approved PNGs and three full GIFs byte-for-byte; no artwork change."
   },
   "referencesChecked": "16 December 2026",
   "references": [
@@ -66,7 +67,7 @@
   "sources": [
     {
       "path": "lib/features/media/application/germany_theme.dart",
-      "sha256": "be54f11d40961da139f6d1335126d0e1115c0072ea19f7816281c92ad8b93056"
+      "sha256": "db5782196fb6fbcb0335946b17854cc6a7c3d06f46bd2e317e545316a9312c15"
     },
     {
       "path": "lib/features/media/presentation/germany_artwork.dart",
@@ -78,7 +79,7 @@
     },
     {
       "path": "test/germany_theme_test.dart",
-      "sha256": "6e4576345c0b4dc456de80c3f0b891676d3115146ee379125f61012e38f926d7"
+      "sha256": "97583fb861f14529560782395aca531abb44fa3d458d8f47a1b1b25a1251165c"
     },
     {
       "path": "tool/germany_review.dart",

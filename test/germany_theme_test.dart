@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +44,22 @@ void main() {
       }
     },
   );
+  test('every German preset resolves its redistribution manifest', () {
+    for (final preset in germanyContent.values) {
+      final file = File(preset.provenance);
+      expect(
+        file.existsSync(),
+        isTrue,
+        reason: '${preset.key} must resolve its provenance file',
+      );
+      final manifest =
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      expect(manifest['workItem'], 'RUFFLE-ME-M8-10');
+      expect(manifest['milestone'], 'RUFLE-M8');
+      expect(manifest['sources'], isNotEmpty);
+      expect(manifest['exports'], isNotEmpty);
+    }
+  });
   test(
     'seven montage cards have bounded dissolves and repeat across eight hours',
     () {
