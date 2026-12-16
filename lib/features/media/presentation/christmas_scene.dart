@@ -12,6 +12,7 @@ import 'christmas_artwork.dart';
 class ChristmasScene extends StatefulWidget {
   const ChristmasScene({
     this.preset = ChristmasPreset.tree,
+    this.timeOfDay = ChristmasTimeOfDay.lateEvening,
     this.paused = false,
     this.reducedMotion = false,
     this.revealing = false,
@@ -19,6 +20,7 @@ class ChristmasScene extends StatefulWidget {
     super.key,
   });
   final ChristmasPreset preset;
+  final ChristmasTimeOfDay timeOfDay;
   final bool paused, reducedMotion, revealing;
   final int celebration;
   @override
@@ -31,7 +33,8 @@ class _ChristmasSceneState extends State<ChristmasScene>
   final artwork = ChristmasArtwork();
   late ChristmasPreset preset;
   late List<WinterFlake> snow;
-  ChristmasPreset? pending;
+  late ChristmasTimeOfDay lighting;
+  ({ChristmasPreset preset, ChristmasTimeOfDay lighting})? pending;
   int previousFrame = 0;
   bool foreground = true;
 
@@ -39,6 +42,7 @@ class _ChristmasSceneState extends State<ChristmasScene>
   void initState() {
     super.initState();
     preset = widget.preset;
+    lighting = widget.timeOfDay;
     snow = christmasSnow(preset);
     WidgetsBinding.instance.addObserver(this);
     foreground =
@@ -68,9 +72,10 @@ class _ChristmasSceneState extends State<ChristmasScene>
     }
   }
 
-  void select(ChristmasPreset next) {
-    preset = next;
-    snow = christmasSnow(next);
+  void select(({ChristmasPreset preset, ChristmasTimeOfDay lighting}) next) {
+    preset = next.preset;
+    lighting = next.lighting;
+    snow = christmasSnow(next.preset);
     previousFrame = 0;
     time.reset();
   }
@@ -108,12 +113,12 @@ class _ChristmasSceneState extends State<ChristmasScene>
   @override
   void didUpdateWidget(ChristmasScene old) {
     super.didUpdateWidget(old);
-    if (widget.preset == preset) {
+    if (widget.preset == preset && widget.timeOfDay == lighting) {
       pending = null;
     } else if (widget.revealing || pending != null) {
-      pending = widget.preset;
+      pending = (preset: widget.preset, lighting: widget.timeOfDay);
     } else {
-      select(widget.preset);
+      select((preset: widget.preset, lighting: widget.timeOfDay));
     }
     if (old.celebration != widget.celebration) {
       time.celebrate();
@@ -150,6 +155,7 @@ class _ChristmasSceneState extends State<ChristmasScene>
                 snow,
                 time,
                 static: staticMode,
+                timeOfDay: lighting,
               ),
             ),
           ),
@@ -188,12 +194,14 @@ class ChristmasFramePainter extends CustomPainter {
     this.snow,
     this.time, {
     required this.static,
+    this.timeOfDay = ChristmasTimeOfDay.lateEvening,
   }) : super(repaint: time);
   final ChristmasArtwork artwork;
   final ChristmasPreset preset;
   final List<WinterFlake> snow;
   final WinterClock time;
   final bool static;
+  final ChristmasTimeOfDay timeOfDay;
   SceneRole get role => static
       ? SceneRole.poster
       : time.celebrationProgress != null
@@ -217,12 +225,14 @@ class ChristmasFramePainter extends CustomPainter {
     seconds,
     snow,
     ambientSeconds: ambientSeconds,
+    timeOfDay: timeOfDay,
   );
   @override
   bool shouldRepaint(ChristmasFramePainter old) =>
       old.artwork != artwork ||
       old.preset != preset ||
       old.static != static ||
+      old.timeOfDay != timeOfDay ||
       old.time != time ||
       old.snow != snow;
 }

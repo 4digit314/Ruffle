@@ -6,6 +6,49 @@ import 'scene_contract.dart';
 import 'winter_theme.dart';
 
 /// Approved authoring content; production catalogue packaging remains #54.
+/// Pack-local art direction; shared contract and role clocks stay unchanged.
+enum ChristmasTimeOfDay {
+  daylight('Daylight'),
+  sunset('Sunset'),
+  earlyEvening('Early evening'),
+  lateEvening('Late evening');
+
+  const ChristmasTimeOfDay(this.label);
+  final String label;
+  bool get lampsOn => this != daylight;
+  bool get isNight => this == lateEvening;
+  Color get skyTop => Color(switch (this) {
+    daylight => 0xffb8d2dc,
+    sunset => 0xff766c99,
+    earlyEvening => 0xff344969,
+    lateEvening => 0xff182940,
+  });
+  Color get horizon => Color(switch (this) {
+    daylight => 0xfff2e6c8,
+    sunset => 0xffefb283,
+    earlyEvening => 0xffc7a5a4,
+    lateEvening => 0xff52647c,
+  });
+  Color get ground => Color(switch (this) {
+    daylight => 0xffb3bd9e,
+    sunset => 0xffaa9c83,
+    earlyEvening => 0xff7c8583,
+    lateEvening => 0xff53636a,
+  });
+  Color get paving => Color(switch (this) {
+    daylight => 0xffccbea5,
+    sunset => 0xffc6a58c,
+    earlyEvening => 0xff939094,
+    lateEvening => 0xff64717d,
+  });
+  Color get materialTint => Color(switch (this) {
+    daylight => 0xffffffff,
+    sunset => 0xffffe2bf,
+    earlyEvening => 0xffc3c4db,
+    lateEvening => 0xff929ebc,
+  });
+}
+
 enum ChristmasPreset {
   tree(
     'ruffle.christmas.v1.tree-gifts',
