@@ -25,6 +25,7 @@ final class EstoniaArtwork {
   final _scenery = <EstoniaPreset, ui.Picture>{};
   final _effect = Paint();
   Size? _size;
+  EstoniaTimeOfDay? _lighting;
   bool _disposed = false;
   int sceneryBuilds = 0;
   int get pictureCount => _scenery.length + (_disposed ? 0 : 2);
@@ -42,16 +43,17 @@ final class EstoniaArtwork {
     return recorder.endRecording();
   }
 
-  void _prepareSize(Size size) {
+  void _prepareSize(Size size, EstoniaTimeOfDay lighting) {
     assert(!_disposed);
-    if (_size == size) return;
+    if (_size == size && _lighting == lighting) return;
     for (final p in _scenery.values) {
       p.dispose();
     }
     _scenery.clear();
     _size = size;
+    _lighting = lighting;
     for (final scene in estoniaLeaves) {
-      _scenery[scene] = _record((c) => _background(c, size, scene));
+      _scenery[scene] = _record((c) => _background(c, size, scene, lighting));
       sceneryBuilds++;
     }
   }
@@ -63,9 +65,10 @@ final class EstoniaArtwork {
     SceneRole role,
     double seconds, {
     double? ambientSeconds,
+    EstoniaTimeOfDay timeOfDay = EstoniaTimeOfDay.daylight,
   }) {
     if (size.isEmpty) return;
-    _prepareSize(size);
+    _prepareSize(size, timeOfDay);
     final world = role == SceneRole.poster ? 0.0 : ambientSeconds ?? seconds;
     c.save();
     c.clipRect(Offset.zero & size);
@@ -83,7 +86,7 @@ final class EstoniaArtwork {
           size.height * (.04 + (i ~/ columns) * (portrait ? .17 : .31)),
         );
         c.clipRect(Offset.zero & card);
-        _background(c, card, estoniaLeaves[i]);
+        _background(c, card, estoniaLeaves[i], timeOfDay);
         _motion(c, card, estoniaLeaves[i], 0);
         c.drawRect(
           Offset.zero & card,
@@ -144,7 +147,7 @@ final class EstoniaArtwork {
   }
 
   static double _unit(Size s) =>
-      math.min(s.shortestSide / 700, s.width * .46 / 440);
+      math.min(s.shortestSide / 700, s.width * .44 / 500);
   void _motion(Canvas c, Size s, EstoniaPreset scene, double seconds) {
     final t = seconds % 60;
     for (var i = 0; i < 3; i++) {
@@ -237,25 +240,20 @@ final class EstoniaArtwork {
     }
   }
 
-  static void _background(Canvas c, Size s, EstoniaPreset scene) {
-    c.drawRect(
+  static void _background(
+    Canvas c,
+    Size s,
+    EstoniaPreset scene,
+    EstoniaTimeOfDay lighting,
+  ) {
+    _sky(c, s, lighting);
+    c.saveLayer(
       Offset.zero & s,
       Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(0, s.height), const [
-          Color(0xffd9e3df),
-          Color(_paper),
-        ]),
-    );
-    final grain = Paint()..color = const Color(0x157b715c);
-    for (var i = 0; i < 100; i++) {
-      final x = ((i * 73) % 101) / 101 * s.width,
-          y = ((i * 29) % 97) / 97 * s.height;
-      c.drawLine(Offset(x, y), Offset(x + 6, y - 1), grain);
-    }
-    c.drawCircle(
-      Offset(s.width * .86, s.height * .16),
-      s.shortestSide * .04,
-      Paint()..color = const Color(0x99e2c47c),
+        ..colorFilter = ColorFilter.mode(
+          lighting.materialTint,
+          BlendMode.modulate,
+        ),
     );
     c.drawRect(
       Rect.fromLTWH(0, s.height * .73, s.width, s.height * .27),
@@ -404,6 +402,61 @@ final class EstoniaArtwork {
       _at(c, s, .15, .82, .6, _kihnuWoman);
       _at(c, s, .35, .82, .65, _loom);
     }
+    _details(c, s, scene);
+    c.restore();
+    _illumination(c, s, scene, lighting);
+  }
+
+  static void _sky(Canvas c, Size s, EstoniaTimeOfDay lighting) {
+    c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, s.height * .76),
+          [lighting.skyTop, lighting.horizon],
+          [0, 1],
+        ),
+    );
+    // Quiet, fixed celestial light: time of day never follows the 60 s clock.
+    if (lighting == EstoniaTimeOfDay.daylight ||
+        lighting == EstoniaTimeOfDay.sunset) {
+      final center = Offset(
+        s.width * .66,
+        s.height * (lighting == EstoniaTimeOfDay.sunset ? .58 : .22),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .18,
+        Paint()
+          ..shader = ui.Gradient.radial(center, s.shortestSide * .18, [
+            const Color(0x55ffe0a6),
+            const Color(0x00ffe0a6),
+          ]),
+      );
+      c.drawCircle(
+        center,
+        s.shortestSide * .034,
+        Paint()..color = const Color(0xffffdfaa),
+      );
+    } else {
+      c.drawCircle(
+        Offset(s.width * .86, s.height * .18),
+        s.shortestSide * .019,
+        Paint()..color = const Color(0xffe6e5d7),
+      );
+      if (lighting.isNight) {
+        for (var i = 0; i < 22; i++) {
+          final x = ((i * 43 + 17) % 97) / 97 * s.width;
+          final y = (.05 + ((i * 29) % 83) / 83 * .34) * s.height;
+          c.drawCircle(
+            Offset(x, y),
+            i.isEven ? .8 : .5,
+            Paint()..color = const Color(0x999faec7),
+          );
+        }
+      }
+    }
   }
 
   static void _at(
@@ -490,6 +543,7 @@ final class EstoniaArtwork {
 
   static void _townHall(Canvas c) {
     _box(c, const Rect.fromLTWH(-145, -122, 300, 122), _stone);
+    _masonry(c, const Rect.fromLTWH(-145, -122, 300, 122));
     _shape(
       c,
       _poly(const [
@@ -535,6 +589,44 @@ final class EstoniaArtwork {
     // Nearby gables establish a square without borrowing a skyline photograph.
     _house(c, 183, -15, .55);
     _line(c, const Offset(-150, 0), const Offset(170, 0), _ink, 3);
+
+    c.save();
+    c.clipPath(
+      _poly(const [
+        Offset(-156, -122),
+        Offset(-118, -194),
+        Offset(111, -194),
+        Offset(168, -122),
+      ]),
+    );
+    for (var row = 0; row < 6; row++) {
+      final yy = -132 - row * 9.0, half = 145 - row * 5.0;
+      _detailLine(c, Offset(-half, yy), Offset(half + 10, yy), 0xffc68c6d, .8);
+      for (var i = 0; i < 17; i++) {
+        final x = -128 + i * 16.0 + (row.isEven ? 0 : 7);
+        _detailLine(c, Offset(x, yy), Offset(x + 3, yy - 7), 0xff855d4a, .65);
+      }
+    }
+    c.restore();
+    for (var i = 0; i < 9; i++) {
+      final x = -129 + i * 32.0;
+      _detailLine(c, Offset(x - 3, -113), Offset(x + 20, -113), 0xffe0d4b8, 2);
+      _detailLine(c, Offset(x + 10, -64), Offset(x + 10, -3), 0xffb1b19b, 1);
+      _detailLine(c, Offset(x, -11), Offset(x + 21, -11), 0xffa5aa95, 1);
+    }
+    for (final y in [-237.0, -186.0, -132.0]) {
+      _detailLine(c, Offset(-123, y), Offset(-88, y), 0xffeee0c2, 2);
+    }
+    for (var i = 0; i < 6; i++) {
+      _detailLine(
+        c,
+        Offset(-115, -232 + i * 5.0),
+        Offset(-98, -232 + i * 5.0),
+        0xff687b72,
+        1,
+      );
+    }
+    _detailLine(c, const Offset(-151, 4), const Offset(173, 4), 0xffe0d3b5, 4);
   }
 
   static void _house(Canvas c, double x, double y, double scale) {
@@ -542,6 +634,7 @@ final class EstoniaArtwork {
     c.translate(x, y);
     c.scale(scale);
     _box(c, const Rect.fromLTWH(-50, -100, 100, 100), 0xffd2bca0);
+    _masonry(c, const Rect.fromLTWH(-50, -100, 100, 100));
     _shape(
       c,
       _poly(const [Offset(-57, -100), Offset(0, -159), Offset(57, -100)]),
@@ -550,11 +643,22 @@ final class EstoniaArtwork {
     _box(c, const Rect.fromLTWH(-12, -44, 24, 44), 0xff72766c);
     _window(c, -36, -82, 20, 24);
     _window(c, 17, -82, 20, 24);
+    for (var row = 0; row < 5; row++) {
+      final y = -107 - row * 9.0, half = 49 - row * 9.0;
+      _detailLine(c, Offset(-half, y), Offset(half, y), 0xffbd8b6a, .8);
+    }
+    for (final x in [-36.0, 17.0]) {
+      _detailLine(c, Offset(x - 3, -86), Offset(x + 24, -86), 0xffe9dabd, 2);
+      _detailLine(c, Offset(x - 3, -55), Offset(x + 24, -55), 0xffb0a38b, 2);
+      _detailLine(c, Offset(x, -70), Offset(x + 20, -70), 0xffddd2b8, .8);
+    }
+    _detailLine(c, const Offset(-6, -42), const Offset(-6, -2), 0xffaaa18b, 1);
     c.restore();
   }
 
   static void _niguliste(Canvas c) {
     _box(c, const Rect.fromLTWH(-150, -133, 276, 133), 0xffc6c1ab);
+    _masonry(c, const Rect.fromLTWH(-150, -133, 276, 133));
     _shape(
       c,
       _poly(const [
@@ -600,6 +704,54 @@ final class EstoniaArtwork {
     );
     _line(c, const Offset(-91, -375), const Offset(-91, -393), _ink);
     _line(c, const Offset(-97, -386), const Offset(-85, -386), _ink);
+
+    c.save();
+    c.clipPath(
+      _poly(const [
+        Offset(-163, -133),
+        Offset(-93, -216),
+        Offset(68, -216),
+        Offset(140, -133),
+      ]),
+    );
+    for (var row = 0; row < 7; row++) {
+      final y = -141 - row * 10.0, half = 150 - row * 8.0;
+      _detailLine(c, Offset(-half, y), Offset(half - 17, y), 0xffaa9278, .8);
+    }
+    c.restore();
+    for (var i = 0; i < 6; i++) {
+      final x = -130 + i * 42.0;
+      _detailLine(c, Offset(x - 6, -123), Offset(x - 6, 0), 0xffe1d8bc, 3);
+      _detailLine(c, Offset(x, -43), Offset(x + 24, -43), 0xffc3c6b0, 1);
+      _detailLine(c, Offset(x + 12, -110), Offset(x + 4, -95), 0xffd1cdb7, .8);
+      _detailLine(c, Offset(x + 12, -110), Offset(x + 20, -95), 0xffd1cdb7, .8);
+    }
+    for (final x in [-115.0, -67.0]) {
+      _detailLine(c, Offset(x, -251), Offset(x, -4), 0xffb9b29b, 1);
+    }
+    for (var i = 0; i < 5; i++) {
+      _detailLine(
+        c,
+        Offset(-108, -229 + i * 6.0),
+        Offset(-76, -229 + i * 6.0),
+        0xff9aa99b,
+        1,
+      );
+    }
+    _detailLine(
+      c,
+      const Offset(-102, -326),
+      const Offset(-91, -372),
+      0xffa9bfab,
+      1,
+    );
+    _detailLine(
+      c,
+      const Offset(-80, -326),
+      const Offset(-91, -372),
+      0xff4c7067,
+      1,
+    );
   }
 
   static void _tvTower(Canvas c) {
@@ -639,6 +791,31 @@ final class EstoniaArtwork {
       c.restore();
     }
     _box(c, const Rect.fromLTWH(-51, -13, 102, 13), _stone);
+
+    for (var i = 0; i < 18; i++) {
+      final x = -62 + i * 7.0;
+      _detailLine(c, Offset(x, -301), Offset(x, -289), 0xffd3ddd2, 1);
+    }
+    _detailLine(
+      c,
+      const Offset(-66, -287),
+      const Offset(66, -287),
+      0xff6a868a,
+      2,
+    );
+    for (var i = 0; i < 5; i++) {
+      final y = -320 - i * 13.0;
+      _detailLine(c, Offset(-4, y), Offset(4, y), 0xffadbab2, .8);
+    }
+    for (var i = 0; i < 4; i++) {
+      _detailLine(
+        c,
+        Offset(-25 + i * 15.0, -12),
+        Offset(-18 + i * 15.0, -4),
+        0xffe4ddc4,
+        1,
+      );
+    }
   }
 
   static void _windmill(Canvas c) {
@@ -678,6 +855,25 @@ final class EstoniaArtwork {
       c.restore();
     }
     _house(c, 124, 3, .6);
+
+    for (var i = 0; i < 10; i++) {
+      final x = -62 + i * 8.0;
+      _detailLine(c, Offset(x, -165), Offset(x, -2), 0x55726350, .8);
+    }
+    for (var i = 0; i < 7; i++) {
+      final y = -72 + i * 10.0;
+      _detailLine(c, Offset(-40, y), Offset(-18, y), 0xff8b8469, 1);
+    }
+    for (var i = 0; i < 7; i++) {
+      final x = -74 + i * 14.0;
+      _detailLine(
+        c,
+        Offset(x, -181),
+        Offset(-28 + (x + 28) * .2, -233),
+        0xffa49272,
+        1,
+      );
+    }
   }
 
   static void _drawRotor(Canvas c) {
@@ -740,6 +936,31 @@ final class EstoniaArtwork {
     _line(c, const Offset(169, -70), const Offset(169, -104), _ink);
     _line(c, const Offset(153, -92), const Offset(185, -92), _ink);
     _line(c, const Offset(-178, 17), const Offset(156, 17), _pine, 9);
+
+    for (var i = 0; i < 22; i++) {
+      final x = -164 + i * 15.0;
+      _detailLine(
+        c,
+        Offset(x, -121),
+        Offset(-15 + (x + 15) * .64, -179),
+        0xffa18d6f,
+        1,
+      );
+    }
+    for (final x in [-132.0, 71.0]) {
+      _detailLine(c, Offset(x - 4, -96), Offset(x + 42, -96), 0xffd2c2a4, 3);
+      _detailLine(c, Offset(x - 4, -48), Offset(x + 42, -48), 0xffd2c2a4, 3);
+      _detailLine(c, Offset(x, -72), Offset(x + 37, -72), 0xffd7cbae, 1);
+    }
+    for (var i = 0; i < 6; i++) {
+      _detailLine(
+        c,
+        Offset(-19 + i * 7.0, -76),
+        Offset(-19 + i * 7.0, -2),
+        0xff7c8068,
+        .8,
+      );
+    }
   }
 
   static void _songArch(Canvas c) {
@@ -770,6 +991,20 @@ final class EstoniaArtwork {
       }
     }
     _line(c, const Offset(-183, 10), const Offset(182, 10), _ink, 3);
+
+    for (var i = 0; i < 17; i++) {
+      final x = -145 + i * 18.0, y = -135 * (1 - (x / 160) * (x / 160));
+      _detailLine(c, Offset(x, y), Offset(x * .92, y + 12), 0xffb3b8a6, 1);
+    }
+    for (var row = 0; row < 3; row++) {
+      _detailLine(
+        c,
+        Offset(-128, -5 - row * 6.0),
+        Offset(130, -5 - row * 6.0),
+        0xff9ba78f,
+        1,
+      );
+    }
   }
 
   static void _head(Canvas c) {
@@ -945,6 +1180,187 @@ final class EstoniaArtwork {
     _box(c, const Rect.fromLTWH(-38, -65, 38, 12), _red);
     _line(c, const Offset(-133, -13), const Offset(-133, -39), _ink, 2);
     _line(c, const Offset(-146, -39), const Offset(-106, -39), _ink, 2);
+  }
+
+  static void _detailLine(
+    Canvas c,
+    Offset a,
+    Offset b,
+    int color, [
+    double width = 1,
+  ]) {
+    c.drawLine(
+      a,
+      b,
+      Paint()
+        ..color = Color(color)
+        ..strokeWidth = width
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  static void _masonry(Canvas c, Rect wall, {double course = 13}) {
+    c.save();
+    c.clipRect(wall);
+    for (var row = 0; row < wall.height / course; row++) {
+      final y = wall.top + row * course;
+      _detailLine(
+        c,
+        Offset(wall.left, y),
+        Offset(wall.right, y),
+        0x497b7569,
+        .7,
+      );
+      for (var col = 0; col < wall.width / 26 + 1; col++) {
+        final x = wall.left + col * 26 + (row.isEven ? 0 : 13);
+        _detailLine(c, Offset(x, y), Offset(x, y + course), 0x397b7569, .6);
+      }
+    }
+    c.restore();
+  }
+
+  static void _pane(Canvas c, double x, double y, double w, double h) {
+    final at = Offset(x + w / 2, y + h / 2), r = math.max(w, h) * .8;
+    c.drawCircle(
+      at,
+      r,
+      Paint()
+        ..shader = ui.Gradient.radial(at, r, [
+          const Color(0x20ffd490),
+          const Color(0x00ffd490),
+        ]),
+    );
+    c.drawRect(
+      Rect.fromLTWH(x + 1, y + 1, w - 2, h - 2),
+      Paint()..color = const Color(0xffedc382),
+    );
+    _detailLine(
+      c,
+      Offset(x + w / 2, y),
+      Offset(x + w / 2, y + h),
+      0xff8c806f,
+      .8,
+    );
+    _detailLine(
+      c,
+      Offset(x, y + h * .45),
+      Offset(x + w, y + h * .45),
+      0xffa39476,
+      .8,
+    );
+  }
+
+  static void _details(Canvas c, Size s, EstoniaPreset scene) {
+    if (scene == EstoniaPreset.kihnu || scene == EstoniaPreset.setomaa) {
+      for (var i = 0; i < 12; i++) {
+        final x = s.width * (.03 + i * .045);
+        _detailLine(
+          c,
+          Offset(x, s.height * .85),
+          Offset(x + 3, s.height * .835),
+          0xff77866b,
+          1,
+        );
+      }
+    }
+  }
+
+  static void _illumination(
+    Canvas c,
+    Size s,
+    EstoniaPreset scene,
+    EstoniaTimeOfDay light,
+  ) {
+    if (!light.lampsOn) return;
+    c.save();
+    c.translate(s.width * .23, s.height * .73);
+    c.scale(_unit(s));
+    switch (scene) {
+      case EstoniaPreset.oldTown:
+        for (var i = 0; i < 9; i++) {
+          if (i % 3 != 0) _pane(c, -126 + i * 32.0, -106, 14, 30);
+        }
+      case EstoniaPreset.niguliste:
+        for (var i = 0; i < 6; i++) {
+          if (i.isEven) _pane(c, -124 + i * 42.0, -89, 12, 43);
+        }
+      case EstoniaPreset.tvTower:
+        _detailLine(
+          c,
+          const Offset(-65, -294),
+          const Offset(65, -294),
+          0xffedce98,
+          2,
+        );
+      case EstoniaPreset.setomaa:
+        _pane(c, -132, -91, 37, 38);
+        _pane(c, 71, -91, 37, 38);
+      case EstoniaPreset.kihnu:
+        for (final house in [(-70.0, 0.0, .95), (100.0, 8.0, .75)]) {
+          c.save();
+          c.translate(house.$1, house.$2);
+          c.scale(house.$3);
+          _pane(c, -36, -82, 20, 24);
+          _pane(c, 17, -82, 20, 24);
+          c.restore();
+        }
+      case EstoniaPreset.saaremaa:
+        c.save();
+        c.translate(124, 3);
+        c.scale(.6);
+        _pane(c, -36, -82, 20, 24);
+        c.restore();
+      case EstoniaPreset.songDance:
+        break;
+      case EstoniaPreset.montage:
+        break;
+    }
+    c.restore();
+    if (scene == EstoniaPreset.oldTown || scene == EstoniaPreset.niguliste) {
+      _lamps(c, s, light);
+    }
+  }
+
+  static void _lamps(Canvas c, Size s, EstoniaTimeOfDay light) {
+    for (final x in [.045, .49]) {
+      final bottom = Offset(s.width * x, s.height * .855),
+          top = bottom - Offset(0, s.shortestSide * .145);
+      final r = s.shortestSide * .065;
+      c.drawCircle(
+        top,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(top, r, [
+            const Color(0x65ffd392),
+            const Color(0x00ffd392),
+          ]),
+      );
+      c.drawOval(
+        Rect.fromCenter(center: bottom, width: r * 1.6, height: r * .18),
+        Paint()..color = const Color(0x40f5c27b),
+      );
+      _detailLine(c, bottom, top, 0xff35454b, s.shortestSide * .003);
+      final rect = Rect.fromCenter(
+        center: top,
+        width: s.shortestSide * .018,
+        height: s.shortestSide * .024,
+      );
+      c.drawRect(rect, Paint()..color = const Color(0xffffdba0));
+      c.drawRect(
+        rect,
+        Paint()
+          ..color = const Color(0xff35454b)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+      _detailLine(
+        c,
+        rect.topLeft - const Offset(2, 0),
+        rect.topRight + const Offset(2, 0),
+        0xff35454b,
+        1.5,
+      );
+    }
   }
 
   void dispose() {
