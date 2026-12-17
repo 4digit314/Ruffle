@@ -760,3 +760,16 @@ progress for the attended evidence. Signing, decoder-budget review and further
 worst-case automated checks remain deferred. TalkBack is removed from
 requirements; parallel animation research is separate. AC12/AC13, #22, #23 and
 M6 remain open. No new passing manual result is inferred while awaiting rehearsal.
+
+
+## WP22 M04, M05 and M07 device evidence — 17 December 2026
+
+Ordinary installed release source `f528304`, synthetic T3 (tickets 1–10, three prizes): reference winner **2**, **1 of 3 draws**, **two prizes remaining**, still unacknowledged.
+
+- **M04 Pass:** secure lock observed; operator unlocked without Resume/Acknowledge. Recovery required explicit Resume and retained ticket/count before and after Resume.
+- **M05 Pass:** real Android split-screen, divider resize, portrait OS rotation and return to full-screen landscape retained readable controls and the same winner/count. Host operated actual OS controls. Original automatic rotation restored and verified.
+- **M07 Pass:** sustained Home/background return required Resume; Android Back showed “Stop presentation?” and Cancel preserved the same pending winner/count.
+
+Checklist fields updated. M06 physical Bluetooth disconnect/reconnect is next and remains unpassed. No Acknowledge, additional Spin, Stop, reinstall or data reset was performed. Raw device screenshots remain ignored local artifacts; split-screen images include another app and are not published.
+
+#22 remains In progress; AC12/AC13 and overall acceptance stay open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run (no destination).
