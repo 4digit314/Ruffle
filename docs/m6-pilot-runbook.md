@@ -149,9 +149,11 @@ acceptance remains deferred under #23.
    prize count and ticket pool; do not start a replacement event to hide a defect.
 6. Finish the three prizes and inspect ordered saved results. Spin must be
    unavailable once complete. Reopening or stopping must not reset winners.
-7. Repeat at 200% text and in portrait, landscape and split screen. Complete the
-   remaining attended keyboard/control checks before claiming accessibility
-   acceptance. Automated semantics are supporting evidence only.
+7. For a later pilot artifact, repeat applicable enlarged-text and portrait,
+   landscape/split-screen controls checks when its changes require them. Android
+   #21 touch/physical-keyboard acceptance is already recorded for its original
+   build; this is not an outstanding M6 rehearsal on the current baseline.
+   Automated semantics are supporting evidence only.
 
 ## Recovery and offline checks
 

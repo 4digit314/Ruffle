@@ -8,12 +8,18 @@ The architecture and implementation plan were approved on 9 December 2026. Andro
 
 M6 Android pilot validation is in progress: adaptive/accessibility fixes,
 independent security/recovery/performance checks and the pilot runbook. Signing,
-decoder-budget review and further worst-case automated checks are deferred;
+M13 OEM transfer, decoder-budget review and further worst-case automated checks are deferred;
 the pilot gate remains open. On 16 December 2026 the operator removed TalkBack
 from the app requirements and acceptance gates. Other layout, text-size,
 contrast, keyboard and reduced-motion requirements remain in scope.
 The parallel themed-animation feasibility investigation is separate from this
 acceptance baseline.
+Android #21 is accepted and #22 M01–M12 pass. #23 runbook, verified manual-test
+manifest and operator handover preparation are complete; final pilot delivery
+and #22/#23 acceptance remain open. See the current summaries in the
+[M6 validation record](docs/m6-android-validation.md), [manual-test manifest](docs/m6-manual-test-manifest.md)
+and [handover record](docs/m6-pilot-handover.md).
+
 
 The bundled **Winter glow** theme is the default Home/raffle background when no
 media is selected. Choose it explicitly in the background picker to use it with

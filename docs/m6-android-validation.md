@@ -6,28 +6,29 @@ as **RUFLE-M6**. This batch is Android only. The Samsung Galaxy Tab S10+,
 Android 16, is connected through authorised ADB. iOS acceptance
 remains a separate, unpassed project gate.
 
-## Work sequence and evidence
+Review follow-up: [PR #42 code/documentation findings](m6-pr42-review.md).\nThe branch conflicts with newer theme changes on main; merge integration is\nseparate and the PR remains draft/unmerged.\n\n## Work sequence and evidence
 
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
 | [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Accepted on 17 December: automated matrix and attended touch/physical-keyboard/form retest pass | None for scoped Android WP21; TalkBack removed, iOS remains separate |
-| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | AC10/AC13/AC16 and M03–M12 pass; M09 credits accepted #21; restart/Bluetooth defects retested | M01 two-guest setup evidence; M02 explicit-media/normal-motion device observations; M13 OEM transfer blocked without destination; AC12 budget/worst-case checks deferred |
-| [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
+| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | AC10/AC13/AC16 and M01–M12 pass; M09 credits accepted #21; restart/Bluetooth defects retested | Operator-deferred M13, decoder-budget review and further worst-case checks; AC12/overall acceptance remain open |
+| [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Runbook, verified manual-test manifest and operator handover preparation complete; isolated versioned update supports procedure | #22 acceptance; deferred stable identity/signing; final pilot artifact/manifest, final update preservation and operator acceptance |
 
 ## Current reconciled WP22 status — 17 December 2026
 
-M03–M12 pass; M09 credits #21's accepted 200% text/touch/physical-keyboard
+M01–M12 pass; M09 credits #21's accepted 200% text/touch/physical-keyboard
 rehearsal on 8b08415, without claiming a new ordinary-device run on 0e2f771.
+M01 records two saved synthetic guests before first Play on tickets 101–110,
+three prizes; M02 records explicit Home still selection/restoration and normal
+Winter glow Pause/reveal freeze with Resume/acknowledgement restoring motion.
 Scoped AC10, AC13 and AC16 pass. AC13 combines the release audio-focus/lifecycle
 matrix and M04–M08/M10, retaining the supported-owned restoration/API 36 limits.
-M01 still needs recorded two-guest preparation before first Play on a fresh
-editable fixture. M02 still needs ordinary-device explicit-media and normal-motion
-Pause/reveal freeze observations; default appearance and automated/reduced-motion
-results are already recorded. M13 OEM transfer remains Not run without a
-disposable destination. AC12 stays open with decoder-budget review and further
-worst-case automated checks deferred. Signing is deferred under #23/pilot delivery.
-TalkBack is removed; iOS and parallel animation research remain separate.
-No unresolved recorded app failure or new test/waiver is introduced by this review.
+M13 is explicitly operator-deferred because no disposable destination is
+available; Not run, not waived. AC12 stays open with decoder-budget review and
+further worst-case automated checks deferred. Signing is deferred under #23.
+WP23's runbook/manifest/handover preparation is complete; final pilot delivery,
+update acceptance and operator sign-off remain pending. #22/#23 remain Blocked.
+TalkBack is removed; iOS and parallel animation work remain separate.
 The dated evidence below retains its original build, method and limitations.
 
 On 15 December, the operator additionally deferred the decoder-budget review
@@ -981,3 +982,26 @@ review and further worst-case automated checks remain explicitly deferred;
 none is passed or waived. Existing isolated versioned-update evidence supports
 the procedure but does not pass final AC17. TalkBack remains removed; iOS and
 parallel animation research are separate. PR #42 remains draft/unmerged.
+
+
+## PR #42 review follow-up — 17 December 2026
+
+[Review findings](m6-pr42-review.md) record fixes to the release harness's ignored
+ADB failures and cleanup ownership/removal verification, with a host fake
+regression that reproduces the original false-success path. Corrected stale
+current M01/M02/WP23 summaries and already-accepted keyboard instructions;
+dated device evidence is unchanged.
+
+Flutter analysis of lib/test/integration_test/tool is clean. Nineteen focused
+Flutter regressions pass (including three database ownership checks); seven
+host-only fake-ADB scenarios pass. All five relevant PowerShell files parse,
+33 local documentation links resolve and git whitespace checks pass. No
+application runtime change, APK build/install, device acceptance run or CI
+dispatch occurred.
+
+GitHub reports PR #42 conflicts with main 7d7ac3d in native setup, media defaults/
+rendering and presentation tests. Non-mutating merge-tree inspection confirms
+overlap with newer theme integration. That combined baseline is unvalidated
+here; keep theme integration separate and the PR draft/unmerged. #22/#23/M6
+remain open/Blocked. Signing, M13, decoder-budget review and further worst-case
+automated checks remain operator-deferred, with no acceptance pass or waiver.
