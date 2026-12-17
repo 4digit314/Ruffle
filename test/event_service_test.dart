@@ -33,6 +33,71 @@ class _Credential implements DeviceCredential {
 }
 
 void main() {
+  test('empty location survives encrypted create and reload', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'ruffle-optional-location-',
+    );
+    final db = await EncryptedDatabase.open(
+      File('${directory.path}/events.db'),
+      _Keys(),
+      space: _Space(),
+    );
+    final session = AdminSession(_Credential());
+    addTearDown(() async {
+      session.dispose();
+      await db.close();
+      await directory.delete(recursive: true);
+    });
+    await session.authenticate();
+    final service = EventService(
+      AdminMutationExecutor(db, session),
+      now: () => DateTime.utc(2027),
+    );
+    final zones = EventTimeZones();
+    const id = '22345678-1234-4abc-8def-123456789abc';
+    await service.create(
+      id,
+      EventDraft(
+        name: 'Synthetic optional location',
+        organiser: 'Organiser',
+        description: '',
+        wallTime: DateTime.utc(2027, 1, 1, 23, 30),
+        zoneId: 'UTC',
+        selectedOffset: 0,
+        countryCode: '',
+        city: '',
+        guestCapacity: 0,
+        prizeCount: 1,
+        tickets: TicketRanges.fromCount(101, 10),
+        zones: zones,
+      ),
+    );
+    final loaded = await service.load(id, zones);
+    expect(loaded.draft.countryCode, isEmpty);
+    expect(loaded.draft.city, isEmpty);
+    expect(loaded.draft.wallTime, DateTime.utc(2027, 1, 1, 23, 30));
+    await service.update(
+      id,
+      loaded.version,
+      EventDraft(
+        name: loaded.draft.name,
+        organiser: loaded.draft.organiser,
+        description: '',
+        wallTime: loaded.draft.wallTime,
+        zoneId: 'UTC',
+        selectedOffset: 0,
+        countryCode: 'unspecified',
+        city: 'Venue ' * 30,
+        guestCapacity: 0,
+        prizeCount: 1,
+        tickets: loaded.draft.tickets,
+        zones: zones,
+      ),
+    );
+    final updated = await service.load(id, zones);
+    expect(updated.draft.countryCode, 'UNSPECIFIED');
+    expect(updated.draft.city, ('Venue ' * 30).trim());
+  });
   test(
     'admin create and versioned edit are atomic and enforce capacity',
     () async {

@@ -164,6 +164,43 @@ class _EventEditorState extends ConsumerState<EventEditor> {
     return result;
   }
 
+  String _dateText(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+
+  void _updateSchedule(String key, String value) {
+    ref.read(eventDraftDirtyProvider.notifier).state = true;
+    setState(() {
+      fields[key]!.text = value;
+      offset = null;
+    });
+  }
+
+  Future<void> _chooseDate() async {
+    final text = fields['date']!.text.trim();
+    final parsed = DateTime.tryParse(text);
+    DateTime today = DateTime.now();
+    try {
+      today = tz.TZDateTime.now(tz.getLocation(fields['zone']!.text.trim()));
+    } catch (_) {
+      // A time zone may not have been selected yet.
+    }
+    final chosen = await showDatePicker(
+      context: context,
+      initialDate:
+          parsed != null &&
+              parsed.year >= 1 &&
+              parsed.year <= 9999 &&
+              _dateText(parsed) == text
+          ? parsed
+          : today,
+      firstDate: DateTime(1),
+      lastDate: DateTime(9999, 12, 31),
+    );
+    if (chosen != null && mounted && !saving) {
+      _updateSchedule('date', _dateText(chosen));
+    }
+  }
+
   TicketRanges _tickets() {
     if (!rangeMode) {
       return TicketRanges.fromCount(
@@ -313,6 +350,8 @@ class _EventEditorState extends ConsumerState<EventEditor> {
       String label, {
       int lines = 1,
       bool required = true,
+      Widget? suffixIcon,
+      String? helperText,
     }) => Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: TextFormField(
@@ -321,6 +360,8 @@ class _EventEditorState extends ConsumerState<EventEditor> {
         maxLines: lines,
         decoration: InputDecoration(
           labelText: label,
+          suffixIcon: suffixIcon,
+          helperText: helperText,
           border: const OutlineInputBorder(),
         ),
         validator: required
@@ -373,8 +414,36 @@ class _EventEditorState extends ConsumerState<EventEditor> {
               input('name', 'Event name'),
               input('organiser', 'Organiser'),
               input('description', 'Description', required: false),
-              input('date', 'Date (YYYY-MM-DD)'),
-              input('time', 'Start time (HH:mm)'),
+              input(
+                'date',
+                'Date (YYYY-MM-DD)',
+                suffixIcon: IconButton(
+                  tooltip: 'Choose event date',
+                  onPressed: saving ? null : _chooseDate,
+                  icon: const Icon(Icons.calendar_today),
+                ),
+              ),
+              input(
+                'time',
+                'Start time (HH:mm)',
+                suffixIcon: PopupMenuButton<String>(
+                  tooltip: 'Choose start time',
+                  enabled: !saving,
+                  initialValue: fields['time']!.text,
+                  icon: const Icon(Icons.arrow_drop_down),
+                  onSelected: (value) => _updateSchedule('time', value),
+                  itemBuilder: (_) => [
+                    for (var minute = 0; minute < 24 * 60; minute += 30)
+                      PopupMenuItem(
+                        value:
+                            '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}',
+                        child: Text(
+                          '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}',
+                        ),
+                      ),
+                  ],
+                ),
+              ),
               input('zone', 'IANA time zone, e.g. Europe/London'),
               if (offsets.length > 1)
                 DropdownButtonFormField<int>(
@@ -396,7 +465,12 @@ class _EventEditorState extends ConsumerState<EventEditor> {
                     setState(() => offset = value);
                   },
                 ),
-              input('country', 'Country code'),
+              input(
+                'country',
+                'Country code',
+                required: false,
+                helperText: 'Optional',
+              ),
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
@@ -414,7 +488,7 @@ class _EventEditorState extends ConsumerState<EventEditor> {
                   child: const Text('Search countries'),
                 ),
               ),
-              input('city', 'City'),
+              input('city', 'City', required: false, helperText: 'Optional'),
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(

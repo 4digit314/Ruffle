@@ -77,8 +77,8 @@ IDs are UUID strings, independent of creation order. UTC timestamps are integer 
 |---|---|
 | Event name / organiser | Required, trimmed, 1–128 grapheme clusters |
 | Description | Optional, trimmed, at most 128 grapheme clusters |
-| Event date/time/zone | Required on saved event; start time informational; timezone selected explicitly |
-| Location | Country code + city text; offline search with manual city fallback |
+| Event date/time/zone | Required on saved event; calendar picker and 24-hour time dropdown in 30-minute steps supplement manual entry; start time informational; timezone selected explicitly |
+| Location | Optional country/city metadata; excluded from form/domain validation; offline search with manual city fallback |
 | Guest capacity | Integer 0–1,000; count cannot drop below current roster |
 | Guest name | Trimmed 1–128 grapheme clusters; duplicates allowed; append token prevents retry duplicates |
 | Prizes | Integer 1–1,000 and no greater than eligible tickets |

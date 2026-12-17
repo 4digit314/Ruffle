@@ -11,6 +11,8 @@ void main() {
     int capacity = 0,
     int prizes = 1,
     int offset = 0,
+    String country = 'gb',
+    String city = ' London ',
   }) => EventDraft(
     name: name,
     organiser: ' Org ',
@@ -18,8 +20,8 @@ void main() {
     wallTime: DateTime.utc(2026, 10, 25, 1, 30),
     zoneId: 'Europe/London',
     selectedOffset: offset,
-    countryCode: 'gb',
-    city: ' London ',
+    countryCode: country,
+    city: city,
     guestCapacity: capacity,
     prizeCount: prizes,
     tickets: TicketRanges.fromCount(101, 100),
@@ -30,6 +32,14 @@ void main() {
     expect(value.name, 'Event');
     expect(value.city, 'London');
     expect(value.countryCode, 'GB');
+  });
+  test('location metadata does not block otherwise valid events', () {
+    final empty = draft(country: '', city: '');
+    expect(empty.countryCode, isEmpty);
+    expect(empty.city, isEmpty);
+    final freeText = draft(country: 'unknown', city: 'Venue ' * 30);
+    expect(freeText.countryCode, 'UNKNOWN');
+    expect(freeText.city, ('Venue ' * 30).trim());
   });
   test('rejects invalid limits and time-zone choices', () {
     expect(() => draft(name: ' '), throwsFormatException);
