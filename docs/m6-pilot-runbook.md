@@ -1,6 +1,6 @@
 # Android local pilot runbook
 
-Status: preparation only, updated 16 December 2026. Signing is explicitly deferred by
+Status: preparation only, updated 17 December 2026. Signing is explicitly deferred by
 the operator. No accepted signed pilot is delivered by this document. The
 current normal release uses a provisional application ID and debug key.
 
@@ -19,6 +19,13 @@ checks, with decoder-budget review and further worst-case checks deferred.
 This debug-signed, provisionally identified build is for manual testing;
 the signed pilot and update acceptance below remain pending. See the latest
 artifact and deployment details in the [M6 validation record](m6-android-validation.md).
+
+The current manual-test revision is `8b08415` (0.1.0+1), SHA-256
+`688e9535aee4df3d1fd165b7cd9b950477803c68f05504022e24c4079d10806c`.
+It includes the Escape focus fix, event calendar/time pickers and optional
+location metadata. A focused attended keyboard/form retest is pending under #21.
+The tablet remains at 200% text during that retest; restore its captured original
+setting afterwards. This artifact retains the provisional identity/debug key.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in

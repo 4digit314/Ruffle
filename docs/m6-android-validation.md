@@ -591,3 +591,64 @@ A local screenshot confirms Home and Winter glow are visible. No ordinary-app
 uninstall or data clear was performed; this does not establish recovery of any
 prior records from the absent installation. The manual results in #22 remain
 blank and unchecked at review. Research packages were not targeted.
+
+## Attended WP21 findings and form improvements — 17 December 2026
+
+The operator recorded A/B passes and [physical-keyboard findings on #21](https://github.com/4digit314/Ruffle/issues/21#issuecomment-7789878010).
+A follow-up confirmed Pause/Stop were already visible when Controls was activated;
+Controls reveals the toolbar and does not open a separate dialog. Its Enter/Space
+activation with the toolbar hidden is now explicitly tested.
+
+Escape doing nothing is a reproduced focus defect. Before any button receives
+focus, no descendant routes key events through the presentation shortcut. The new
+initial-Escape regression fails at all three screen sizes on the old code.
+Commit `512b3bb` adds an autofocus target inside the shortcut subtree, skipped by
+Tab traversal. Escape now opens the approved **Stop presentation?** confirmation;
+it is not a Pause dialog. Cancel preserves the committed ticket and draw count.
+Regressions also traverse to Cancel with Tab/Enter, protect held-key activation,
+and reveal hidden controls with both Space and Enter.
+
+The operator additionally requested event form improvements. Commit `8b08415`
+adds a calendar picker beside Date and a 24-hour time dropdown with 48 choices
+from 00:00 through 23:30. Manual entry remains available for existing values.
+Picker choices invalidate the previously selected DST occurrence and mark the
+draft dirty; cancelling the calendar preserves the date and dirty state. The
+calendar starts with the valid entered date or today in the selected event zone
+(device date only when that zone is not yet valid).
+
+Country/city are optional metadata excluded from form, domain and create/edit
+service validation. Values are still trimmed and country text is uppercased;
+blank values persist as empty strings in the existing schema. Event names,
+organiser, date/time/zone, DST choices, ticket and capacity/prize validation remain
+enforced. No database migration or runtime dependency is introduced. The technical
+design records this operator-approved rule change.
+
+### Combined validation and deployment
+
+- Flutter analysis: no issues.
+- All 29 targeted tests pass: event editor, draft, encrypted event service,
+  event time, management accessibility, presentation, lifecycle, empty/error and
+  Winter glow. The picker tests cover 320×700 and 1280×800 at 200% text, all
+  48 time options, selection/cancellation and blank-location save. Encrypted
+  service tests cover blank create/reload and free-form location update/reload.
+- Standard all-ABI ordinary release build passes, retaining the existing
+  provisional identity/debug certificate. No CI dispatched.
+- Source `8b08415994691b2c8052831280c6f362eb7518ea`, version 0.1.0+1,
+  67,117,422 bytes, SHA-256
+  `688e9535aee4df3d1fd165b7cd9b950477803c68f05504022e24c4079d10806c`.
+- APK identity and valid matching old/new certificate checked before `install -r`.
+  The existing ordinary app was present and its previous checksum was verified.
+  No uninstall, data clear or signing change was used. Installed base-APK hash
+  matches the new artifact; launch succeeds with no fatal/Flutter startup markers.
+  This is a same-version manual-test replacement, not final pilot update acceptance.
+- Other test/research packages are untouched. System font scale is still 2.0 for
+  the focused retest; the original 1.0 is captured locally for restoration after
+  completion. No ordinary database or guest records are extracted/published.
+
+The focused attended retest now covers the new form with blank location,
+Escape before Tab and with a pending winner, hidden Controls via Enter/Space,
+and keyboard completion with three distinct tickets retained in order.
+Those results are pending: C/D, #21/AC15 and overall M6 are not marked passed.
+The earlier A/B evidence is retained. Signing, decoder-budget review and further
+worst-case automated checks remain deferred. TalkBack is removed from requirements;
+iOS acceptance and parallel theme-animation research remain separate.
