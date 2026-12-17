@@ -1,5 +1,11 @@
 # Ruffle: milestone project plan v1.0
 
+Scope amendment approved by the operator on 16 December 2026: TalkBack is
+removed from the app requirements and acceptance gates. WP21 retains the other
+adaptive/accessibility and operator-rehearsal checks; VoiceOver remains an iOS
+requirement. Signing, decoder-budget review and further worst-case automated
+checks remain deferred for the current Android batch.
+
 Implementation plan approved by the user on 9 December 2026. This plan maps the 26 approved work packages to seven repository milestones. First acceptance device: Samsung Galaxy Tab S10+; initial delivery: local Android APK. iOS validation remains required for cross-platform completion.
 
 Authoritative scope: [implementation plan](../Architecture/Ruffle-Implementation-Plan-v1.2.md) and [technical design](../Architecture/Ruffle-Technical-Design-v1.2.md). Machine-readable mapping: [project manifest](Ruffle-Project-Plan-v1.0.json). No due dates are invented; estimates are person-days, not calendar commitments. No application work is marked complete by publishing this plan.

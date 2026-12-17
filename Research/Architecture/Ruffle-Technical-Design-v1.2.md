@@ -12,6 +12,13 @@
 
 ## 1. Scope and decision record
 
+**Approved scope amendment — 16 December 2026:** TalkBack is removed from the
+app requirements and Android acceptance gates at the operator's request.
+Existing semantic labels, visual winner clarity, scalable text, contrast,
+keyboard operation and reduced motion remain useful and required. VoiceOver
+remains in the iOS acceptance scope. Historical deferred TalkBack checks are
+superseded by this change; no TalkBack pass is claimed.
+
 The user approved the architecture recommendations and then selected Samsung Galaxy Tab S10+ and local test distribution. This design makes that architecture implementable. It does not authorise application implementation or GitHub publishing before the companion plan's approval gate.
 
 The application runs offline on one device. Admin users authenticate using an enrolled device credential. Participants can append guest names before first Play and operate the raffle without admin authentication. Every entered ticket is eligible independently of guest registration. There are no ticket sales, payments, ticket-to-person assignments, cloud accounts, exports, cross-device operations, redraws, result resets or permanent deletion controls in v1.
@@ -70,8 +77,8 @@ IDs are UUID strings, independent of creation order. UTC timestamps are integer 
 |---|---|
 | Event name / organiser | Required, trimmed, 1–128 grapheme clusters |
 | Description | Optional, trimmed, at most 128 grapheme clusters |
-| Event date/time/zone | Required on saved event; start time informational; timezone selected explicitly |
-| Location | Country code + city text; offline search with manual city fallback |
+| Event date/time/zone | Required on saved event; calendar picker and 24-hour time dropdown in 30-minute steps supplement manual entry; start time informational; timezone selected explicitly |
+| Location | Optional country/city metadata; excluded from form/domain validation; offline search with manual city fallback |
 | Guest capacity | Integer 0–1,000; count cannot drop below current roster |
 | Guest name | Trimmed 1–128 grapheme clusters; duplicates allowed; append token prevents retry duplicates |
 | Prizes | Integer 1–1,000 and no greater than eligible tickets |
@@ -232,6 +239,8 @@ Use one explicit versioned cipher profile and configure it before any schema/que
 The random database secret is protected by Keychain/Keystore; admin authorisation is separate so permitted participant drawing does not prompt for credentials on every read. No hardware security claim is made without detecting the actual protection level. Keys are never passed through ordinary restoration JSON, diagnostic logs, source files or general settings. Closing references is best effort; do not promise managed-runtime zeroisation.
 
 All connections use the same cipher/profile/key setup. After successful key verification, apply foreign_keys, FULL synchronous, bounded busy timeout, WAL if validated, and memory temp storage. The single writer avoids in-app competing writes. Limit reader transaction duration and checkpoint only at safe times; a media read must not pin an old WAL snapshot for an entire video. Pin engine build and test sidecars/temp files on the real device.
+
+Android database ownership is a process-wide, canonical-path lease tied to the hosting Flutter engine. Normal close releases its matching opaque token; engine teardown/restart releases only that engine's leases. Another live engine remains blocked. Never reclaim a live lease using a timeout or replace keys/data to recover from a stale owner. Host adapters retain the cross-isolate guard.
 
 Migrations are versioned and transactional where possible. Preflight free space; use only encrypted local recovery copies if a format migration needs one, excluded from backups and cleaned after verified success. Do not introduce a plaintext dump step. Refuse downgrade writes to a newer schema; report app update required. Cipher/key rotation and portable recovery exports are outside v1; an upgrade must not rotate keys implicitly.
 

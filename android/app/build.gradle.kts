@@ -19,6 +19,9 @@ android {
     ndkVersion = flutter.ndkVersion
     buildFeatures { compose = true }
     androidResources { noCompress += listOf("gif", "png", "mp4", "wav") }
+    if (providers.environmentVariable("RUFFLE_M6_RELEASE_ISOLATED").orNull == "1") {
+        sourceSets.getByName("release").java.srcDir("src/m6/kotlin")
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -99,6 +102,13 @@ android {
             }
         }
         release {
+            if (providers.environmentVariable("RUFFLE_M6_RELEASE_ISOLATED").orNull == "1") {
+                check(System.getenv().none { (key, value) ->
+                    key != "RUFFLE_M6_RELEASE_ISOLATED" &&
+                        key.startsWith("RUFFLE_") && key.endsWith("_ISOLATED") && value == "1"
+                })
+                applicationIdSuffix = ".m6release"
+            }
             if (providers.environmentVariable("RUFFLE_WP08_STARTUP_ISOLATED").orNull == "1") {
                 applicationIdSuffix = ".wp08startup"
             }

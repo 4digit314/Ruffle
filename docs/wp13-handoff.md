@@ -1,5 +1,7 @@
 # WP13 handoff — 14 December 2026
 
+Scope update — 16 December 2026: the operator removed TalkBack from app requirements and acceptance gates. Any TalkBack follow-up requirement below is superseded. Original test observations are retained as history; see the [current implementation plan](../Research/Architecture/Ruffle-Implementation-Plan-v1.2.md).
+
 **Historical handoff, superseded by the continuation:** see [M4 Android validation](m4-android-validation.md) for the durable results/recovery work, passing Galaxy checks and current local evidence. WP11 / PR #39 is integrated into draft PR #40; review #39 first. The user subsequently deferred TalkBack and kept iOS and CI out of this batch. Do not follow the action-level TalkBack instruction below without renewed scope from the user. Accessibility and rotation settings were restored and the isolated app removed.
 
 WP13 is paused at the user's request. The implementation is in draft [PR #40](https://github.com/4digit314/Ruffle/pull/40), branch `codex/m4-01-first-play`, at `7c09896`. The work item is [RUFFLE-RA-M4-01 / #13](https://github.com/4digit314/Ruffle/issues/13). The implementation is not merged into `main`; this handoff does not assert merge readiness or completion. The original checkout at `D:\Software\source\repos\4digit314\Ruffle` was behind and had untracked user files during the session; preserve those files.

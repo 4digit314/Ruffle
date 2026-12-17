@@ -42,7 +42,9 @@ void main() {
           );
         }
       }
-      expect(BundledMedia.catalog.length, 196);
+      expect(BundledMedia.catalog.length, 197);
+      expect(BundledMedia.isBackground('ruffle.winter'), isTrue);
+      expect(ThemeLibrary.lookup('ruffle.winter'), isNull);
       expect(
         BundledMedia.lookup('ruffle.still')!.asset,
         'assets/media/still.png',

@@ -17,6 +17,94 @@ class _Authorized implements AdminAuthorization {
 }
 
 void main() {
+  for (final size in [const Size(320, 700), const Size(1280, 800)]) {
+    testWidgets('calendar and half-hour menu fit 200% text at $size', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: const Scaffold(body: EventEditor()),
+          ),
+        ),
+      );
+      final date = find.widgetWithText(TextFormField, 'Date (YYYY-MM-DD)');
+      await tester.scrollUntilVisible(
+        date,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.enterText(date, '2026-10-25');
+      container.read(eventDraftDirtyProvider.notifier).state = false;
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byTooltip('Choose event date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Choose event date'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CalendarDatePicker), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(container.read(eventDraftDirtyProvider), isFalse);
+      expect(tester.widget<TextFormField>(date).controller!.text, '2026-10-25');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byTooltip('Choose event date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Choose event date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('26'));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextFormField>(date).controller!.text, '2026-10-26');
+      expect(container.read(eventDraftDirtyProvider), isTrue);
+      final time = find.widgetWithText(TextFormField, 'Start time (HH:mm)');
+      await tester.scrollUntilVisible(
+        time,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byTooltip('Choose start time'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Choose start time'));
+      await tester.pumpAndSettle();
+      final choices = tester
+          .widgetList<PopupMenuItem<String>>(find.byType(PopupMenuItem<String>))
+          .toList();
+      expect(choices.map((item) => item.value).toList(), [
+        for (var minute = 0; minute < 1440; minute += 30)
+          '${(minute ~/ 60).toString().padLeft(2, '0')}:${(minute % 60).toString().padLeft(2, '0')}',
+      ]);
+      await tester.ensureVisible(find.text('13:30'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('13:30'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextFormField>(time).controller!.text, '13:30');
+      expect(tester.takeException(), isNull);
+    });
+  }
   testWidgets('pagination fits narrow windows at enlarged text', (
     tester,
   ) async {
@@ -82,7 +170,7 @@ void main() {
     expect(editor.eventId, 'b');
     expect(tester.state(find.byType(EventEditor)), isNot(same(original)));
   });
-  testWidgets('saving removes focus and prevents keyboard edits', (
+  testWidgets('blank location saves and saving prevents keyboard edits', (
     tester,
   ) async {
     final database = Completer<ApplicationDatabase>();
@@ -104,8 +192,6 @@ void main() {
       'Date (YYYY-MM-DD)': '2027-01-01',
       'Start time (HH:mm)': '12:00',
       'IANA time zone, e.g. Europe/London': 'Europe/London',
-      'Country code': 'GB',
-      'City': 'London',
       'First ticket number': '1',
       'Ticket count': '10',
     }.entries) {

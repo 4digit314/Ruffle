@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
-import 'package:country_picker/country_picker.dart';
 
 import '../../../security/admin_mutation_executor.dart';
 import '../domain/event_draft.dart';
@@ -306,9 +305,6 @@ final class EventService {
       ).hasMatch(id)) {
         throw ArgumentError.value(id, 'id', 'Expected a version 4 UUID');
       }
-      if (CountryService().findByCode(draft.countryCode) == null) {
-        throw const FormatException('Choose a valid country.');
-      }
       final hash = sha256
           .convert(
             utf8.encode(
@@ -371,9 +367,6 @@ final class EventService {
 
   Future<void> update(String id, int expectedVersion, EventDraft draft) =>
       _admin.execute((tx) async {
-        if (CountryService().findByCode(draft.countryCode) == null) {
-          throw const FormatException('Choose a valid country.');
-        }
         final rows = await tx.select(
           'SELECT version,lifecycle,archived,locked_at FROM events WHERE id=?',
           [id],

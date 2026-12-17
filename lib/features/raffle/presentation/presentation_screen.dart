@@ -218,28 +218,34 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
           if (controller != null && !busy) confirmStop(controller);
         },
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: ref
-              .watch(applicationDatabaseProvider)
-              .when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => _content(context, null, null),
-                data: (db) => FutureBuilder<PresentationSnapshot?>(
-                  future: load(db),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done &&
-                        !snapshot.hasData) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return _content(
-                      context,
-                      db,
-                      snapshot.hasError ? null : snapshot.data,
-                    );
-                  },
+      child: Focus(
+        // Receive Escape before touch users focus a button; add no Tab stop.
+        autofocus: true,
+        skipTraversal: true,
+        child: Scaffold(
+          body: SafeArea(
+            child: ref
+                .watch(applicationDatabaseProvider)
+                .when(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (_, _) => _content(context, null, null),
+                  data: (db) => FutureBuilder<PresentationSnapshot?>(
+                    future: load(db),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState != ConnectionState.done &&
+                          !snapshot.hasData) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return _content(
+                        context,
+                        db,
+                        snapshot.hasError ? null : snapshot.data,
+                      );
+                    },
+                  ),
                 ),
-              ),
+          ),
         ),
       ),
     ),
@@ -360,13 +366,19 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
                                       (constraints.maxWidth /
                                               ('$ticket'.length * .65 * scale))
                                           .clamp(24.0, 80.0);
-                                  return Text(
-                                    '$ticket',
-                                    style: TextStyle(
-                                      fontSize: font,
-                                      fontWeight: FontWeight.bold,
+                                  return Semantics(
+                                    container: true,
+                                    liveRegion: true,
+                                    label: 'Winning ticket $ticket',
+                                    excludeSemantics: true,
+                                    child: Text(
+                                      '$ticket',
+                                      style: TextStyle(
+                                        fontSize: font,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
                                     ),
-                                    textAlign: TextAlign.center,
                                   );
                                 },
                               ),

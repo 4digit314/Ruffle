@@ -913,7 +913,7 @@
       "workPackage": "WP21",
       "id": "RUFFLE-UX-M6-01",
       "title": "RUFFLE-UX-M6-01 - Verify adaptive layouts, accessibility and operator rehearsal",
-      "summary": "Verify/fix phone/tablet resizing, 200% text, TalkBack, focus/keyboard, contrast, error/empty states and rehearsal UX on Tab S10+.",
+      "summary": "Verify/fix phone/tablet resizing, 200% text, focus/keyboard, contrast, error/empty states and rehearsal UX on Tab S10+.",
       "phase": "P5",
       "phaseLabel": "pilot",
       "milestoneId": "RUFLE-M6",
@@ -941,7 +941,7 @@
       "acceptance": [
         {
           "id": "AC15",
-          "text": "TalkBack/VoiceOver, 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled.",
+          "text": "200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled. VoiceOver additionally applies on iOS.",
           "owners": [
             "WP21",
             "WP25"
@@ -1126,7 +1126,7 @@
       "acceptance": [
         {
           "id": "AC15",
-          "text": "TalkBack/VoiceOver, 200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled.",
+          "text": "200% text, reduced motion, accessible Controls and keyboard can complete a raffle; winner is visually unambiguous with audio disabled. VoiceOver additionally applies on iOS.",
           "owners": [
             "WP21",
             "WP25"

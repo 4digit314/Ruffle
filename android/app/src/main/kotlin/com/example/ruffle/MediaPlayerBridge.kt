@@ -63,7 +63,8 @@ class MediaPlayerBridge(private val engine: FlutterEngine, private val context: 
         if (change < 0) interrupt()
     }
     private fun interrupt() {
-        if (handle == null && cue == null) return
+        // A presentation can be waiting for acknowledgement after its cue ends.
+        // Forward route loss even then; Dart listens only while presenting.
         pause()
         interruptions.invokeMethod("pause", null)
     }

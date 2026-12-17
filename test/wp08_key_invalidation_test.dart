@@ -23,6 +23,10 @@ void main() {
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       const channel = MethodChannel('ruffle/database_key');
+      const ownerChannel = MethodChannel('ruffle/database_owner');
+      messenger.setMockMethodCallHandler(ownerChannel, (call) async {
+        return call.method == 'acquire' ? 'test-lease' : null;
+      });
       const keys = AndroidDatabaseKeyStore();
       String? savedKey;
       var invalidated = false;
@@ -44,6 +48,7 @@ void main() {
       });
       addTearDown(() async {
         messenger.setMockMethodCallHandler(channel, null);
+        messenger.setMockMethodCallHandler(ownerChannel, null);
         await directory.delete(recursive: true);
       });
       var database = await EncryptedDatabase.open(file, keys, space: _Space());

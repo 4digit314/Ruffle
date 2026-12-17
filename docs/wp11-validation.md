@@ -1,5 +1,7 @@
 # WP11 validation record
 
+Scope update — 16 December 2026: the operator removed TalkBack from app requirements and acceptance gates. Any TalkBack follow-up requirement below is superseded. Original test observations are retained as history; see the [current implementation plan](../Research/Architecture/Ruffle-Implementation-Plan-v1.2.md).
+
 ## Current Android evidence — 14 December 2026
 
 The create/edit acceptance rerun now passes on Galaxy Tab S10+ (SM-X826B), Android 16 / API 36, in landscape and portrait at 200% Flutter text scaling. Both runs created and saved a synthetic event, selected Edit from management, updated its name, saved and verified the encrypted record and route. Input was supplied through controllers; the earlier hands-on keyboard and real-credential checks remain separate evidence. These reruns did not disable networking and are not new offline or IME acceptance runs. The isolated `com.example.ruffle.wp11test` app was removed, and automatic rotation and user rotation were restored to their original values (1 and 0).

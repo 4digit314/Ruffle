@@ -94,7 +94,8 @@ def package():
               'lib/features/media/presentation/bundled_theme_scene.dart',
               'lib/features/media/presentation/theme_library_picker.dart',
               'lib/features/media/presentation/media_assignments_screen.dart',
-              'lib/features/raffle/presentation/media_surface.dart']
+              'lib/features/raffle/presentation/media_surface.dart',
+              'lib/features/raffle/presentation/winter_glow.dart']
     rights = {'version': 1, 'workItem': 'RUFFLE-ME-M8-12',
         'artApproval': 'All included artwork and lighting choices owner-approved through the linked merged PRs. Owner approved library integration and total size ceilings on 16 December 2026; see the issue #54 delivery record.',
         'sourceHashEncoding': 'SHA-256 of UTF-8 bytes with CRLF normalised to LF; thumbnail hashes are byte-exact. Historical authoring manifests describe their authoring revisions; this manifest hashes the packaged runtime sources.',

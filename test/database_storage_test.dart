@@ -32,6 +32,26 @@ class TestKeys implements DatabaseKeyStore {
   Future<void> syncDirectory(String path) async {}
 }
 
+class LeasedKeys extends TestKeys implements DatabaseOwnership {
+  String? active;
+  var acquired = 0;
+  var released = 0;
+  bool deny = false;
+  @override
+  Future<String?> acquireOwnership(String path) async {
+    if (deny || active != null) return null;
+    acquired++;
+    return active = 'lease-$acquired';
+  }
+
+  @override
+  Future<void> releaseOwnership(String path, String token) async {
+    expect(token, active);
+    active = null;
+    released++;
+  }
+}
+
 Future<bool> tryOtherOwner(String path, String key) => Isolate.run(() async {
   final keys = TestKeys()..value = key;
   try {
@@ -137,6 +157,69 @@ void main() {
       );
       expect(rows.single['action'], 'sentinel-secret');
       await store.close();
+    },
+  );
+
+  test(
+    'platform lease survives failed admission and releases on close',
+    () async {
+      final leased = LeasedKeys();
+      final first = await EncryptedDatabase.open(file, leased, space: space);
+      expect(leased.active, isNotNull);
+      await expectLater(
+        EncryptedDatabase.open(file, leased, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.busy,
+          ),
+        ),
+      );
+      expect(leased.released, 0);
+      await first.close();
+      expect(leased.active, isNull);
+      expect(leased.released, 1);
+      final reopened = await EncryptedDatabase.open(file, leased, space: space);
+      await reopened.close();
+      expect(leased.released, 2);
+    },
+  );
+
+  test(
+    'denied lease and wrong key preserve database and release only owned lease',
+    () async {
+      final leased = LeasedKeys();
+      final first = await EncryptedDatabase.open(file, leased, space: space);
+      await first.close();
+      final bytes = await file.readAsBytes();
+      leased.deny = true;
+      await expectLater(
+        EncryptedDatabase.open(file, leased, space: space),
+        throwsA(
+          isA<StoreException>().having(
+            (e) => e.failure,
+            'failure',
+            StoreFailure.busy,
+          ),
+        ),
+      );
+      expect(leased.released, 1);
+      expect(await file.readAsBytes(), bytes);
+      leased.deny = false;
+      final correct = leased.value;
+      leased.value = '1' * 64;
+      await expectLater(
+        EncryptedDatabase.open(file, leased, space: space),
+        throwsA(isA<StoreException>()),
+      );
+      expect(leased.active, isNull);
+      expect(leased.released, 2);
+      expect(await file.readAsBytes(), bytes);
+      leased.value = correct;
+      final reopened = await EncryptedDatabase.open(file, leased, space: space);
+      await reopened.close();
+      expect(leased.released, 3);
     },
   );
 

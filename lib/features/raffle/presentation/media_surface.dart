@@ -14,6 +14,7 @@ import '../application/media_playlist.dart';
 import '../application/presentation_options.dart';
 import '../application/presentation_snapshot.dart';
 import '../application/playback_sources.dart';
+import 'winter_glow.dart';
 
 /// One decoder at a time. Failures retain the bundled still and never touch draws.
 class MediaSurface extends StatefulWidget {
@@ -300,6 +301,13 @@ class _MediaSurfaceState extends State<MediaSurface>
       excludeFromSemantics: true,
     );
     if (failed || current?.bundledKey == 'ruffle.still') return still();
+    // Retain the M6 key without replacing the newer compiled theme router.
+    if (current?.bundledKey == 'ruffle.winter') {
+      return WinterGlow(
+        paused: frozen,
+        reducedMotion: widget.options.reducedMotion,
+      );
+    }
     final theme = ThemeLibrary.lookup(current?.bundledKey);
     if (theme != null) {
       orbit.stop();

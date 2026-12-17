@@ -26,7 +26,7 @@
     },
     {
       "path": "lib/features/media/application/bundled_media.dart",
-      "sha256": "5e491fdfe079aa8a19bda04d935c3ed56a82cd3cc6159eac5a0e131207c8ae4f"
+      "sha256": "6aeea3826c4d3bb53129fe1d3dc98c7e6c7457861ef4d5eb8a06c20a547199e5"
     },
     {
       "path": "lib/features/media/presentation/bundled_theme_scene.dart",
@@ -42,7 +42,11 @@
     },
     {
       "path": "lib/features/raffle/presentation/media_surface.dart",
-      "sha256": "5bd58381cea8a43cfaf6ba1a37431e4ff63981e5d446f431e68a007c61c4d626"
+      "sha256": "d712f110f37016e2dd3dac4adf45f4215fb7800263216c3e23c815c518a8d589"
+    },
+    {
+      "path": "lib/features/raffle/presentation/winter_glow.dart",
+      "sha256": "56826adcfed7e84bf35268ea3b9e7649b7569f5d2cacb7c16205d606961131b1"
     }
   ],
   "packs": [

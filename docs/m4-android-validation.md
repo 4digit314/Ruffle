@@ -1,5 +1,7 @@
 # M4 Android package validation — 14 December 2026
 
+Scope update — 16 December 2026: the operator removed TalkBack from app requirements and acceptance gates. Any TalkBack follow-up requirement below is superseded. Original test observations are retained as history; see the [current implementation plan](../Research/Architecture/Ruffle-Implementation-Plan-v1.2.md).
+
 This continues WP13 from `7c09896` in draft PR #40 and implements the remaining WP14/WP15 package work. iOS validation and the TalkBack audit are deferred at the user's request for this batch. M6 pilot acceptance and M7 parity remain separate gates. No new CI was dispatched; the user requested local and Galaxy checks only.
 
 WP11 (`c293a06`, PR #39) is integrated into the M4 branch and PR #39 was merged first. PR #40 carries the M4 continuation. This record captures the package validation before the approved merge; TalkBack, iOS and CI remain deferred. Event details now link to saved Results even for retained closed/archived events. The cross-package service test uses the real authenticated lifecycle services and verifies that Re-open/Unarchive followed by date-independent Resume preserves the original run, winner and pool.

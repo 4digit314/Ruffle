@@ -20,6 +20,13 @@ abstract interface class DatabaseKeyStore {
   Future<void> syncDirectory(String path);
 }
 
+/// Platform ownership is released when its hosting engine terminates.
+/// A null lease means another live owner must retain the database.
+abstract interface class DatabaseOwnership {
+  Future<String?> acquireOwnership(String path);
+  Future<void> releaseOwnership(String path, String token);
+}
+
 /// Reports usable bytes on the filesystem that contains the database.
 abstract interface class DatabaseSpaceProbe {
   Future<int> availableBytes(String directory);
@@ -82,11 +89,11 @@ class StoreException implements Exception {
 /// order and committed atomically through Drift; transaction handles must not
 /// be retained after their callback completes. Key custody and platform recovery belong to WP08.
 final class EncryptedDatabase {
-  EncryptedDatabase._(this._path, this._key, this._db, this._ownerPort);
+  EncryptedDatabase._(this._path, this._key, this._db, this._releaseOwner);
   final String _path;
   final String _key;
   final RuffleDriftDatabase _db;
-  final ReceivePort _ownerPort;
+  final Future<void> Function() _releaseOwner;
   static final Set<String> _owners = {};
   Future<void> _tail = Future.value();
   final Set<Future<void>> _reads = {};
@@ -104,17 +111,45 @@ final class EncryptedDatabase {
     final path =
         '$parent${Platform.pathSeparator}${file.uri.pathSegments.last}';
     if (!_owners.add(path)) throw const StoreException(StoreFailure.busy);
-    final ownerPort = ReceivePort();
-    if (!IsolateNameServer.registerPortWithName(
-      ownerPort.sendPort,
-      'ruffle.database.owner.$path',
-    )) {
-      ownerPort.close();
-      _owners.remove(path);
-      throw const StoreException(StoreFailure.busy);
+    ReceivePort? ownerPort;
+    var registered = false;
+    final ownership = keys is DatabaseOwnership
+        ? keys as DatabaseOwnership
+        : null;
+    String? lease;
+    Future<void> releaseOwner() async {
+      try {
+        if (lease != null) await ownership!.releaseOwnership(path, lease);
+      } finally {
+        if (registered) {
+          IsolateNameServer.removePortNameMapping(
+            'ruffle.database.owner.$path',
+          );
+        }
+        ownerPort?.close();
+        _owners.remove(path);
+      }
     }
+
     Database? db;
     try {
+      if (ownership != null) {
+        try {
+          lease = await ownership.acquireOwnership(path);
+        } catch (_) {
+          throw const StoreException(StoreFailure.storageUnavailable);
+        }
+        if (lease == null) throw const StoreException(StoreFailure.busy);
+      } else {
+        // Host fixtures and adapters without engine lifecycle ownership retain
+        // the cross-isolate guard. Never remove another owner's registration.
+        ownerPort = ReceivePort();
+        registered = IsolateNameServer.registerPortWithName(
+          ownerPort.sendPort,
+          'ruffle.database.owner.$path',
+        );
+        if (!registered) throw const StoreException(StoreFailure.busy);
+      }
       final target = File(path);
       final stage = File('$path.bootstrap');
       final exists = await target.exists();
@@ -197,21 +232,13 @@ final class EncryptedDatabase {
       // on a worker isolate. Never send an open native database across isolates.
       db.close();
       db = null;
-      final workerPath = path;
-      final workerKey = key;
-      final worker = await DriftIsolate.spawn(
-        () => NativeDatabase.opened(
-          RuffleDriftDatabase.configureConnection(
-            _openCipher(workerPath, workerKey, OpenMode.readWrite),
-          ),
-        ),
-      );
+      final worker = await _spawnDatabaseWorker(path, key);
       RuffleDriftDatabase? drift;
       try {
         final connection = await worker.connect(singleClientMode: true);
         drift = RuffleDriftDatabase.worker(connection.executor);
         await drift.customSelect('SELECT 1').get();
-        return EncryptedDatabase._(path, key, drift, ownerPort);
+        return EncryptedDatabase._(path, key, drift, releaseOwner);
       } catch (_) {
         if (drift != null) {
           await drift.close();
@@ -222,24 +249,29 @@ final class EncryptedDatabase {
       }
     } on StoreException {
       db?.close();
-      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
-      ownerPort.close();
-      _owners.remove(path);
+      await releaseOwner();
       rethrow;
     } on StateError {
       db?.close();
-      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
-      ownerPort.close();
-      _owners.remove(path);
+      await releaseOwner();
       throw const StoreException(StoreFailure.unsupportedFormat);
     } catch (_) {
       db?.close();
-      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$path');
-      ownerPort.close();
-      _owners.remove(path);
+      await releaseOwner();
       throw const StoreException(StoreFailure.databaseCorrupt);
     }
   }
+
+  // Keep the worker closure outside open's ownership context: ReceivePorts
+  // and platform leases belong to the calling isolate and cannot be sent.
+  static Future<DriftIsolate> _spawnDatabaseWorker(String path, String key) =>
+      DriftIsolate.spawn(
+        () => NativeDatabase.opened(
+          RuffleDriftDatabase.configureConnection(
+            _openCipher(path, key, OpenMode.readWrite),
+          ),
+        ),
+      );
 
   /// Serializes Drift transactions. The scoped transaction cannot be reused
   /// after the callback completes.
@@ -339,10 +371,11 @@ final class EncryptedDatabase {
     try {
       await _db.close();
     } finally {
-      IsolateNameServer.removePortNameMapping('ruffle.database.owner.$_path');
-      _ownerPort.close();
-      _owners.remove(_path);
-      _closed.complete();
+      try {
+        await _releaseOwner();
+      } finally {
+        _closed.complete();
+      }
     }
   }
 }

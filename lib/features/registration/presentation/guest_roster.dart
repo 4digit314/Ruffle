@@ -214,7 +214,7 @@ class _GuestRosterState extends ConsumerState<GuestRoster> {
                                   ],
                                 ),
                               ),
-                            Row(
+                            Wrap(
                               children: [
                                 TextButton(
                                   onPressed: busy || page == 0

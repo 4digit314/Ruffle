@@ -39,11 +39,6 @@ final class EventDraft {
         'Check event name, organiser and description',
       );
     }
-    if (!RegExp(r'^[A-Z]{2}$').hasMatch(this.countryCode) ||
-        this.city.isEmpty ||
-        this.city.characters.length > 128) {
-      throw const FormatException('Enter a country code and city');
-    }
     if (guestCapacity < 0 ||
         guestCapacity > 1000 ||
         prizeCount < 1 ||

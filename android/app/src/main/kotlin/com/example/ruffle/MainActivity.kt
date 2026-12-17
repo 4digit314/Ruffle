@@ -107,6 +107,32 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val owners = DatabaseOwnerRegistry.process
+        flutterEngine.addEngineLifecycleListener(object : FlutterEngine.EngineLifecycleListener {
+            override fun onPreEngineRestart() { owners.releaseOwner(flutterEngine) }
+            override fun onEngineWillDestroy() { owners.releaseOwner(flutterEngine) }
+        })
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_owner")
+            .setMethodCallHandler { call, result ->
+                try {
+                    val rawPath = if (call.method == "acquire") call.arguments as? String
+                        else call.argument<String>("path")
+                    val path = File(rawPath ?: throw IllegalArgumentException()).canonicalFile.path
+                    val root = File(applicationInfo.dataDir).canonicalFile.path
+                    require(path.startsWith(root + File.separator))
+                    when (call.method) {
+                        "acquire" -> result.success(owners.acquire(path, flutterEngine))
+                        "release" -> {
+                            val token = call.argument<String>("token") ?: throw IllegalArgumentException()
+                            owners.release(path, token, flutterEngine)
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (_: Exception) {
+                    result.error("OWNER_UNAVAILABLE", "Database ownership unavailable", null)
+                }
+            }
         winterEffects = WinterEffects(flutterEngine)
         if (packageName == "com.example.ruffle.m8test") {
             Class.forName("com.example.ruffle.M8WinterTestControl")
@@ -155,6 +181,11 @@ class MainActivity : FlutterFragmentActivity() {
         mediaImportBridge = MediaImportBridge(this, flutterEngine)
         wp05 = Wp05Probe(this, flutterEngine)
         wp03Dispose = Wp03Player.install(flutterEngine, this)
+        if (packageName == "com.example.ruffle.m6release") {
+            Class.forName("com.example.ruffle.M6TestControl")
+                .getMethod("install", FlutterEngine::class.java, MainActivity::class.java)
+                .invoke(null, flutterEngine, this)
+        }
         if (packageName == "com.example.ruffle.wp03test") wp03InspectionDispose = Wp03Inspection.install(flutterEngine, this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/wp03_import")
             .setMethodCallHandler { call, result ->

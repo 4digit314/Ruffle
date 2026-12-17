@@ -1,5 +1,7 @@
 # M5 media and presentation validation
 
+Scope update — 16 December 2026: the operator removed TalkBack from app requirements and acceptance gates. Any TalkBack follow-up requirement below is superseded. Original test observations are retained as history; see the [current implementation plan](../Research/Architecture/Ruffle-Implementation-Plan-v1.2.md).
+
 This record covers WP16–WP20 (#16–#20) on Android. The current batch is local and Galaxy only. TalkBack, iOS validation and CI are excluded by the user's instruction. The tablet-speaker check passed earlier; Bluetooth headset cue output and physical disconnect passed in the attended saved-APK retry on 15 December. M6's 30-minute frame/memory/thermal and full interruption matrix remain separate acceptance work.
 
 ## M5 acceptance handoff — 15 December 2026

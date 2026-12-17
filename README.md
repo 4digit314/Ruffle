@@ -2,13 +2,40 @@
 
 An offline raffle app for Android and iOS tablets, with encrypted local storage, event administration, recoverable draws and full-screen presentation.
 
-The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). M5 media and presentation implementation is complete for the agreed local/Galaxy batch in [PR #41](https://github.com/4digit314/Ruffle/pull/41), covering encrypted media imports, home/event playlists, frozen settings and committed-result presentation; its scoped acceptance evidence and later project gates are recorded below. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS and TalkBack validation are deferred for the current batch and remain separate project acceptance gates. CI is excluded from this batch.
+The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). M5 media and presentation implementation is complete for the agreed local/Galaxy batch in [PR #41](https://github.com/4digit314/Ruffle/pull/41), covering encrypted media imports, home/event playlists, frozen settings and committed-result presentation; its scoped acceptance evidence and later project gates are recorded below. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS validation is deferred for the current batch and remains a separate project acceptance gate. CI is excluded from this batch.
 
 ## Current delivery scope
 
 All iOS work is indefinitely deferred by owner instruction; no iOS provisioning is planned. Issues #4 and #24-#26 remain open/Blocked; #56 remains open in the deferred RUFLE-M7 iOS Backlog, with its unperformed acceptance retained. M8 is closed after completion of its non-iOS scope. See the [deferral record](docs/ios-deferral.md). The [M8 non-iOS closeout](docs/m8-closeout.md) records the delivered approved library, Galaxy evidence and final safe-area/reproducibility corrections. M6 remains separately tracked and is not completed by M8. Older per-pack references below describe their delivery-time gates.
 
 ## Design and delivery plan
+
+M6 Android pilot validation is in progress: adaptive/accessibility fixes,
+independent security/recovery/performance checks and the pilot runbook. Signing,
+M13 OEM transfer, decoder-budget review and further worst-case automated checks are deferred;
+the pilot gate remains open. On 16 December 2026 the operator removed TalkBack
+from the app requirements and acceptance gates. Other layout, text-size,
+contrast, keyboard and reduced-motion requirements remain in scope.
+The newer M8 theme library is integrated into the PR source; its acceptance
+remains separate from the recorded M6 manual-test baseline.
+Android #21 is accepted and #22 M01–M12 pass. #23 runbook, verified manual-test
+manifest and operator handover preparation are complete; final pilot delivery
+and #22/#23 acceptance remain open. See the current summaries in the
+[M6 validation record](docs/m6-android-validation.md), [manual-test manifest](docs/m6-manual-test-manifest.md)
+and [handover record](docs/m6-pilot-handover.md).
+PR #42 runtime `0caf3b8` is now installed on the Galaxy by in-place update.
+Existing events, completed T3 results and M01-M02 ticket 109/acknowledged/1-of-3
+state survive; the exact partial-result comparison is complete. See the
+[deployment/persistence record](docs/m6-main-integration.md). Remaining M6 gates
+are the explicitly deferred evidence and final pilot delivery/acceptance; PR #42
+stays draft/unmerged.
+
+
+Home without assigned media uses **Winter · snowy evening** from the newer
+library. An event without selected/inherited media retains main's still fallback.
+The older **Winter glow** key remains available for existing/explicit selections.
+Reduced motion keeps procedural scenes still. Installed M6 test APK observations
+retain their original source/artifact in the validation record.
 
 - [Architecture research](Research/Architecture/Ruffle-Architecture-Research-v1.1.md)
 - [Technical design and UX specification](Research/Architecture/Ruffle-Technical-Design-v1.2.md)
@@ -19,6 +46,8 @@ All iOS work is indefinitely deferred by owner instruction; no iOS provisioning 
 - [Current event-management Android evidence](docs/wp11-validation.md)
 - [Current durable raffle Android evidence](docs/m4-android-validation.md)
 - [Current media and presentation Android evidence](docs/m5-android-validation.md)
+- [M6 Android pilot validation](docs/m6-android-validation.md)
+- [Android pilot runbook draft](docs/m6-pilot-runbook.md)
 
 ## Project tracking
 
@@ -36,7 +65,7 @@ The [approved Tallinn/Estonia content](docs/m8-estonia-content.md) and [artwork 
 
 The [approved Denmark content](docs/m8-denmark-content.md) and [artwork review set](Research/Art/M8/Denmark-v1/README.md) deliver #50 through PR #63 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54–#56, separately from M6.
 
-The [approved French content and lighting options](docs/m8-france-content.md) and [artwork review set](Research/Art/M8/France-v1/README.md) deliver #51 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54�#56, separately from M6.
+The [approved French content and lighting options](docs/m8-france-content.md) and [artwork review set](Research/Art/M8/France-v1/README.md) deliver #51 using the shared contract and unchanged host. Production packaging, Galaxy profiling and physical iPad validation remain #54–#56, separately from M6.
 
 The [Approved German content](docs/m8-germany-content.md) and [artwork/lighting review set](Research/Art/M8/Germany-v1/README.md) cover #52 using the finalized shared contract and unchanged approved host. Owner approved the artwork and all four lighting options on 16 December 2026; production packaging, Galaxy profiling and physical iPad validation remain #54-#56, separately from M6.
 
