@@ -11,7 +11,7 @@ remains a separate, unpassed project gate.
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
 | [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Accepted on 17 December: automated matrix and attended touch/physical-keyboard/form retest pass | None for scoped Android WP21; TalkBack removed, iOS remains separate |
-| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer, decoder-budget review, and WP21 acceptance |
+| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer; decoder-budget review and further worst-case checks deferred |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
 
 On 15 December, the operator additionally deferred the decoder-budget review
