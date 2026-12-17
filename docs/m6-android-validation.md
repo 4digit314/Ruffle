@@ -806,3 +806,22 @@ recorded below when complete. No new device pass is inferred from host tests.
 #22 remains In progress; signing, decoder-budget review and further worst-case
 automated checks remain deferred. TalkBack is removed from requirements. Parallel
 animation research stays separate; OEM transfer remains Not run.
+
+
+### Bluetooth-fix release validation and deployment
+
+All 15 Android JVM tests pass (zero failures/errors). The normal all-ABI release
+build passes in 240.5 seconds. Installed source `0e2f771ae590af77ff5b9ad5ca48dc538063af09`, version 0.1.0+1,
+67,117,422 bytes, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`. The package/version, matching valid old/new
+certificate, absence of the M6 control channel and presence of the production
+ownership channel were checked before replacement. The installed prior base APK
+matched the recorded restart-fixed artifact. `install -r` succeeded; the new
+installed base checksum matches. No ordinary uninstall, data clear, key mutation,
+database extraction, research-package change or signing change was performed.
+
+Home renders; Play lists the existing T3 and both earlier completed raffles.
+The operator confirmed the preflight Test app sound was audible through the
+reconnected Bluetooth device. Resuming T3 displays the original unacknowledged
+ticket 2, 1/3 draws and two prizes remaining. This demonstrates pending-result
+preservation through this replacement; it is not a new version-code migration.
+Physical disconnect/reconnect retest remains pending at this deployment entry.
