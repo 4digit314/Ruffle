@@ -52,14 +52,22 @@ worst-case automated checks remain deferred.
 
 ## Reconciled remaining WP22 evidence
 
-M03–M12 pass; M09 reuses the accepted #21 200% text/touch/physical-keyboard
-rehearsal with its original build attribution. Scoped AC13 is accepted from the
-combined interruption and supported-owned restoration evidence. Remaining #22
-manual work is M01's two synthetic guests before first Play on a fresh editable
-fixture and M02's explicit-media/normal-motion Pause/reveal freeze observation.
-M13 OEM transfer is Not run because no disposable destination is available.
-AC12 budget review and further worst-case automated checks remain deferred;
-signing remains deferred under #23. No existing event/run should be reset.
+M01–M12 pass; M09 reuses the accepted #21 200% text/touch/physical-keyboard
+rehearsal with its original build attribution. M01 records two saved synthetic
+guests before first Play on the fresh 101–110/three-prize fixture. M02 records
+explicit Home still selection/restoration and normal-motion Winter glow freezing
+for Pause/winner reveal, resuming after Resume/acknowledgement. The app is left
+on stopped M01-M02 Results: ticket 109 acknowledged once, 1/3 draws.
+Scoped AC10/AC13/AC16 pass. #22 is Blocked on M13 OEM transfer (no disposable
+destination) and AC12 decoder-budget review/further worst-case automated checks
+(operator-deferred). Signing remains deferred under #23. No existing event/run
+should be reset. Overall #22/M6 remain open.
+
+M13 represents replacing the source tablet using an OEM transfer flow: protected
+Ruffle event/guest/media records must not become readable on the destination.
+Use synthetic source data and a disposable destination. Backup Manager refusal
+alone is insufficient evidence; do not clear/uninstall the source or export keys.
+This app does not promise portable backup or migration recovery.
 
 ## Release manifest
 

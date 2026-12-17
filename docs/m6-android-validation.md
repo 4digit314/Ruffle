@@ -926,3 +926,28 @@ What remains in **#22**:
 **Signing remains deferred under #23/pilot delivery**, separate from #22's manual gaps. TalkBack is removed from requirements. Parallel animation research and iOS remain separate. No unresolved recorded app failure was found: restart and Bluetooth failures have deployed fixes and passing retests.
 
 Updated the issue's current-status summary, checklist metadata and M01/M02/M03/M09 entries, acceptance criteria, board and validation/runbook summaries. Older dated progress entries remain history. No new test, device action, code change, build or acceptance waiver was performed. #22 remains **In progress** for M01/M02 and the explicit residual gates; PR #42 remains draft/unmerged.
+
+
+## WP22 M01 preparation and M02 normal-motion acceptance — 17 December 2026
+
+Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`, Galaxy Tab S10+ / Android 16. No app change, rebuild, reinstall or data reset was needed; existing artifact analysis/test/build evidence remains applicable.
+
+**M01 passes.** Created fresh synthetic **M01-M02** from T3 configuration, dated **2026-12-17 13:00 UTC**, with **tickets 101–110**, **three prizes** and **capacity 10**. Registered two synthetic guests through the normal form and separately acknowledged each saved-entry confirmation. Before first Play, event details show **Guests 2/10, Draws 0/3, Configuration Editable**, with the intended date/range. Presentation baseline: Reduced motion OFF, prefer landscape ON, committed-result sound ON, routing reminder ON, crop-to-fill ON, single media, 10-second dwell, top-right counter, brightness 75%. This completes the original checklist fixture without changing completed T3 or the started M12 event.
+
+**M02 passes.** Home and future-event media assignments initially empty. Temporarily selected and saved the bundled **Midnight glow** still for Home only; Home visibly rendered that still instead of Winter glow. Removed only that temporary reference, saved, and verified default Winter glow returned. Future-event defaults were left empty. M01-M02 preflight showed **zero event media assignments**, ten eligible tickets and three prizes before first Play, which then used default Winter glow with normal motion.
+
+Compared two theme-only regions, `(100,200)–(2500,300)` and `(100,1560)–(2500,1620)` on 2800×1752 captures: **384,000 sampled pixels** outside controls, wheel, winner text, status bar and taskbar. Samples demonstrate ordinary motion and state-dependent stillness:
+
+| State | Seconds between captures | Changed pixels, top / bottom |
+| --- | ---: | ---: |
+| Running, before draw | 13.89 | 25,911 / 122 |
+| Paused, zero draws | 12.91 | 0 / 0 |
+| Explicit Resume, zero draws | 9.02 | 6,282 / 347 |
+| Winner 109 pending, 1/3 draws | 13.01 | 0 / 0 |
+| After acknowledging 109, 1/3 draws | 9.62 | 20,695 / 152 |
+
+Stop → confirmation retained **ticket 109 acknowledged exactly once**, **1/3 draws**, two prizes remaining. App left on these stopped Results. Completed T3 and started M12 remain unchanged. The initial loading capture was excluded; all compared captures show the actual presentation. This is sampled ordinary-device still/animation evidence, not continuous frame analysis, explicit event-media playback, imported GIF/video coverage or a performance/decoder-budget test. Existing automated explicit-media precedence tests remain separately attributed. Raw screenshots/comparison JSON stay ignored locally; no guest records are committed.
+
+**M01–M12 now pass**, with M09's original #21 attribution retained. #22 is **Blocked** on **M13 OEM transfer** (no disposable destination) and **AC12 decoder-budget review/further worst-case automated checks** (operator-deferred). AC10/AC13/AC16 remain passed; overall issue/M6 remain open. Signing remains deferred under #23. TalkBack is removed from requirements, iOS acceptance remains separate and parallel animation research is untouched.
+
+**M13 use case:** a user replaces or migrates their Samsung tablet using an OEM device-transfer flow. Verify that Ruffle's protected event/guest/media data does not become accessible on the destination despite app-level backup/transfer exclusions. Backup Manager refusal alone does not establish OEM transfer behaviour. Rehearse only with synthetic source data and a disposable destination; do not clear/uninstall the source or export keys. No portable recovery/migration feature is promised. Equipment is unavailable, so no pass or waiver is inferred.
