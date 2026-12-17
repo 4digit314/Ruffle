@@ -50,6 +50,17 @@ freezes during Pause and winner reveal, resumes when appropriate, and stays
 still with Reduced motion enabled. Signing, decoder-budget review and further
 worst-case automated checks remain deferred.
 
+## Reconciled remaining WP22 evidence
+
+M03–M12 pass; M09 reuses the accepted #21 200% text/touch/physical-keyboard
+rehearsal with its original build attribution. Scoped AC13 is accepted from the
+combined interruption and supported-owned restoration evidence. Remaining #22
+manual work is M01's two synthetic guests before first Play on a fresh editable
+fixture and M02's explicit-media/normal-motion Pause/reveal freeze observation.
+M13 OEM transfer is Not run because no disposable destination is available.
+AC12 budget review and further worst-case automated checks remain deferred;
+signing remains deferred under #23. No existing event/run should be reset.
+
 ## Release manifest
 
 Complete these fields from the final accepted artifact, after WP21/WP22 pass:

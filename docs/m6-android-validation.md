@@ -11,8 +11,24 @@ remains a separate, unpassed project gate.
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
 | [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Accepted on 17 December: automated matrix and attended touch/physical-keyboard/form retest pass | None for scoped Android WP21; TalkBack removed, iOS remains separate |
-| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer; decoder-budget review and further worst-case checks deferred |
+| [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | AC10/AC13/AC16 and M03–M12 pass; M09 credits accepted #21; restart/Bluetooth defects retested | M01 two-guest setup evidence; M02 explicit-media/normal-motion device observations; M13 OEM transfer blocked without destination; AC12 budget/worst-case checks deferred |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
+
+## Current reconciled WP22 status — 17 December 2026
+
+M03–M12 pass; M09 credits #21's accepted 200% text/touch/physical-keyboard
+rehearsal on 8b08415, without claiming a new ordinary-device run on 0e2f771.
+Scoped AC10, AC13 and AC16 pass. AC13 combines the release audio-focus/lifecycle
+matrix and M04–M08/M10, retaining the supported-owned restoration/API 36 limits.
+M01 still needs recorded two-guest preparation before first Play on a fresh
+editable fixture. M02 still needs ordinary-device explicit-media and normal-motion
+Pause/reveal freeze observations; default appearance and automated/reduced-motion
+results are already recorded. M13 OEM transfer remains Not run without a
+disposable destination. AC12 stays open with decoder-budget review and further
+worst-case automated checks deferred. Signing is deferred under #23/pilot delivery.
+TalkBack is removed; iOS and parallel animation research remain separate.
+No unresolved recorded app failure or new test/waiver is introduced by this review.
+The dated evidence below retains its original build, method and limitations.
 
 On 15 December, the operator additionally deferred the decoder-budget review
 and further worst-case automated checks for #22, and requested a default theme
@@ -244,7 +260,7 @@ were independently verified absent afterward. The main app was never replaced.
 The same-version probe replacement does not pass the final signed pilot update
 test. Raw release logs and backup attempts remain local under `.project-setup`.
 
-## Remaining M6 gates
+## Remaining M6 gates — historical, 15 December 2026
 
 WP21 still needs recorded hands-on controls and enlarged-text rehearsal. Following
 the continuation below, WP22 retains attended release split-screen, secure screen
@@ -892,3 +908,21 @@ Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469f
 This passes the **already-ungranted permission/manual-preparation path**. It does not claim rejection of a new grant dialog or a new app-owned-DND-rule failure/recovery probe; earlier isolated native evidence remains separately attributed. Device screenshots remain ignored local artifacts; unrelated Settings permission rows are not published. No app defect, code change, rebuild, reinstall or data reset was needed; prior artifact checks remain applicable.
 
 **M04–M08 and M10–M12 are now passed.** Checklist and board updated; #22 remains In progress for the other uncompleted acceptance items. Overall issue/milestone acceptance is not closed by this batch. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
+
+
+## WP22 checklist and acceptance reconciliation — 17 December 2026
+
+**M03–M12 are now credited as passed.** M03's previously blank entry is supported by the recorded T3 reference ticket 2 and its preservation through M04–M07. M09 is carried forward from the accepted/closed **#21** enlarged-text touch and physical-keyboard rehearsal (source 8b08415, 200% portrait/landscape, C/D focused retest accepted); it is explicitly not labelled a new device run on 0e2f771.
+
+**Scoped AC13 is now checked**: prior release lifecycle/audio-focus evidence plus M04 secure lock, M05 split-screen/rotation, M06 physical Bluetooth and fixed interruption behaviour, M07 Home/Back Cancel, M08 ungranted DND and M10 supported-owned restoration cover its stated scope. M12 supplies additional Pause/Resume/control evidence. Keep the recorded API 36 immersive limitation, orientation/brightness qualifications and ordinary WARM-reopen scope. AC10 and AC16 remain passed. AC12 and overall acceptance stay open.
+
+What remains in **#22**:
+
+1. **M01's missing two-guest setup evidence.** Date/prizes/ten-ticket fixture and baseline are recorded (T3 used 1–10); two synthetic guest registrations before first Play are not recorded. Use a fresh editable fixture for that remaining step; do not reset existing runs.
+2. **M02's remaining ordinary-device observations.** Default Home/Play theme appearance is observed. Still verify explicit media selection and normal-motion Winter glow freeze during Pause/winner reveal with appropriate resume. Existing passing widget tests and M12's reduced-motion device stillness are supporting, separately attributed evidence.
+3. **M13 OEM transfer — Not run, equipment blocked.** No disposable destination is available; no waiver or pass is inferred from backup refusal.
+4. **AC12 decoder-budget review and further worst-case automated checks — deferred**, as instructed. Existing measured load/memory/fallback results keep their limits.
+
+**Signing remains deferred under #23/pilot delivery**, separate from #22's manual gaps. TalkBack is removed from requirements. Parallel animation research and iOS remain separate. No unresolved recorded app failure was found: restart and Bluetooth failures have deployed fixes and passing retests.
+
+Updated the issue's current-status summary, checklist metadata and M01/M02/M03/M09 entries, acceptance criteria, board and validation/runbook summaries. Older dated progress entries remain history. No new test, device action, code change, build or acceptance waiver was performed. #22 remains **In progress** for M01/M02 and the explicit residual gates; PR #42 remains draft/unmerged.
