@@ -30,7 +30,10 @@ under #21 on 17 December. The tablet has been restored to its captured original
 M04 secure lock/unlock, M05 split-screen/resize/OS rotation, M06 physical
 Bluetooth disconnect/reconnect with explicit Resume and M07 Home/Back Cancel
 now pass. M06 passed on this artifact after correcting interruption handling
-between sounds; other checklist and pilot acceptance gates remain open.
+between sounds. M10 Stop/supported restoration and M11 completion/reopen now
+pass: T3 retains three acknowledged winners in order 2 → 10 → 8. Restoration
+limits and ordinary WARM relaunch are recorded in the validation evidence;
+other checklist and pilot acceptance gates remain open.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in

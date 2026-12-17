@@ -839,3 +839,27 @@ Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469f
 The original between-sounds pause failure is resolved. No additional Spin, Acknowledge, Stop, data reset or key mutation was performed. The physical audio-device model was not recorded. This tests route-loss/reconnect recovery between sounds; it does not claim continuous playback or replay of the winner cue on reconnect. Local ignored screenshots support each observed state.
 
 **M04–M07 are now passed**, with M04/M05/M07 attributed to f528304 and M06 retest to 0e2f771. The issue checklist and board are updated. #22 remains In progress for the other uncompleted acceptance items; AC12/AC13 and overall M6 are not closed by this batch. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
+
+
+## WP22 M10 Stop and restoration — 17 December 2026
+
+Source `0e2f771`, Galaxy / Android 16: Stop → confirmation → Results retains **ticket 2 exactly once**, **1/3 draws**, **two prizes remaining**, still awaiting acknowledgement.
+
+Read-only window evidence: brightness override `sbrt=0.75` disappears after Stop (default window brightness); flags `81810180 → 81810100` clear keep-awake (`0x80`). System bars stay visible; `vsysui=2500` is unchanged. API 36 does not expose an owned legacy immersive override in this app, so no unsupported full-immersive restoration is claimed. Stopped Results follows actual OS portrait rotation. Automatic rotation was restored/verified at 1, user rotation 0. Android's effective override is UNSPECIFIED with a retained LANDSCAPE request hint; exact earlier requested-value equality was not captured.
+
+Font 1.0, DND 0/off, automatic-brightness mode 1 and timeout 600000 match baseline. Global automatic-brightness level changed from earlier 28 to 100 while automatic mode stayed enabled; app-owned window brightness was released, and the unowned system value was left untouched.
+
+M11 is now underway: resume this same raffle, acknowledge ticket 2, complete the remaining two prizes and verify ordered results after reopening. No data reset. #22 remains In progress. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed; parallel animation research remains separate.
+
+
+## WP22 M11 completion and reopen persistence — 17 December 2026
+
+**M10 Pass** for supported owned settings: Stop preserved pending ticket **2 exactly once** at 1/3 draws. Window brightness override was released, keep-awake cleared and system bars remained visible. Stopped Results followed actual OS portrait rotation, then original automatic rotation was restored/verified. The checklist records API 36 immersive support limits, retained orientation request hint and the automatic-brightness value change (28 → 100, automatic mode still on) without claiming exact unsupported or uncaptured restoration. No unowned brightness value was overwritten.
+
+**M11 Pass:** resumed the **same T3 run**, acknowledged ticket 2, drew/acknowledged ticket 10 and then ticket 8. Completion showed **3/3 draws**, **zero prizes remaining**, **Complete** and disabled Spin. Results listed exactly three distinct acknowledged winners in draw order **2 → 10 → 8**.
+
+Android Back then closed the activity to the launcher. Ordinary relaunch reported **WARM**, opened Home successfully, and Play listed T3 under Results rather than Resume. Reopened Results retained the identical **2 → 10 → 8** order, all acknowledgements, count and Complete state. This is ordinary activity-close/relaunch persistence evidence, not a cold-process/force-stop claim. No reinstall, data reset, key mutation or database extraction. The tablet is left on completed T3 Results.
+
+Installed source `0e2f771`, version 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`; synthetic T3 uses tickets 1–10 and three prizes. No app-code change or rebuild was needed for this batch; prior clean analysis, seven targeted Flutter tests, 15 native tests and release validation remain the artifact's automated evidence. Raw screenshots/window evidence remain local ignored artifacts.
+
+**M04–M07, M10 and M11 are now passed.** Checklist and board updated; #22 stays In progress for the other uncompleted acceptance items. AC12/AC13 and overall M6 remain open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
