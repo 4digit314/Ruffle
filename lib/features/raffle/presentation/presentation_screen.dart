@@ -217,28 +217,34 @@ class _PresentationScreenState extends ConsumerState<PresentationScreen>
           if (controller != null && !busy) confirmStop(controller);
         },
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: ref
-              .watch(applicationDatabaseProvider)
-              .when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => _content(context, null, null),
-                data: (db) => FutureBuilder<PresentationSnapshot?>(
-                  future: load(db),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done &&
-                        !snapshot.hasData) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return _content(
-                      context,
-                      db,
-                      snapshot.hasError ? null : snapshot.data,
-                    );
-                  },
+      child: Focus(
+        // Receive Escape before touch users focus a button; add no Tab stop.
+        autofocus: true,
+        skipTraversal: true,
+        child: Scaffold(
+          body: SafeArea(
+            child: ref
+                .watch(applicationDatabaseProvider)
+                .when(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (_, _) => _content(context, null, null),
+                  data: (db) => FutureBuilder<PresentationSnapshot?>(
+                    future: load(db),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState != ConnectionState.done &&
+                          !snapshot.hasData) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return _content(
+                        context,
+                        db,
+                        snapshot.hasError ? null : snapshot.data,
+                      );
+                    },
+                  ),
                 ),
-              ),
+          ),
         ),
       ),
     ),

@@ -96,6 +96,15 @@ void main() {
           }
 
           await waitFor(find.text('Spin'));
+          // Touch users may press Escape before a button ever receives focus.
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pumpAndSettle();
+          expect(find.text('Stop presentation?'), findsOneWidget);
+          await tester.tap(find.text('Cancel'));
+          await tester.pumpAndSettle();
+          expect(find.text('Spin'), findsOneWidget);
+          final untouched = await tester.runAsync(() => db.results.read(run));
+          expect(untouched!.draws, isEmpty);
           await tester.ensureVisible(find.text('Spin'));
           await expectLater(tester, meetsGuideline(textContrastGuideline));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -120,6 +129,21 @@ void main() {
             ),
           );
           expect(tester.takeException(), isNull);
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pumpAndSettle();
+          expect(find.text('Stop presentation?'), findsOneWidget);
+          final cancelFocus = Focus.of(tester.element(find.text('Cancel')));
+          for (var i = 0; i < 10 && !cancelFocus.hasPrimaryFocus; i++) {
+            await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+            await tester.pump();
+          }
+          expect(cancelFocus.hasPrimaryFocus, isTrue);
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          await tester.pumpAndSettle();
+          expect(find.text('Stop presentation?'), findsNothing);
+          expect(find.text('$winningTicket'), findsOneWidget);
+          final afterCancel = await tester.runAsync(() => db.results.read(run));
+          expect(afterCancel!.draws.single.ticket, winningTicket);
           await tester.ensureVisible(find.text('Acknowledge result'));
           Focus.of(tester.element(find.text('Acknowledge result')))
               .requestFocus();
@@ -147,17 +171,24 @@ void main() {
           await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
           final result = await tester.runAsync(() => db.results.read(run));
           expect(result!.draws, hasLength(1));
-          await tester.pump(const Duration(seconds: 9));
-          expect(find.text('Pause'), findsNothing);
-          final controlsFocus = Focus.of(tester.element(find.text('Controls')));
-          for (var i = 0; i < 10 && !controlsFocus.hasPrimaryFocus; i++) {
-            await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          for (final activation in [
+            LogicalKeyboardKey.space,
+            LogicalKeyboardKey.enter,
+          ]) {
+            await tester.pump(const Duration(seconds: 9));
+            expect(find.text('Pause'), findsNothing);
+            final controlsFocus = Focus.of(
+              tester.element(find.text('Controls')),
+            );
+            for (var i = 0; i < 10 && !controlsFocus.hasPrimaryFocus; i++) {
+              await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+              await tester.pump();
+            }
+            expect(controlsFocus.hasPrimaryFocus, isTrue);
+            await tester.sendKeyEvent(activation);
             await tester.pump();
+            expect(find.text('Pause'), findsOneWidget);
           }
-          expect(controlsFocus.hasPrimaryFocus, isTrue);
-          await tester.sendKeyEvent(LogicalKeyboardKey.space);
-          await tester.pump();
-          expect(find.text('Pause'), findsOneWidget);
           expect(tester.takeException(), isNull);
         } finally {
           semantics.dispose();
