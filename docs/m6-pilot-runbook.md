@@ -12,6 +12,11 @@ Remaining release acceptance and signing still prevent pilot sign-off.
 The operator removed TalkBack from app requirements on 16 December 2026;
 it is no longer an outstanding rehearsal or pilot gate.
 
+Preparation pack: [verified manual-test manifest](m6-manual-test-manifest.md) and
+[operator handover/acceptance record](m6-pilot-handover.md). These separate completed
+preparation from final pilot delivery; use the final artifact's own manifest once
+signing resumes.
+
 ## Current manual-test build
 
 The operator requested an ordinary local Ruffle installation after automated
@@ -58,9 +63,9 @@ guests before first Play on the fresh 101–110/three-prize fixture. M02 records
 explicit Home still selection/restoration and normal-motion Winter glow freezing
 for Pause/winner reveal, resuming after Resume/acknowledgement. The app is left
 on stopped M01-M02 Results: ticket 109 acknowledged once, 1/3 draws.
-Scoped AC10/AC13/AC16 pass. #22 is Blocked on M13 OEM transfer (no disposable
-destination) and AC12 decoder-budget review/further worst-case automated checks
-(operator-deferred). Signing remains deferred under #23. No existing event/run
+Scoped AC10/AC13/AC16 pass. #22 is Blocked on explicitly operator-deferred M13 OEM transfer (no disposable
+destination), decoder-budget review and further worst-case automated checks
+(AC12 remains open). Signing remains deferred under #23. No existing event/run
 should be reset. Overall #22/M6 remain open.
 
 M13 represents replacing the source tablet using an OEM transfer flow: protected
@@ -159,8 +164,8 @@ pending result.
 Perform the full rehearsal with network connectivity disabled using an agreed
 test window, then restore the tablet's prior network state. Independently inspect
 the final release manifest/traffic and backup/transfer exclusions; airplane mode
-alone proves neither privacy nor backup exclusion. OEM device-transfer routes
-remain unpassed until tested or specifically recorded as an accepted limitation.
+alone proves neither privacy nor backup exclusion. M13 OEM device transfer is explicitly deferred because no destination device is
+available. It remains unpassed; deferral is not acceptance of a limitation.
 
 The performance record must include 100,000-ticket initialisation, at least
 1,000 committed draws under media load and a separate 30-minute session at the

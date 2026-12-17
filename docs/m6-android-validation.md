@@ -951,3 +951,33 @@ Stop → confirmation retained **ticket 109 acknowledged exactly once**, **1/3 d
 **M01–M12 now pass**, with M09's original #21 attribution retained. #22 is **Blocked** on **M13 OEM transfer** (no disposable destination) and **AC12 decoder-budget review/further worst-case automated checks** (operator-deferred). AC10/AC13/AC16 remain passed; overall issue/M6 remain open. Signing remains deferred under #23. TalkBack is removed from requirements, iOS acceptance remains separate and parallel animation research is untouched.
 
 **M13 use case:** a user replaces or migrates their Samsung tablet using an OEM device-transfer flow. Verify that Ruffle's protected event/guest/media data does not become accessible on the destination despite app-level backup/transfer exclusions. Backup Manager refusal alone does not establish OEM transfer behaviour. Rehearse only with synthetic source data and a disposable destination; do not clear/uninstall the source or export keys. No portable recovery/migration feature is promised. Equipment is unavailable, so no pass or waiver is inferred.
+
+
+## WP23 runbook and pilot preparation — 17 December 2026
+
+Prepared the [manual-test artifact manifest](m6-manual-test-manifest.md) and
+[operator handover/acceptance record](m6-pilot-handover.md), linked from the
+[runbook](m6-pilot-runbook.md). They contain completed preparation, synthetic
+fixture reference states, install/update checks, known Android 16 limits,
+interruption/storage/signature-conflict recovery and unchecked final acceptance
+fields. This is documentation preparation, not final pilot delivery.
+
+Read-only reinspection confirms preserved ordinary APK source 0e2f771,
+0.1.0+1, 67,117,422 bytes, SHA-256
+`f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`.
+AAPT confirms provisional com.example.ruffle, min/target 29/36 and three ABIs.
+APK signature verification exits zero with the existing debug certificate;
+its public SHA-256 fingerprint is recorded in the manifest. The connected
+Galaxy's installed ordinary base APK checksum matches this artifact exactly.
+No device identifiers, keys or guest data were published. No app launch,
+install/update, uninstall, data clear, key change or new functional rehearsal
+was performed for this check.
+
+Document link checks and git whitespace checks pass. Runtime source is unchanged;
+existing Flutter/native/build evidence remains applicable, so no rebuild or
+runtime test repetition was needed. No CI dispatched. #23 remains Blocked on
+#22 acceptance and deferred final identity/signing/delivery. M13, decoder-budget
+review and further worst-case automated checks remain explicitly deferred;
+none is passed or waived. Existing isolated versioned-update evidence supports
+the procedure but does not pass final AC17. TalkBack remains removed; iOS and
+parallel animation research are separate. PR #42 remains draft/unmerged.
