@@ -103,6 +103,32 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val owners = DatabaseOwnerRegistry.process
+        flutterEngine.addEngineLifecycleListener(object : FlutterEngine.EngineLifecycleListener {
+            override fun onPreEngineRestart() { owners.releaseOwner(flutterEngine) }
+            override fun onEngineWillDestroy() { owners.releaseOwner(flutterEngine) }
+        })
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_owner")
+            .setMethodCallHandler { call, result ->
+                try {
+                    val rawPath = if (call.method == "acquire") call.arguments as? String
+                        else call.argument<String>("path")
+                    val path = File(rawPath ?: throw IllegalArgumentException()).canonicalFile.path
+                    val root = File(applicationInfo.dataDir).canonicalFile.path
+                    require(path.startsWith(root + File.separator))
+                    when (call.method) {
+                        "acquire" -> result.success(owners.acquire(path, flutterEngine))
+                        "release" -> {
+                            val token = call.argument<String>("token") ?: throw IllegalArgumentException()
+                            owners.release(path, token, flutterEngine)
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (_: Exception) {
+                    result.error("OWNER_UNAVAILABLE", "Database ownership unavailable", null)
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_space")
             .setMethodCallHandler { call, result ->
                 if (call.method != "availableBytes") { result.notImplemented(); return@setMethodCallHandler }
