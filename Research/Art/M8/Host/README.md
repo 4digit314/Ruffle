@@ -5,6 +5,9 @@ rejected the installed procedural host likeness and animation quality. Earlier
 art acceptance/closeout below is historical. A larger, reference-derived
 [three-style animated review sample](Fidelity-review-v2/README.md) is available; it is not yet
 accepted or integrated into production. Other delivered packs remain recorded.
+The [new anatomy/likeness pose study](Fidelity-review-v3/README.md) uses the owner-selected
+Option 04 master likeness across all three styles and increases host height to 75%.
+Final motion and production integration remain open.
 
 
 **Acceptance update, 16 December:** the owner approved the [implemented rig](Rig-review-v1/README.md) likeness/style and winter artwork and requested final delivery and closure of #44/#45. See the [acceptance record](../../../../docs/m8-delivery-acceptance.md). The historical concept handoff below remains the brief; concept selection and later implemented-art approval are distinct recorded decisions.

@@ -1,0 +1,317 @@
+{
+  "method": "built-in image_gen for transparent full-pose atlases and identity edits; Flutter Canvas export; FFmpeg encoding",
+  "master_likeness": {
+    "public_source": "built-in image_gen output exec-e187f05c-2019-41d1-aa95-14284c70fb60.png, generated this session",
+    "owner_selection": "uploaded rendered copy selected as master on17December2026; upload excluded from Git",
+    "uploaded_reference_sha256": "6e906b0541f4d77208203827aae3c1a349cc47341edd0ae1d7a4787316a3c852",
+    "mean_absolute_rgb_difference_from_public_source": [
+      0.0530033,
+      0.0574512,
+      0.0596498
+    ]
+  },
+  "production_assets_changed": false,
+  "files": {
+    "01-gift-detail.png": {
+      "bytes": 508747,
+      "sha256": "110a8af6cd6fc54d6c97db7923e60bd34abd97be4e0e1e457c2710c40df5ef20"
+    },
+    "01-gift-face.png": {
+      "bytes": 318765,
+      "sha256": "5333b5b749e2691692970359c8274aa6922eb5d537093f77d5176ce2f0299e65"
+    },
+    "01-gift-portrait.png": {
+      "bytes": 1800912,
+      "sha256": "07b4a601a82d682fe5247e34e45af5214eb998b44848eff2eb5eea9942ee15ce"
+    },
+    "01-gift-pose-0.png": {
+      "bytes": 546661,
+      "sha256": "802ed53d5487facbfabee78f7a033bdcf4757a1f60c7c6e55fee203265134533"
+    },
+    "01-gift-pose-1.png": {
+      "bytes": 508747,
+      "sha256": "110a8af6cd6fc54d6c97db7923e60bd34abd97be4e0e1e457c2710c40df5ef20"
+    },
+    "01-gift-pose-2.png": {
+      "bytes": 543069,
+      "sha256": "a3111c896680c05c2207b9b1d6afaf1e542bf8e8b48f1a1b12ea13192ac5edaf"
+    },
+    "01-gift.gif": {
+      "bytes": 1360798,
+      "sha256": "a8292a0cf9ac84ef6a42698f28e8e8a03a48a56968d3530fb9d92c9172c0f24c"
+    },
+    "01-gift.mp4": {
+      "bytes": 667974,
+      "sha256": "0f7cbf9612077ee36c472f7aad296c810e27b833bc17867d58b51d2b1903de51"
+    },
+    "01-gift.png": {
+      "bytes": 3286232,
+      "sha256": "9d99728c149175787ae4d7bf39cb24685602b815fd0dfb4f77181f55c4ebd7af"
+    },
+    "01-walk-detail.png": {
+      "bytes": 409470,
+      "sha256": "28a97680bbcceffeca1511d82d9ca32808e71be7e0e51066b2c10fb1ff62837d"
+    },
+    "01-walk-face.png": {
+      "bytes": 255549,
+      "sha256": "ce3ebfad4e949b3a00122b5d4a8f611dc0e344d4e6f1feeef61146b5d9376c73"
+    },
+    "01-walk-portrait.png": {
+      "bytes": 1735679,
+      "sha256": "a3c7c0a0a7d680e73c381f9374e6a05408f3ca5c0e1eeeb352410a4d606c409e"
+    },
+    "01-walk-pose-0.png": {
+      "bytes": 402514,
+      "sha256": "b03dcb2d61cdc665208755fa3f6e7750b35176d17e124a7d6cb7ed6147c9844e"
+    },
+    "01-walk-pose-1.png": {
+      "bytes": 401061,
+      "sha256": "c8528f86b80320dcf8c50eaf4c45fa787dcdc8fbab086a155f67d42db3f97e3d"
+    },
+    "01-walk-pose-2.png": {
+      "bytes": 391996,
+      "sha256": "7c9231d64dc2c1455b68509d4eecd57607c90ebb44ff8cc57e0fe163976e29fd"
+    },
+    "01-walk-pose-3.png": {
+      "bytes": 409470,
+      "sha256": "28a97680bbcceffeca1511d82d9ca32808e71be7e0e51066b2c10fb1ff62837d"
+    },
+    "01-walk-pose-4.png": {
+      "bytes": 339979,
+      "sha256": "855bb5c3d5a35d40ca2b59989fb086d39d964eacdaa7f0997d4769c0702480a5"
+    },
+    "01-walk-pose-5.png": {
+      "bytes": 340619,
+      "sha256": "e9d21f8beddceddcf8c3b6717363885c23b700cee1993a2d8f8b9726951d0283"
+    },
+    "01-walk.gif": {
+      "bytes": 2266817,
+      "sha256": "22ce1a1c3e796bb8d4f513cdf0da20307bd32de10b8d4cd729dea7ab4386dc20"
+    },
+    "01-walk.mp4": {
+      "bytes": 906468,
+      "sha256": "3460f958e41e515cd05906f04fe01168af4114c7720cb6cd26077e8ea9383e47"
+    },
+    "01-walk.png": {
+      "bytes": 3262985,
+      "sha256": "d588566bc8264a5459744251d3978df53b59f284a399a503d8cb091e5638a4d3"
+    },
+    "02-gift-detail.png": {
+      "bytes": 572880,
+      "sha256": "651cbe12160af75a9e29b04a45c36d6e258c3ce593ea3650eedd7e4edd35a139"
+    },
+    "02-gift-face.png": {
+      "bytes": 357515,
+      "sha256": "9352ca33a7172f89f8b2e759631a1f028fd22218f9b576fe5a08457c16c449c4"
+    },
+    "02-gift-portrait.png": {
+      "bytes": 1901386,
+      "sha256": "d4c41f4af05f6222b6a9a6464f0c65a5a4c2ec52c078de403fcfe2061927a1c0"
+    },
+    "02-gift-pose-0.png": {
+      "bytes": 598607,
+      "sha256": "ace132aedac3feed4aaaf76f23623e096def64da4878595c70b79ffbbaf1b868"
+    },
+    "02-gift-pose-1.png": {
+      "bytes": 572880,
+      "sha256": "651cbe12160af75a9e29b04a45c36d6e258c3ce593ea3650eedd7e4edd35a139"
+    },
+    "02-gift-pose-2.png": {
+      "bytes": 601263,
+      "sha256": "1d6e99fdd970492e9d8d81780c466baab8413b6513f530dac42fc2b84b797daf"
+    },
+    "02-gift.gif": {
+      "bytes": 1224006,
+      "sha256": "fc77d0d0cd1f9ba8e1a205e2dbd03b51b184c87c435aa374d89eebfcb61c9df8"
+    },
+    "02-gift.mp4": {
+      "bytes": 690564,
+      "sha256": "dc63cb9d741711fc87e623468996a4283b12840f08cb383485d33ee8a16c8879"
+    },
+    "02-gift.png": {
+      "bytes": 3347209,
+      "sha256": "308187dc6e43e96422035cb9714277282e3072966cf5348a8119ad730c589c30"
+    },
+    "02-walk-detail.png": {
+      "bytes": 472988,
+      "sha256": "da06ec28eee96f763fb28882995f9f76073db531a57d16fddf38fc56a37af390"
+    },
+    "02-walk-face.png": {
+      "bytes": 283371,
+      "sha256": "145a725be51bbb9ac00182e084e173c7497492bdb97d391a437333c89e4451ab"
+    },
+    "02-walk-portrait.png": {
+      "bytes": 1792820,
+      "sha256": "02a33c7a3ff4a275e049a80c10fb62e612bbf748f1da92669e4eca45c20b71f4"
+    },
+    "02-walk-pose-0.png": {
+      "bytes": 452308,
+      "sha256": "f6990d5dc2697406aad1440d34c242c177a17bd235df3c8470ec25908396b12b"
+    },
+    "02-walk-pose-1.png": {
+      "bytes": 437322,
+      "sha256": "5d8e86e385b2489671350e0cc3099b58e3f78d0261cd7c26758a620f90a1281f"
+    },
+    "02-walk-pose-2.png": {
+      "bytes": 443689,
+      "sha256": "51034f8ef2b4de321e21f759bc20768a1f8c0da5d21beac224fd1ef8105aab5f"
+    },
+    "02-walk-pose-3.png": {
+      "bytes": 472988,
+      "sha256": "da06ec28eee96f763fb28882995f9f76073db531a57d16fddf38fc56a37af390"
+    },
+    "02-walk-pose-4.png": {
+      "bytes": 447347,
+      "sha256": "abcac963211f2a94289df7c7f2826922e037bdbe5f3bdc587c8fadd20dd31af8"
+    },
+    "02-walk-pose-5.png": {
+      "bytes": 464473,
+      "sha256": "7e38ad65318a4ffd3b11a98e9861ae864814a9815b544fa263f83c67cf08d39d"
+    },
+    "02-walk.gif": {
+      "bytes": 2381463,
+      "sha256": "840e94d7c93c7b81743167f4c09099cc8e5be09d9080db3e2d7aa95f46fa90d2"
+    },
+    "02-walk.mp4": {
+      "bytes": 969989,
+      "sha256": "08494d1ab6e38028d992cee4014834983b6e41ee5539b5e6fb640f21e54fa280"
+    },
+    "02-walk.png": {
+      "bytes": 3302418,
+      "sha256": "9fc29702856331596d5612efc1459cb31e931378f0ac1a70b47c03bc45913e82"
+    },
+    "04-gift-detail.png": {
+      "bytes": 503052,
+      "sha256": "5530c117e9c9c432ac0b10e8f7cd4cd1decd435e80071ebae6b18cf927dfaf54"
+    },
+    "04-gift-face.png": {
+      "bytes": 306964,
+      "sha256": "1fb8499669f27c6e70eedf2dadc1fc927ea0e590bda8dfce40fecdc2a8c0d194"
+    },
+    "04-gift-portrait.png": {
+      "bytes": 1831286,
+      "sha256": "a56f4b7ac9cbf8819a8c97a65ec2aa44d4ac74d73e487b9565aa7b0ff68a83e2"
+    },
+    "04-gift-pose-0.png": {
+      "bytes": 528865,
+      "sha256": "c8f6be0d4853fe84d8f06d7360dffcb45c83c8d5ca95c64456c6e3212d34147d"
+    },
+    "04-gift-pose-1.png": {
+      "bytes": 503052,
+      "sha256": "5530c117e9c9c432ac0b10e8f7cd4cd1decd435e80071ebae6b18cf927dfaf54"
+    },
+    "04-gift-pose-2.png": {
+      "bytes": 530824,
+      "sha256": "172bec91365b2c2f9b6a9caacc15bf0d852e05316e5057306eb7df876e7867c9"
+    },
+    "04-gift.gif": {
+      "bytes": 1153172,
+      "sha256": "fb61fb55151c3c533f6e6158b42561722a75b760b159877d1b601a20a060e3ea"
+    },
+    "04-gift.mp4": {
+      "bytes": 680269,
+      "sha256": "aa47b396fd42f4a0c3dc3b78bbc765f1904bf2433fe3f0d01f245a4ff4e91648"
+    },
+    "04-gift.png": {
+      "bytes": 3305586,
+      "sha256": "5ceacd7fdebd66a594b9eebe351409a3f9e92e3d186b840c9a07270a857e1da9"
+    },
+    "04-walk-detail.png": {
+      "bytes": 416255,
+      "sha256": "a366fb861197b48193e76d512b241d9576654544dbeecfee4dcb18a793d48844"
+    },
+    "04-walk-face.png": {
+      "bytes": 273370,
+      "sha256": "675bb71421a222027cb5fbe11a1e67c325a76c30a38a0dbf53bb897f1e0c7076"
+    },
+    "04-walk-portrait.png": {
+      "bytes": 1739061,
+      "sha256": "eefc4db71a33794a88873b27988e9046f553bf741e23b35ff1a416428aed9275"
+    },
+    "04-walk-pose-0.png": {
+      "bytes": 408943,
+      "sha256": "ca9c316650f87f0f793b4e83dca20088f12d5a3764dcfeb1ca50d507e79fc5fa"
+    },
+    "04-walk-pose-1.png": {
+      "bytes": 341488,
+      "sha256": "b580338b8eb6ffe17ad4a07c4cf9f75d1d6750a804f0cf5e117b44c79f8b4e52"
+    },
+    "04-walk-pose-2.png": {
+      "bytes": 423767,
+      "sha256": "b1d94dcf89e19d26b1c9b892d3531149f0058fecbacdc8f66056c9f8c8978427"
+    },
+    "04-walk-pose-3.png": {
+      "bytes": 416255,
+      "sha256": "a366fb861197b48193e76d512b241d9576654544dbeecfee4dcb18a793d48844"
+    },
+    "04-walk-pose-4.png": {
+      "bytes": 340930,
+      "sha256": "8313eb55848fa402ef0538aba016cfcdceb8a95da7f986030fdbaaec94ed043b"
+    },
+    "04-walk-pose-5.png": {
+      "bytes": 413427,
+      "sha256": "c0c9a8686ec279fa0a39d900b0894c863ba64266db3f3ca65dd8160d233bdd02"
+    },
+    "04-walk.gif": {
+      "bytes": 2530921,
+      "sha256": "492a8815e64cdeb8dc840000dc4b7c00756c7aa1f2c4b75a902b1beb0503f343"
+    },
+    "04-walk.mp4": {
+      "bytes": 913594,
+      "sha256": "c9ab857601892ead844f74094fba25a6cafe4d0bc4e3167d864cbde53158fb81"
+    },
+    "04-walk.png": {
+      "bytes": 3265799,
+      "sha256": "3391b5b1b2ab63018669afe433c9eac9ef1e953070eccb8a24b6debc54358d3e"
+    },
+    "gift-01.png": {
+      "bytes": 2397558,
+      "sha256": "6067298e250d708f46319ec7ea7b784cdb75094c4c85a0641f8321e8bbb06fd0"
+    },
+    "gift-02.png": {
+      "bytes": 2432724,
+      "sha256": "ab22fd799173499081a375bb055d5cd95cd13b3ce536843b6f763ab58a5c6271"
+    },
+    "gift-04.png": {
+      "bytes": 2255674,
+      "sha256": "a1126a2684188e8893778809c800c601f7533fdcbe86a143081745a6188ade68"
+    },
+    "likeness-master.png": {
+      "bytes": 3222318,
+      "sha256": "2b0e03f2b4eb8ebba4b0a3968fe433a625d7323ef4bdf201131a5caf2f43f325"
+    },
+    "prompts.json": {
+      "bytes": 24328,
+      "sha256": "bc7af3dea7ac5e05b8f650681c070c410e7811b53cec4aad0abe4bf6ff62de83"
+    },
+    "README.md": {
+      "bytes": 4960,
+      "sha256": "b74a0e6ebb3bd4194a9fba8aae43ee264ab7383156eb1e0e815652e9ec578cd4"
+    },
+    "review.html": {
+      "bytes": 5205,
+      "sha256": "195da7a49dd0b2b2f192c7fe6b993fe15cdf72193286a3e2b962ec3812ac78f8"
+    },
+    "validation.json": {
+      "bytes": 599,
+      "sha256": "41a3a13c32b0419cdcf6aa4254bb56a433fd83cae2002513a2f4341fd1055033"
+    },
+    "walk-01.png": {
+      "bytes": 1882946,
+      "sha256": "d15d8a91660b9d27592ba1a0d02afffa26c12049275e030f49306fa374cdaae0"
+    },
+    "walk-02.png": {
+      "bytes": 1986391,
+      "sha256": "9911774b9393165da598c2f20ae9f0a09cf462259469673eb52d5bb8c2bdf08d"
+    },
+    "walk-04.png": {
+      "bytes": 1992542,
+      "sha256": "8d16b38f7eb6e75b5d818e3512284de96e0ad3ab0ff4d3e7f116ba3d4e498778"
+    }
+  },
+  "style_references": {
+    "host-option-01.png": "cad9d235db82831eed289fbe446c86b892ed5317c19e4f6bf7a41bd39fb71316",
+    "host-option-02.png": "da3003bae365af086eeb11b970b7a03bd27eaf3024706b7a47d8871acd407ce2",
+    "host-option-04.png": "b6941bacc5128d7252eff98df5d138963224681b872c4fff3eaed8bb3e81b4d9"
+  }
+}

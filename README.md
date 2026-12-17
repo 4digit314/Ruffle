@@ -5,6 +5,9 @@ rejected the installed procedural host likeness and animation quality. Earlier
 art acceptance/closeout below is historical. A larger, reference-derived
 [three-style animated review sample](Research/Art/M8/Host/Fidelity-review-v2/README.md) is available; it is not yet
 accepted or integrated into production. Other delivered packs remain recorded.
+The [new anatomy/likeness pose study](Research/Art/M8/Host/Fidelity-review-v3/README.md) uses the owner-selected
+Option 04 master likeness across all three styles and increases host height to 75%.
+Final motion and production integration remain open.
 
 
 An offline raffle app for Android and iOS tablets, with encrypted local storage, event administration, recoverable draws and full-screen presentation.
