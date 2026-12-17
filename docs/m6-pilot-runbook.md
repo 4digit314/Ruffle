@@ -20,10 +20,11 @@ This debug-signed, provisionally identified build is for manual testing;
 the signed pilot and update acceptance below remain pending. See the latest
 artifact and deployment details in the [M6 validation record](m6-android-validation.md).
 
-The current manual-test revision is `8b08415` (0.1.0+1), SHA-256
-`688e9535aee4df3d1fd165b7cd9b950477803c68f05504022e24c4079d10806c`.
-It includes the Escape focus fix, event calendar/time pickers and optional
-location metadata. The operator passed the focused attended keyboard/form retest
+The current manual-test revision is `f528304` (0.1.0+1), SHA-256
+`deed3859bb5c438fa9b07e6b847790caaaccfadf7eb176aa6e6645ae96743474`.
+It includes the engine-lifetime database ownership fix for the restart storage
+error, Escape focus fix, event calendar/time pickers and optional location
+metadata. Three same-process Back/reopen cycles return to Home successfully. The operator passed the focused attended keyboard/form retest
 under #21 on 17 December. The tablet has been restored to its captured original
 100% text setting. This artifact retains the provisional identity/debug key.
 

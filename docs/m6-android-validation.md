@@ -676,3 +676,61 @@ ignored. No app data was cleared or extracted. PR #42 remains draft and unmerged
 This does not complete #22, #23, iOS acceptance or M6. Signing, decoder-budget
 review and further worst-case automated checks remain deferred. TalkBack remains
 removed from requirements; parallel animation research remains separate.
+
+
+## WP22 restart ownership correction — 17 December 2026
+
+The operator reported **Secure storage unavailable** when reopening the ordinary
+Galaxy app. Read-only inspection showed the more specific **Secure storage is
+busy. Try again.** The activity/Flutter engine had been recreated in the same
+Android process. The Dart port-name ownership registration could survive the
+engine that owned it, rejecting subsequent database opens.
+
+Source `f5283042d14a4ee92ae5ee0f8d9ad9dd6fe4ed64` ties Android's canonical-path
+ownership lease to its Flutter engine. Normal close releases the matching opaque
+token; engine destruction/restart releases only that engine's leases. Live
+owners still block other opens. Host adapters retain cross-isolate exclusion.
+The worker factory is separate from the ownership closure so a ReceivePort is
+never accidentally sent to the database isolate. Key custody, cipher and schema
+are unchanged; no timeout-based owner eviction or data reset is introduced.
+
+Validation: clean Flutter analysis; all 28 targeted storage, key-invalidation,
+platform, application-bootstrap and presentation-lifecycle tests pass. The final
+ownership platform-contract test also passes in the separate three-test adapter
+run. All 15 native JVM tests pass, including five new lease tests: duplicate/live
+owner rejection, matching close, foreign/stale release rejection, engine teardown
+isolation and late old-engine release after replacement. Native tests use
+`testDebugUnitTest`; the release-unit-test task does not exist. An initial offline
+run lacked a locked plugin test dependency; the normal dependency-resolving run
+passed without changing locks. No CI dispatched.
+
+Ordinary release deployment and same-process engine-recreation verification are
+recorded below once complete. Attended secure-lock/split-screen/Bluetooth checks
+remain pending. OEM transfer is Not run because the operator has no disposable
+destination. Signing, decoder-budget review and further worst-case checks remain
+deferred. TalkBack is removed from requirements. Parallel animation research is
+separate. #22, #23 and M6 remain open.
+
+
+### Ordinary release deployment and restart verification
+
+The standard all-ABI release build passes. APK source is `f528304`, version
+0.1.0+1, 67,117,422 bytes, SHA-256 `deed3859bb5c438fa9b07e6b847790caaaccfadf7eb176aa6e6645ae96743474`. The package/version and
+matching valid old/new certificate were checked before `install -r`; the existing
+ordinary APK matched the recorded previous artifact. The new installed base-APK
+hash matches. Compiled DEX includes the production ownership channel and excludes
+`ruffle/m6_test`. The provisional ID/debug signing is retained.
+
+Home renders successfully after the update. Three subsequent Android Back →
+launcher-start cycles all keep the **same Linux process**, with three activity
+window detachments and four distinct activity/view instances in local logs.
+Each WARM activity launch returns to Home, visually verified in all three
+screenshots, with no storage-error screen or fatal/unhandled markers in the
+captured process log. No force-stop was used for these regression cycles.
+
+No ordinary app uninstall/data clear, key mutation or database extraction was
+performed. Existing-record/pending-result confirmation by the operator remains
+part of the attended rehearsal; Home alone is not claimed as that evidence.
+The ordinary app is left open on Home. System settings and research packages
+were untouched. Raw screenshots/logs and deployment checks are local ignored
+artifacts. #22 remains In progress for the attended checks and residual gates.
