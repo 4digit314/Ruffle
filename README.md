@@ -1,5 +1,12 @@
 # Ruffle
 
+**17 December correction:** M8/#43 and host #45 are reopened after the owner
+rejected the installed procedural host likeness and animation quality. Earlier
+art acceptance/closeout below is historical. A larger, reference-derived
+[three-style animated review sample](Research/Art/M8/Host/Fidelity-review-v2/README.md) is available; it is not yet
+accepted or integrated into production. Other delivered packs remain recorded.
+
+
 An offline raffle app for Android and iOS tablets, with encrypted local storage, event administration, recoverable draws and full-screen presentation.
 
 The architecture and implementation plan were approved on 9 December 2026. Android implementations now cover encrypted storage, authenticated event management, restricted guest registration, atomic first Play, durable draws and saved results. WP11 and the M4 continuation are covered by [PR #39](https://github.com/4digit314/Ruffle/pull/39) and [PR #40](https://github.com/4digit314/Ruffle/pull/40). M5 media and presentation implementation is complete for the agreed local/Galaxy batch in [PR #41](https://github.com/4digit314/Ruffle/pull/41), covering encrypted media imports, home/event playlists, frozen settings and committed-result presentation; its scoped acceptance evidence and later project gates are recorded below. The first acceptance target is a Samsung Galaxy Tab S10+ with locally installed Android test builds. iOS validation is deferred for the current batch and remains a separate project acceptance gate. CI is excluded from this batch.

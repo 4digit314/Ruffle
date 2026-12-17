@@ -1,5 +1,12 @@
 # M8 winter and host delivery acceptance
 
+**17 December correction:** M8/#43 and host #45 are reopened after the owner
+rejected the installed procedural host likeness and animation quality. Earlier
+art acceptance/closeout below is historical. A larger, reference-derived
+[three-style animated review sample](../Research/Art/M8/Host/Fidelity-review-v2/README.md) is available; it is not yet
+accepted or integrated into production. Other delivered packs remain recorded.
+
+
 16 December 2026, Europe/London. Scope: #44 winter, #45 reusable owner character and the measured memory correction under #57. This is the first M8 content batch; parent #43 and the remaining M8 theme/library work stay open.
 
 ## Owner approval

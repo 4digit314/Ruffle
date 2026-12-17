@@ -1,5 +1,12 @@
 # M8 non-iOS delivery closeout
 
+**17 December correction:** M8/#43 and host #45 are reopened after the owner
+rejected the installed procedural host likeness and animation quality. Earlier
+art acceptance/closeout below is historical. A larger, reference-derived
+[three-style animated review sample](../Research/Art/M8/Host/Fidelity-review-v2/README.md) is available; it is not yet
+accepted or integrated into production. Other delivered packs remain recorded.
+
+
 16 December 2026. [RUFFLE-ME-M8-01 / #43](https://github.com/4digit314/Ruffle/issues/43), RUFLE-M8, **separate from M6**. The owner requested review and completion of remaining non-iOS work after [deferring all iOS work indefinitely](ios-deferral.md). This closes the Android/shared content delivery scope; it does not assert iOS parity, M6 pilot acceptance or general release readiness.
 
 ## Delivery audit
