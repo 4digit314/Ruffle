@@ -23,6 +23,12 @@ manifest and operator handover preparation are complete; final pilot delivery
 and #22/#23 acceptance remain open. See the current summaries in the
 [M6 validation record](docs/m6-android-validation.md), [manual-test manifest](docs/m6-manual-test-manifest.md)
 and [handover record](docs/m6-pilot-handover.md).
+PR #42 runtime `0caf3b8` is now installed on the Galaxy by in-place update.
+Existing events, completed T3 results and M01-M02 ticket 109/acknowledged/1-of-3
+state survive; the exact partial-result comparison is complete. See the
+[deployment/persistence record](docs/m6-main-integration.md). Remaining M6 gates
+are the explicitly deferred evidence and final pilot delivery/acceptance; PR #42
+stays draft/unmerged.
 
 
 Home without assigned media uses **Winter · snowy evening** from the newer

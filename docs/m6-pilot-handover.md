@@ -7,6 +7,27 @@ and [validation evidence](m6-android-validation.md) together. No new rehearsal i
 claimed by this form. Keep guest details, device identifiers, keys and raw logs
 out of public records.
 
+## Reconciled M6 status after PR #42 deployment
+
+17 December 2026: #21 is Done. #22 M01-M12 and scoped AC10/AC13/AC16 retain
+passing evidence with original runtime attribution. PR #42 runtime `0caf3b8`
+now includes main's newer themes, passes analysis/26 Flutter tests/15 Android JVM
+tests/theme audit/release build, and is installed on the Galaxy in place.
+Installed checksum/certificate match the manifest; no uninstall or data clear.
+Existing events are readable, T3 retains acknowledged order 2 → 10 → 8, and
+M01-M02 retains ticket 109 acknowledged, 1/3 draws and two prizes remaining.
+The saved partial-result comparison is complete, not an outstanding manual check.
+See the [integration/deployment evidence](m6-main-integration.md).
+
+No unresolved recorded app failure or additional non-deferred M6 acceptance check
+is identified. #22 remains Blocked on deferred M13 and AC12 decoder-budget/
+further worst-case checks. #23 preparation is complete, but final identity/signing,
+final artifact/manifest delivery, final increasing-version update preservation and
+operator acceptance remain pending. These depend on resumed signing and #22
+acceptance/disposition; no waiver or final AC17 pass is inferred. PR #42 remains
+draft/unmerged, so review/merge is still a delivery workflow step. No merge,
+new device action, rehearsal or automated acceptance run is part of reconciliation.
+
 ## Preparation completed
 
 - [x] Artifact/version/checksum and existing public certificate recorded; the
@@ -32,7 +53,7 @@ out of public records.
 | Stable pilot identity / signing custody | Operator-deferred | Agree identity/custody before producing final update pair |
 | Final signed pilot / final AC17 update / operator acceptance | Pending, blocked by above | Accepted final artifact and dependency disposition |
 | TalkBack | Removed from app requirements | No TalkBack gate |
-| iOS / parallel theme research | Separate scope | Their own acceptance evidence; not credited to M6 |
+| iOS / theme research | iOS indefinitely deferred; newer main themes integrated | Original M8 evidence stays separate; combined-build smoke checks recorded above |
 
 ## Reference records for later preservation checks
 
