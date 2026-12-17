@@ -1,0 +1,17 @@
+{
+  "status": "review candidate; owner visual acceptance pending",
+  "flutter_analysis": "full repository passed after restoring locked winter_lab package configuration offline",
+  "flutter_export_tests": "2 passed; 6 animations / 144 frames / 27 pose details",
+  "reduced_motion": "all 6 elapsed-time pairs byte-identical",
+  "moving_frames": "all 6 pairs differ",
+  "video_decodes": 6,
+  "local_links_checked": 64,
+  "not_performed": [
+    "production integration",
+    "new device deployment",
+    "signing",
+    "M13",
+    "decoder-budget review",
+    "worst-case checks"
+  ]
+}

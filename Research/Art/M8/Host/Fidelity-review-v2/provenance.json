@@ -1,0 +1,111 @@
+{
+  "scope": "#45 review only, no production app bundle changes",
+  "method": "built-in image_gen for three reference-derived transparent atlases and one background plate; Flutter Canvas for deterministic articulated greeting exports; FFmpeg for video/GIF",
+  "sources": {
+    "host-option-01.png": "cad9d235db82831eed289fbe446c86b892ed5317c19e4f6bf7a41bd39fb71316",
+    "host-option-02.png": "da3003bae365af086eeb11b970b7a03bd27eaf3024706b7a47d8871acd407ce2",
+    "host-option-04.png": "b6941bacc5128d7252eff98df5d138963224681b872c4fff3eaed8bb3e81b4d9"
+  },
+  "files": {
+    "01-700x500.png": {
+      "bytes": 797868,
+      "sha256": "8ae4c8a829051fcde89e9fd1e6bfc70f1c29b6caafc124170d720ee5e375e1d0"
+    },
+    "01-800x1280.png": {
+      "bytes": 1783387,
+      "sha256": "050380a109c318a26751972468bdeb4279456b194d0c54a982c0409934029ecf"
+    },
+    "02-700x500.png": {
+      "bytes": 808397,
+      "sha256": "caed7568d62b27f972c129e10c08d59b5cf399b810c2ecc3349299ed7a8cea5e"
+    },
+    "02-800x1280.png": {
+      "bytes": 1868199,
+      "sha256": "7788cd64d5d9d1fbfa613b1f991e0caec317a15c299a572a73c7b1556df9c1f8"
+    },
+    "04-700x500.png": {
+      "bytes": 801476,
+      "sha256": "fa625d4747b576473d08d5fe9d83cb657c85ae413f68a0b604ac42788d62e934"
+    },
+    "04-800x1280.png": {
+      "bytes": 1820803,
+      "sha256": "d307783e229069a70a3eb7e43026ef824ddb4607ed251ada09289c2f4f3857e8"
+    },
+    "face-01.png": {
+      "bytes": 179077,
+      "sha256": "440bf0c1256a8320f213e186223275bd71225c671a9b476fe98cb0a9478ae1eb"
+    },
+    "face-02.png": {
+      "bytes": 229776,
+      "sha256": "cf4a90ce0e7baaf0a1ba39d549ff71db96a0548883dcef403efcb4c5eedf8e5b"
+    },
+    "face-04.png": {
+      "bytes": 187832,
+      "sha256": "e0fd7e815592b04074f3bf134c20699055d7b68b9b9201f303c5d003b426165c"
+    },
+    "host-01-atlas.png": {
+      "bytes": 1477768,
+      "sha256": "9a841df57977b24198323bdc8954d0e40d9172c5a97f8045ff438089195d0373"
+    },
+    "host-02-atlas.png": {
+      "bytes": 1681788,
+      "sha256": "7be6b5902490bbcb5d7e8f8ca182e6a90aecb7838c2e42484ee89fbb6cbac9b5"
+    },
+    "host-04-atlas.png": {
+      "bytes": 1622642,
+      "sha256": "3906955a91da92dfd79255d45d06e727266bf8d6c770d69d95e00c03a928634c"
+    },
+    "option-01.gif": {
+      "bytes": 1423135,
+      "sha256": "43dbbba9daea79d8b29bcfe54a7e6d74abbd7bf55ea69d3408ac2b04b6fdcc5e"
+    },
+    "option-01.mp4": {
+      "bytes": 623523,
+      "sha256": "257c04b3dc96b86bef28771574a402f065b21300679a94a9af1cfa2a96e986d6"
+    },
+    "option-01.png": {
+      "bytes": 3262554,
+      "sha256": "0bc3d2768ddcd8027a5e86b9a3b436c2fb404f8185e7673f5e0f1999191e24e7"
+    },
+    "option-02.gif": {
+      "bytes": 1570032,
+      "sha256": "3be9c343669106a9e9958fc34809b46a909b02d5e82673b91bda78b4f2bb51d7"
+    },
+    "option-02.mp4": {
+      "bytes": 654008,
+      "sha256": "a8e9514ea93694d4e94f01480cf82c46fa615f122b9a181c41959a43c6798a12"
+    },
+    "option-02.png": {
+      "bytes": 3313724,
+      "sha256": "6cdc7b826e49586db9231b12ce0fa70ad9b554bd9902fe0463242d638a77fdfc"
+    },
+    "option-04.gif": {
+      "bytes": 1330598,
+      "sha256": "c5f1eaafc2cc53b1cff29045e953db3ae28ed5821095b122091bfc3da9ff2425"
+    },
+    "option-04.mp4": {
+      "bytes": 632606,
+      "sha256": "d1af62ce644d3f58779f19508c6e15f0d6be2e75022b3590678cef6b72943016"
+    },
+    "option-04.png": {
+      "bytes": 3281967,
+      "sha256": "78111a37e38ec967e57320fb6053372101cd11d075806b992dff7b3a86d88a9a"
+    },
+    "review.html": {
+      "bytes": 3823,
+      "sha256": "a89fdd95264331b68b5c0b04c73babb42b9b9d0194469748db0ddd62b23cac83"
+    },
+    "scene.png": {
+      "bytes": 3706823,
+      "sha256": "bb6e688527d8986c21280b457331060917187196cb7d30524016619e969104bc"
+    },
+    "prompts.md": {
+      "bytes": 2812,
+      "sha256": "7ccfcd65ca248a7a0b94469c5bb5547e2d72f22b2a9dbbdc7dadefd535a7991c"
+    },
+    "README.md": {
+      "bytes": 4683,
+      "sha256": "68a4f4d6830d8b391b8c980927bf13a0b652ee7d6fb622a0cb0c2631084a4130"
+    }
+  }
+}
