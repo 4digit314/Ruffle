@@ -8,7 +8,7 @@ select a final identity or change the approved acceptance gates.
 
 | Field | Verified value / evidence |
 | --- | --- |
-| Runtime source | `0e2f771ae590af77ff5b9ad5ca48dc538063af09` |
+| Historical baseline runtime source | `0e2f771ae590af77ff5b9ad5ca48dc538063af09` |
 | APK filename | `m6-wp22-bluetooth-fixed-release.apk` (local ignored artifact) |
 | Size | 67,117,422 bytes |
 | SHA-256 | `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9` |
@@ -26,7 +26,7 @@ select a final identity or change the approved acceptance gates.
 | Final pilot identity / key custody | Deferred; no final key created or selected |
 | Final pilot APK / update pair / handover | Pending; this file does not fulfil final AC17 |
 
-## Verification performed for #23 preparation
+## Historical baseline verification performed for #23 preparation
 
 Read-only reinspection of the preserved APK confirms size/checksum, package,
 version, SDK/ABI metadata and valid signature. The connected Galaxy's installed
@@ -42,6 +42,18 @@ agreed private/local delivery path, alongside its own manifest and checksum.
 Do not rename this candidate as an accepted pilot or rebuild current branch HEAD
 and assume it reproduces this hash. A later source or signing change needs a new
 manifest and applicable regression/install-update evidence.
+
+## Current installed manual-test build
+
+The operator-authorised PR #42 update is now installed from runtime source
+`0caf3b8`: 0.1.0+1, 74,386,191 bytes, SHA-256
+`a55573e60aa2da2d4192a28eb5722de2c6f9ad89ea8d47a31c2289c3899a6d31`.
+The provisional package and debug certificate above are unchanged. Existing
+events are visible and completed T3 results retain their acknowledged winner
+order. See the [deployment record](m6-main-integration.md#galaxy-deployment-for-manual-testing)
+for preservation checks and remaining manual verification. The table above
+retains the original M6 acceptance baseline; it is no longer the installed APK.
+This remains a manual-test candidate, with all four deferrals unchanged.
 
 ## Remaining final delivery fields
 

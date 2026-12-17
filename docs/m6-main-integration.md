@@ -66,3 +66,27 @@ relabelled as a new combined-build rehearsal. No new theme artwork was authored.
 Signing, M13 OEM transfer, decoder-budget review and further worst-case checks
 remain explicitly deferred. #22/#23/M6 remain open/Blocked. TalkBack remains
 removed and main's indefinite iOS deferral is preserved. PR stays draft/unmerged.
+
+## Galaxy deployment for manual testing
+
+17 December 2026: operator authorised installation of the checked PR #42 APK.
+The ordinary release from runtime source `0caf3b8` was installed with `adb install -r`
+over the existing M6 baseline, retaining the provisional package and existing
+debug certificate. Installed APK checksum matches
+`a55573e60aa2da2d4192a28eb5722de2c6f9ad89ea8d47a31c2289c3899a6d31`
+(74,386,191 bytes, 0.1.0+1). App ID and original installation time are unchanged.
+No uninstall, app-data clear, credential/key change or database export occurred.
+
+Cold launch succeeded. The existing five-event Play list is readable, with
+M01-M02 and M12 still resumable. T3 Results retains all three acknowledged winners
+in order 2 → 10 → 8, zero prizes remaining and Complete. M01-M02 preparation still
+shows ten eligible tickets and three prizes. The app is left on **Play** for
+manual testing. No presentation Resume, Spin, Acknowledge or Stop was performed.
+The partial raffle's exact winner was observed before the update; its Results
+screen was not reopened afterward, so that comparison remains a manual check.
+
+This supersedes the earlier not-installed candidate status above. The original
+M01-M12 evidence keeps its original runtime attribution; this launch/data smoke
+check is not a full combined-build acceptance or final signed update rehearsal.
+Signing, M13, decoder-budget review and further worst-case automated checks
+remain deferred. #22/#23 remain open/Blocked and PR #42 stays draft/unmerged.

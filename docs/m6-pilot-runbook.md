@@ -26,7 +26,17 @@ own checksum. Main's unassigned Home uses snowy evening and event fallback is
 still. Explicit legacy Winter glow references remain valid; newer saved theme/
 lighting keys and native rendering are preserved.
 
-## Installed M6 manual-test build
+## Current installed manual-test candidate
+
+PR #42 runtime `0caf3b8` is installed as an in-place update for manual testing.
+Its [deployment record](m6-main-integration.md#galaxy-deployment-for-manual-testing)
+and [manifest](m6-manual-test-manifest.md#current-installed-manual-test-build)
+record the checksum, preserved events/completed results and remaining partial-result
+comparison. The tablet is on Play; prior M6 acceptance below retains its original
+build attribution. Newer Home uses snowy evening and unassigned events use still;
+explicit legacy Winter glow references remain valid. All four deferrals remain.
+
+## Original M6 manual-test baseline
 
 The operator requested an ordinary local Ruffle installation after automated
 checks, with decoder-budget review and further worst-case checks deferred.
@@ -34,7 +44,7 @@ This debug-signed, provisionally identified build is for manual testing;
 the signed pilot and update acceptance below remain pending. See the latest
 artifact and deployment details in the [M6 validation record](m6-android-validation.md).
 
-The current manual-test revision is `0e2f771` (0.1.0+1), SHA-256
+The original manual-test revision is `0e2f771` (0.1.0+1), SHA-256
 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`.
 It includes Bluetooth route-loss pause handling between winner sounds, the
 engine-lifetime database ownership fix for the restart storage error, Escape
