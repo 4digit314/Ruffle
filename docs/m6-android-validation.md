@@ -863,3 +863,18 @@ Android Back then closed the activity to the launcher. Ordinary relaunch reporte
 Installed source `0e2f771`, version 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`; synthetic T3 uses tickets 1–10 and three prizes. No app-code change or rebuild was needed for this batch; prior clean analysis, seven targeted Flutter tests, 15 native tests and release validation remain the artifact's automated evidence. Raw screenshots/window evidence remain local ignored artifacts.
 
 **M04–M07, M10 and M11 are now passed.** Checklist and board updated; #22 stays In progress for the other uncompleted acceptance items. AC12/AC13 and overall M6 remain open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
+
+
+## WP22 M12 reduced-motion device acceptance — 17 December 2026
+
+Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`, Galaxy Tab S10+ / Android 16.
+
+Created fresh synthetic **M12-reduced-motion** from the synthetic T3 configuration: 17 December / UTC, tickets 1–10, three prizes, capacity 10, zero draws. Enabled **event-specific Reduced motion**, saved and explicitly reloaded it **ON before first Play**. Global defaults were unchanged. The event has no assigned media and uses default **Winter glow**.
+
+- **Still theme:** two running captures about 46.6 seconds apart have **zero changed pixels** in two theme-only regions: top `(100,200)–(2500,300)`, 240000 pixels; bottom `(100,1560)–(2500,1620)`, 144000 pixels, in 2800×1752 screenshots. These regions also remain identical in winner, paused, resumed and acknowledged captures. System window/transition animation scales read 1.0; animator scale is unset. No system animation preference was changed.
+- **Draw/winner:** Spin produces readable ticket **3**, **1 of 3 draws**, **two prizes remaining**.
+- **Controls:** Pause and explicit Resume preserve ticket/count. Acknowledge clears the pending reveal and enables the next Spin. After normal toolbar timeout, Controls reveals Pause/Stop. Stop opens confirmation and Results retains ticket 3 **exactly once, acknowledged**.
+
+The app is left on the stopped M12 event's Results with one acknowledged draw and two prizes remaining. Completed T3 and its 2 → 10 → 8 results are unchanged. This is host-operated ordinary-release device evidence with sampled stillness, not a continuous frame audit or imported GIF/video test. No app defect, code change, rebuild, reinstall or data reset was needed; existing artifact analysis/test/build results remain applicable. Raw screenshots/comparison JSON stay local ignored artifacts.
+
+**M04–M07 and M10–M12 are now passed.** Checklist and board updated; #22 remains In progress for the other uncompleted acceptance items. AC12/AC13 and overall M6 remain open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.

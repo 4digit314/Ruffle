@@ -33,7 +33,10 @@ now pass. M06 passed on this artifact after correcting interruption handling
 between sounds. M10 Stop/supported restoration and M11 completion/reopen now
 pass: T3 retains three acknowledged winners in order 2 → 10 → 8. Restoration
 limits and ordinary WARM relaunch are recorded in the validation evidence;
-other checklist and pilot acceptance gates remain open.
+M12 also passes on a fresh event with Reduced motion saved before first Play:
+the default Winter glow stays still in sampled running/control states, and
+draw, winner, Pause/Resume, acknowledgement, Controls and Stop remain usable.
+Other checklist and pilot acceptance gates remain open.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in
