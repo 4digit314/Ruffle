@@ -27,6 +27,10 @@ engine-lifetime database ownership fix for the restart storage error, Escape
 focus fix, event calendar/time pickers and optional location metadata. Three same-process Back/reopen cycles return to Home successfully. The operator passed the focused attended keyboard/form retest
 under #21 on 17 December. The tablet has been restored to its captured original
 100% text setting. This artifact retains the provisional identity/debug key.
+M04 secure lock/unlock, M05 split-screen/resize/OS rotation, M06 physical
+Bluetooth disconnect/reconnect with explicit Resume and M07 Home/Back Cancel
+now pass. M06 passed on this artifact after correcting interruption handling
+between sounds; other checklist and pilot acceptance gates remain open.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in

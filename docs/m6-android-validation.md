@@ -825,3 +825,17 @@ reconnected Bluetooth device. Resuming T3 displays the original unacknowledged
 ticket 2, 1/3 draws and two prizes remaining. This demonstrates pending-result
 preservation through this replacement; it is not a new version-code migration.
 Physical disconnect/reconnect retest remains pending at this deployment entry.
+
+
+## WP22 M06 physical retest passed — 17 December 2026
+
+Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`, Galaxy Tab S10+ / Android 16.
+
+1. Operator confirmed the preflight test sound was audible through Bluetooth.
+2. Operator physically disconnected the device while Ruffle stayed foreground, without tapping raffle controls. Ruffle paused and showed **“Audio interrupted. Check speaker routing, then Resume.”**, with Resume/Stop and no Acknowledge.
+3. Operator reconnected without tapping raffle controls. Ruffle stayed paused: no automatic resume or draw.
+4. One explicit Resume restored Acknowledge/Pause with the **same unacknowledged ticket 2**, **1 of 3 draws**, **two prizes remaining**.
+
+The original between-sounds pause failure is resolved. No additional Spin, Acknowledge, Stop, data reset or key mutation was performed. The physical audio-device model was not recorded. This tests route-loss/reconnect recovery between sounds; it does not claim continuous playback or replay of the winner cue on reconnect. Local ignored screenshots support each observed state.
+
+**M04–M07 are now passed**, with M04/M05/M07 attributed to f528304 and M06 retest to 0e2f771. The issue checklist and board are updated. #22 remains In progress for the other uncompleted acceptance items; AC12/AC13 and overall M6 are not closed by this batch. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
