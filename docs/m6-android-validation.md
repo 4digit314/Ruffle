@@ -10,7 +10,7 @@ remains a separate, unpassed project gate.
 
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
-| [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Automated adaptive, contrast, touch-target, focus/keyboard, empty/error and enlarged-text rehearsal checks pass | Recorded hands-on enlarged-text, controls and applicable keyboard rehearsal; TalkBack removed from scope |
+| [WP21 / #21](https://github.com/4digit314/Ruffle/issues/21) | Accepted on 17 December: automated matrix and attended touch/physical-keyboard/form retest pass | None for scoped Android WP21; TalkBack removed, iOS remains separate |
 | [WP22 / #22](https://github.com/4digit314/Ruffle/issues/22) | Installed release storage/recovery/startup, offline lifecycle/audio-focus/fallback, usage-count key invalidation and 30-minute profile load pass as detailed below | Attended release split-screen/secure-lock/Bluetooth and OEM transfer, decoder-budget review, and WP21 acceptance |
 | [WP23 / #23](https://github.com/4digit314/Ruffle/issues/23) | Not ready for pilot acceptance | Agreed stable application ID and signing-key custody, signed versioned APK/checksum/manifest, update-preservation rehearsal, installation guide and user acceptance |
 
@@ -652,3 +652,27 @@ Those results are pending: C/D, #21/AC15 and overall M6 are not marked passed.
 The earlier A/B evidence is retained. Signing, decoder-budget review and further
 worst-case automated checks remain deferred. TalkBack is removed from requirements;
 iOS acceptance and parallel theme-animation research remain separate.
+
+
+## WP21 acceptance — 17 December 2026
+
+After deployment of source `8b08415`, the operator confirmed in this session:
+**“All steps worked.”** This answers the four focused retest steps: calendar and
+half-hour time selection with blank country/city saving; Escape before Tab and
+with a pending winner followed by safe Cancel; hidden Controls revealed with
+both Space and Enter; and physical-keyboard completion with three distinct
+results in order, persistence after reopening and visible focus. Raw winning
+ticket values were not supplied and are not invented here.
+
+Together with the recorded A/B passes, the clean analysis, 29 targeted tests,
+three-size before/after Escape regression and installed release evidence above,
+this completes scoped Android WP21/AC15. #21 can be closed and its board item
+marked Done. The installed artifact is unchanged from the recorded combined
+build; no new runtime change or test run is needed for this evidence update.
+
+The Galaxy system font setting was restored from 2.0 to the captured original
+1.0 (100%) and read back successfully. The restoration record remains local and
+ignored. No app data was cleared or extracted. PR #42 remains draft and unmerged.
+This does not complete #22, #23, iOS acceptance or M6. Signing, decoder-budget
+review and further worst-case automated checks remain deferred. TalkBack remains
+removed from requirements; parallel animation research remains separate.

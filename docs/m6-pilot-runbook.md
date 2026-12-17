@@ -23,9 +23,9 @@ artifact and deployment details in the [M6 validation record](m6-android-validat
 The current manual-test revision is `8b08415` (0.1.0+1), SHA-256
 `688e9535aee4df3d1fd165b7cd9b950477803c68f05504022e24c4079d10806c`.
 It includes the Escape focus fix, event calendar/time pickers and optional
-location metadata. A focused attended keyboard/form retest is pending under #21.
-The tablet remains at 200% text during that retest; restore its captured original
-setting afterwards. This artifact retains the provisional identity/debug key.
+location metadata. The operator passed the focused attended keyboard/form retest
+under #21 on 17 December. The tablet has been restored to its captured original
+100% text setting. This artifact retains the provisional identity/debug key.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in
@@ -151,7 +151,7 @@ public issue. Do not replace an unreadable database with an empty one.
 
 ## Handover gate
 
-WP23 remains blocked until WP21/WP22 are accepted, signing custody is agreed,
+WP21 is accepted for Android. WP23 remains blocked until WP22 is accepted, signing custody is agreed,
 the signed artifact/manifest is delivered, install/update preservation passes and
 the operator accepts the rehearsal on the tablet. iOS acceptance is separate.
 The parallel themed-animation feasibility investigation changes none of these
