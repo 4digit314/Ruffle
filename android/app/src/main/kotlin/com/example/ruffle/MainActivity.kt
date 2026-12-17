@@ -7,7 +7,7 @@ import android.system.OsConstants
 import android.util.AtomicFile
 import android.app.Activity
 import android.content.Intent
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -17,7 +17,8 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
+    private var winterEffects: WinterEffects? = null
     fun pauseMedia() { mediaPlayerBridge?.pause() }
     fun testMediaInterruption() { mediaPlayerBridge?.testInterruption() }
     fun testMediaFailure() { mediaPlayerBridge?.testFailure() }
@@ -33,6 +34,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onPause() {
+        winterEffects?.pause()
         mediaPlayerBridge?.stop()
         wp05?.pause()
         super.onPause()
@@ -54,6 +56,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        winterEffects?.dispose()
+        winterEffects = null
         mediaImportBridge?.dispose()
         mediaImportBridge = null
         mediaPlayerBridge?.dispose()
@@ -129,6 +133,12 @@ class MainActivity : FlutterActivity() {
                     result.error("OWNER_UNAVAILABLE", "Database ownership unavailable", null)
                 }
             }
+        winterEffects = WinterEffects(flutterEngine)
+        if (packageName == "com.example.ruffle.m8test") {
+            Class.forName("com.example.ruffle.M8WinterTestControl")
+                .getMethod("install", FlutterEngine::class.java, Activity::class.java, WinterEffects::class.java)
+                .invoke(null, flutterEngine, this, winterEffects)
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ruffle/database_space")
             .setMethodCallHandler { call, result ->
                 if (call.method != "availableBytes") { result.notImplemented(); return@setMethodCallHandler }

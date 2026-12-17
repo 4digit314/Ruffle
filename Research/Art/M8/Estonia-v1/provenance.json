@@ -1,0 +1,329 @@
+{
+  "workItem": "RUFFLE-ME-M8-07",
+  "milestone": "RUFLE-M8",
+  "base": "2bfd817cdb546c15e30027e4d93724c841fcfb59",
+  "sourceState": "Owner-approved Tallinn/Estonia authoring source and review exports for PR #62. Owner instructed review, fixes, merge and closure of #49 on 16 December 2026. Production bundling remains #54; M6 separate.",
+  "artApproval": "Owner approved the seven Tallinn/Estonia individual sub-themes and travel montage on 16 December 2026 and explicitly authorised commit, push and a PR for #49. Approved host #45/#58 reused unchanged.",
+  "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Regional dress is simplified original festive illustration, not an ethnographic replica or universal/status-coded costume.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 40923,
+    "runtimeSourceGzipBytes": 10482,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 5016084,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 9,
+    "approximatePictureCommandBytesRange": [
+      124480,
+      124480
+    ],
+    "costBoundary": "Source gzip is not compiled APK cost. Picture bytes are Flutter command estimates, excluding process/GPU/compositor costs. No APK/device measurements or production catalogue registration."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 52,
+    "estoniaTestsPassed": 13,
+    "finalEstoniaAfterShorelineCorrection": "13 passed",
+    "previewExporter": "passed after shoreline correction",
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates.",
+    "prReview": "Fresh formatting verification, Flutter analysis and all 52 relevant tests passed. Ten source hashes, all 42 export hashes, source/gzip costs and two complete 60-second GIFs verified. README delivery link added; no runtime/artwork changes required."
+  },
+  "referencesChecked": "16 December 2026",
+  "references": [
+    {
+      "url": "https://visitestonia.com/en/where-to-go/tallinns-unesco-heritage-a-guided-walk-through-old-town",
+      "use": "Gothic Town Hall / Old Town context; original compressed square sketch."
+    },
+    {
+      "url": "https://nigulistemuuseum.ekm.ee/en/syndmus/permanent-display-of-church-bells-in-the-tower-of-the-niguliste-church/",
+      "use": "Niguliste church/tower context; original simplified silhouette."
+    },
+    {
+      "url": "https://teletorn.ee/en/acessibility/",
+      "use": "TV Tower observation deck, shaft and porthole context; original geometry."
+    },
+    {
+      "url": "https://visitestonia.com/en/angla-windmill-mount",
+      "use": "Saaremaa post-windmill context. Generic island coast/mill/ferry collage, not literal Angla harbour geography."
+    },
+    {
+      "url": "https://ich.unesco.org/en/RL/kihnu-cultural-space-00042",
+      "use": "Distinct Kihnu community crafts, striped wool clothing and coastal setting; original simplified motifs."
+    },
+    {
+      "url": "https://estinst.ee/wp-content/uploads/2017/03/482_rahvariided_sisu_ja_kaaned_eng_veebi_Akta2013_STkokku.pdf",
+      "use": "Regional costume reference, including Kihnu vertical striped skirt and embroidered blouse. Invented stripes, no status-coded authenticity claim."
+    },
+    {
+      "url": "https://ich.unesco.org/en/lists?RL=00173",
+      "use": "Seto leelo lead/response polyphonic tradition; schematic silent lead/chorus gesture, no copied tune or words."
+    },
+    {
+      "url": "https://www.visitsetomaa.ee/en/setomaa-imago-brochure",
+      "use": "Separate Seto red/black/white festive dress and silver jewellery context; simplified adult celebration figures, not universal daily dress."
+    },
+    {
+      "url": "https://www.europeana.eu/en/stories/laulupidu-estonias-song-and-dance-celebration",
+      "use": "Song grounds and Kalev dance stadium are separate venues; separate vignettes avoid merging their physical setting."
+    },
+    {
+      "url": "https://www.visittallinn.ee/eng/visitor/see-do/events/events/14249/song-celebration",
+      "use": "Communal choir celebration atmosphere; no copied music or event branding."
+    }
+  ],
+  "sources": [
+    {
+      "path": "lib/features/media/application/estonia_theme.dart",
+      "sha256": "44c29eb652bbd18b1ba6dfbf1e2233dd64488195897d973a55d818d851c78e1f"
+    },
+    {
+      "path": "lib/features/media/presentation/estonia_artwork.dart",
+      "sha256": "e52088e23be9999053ae570706bcac07f4e307cc6ee22f386ccc370d5d608832"
+    },
+    {
+      "path": "lib/features/media/presentation/estonia_scene.dart",
+      "sha256": "3e3d7e688f1796b8da21cff764dc58afc1973fb016e7ba079ab93ca94fa2a802"
+    },
+    {
+      "path": "test/estonia_theme_test.dart",
+      "sha256": "be5951668257342e42623857a6d100fdee09324838528946f47e141c81abb8f1"
+    },
+    {
+      "path": "tool/estonia_preview_test.dart",
+      "sha256": "d14af8f691bd94426a34a17884a53d05da7dfc40e6ff2b4d79d6953d1c3792ce"
+    },
+    {
+      "path": "tool/estonia_review.dart",
+      "sha256": "4b34dcbfebe2eb1e927f9d2403209d51ac9c1ab22541379ff838fe5beb6ff59e"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "Research/Art/M8/Estonia-v1/estonian-montage-review.gif",
+      "bytes": 625615,
+      "sha256": "1979c4f5da9ed6fb62933869fc08515092a322f70bf7c4c293868f03f6c719c2"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/kihnu-320x400.png",
+      "bytes": 66395,
+      "sha256": "25fb429a09cb81cb8a470d52ec68330dd57ed4d202d3a861db6251eff4cf95cd"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/kihnu-400x640.png",
+      "bytes": 91067,
+      "sha256": "f1d43ad3a30960750e852a4ba56932120a844a015154f257285099be3080107b"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/kihnu-640x400.png",
+      "bytes": 94178,
+      "sha256": "f96a23b6e8276d9f90291cb8f868e7272ebae0f1f15a30843a4821f4bc9f6dab"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/montage-320x400.png",
+      "bytes": 128274,
+      "sha256": "c44fd042df4b084a45b3403a9e87d9a904b2a52061431fa03f0667782562ee5a"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/montage-400x640.png",
+      "bytes": 177869,
+      "sha256": "c1e998a75fc8d876fd2acca60de0c218c36e1c20fe9fc142c9a8b14a462f7732"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/montage-640x400.png",
+      "bytes": 208416,
+      "sha256": "cdf10c1815c0f2b904ac5214f293de6876af6eb625075b84ff0e1d83144f2b38"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/niguliste-320x400.png",
+      "bytes": 62186,
+      "sha256": "581b776cf0619a4218065df2483c79f66d6ac97ffbc526820525d72e7dd6d34c"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/niguliste-400x640.png",
+      "bytes": 83381,
+      "sha256": "4280f2f6da1e1cad8e522aad5405fd041d3bb073eec9d38d49a36b68e8f96278"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/niguliste-640x400.png",
+      "bytes": 85576,
+      "sha256": "48e76928bfa3cf7f38ef3fe40be818a8d3d9e2b702a69d136422c31c5a2b4f28"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/oldTown-320x400.png",
+      "bytes": 64807,
+      "sha256": "aae2363e719a3c43190be5ad0bd05717d09a2d3082b0f536d8e1b4e2bc0cd3d8"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/oldTown-400x640.png",
+      "bytes": 85888,
+      "sha256": "21c77cca61fafec05bd11b43ebf2047be8d0c1401ddc01669198e1afaabe25c0"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/oldTown-640x400.png",
+      "bytes": 90593,
+      "sha256": "73e60effc4c684777e39978db89e7a95f2f662f0680dcb6ff6e64c341edbc8ed"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-kihnu-1280x800.png",
+      "bytes": 68075,
+      "sha256": "d5bda6f60d611c60faff28a83d5cf495f2fde82d11191dff9efa5b9b3ce36f03"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-kihnu-800x1280.png",
+      "bytes": 61571,
+      "sha256": "c37af33be554aeaf2eceb7e0b3f7c3b5f6e247982ae9a05a6877a01cb7a4a40c"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-montage-1280x800.png",
+      "bytes": 103209,
+      "sha256": "f45592f03f0e2afb080670dc989dca46c45049e9b3eb7fc84be1ed511a5f2adb"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-montage-800x1280.png",
+      "bytes": 88710,
+      "sha256": "18a3760d77f7869ddadae82db24c6b15f81a547039dc22aaf5f722830c7bac52"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-niguliste-1280x800.png",
+      "bytes": 52261,
+      "sha256": "c5a975e6db7030c0a0e65bd73281d6eded22c0cac77229c417907429f54c475e"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-niguliste-800x1280.png",
+      "bytes": 50604,
+      "sha256": "5301b690fc3a70f4da89dd35b67665c53689667a01d2000c440346dac792be35"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-oldTown-1280x800.png",
+      "bytes": 58102,
+      "sha256": "d256fc2c7376a56da4bd480290d1909573a49ca8587790e58b6a3e933b53f10b"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-oldTown-800x1280.png",
+      "bytes": 53304,
+      "sha256": "07788ec4f553bd72d50f11b23ae982e9fccc7eacb0bbd3367d74a62e0af3d75e"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-saaremaa-1280x800.png",
+      "bytes": 59286,
+      "sha256": "94dbeeaf49ca07372f6dee976920e1f53895cb7022f4cf9ae4904ccaafe95b8a"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-saaremaa-800x1280.png",
+      "bytes": 54879,
+      "sha256": "cf41a334eb4d95e9614af76f105c9ab0d065be1c81ed7d6c9703845a693f553b"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-setomaa-1280x800.png",
+      "bytes": 59203,
+      "sha256": "36a202a1b80a9c0a00aa2390cb09217101f5f9981d95f8256bbd61250cb00395"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-setomaa-800x1280.png",
+      "bytes": 52279,
+      "sha256": "00aed1555edd0be4ad480bc1ac110d9e8778ba7f7949bbd783434d47f456028f"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-songDance-1280x800.png",
+      "bytes": 90490,
+      "sha256": "a195db605c38d1d3694e17de02df9213a7ea36a081e552151f0a62dd83b20a92"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-songDance-800x1280.png",
+      "bytes": 80313,
+      "sha256": "c35e8169bddeb24ecd14089f6cb7e794a93b933d92e101ba10ece0a4033a912a"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-tvTower-1280x800.png",
+      "bytes": 57963,
+      "sha256": "0f25e293247f257bf496564370fe723e17a059401fdfa08f4a2635b4d71ffe16"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/poster-tvTower-800x1280.png",
+      "bytes": 54741,
+      "sha256": "57bf258c56148667cb1698b7f46275b4d66ca558d7743d80d3ea3a5cfc6e5809"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/saaremaa-320x400.png",
+      "bytes": 90122,
+      "sha256": "09b91ea1a7e50e59d51e189b3c50713adf67abe828ed202efb1e02c6053a3c51"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/saaremaa-400x640.png",
+      "bytes": 123281,
+      "sha256": "4fbec3d2c8b791bd012f4b3bd9be5cf5d871604b6a7b210b185350afd40f1eb1"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/saaremaa-640x400.png",
+      "bytes": 143290,
+      "sha256": "8bdd929f0b5df16f6c0bd77e1310ca8e153b91a17e70983bfff93abce88bd265"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/saaremaa-ferry-review.gif",
+      "bytes": 943052,
+      "sha256": "8b16cba0a8673949cff678e9b2eeb479ca4cffe6095fbf17da38c2bf480fb034"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/setomaa-320x400.png",
+      "bytes": 63913,
+      "sha256": "0e4fa287a15e85250b9b8f26e05a18c09fd517c9fac195d86686963706a2de5c"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/setomaa-400x640.png",
+      "bytes": 83316,
+      "sha256": "81261e5d7d0373c5a8dab40bf4974d97fabe953d16b74107f1b03721a93df12e"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/setomaa-640x400.png",
+      "bytes": 88695,
+      "sha256": "294bb850d7ba6e2dadfcdb08659d1ae4d9bb0e5afad146be11d7e4c68cfd4d26"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/songDance-320x400.png",
+      "bytes": 89256,
+      "sha256": "82442b4c78fa33ed2a4aeb8054d40fc278e742c8624fd330e59fc4c073343f61"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/songDance-400x640.png",
+      "bytes": 124495,
+      "sha256": "00ee83c0746cbacfeafa8a26606479a5eed9f001182db00a8cf9f6ba70a97403"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/songDance-640x400.png",
+      "bytes": 132469,
+      "sha256": "4978a60e0209ecf1c0d5903c84c3d3f8f8bc3e74e37b079438ae3c201e936bbc"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/tvTower-320x400.png",
+      "bytes": 59222,
+      "sha256": "e5e3724f3ac0246db79305abe1513edb44ed591c0f1f342a7d9c35a7373dbe02"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/tvTower-400x640.png",
+      "bytes": 81115,
+      "sha256": "6e6546bd23f8314dc51688a895eabff895f710cdc347b9c9ffb73ca82a522f3f"
+    },
+    {
+      "path": "Research/Art/M8/Estonia-v1/tvTower-640x400.png",
+      "bytes": 84623,
+      "sha256": "d834776795a320237b1154a71de7500bdba6de8ec7e97611d37a4ee3a0ba6086"
+    }
+  ]
+}

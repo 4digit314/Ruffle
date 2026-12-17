@@ -1,0 +1,117 @@
+// Copy into the original winter_lab/lib as normal_probe.dart. This preserves
+// the original JSON/MP4/scenery and replaces only the live-test driver.
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'main.dart' as app;
+
+void require(bool value, String message) {
+  if (!value) throw StateError(message);
+}
+
+Future<void> main() async {
+  final binding = WidgetsFlutterBinding.ensureInitialized();
+  require(binding.runtimeType == WidgetsFlutterBinding, 'Unexpected binding');
+  try {
+    await app.main();
+    await Future<void>.delayed(const Duration(seconds: 2));
+    app.WinterLabState? state;
+    void visit(Element e) {
+      if (e is StatefulElement && e.state is app.WinterLabState) {
+        state = e.state as app.WinterLabState;
+      }
+      e.visitChildElements(visit);
+    }
+
+    visit(binding.rootElement!);
+    require(state != null, 'Lab state unavailable');
+    final reports = <Map<String, dynamic>>[];
+    for (final mode in ['flutter', 'compose', 'video']) {
+      await state!.selectMode(mode);
+      await Future<void>.delayed(const Duration(seconds: 8));
+      require(state!.running, 'Mode did not start');
+      state!.resetMetrics();
+      final before = await state!.snapshot();
+      final samples = <Map<String, dynamic>>[];
+      final clock = Stopwatch()..start();
+      debugPrintSynchronously('WINTER_NORMAL_START $mode');
+      var next = 10;
+      while (clock.elapsed.inSeconds < 25) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        require(state!.running, 'Lost foreground');
+        if (clock.elapsed.inSeconds >= next) {
+          samples.add(await state!.snapshot());
+          state!.reveal();
+          next += 10;
+        }
+      }
+      final after = await state!.snapshot();
+      clock.stop();
+      require(after['error'] == null, 'Renderer error');
+      final native = after['native'] as Map;
+      require(
+        ((native['refreshHz'] as num) - 60).abs() < .5,
+        'Refresh changed',
+      );
+      if (mode == 'compose') {
+        require(
+          (native['view']['draws'] as num) > 10,
+          'Native canvas did not draw',
+        );
+      }
+      if (mode == 'video') {
+        require(
+          native['view']['error'] == null &&
+              native['view']['firstFrameMs'] != null &&
+              (native['view']['loops'] as num) >= 1,
+          'Video did not cross a loop',
+        );
+      }
+      await state!.setRunning(false);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      final frame = state!.frame.value;
+      final paused = await state!.snapshot();
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      final still = await state!.snapshot();
+      require(
+        frame == state!.frame.value,
+        'Flutter frame advanced while paused',
+      );
+      if (mode != 'flutter') {
+        final key = mode == 'video' ? 'positionMs' : 'absoluteFrame';
+        require(
+          paused['native']['view'][key] == still['native']['view'][key],
+          'Native advanced while paused',
+        );
+      }
+      reports.add({
+        'mode': mode,
+        'seconds': clock.elapsedMilliseconds / 1000,
+        'warmupSeconds': 8,
+        'before': before,
+        'after': after,
+        'samples': samples,
+        'pausePassed': true,
+      });
+      debugPrintSynchronously('WINTER_NORMAL_MODE_COMPLETE $mode');
+    }
+    await app.labChannel.invokeMethod<void>(
+      'saveReport',
+      jsonEncode({
+        'binding': binding.runtimeType.toString(),
+        'modeOrder': ['flutter', 'compose', 'video'],
+        'measurementSecondsPerMode': 25,
+        'reports': reports,
+        'scope': 'Original identical winter scene, normal binding, real timers. Short regression checks, not renderer ranking or sustained hybrid acceptance.',
+      }),
+    );
+    runApp(const SizedBox());
+    debugPrintSynchronously('WINTER_NORMAL_COMPLETE');
+  } catch (e, stack) {
+    debugPrintSynchronously('$e\n$stack');
+    debugPrintSynchronously('WINTER_NORMAL_FAILURE');
+  }
+}

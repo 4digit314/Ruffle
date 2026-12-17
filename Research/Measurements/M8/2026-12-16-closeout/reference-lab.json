@@ -1,0 +1,245 @@
+{
+  "scope": "Original #43 reference lab, now published. Exact raw bytes retained by .gitattributes; no APK, SDK, node_modules, raw logs, device IDs or database. README includes the later measurement correction.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "0581d23086f7283dc97d2d5bde4f60724f8115f67baa76949596790ab9800dd7",
+      "bytes": 794
+    },
+    {
+      "path": ".metadata",
+      "sha256": "95c17ab1e7da2bab08066db8e3154527280cf11225490356da3b66ee63e2e42d",
+      "bytes": 968
+    },
+    {
+      "path": "analysis_options.yaml",
+      "sha256": "81326dc8eb2ce39eb2e00ed1a5e44b692aae9ae9bcec15e6e131f0cac213e4cb",
+      "bytes": 1507
+    },
+    {
+      "path": "android/.gitignore",
+      "sha256": "5604039028ce53cc0c9cb9a73b755ec94212742cb751c38bda3bea645e7545bb",
+      "bytes": 223
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "156edbfb44337ec8d650b6e07780ca7b1a4d27b5cae077e4201f05c88b0ecbbb",
+      "bytes": 2405
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c",
+      "bytes": 385
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "593dcaf5dc6e5a8511bedc89f6eafcf3a1c24bc5c6c78f8e2cf65eebe342c9a7",
+      "bytes": 2287
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/ruffle/winter_lab/MainActivity.kt",
+      "sha256": "c87f438372530cd496b7716ef28c0759271ca9a1192edf554ee7ac5a64f3193f",
+      "bytes": 3986
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterMath.kt",
+      "sha256": "1f0970e0000966234c902faea137d7115a7a299de8f633cb5b1b705cc675091d",
+      "bytes": 585
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterScene.kt",
+      "sha256": "d019e707884f259e921a126bd443bfd439c48ae055bb8df95d6b5317f09cbe9d",
+      "bytes": 2990
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterViews.kt",
+      "sha256": "8277006f56bf62242805f4bc93e9bbb029058d15782a7ae615c2f0a088ef41f7",
+      "bytes": 5963
+    },
+    {
+      "path": "android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7",
+      "bytes": 446
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793",
+      "bytes": 450
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+      "bytes": 544
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+      "bytes": 442
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+      "bytes": 721
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+      "bytes": 1031
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+      "bytes": 1443
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7",
+      "bytes": 1014
+    },
+    {
+      "path": "android/app/src/main/res/values-night/styles.xml",
+      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516",
+      "bytes": 1013
+    },
+    {
+      "path": "android/app/src/profile/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c",
+      "bytes": 385
+    },
+    {
+      "path": "android/app/src/test/kotlin/com/example/ruffle/winter_lab/WinterMathTest.kt",
+      "sha256": "2158df1c7d5f1a8b24aca48972cd7c04f6977b71c09a1fcd57a387191ad3c478",
+      "bytes": 804
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "sha256": "218f400e3fff31c9c986a2535dfb974560e1b4d33cc27b7c1fee96a2b7e44454",
+      "bytes": 561
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da",
+      "bytes": 53636
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "5d14f39df41f95407e301a9cead60945018841b166c5f88195da3fa338e8c90e",
+      "bytes": 207
+    },
+    {
+      "path": "android/gradle.properties",
+      "sha256": "7714698de712a7872e371f0dbae626c255fc83ac1c15e52e7cd9fcaa241b5092",
+      "bytes": 306
+    },
+    {
+      "path": "android/gradlew",
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b",
+      "bytes": 4971
+    },
+    {
+      "path": "android/gradlew.bat",
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62",
+      "bytes": 2404
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "sha256": "3d2ec3286e774b7a071e8192e84bfe0e04fcabd73ee64b9f8be58f8afee0a658",
+      "bytes": 873
+    },
+    {
+      "path": "assets/PROVENANCE.md",
+      "sha256": "8698b7bcf32392b16c92d35dc80603d14e841c366c3818969096e3e593ba2ed4",
+      "bytes": 914
+    },
+    {
+      "path": "assets/winter.json",
+      "sha256": "0a22ef693782c1c5df74e160ebcd25fed47c34e9ffecfb14d3796a1dfd115363",
+      "bytes": 63151
+    },
+    {
+      "path": "assets/winter.mp4",
+      "sha256": "229cf00807dd08f541a188fb888281ca8f9b5915fecab97d4b11b068bad57de8",
+      "bytes": 3406313
+    },
+    {
+      "path": "integration_test/comparison_test.dart",
+      "sha256": "8efe133c36b8b0a5af0ebcc949a9ecdeaaf2889edca315c6dda337fe825e4bf5",
+      "bytes": 5240
+    },
+    {
+      "path": "lib/main.dart",
+      "sha256": "4236d0c97b39c854a2073d942f65bf90e3672d98309235cbdc44d4a53f31bf47",
+      "bytes": 12111
+    },
+    {
+      "path": "lib/winter_scene.dart",
+      "sha256": "377bded69d5a964a34ca48163cf0af9f216c250da1a268417db7b0229bf6647e",
+      "bytes": 4285
+    },
+    {
+      "path": "pubspec.lock",
+      "sha256": "64c2e76422dafadda3dd8fd85d0e010056a0094f64b9cf4afb86e2b4b1d6ffe7",
+      "bytes": 8538
+    },
+    {
+      "path": "pubspec.yaml",
+      "sha256": "4de8b6e7446f2ec558714957fb65da9ebe395327bbe45c76c67fee680c6d3a6d",
+      "bytes": 419
+    },
+    {
+      "path": "README.md",
+      "sha256": "94d8930d3089e74fe535adffe09b6de89d054e36943b4ed8c18827b8061561dd",
+      "bytes": 7389
+    },
+    {
+      "path": "remotion/.gitignore",
+      "sha256": "9ae8e02462ff393bb40e787f0a65e79d241ed4f74b32cc57c64acb4ac18fa3fc",
+      "bytes": 19
+    },
+    {
+      "path": "remotion/generate.mjs",
+      "sha256": "78baa666a1d4be893f26be9dcb4238aa3221de0b5d40924635fdca5be8315d0f",
+      "bytes": 3056
+    },
+    {
+      "path": "remotion/motion.mjs",
+      "sha256": "828d455b9e3bced3292119b9f7bf8d91db465392268bd743ed17a5c2e1fb00ff",
+      "bytes": 369
+    },
+    {
+      "path": "remotion/motion.test.mjs",
+      "sha256": "8f194e485d19a1e2e4504ed221b495bc9cef94924b1b336d4954f919264bfe16",
+      "bytes": 1014
+    },
+    {
+      "path": "remotion/package-lock.json",
+      "sha256": "68be1a753b3991efaf90a6e655e5efb5db8736f9988942475b51bf8ce6108b5d",
+      "bytes": 139143
+    },
+    {
+      "path": "remotion/package.json",
+      "sha256": "7d68a3f71986286c588a12dcd4c59f51900dbd135a6020e2ae19be7ee57e6c6d",
+      "bytes": 583
+    },
+    {
+      "path": "remotion/src/index.jsx",
+      "sha256": "0a27fdc2f00bed6ecbebbd044d7b9f5a1a4997e600dd3092102293a25b5c10c7",
+      "bytes": 1460
+    },
+    {
+      "path": "run-comparison.ps1",
+      "sha256": "94abf876cf1d2e118d972ac3d395dc9b41cb3671895ff71ceaffe658d52bac28",
+      "bytes": 4841
+    },
+    {
+      "path": "test/winter_scene_test.dart",
+      "sha256": "b05dffa34b3359f52e9b05c982ea0df3301dff7e6099fc85764a226a73c0c44d",
+      "bytes": 2549
+    },
+    {
+      "path": "test_driver/integration_test.dart",
+      "sha256": "ccd4569d5a4b5f6cb01e009c0347031d5f403bc6253114b09ff5c626aab712fb",
+      "bytes": 431
+    }
+  ]
+}

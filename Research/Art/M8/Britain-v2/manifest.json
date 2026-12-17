@@ -1,0 +1,1641 @@
+{
+  "workItem": "RUFFLE-ME-M8-06",
+  "contractVersion": 1,
+  "artApproval": "owner-approved revised detailed artwork and four lighting options, 16 December 2026; original v1 approval retained separately",
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.britain.v1.westminster",
+      "sheet": "westminster-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4801,
+        "host": 23182,
+        "overlay": 20627
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.westminster",
+      "sheet": "westminster-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4801,
+        "host": 23182,
+        "overlay": 20627
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.westminster",
+      "sheet": "westminster-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4801,
+        "host": 23182,
+        "overlay": 20627
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls",
+      "sheet": "stPauls-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4802,
+        "host": 23181,
+        "overlay": 20624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls",
+      "sheet": "stPauls-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4802,
+        "host": 23181,
+        "overlay": 20624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.st-pauls",
+      "sheet": "stPauls-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4802,
+        "host": 23181,
+        "overlay": 20624
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge",
+      "sheet": "towerBridge-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4803,
+        "host": 23180,
+        "overlay": 20625
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge",
+      "sheet": "towerBridge-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4803,
+        "host": 23180,
+        "overlay": 20625
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.tower-bridge",
+      "sheet": "towerBridge-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4803,
+        "host": 23180,
+        "overlay": 20625
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail",
+      "sheet": "stately-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4804,
+        "host": 23179,
+        "overlay": 20630
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.86,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail",
+      "sheet": "stately-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4804,
+        "host": 23179,
+        "overlay": 20630
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.86,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.stately-rail",
+      "sheet": "stately-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4804,
+        "host": 23179,
+        "overlay": 20630
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "doorway": {
+          "x": 0.86,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh",
+      "sheet": "edinburgh-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4805,
+        "host": 23178,
+        "overlay": 20631
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh",
+      "sheet": "edinburgh-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4805,
+        "host": 23178,
+        "overlay": 20631
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.edinburgh",
+      "sheet": "edinburgh-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4805,
+        "host": 23178,
+        "overlay": 20631
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp",
+      "sheet": "wales-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4806,
+        "host": 23177,
+        "overlay": 20628
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp",
+      "sheet": "wales-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4806,
+        "host": 23177,
+        "overlay": 20628
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.welsh-castle-harp",
+      "sheet": "wales-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4806,
+        "host": 23177,
+        "overlay": 20628
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4807,
+        "host": 23176,
+        "overlay": 20629
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4807,
+        "host": 23176,
+        "overlay": 20629
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.britain.v1.travel-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4807,
+        "host": 23176,
+        "overlay": 20629
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ],
+  "lightingRecords": [
+    {
+      "preset": "westminster",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "westminster",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "stPauls",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "towerBridge",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "stately",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "edinburgh",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "wales",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 115424
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 132920
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 131912
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 134168
+    }
+  ],
+  "lightingOptions": [
+    "daylight",
+    "sunset",
+    "earlyEvening",
+    "lateEvening"
+  ]
+}

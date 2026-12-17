@@ -1,0 +1,13 @@
+{
+  "profiler": false,
+  "flags": [
+    {
+      "name": "profiler",
+      "comment": "Enable the profiler.",
+      "modified": true,
+      "_flagType": "Bool",
+      "valueAsString": "false"
+    }
+  ],
+  "method": "Read-only getFlagList; no forced GC or heap snapshot."
+}

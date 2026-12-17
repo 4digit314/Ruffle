@@ -1,0 +1,33 @@
+{
+  "run": "20261216-040321",
+  "completed30Minutes": false,
+  "acceptance": "Not assessed; intentionally stopped diagnostic partial",
+  "reason": "Stopped after verifying upstream Compose API35 NaN-request/logging bug; test app-local heuristic opt-out in fresh sustained candidate. Not a passing 30-minute test.",
+  "lastValidSeconds": 390.32,
+  "cpuPercentOneCore": 77.46618159458906,
+  "pssMiB": {
+    "start": 363.77734375,
+    "end": 378.0341796875,
+    "min": 362.2236328125,
+    "max": 383.9951171875
+  },
+  "graphicsMiBStartEnd": [
+    184.7861328125,
+    184.7900390625
+  ],
+  "nativeMiBStartEnd": [
+    57.19921875,
+    58.94921875
+  ],
+  "privateOtherMiBStartEnd": [
+    42.74609375,
+    43.1015625
+  ],
+  "restoration": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "apkBytes": 57300327,
+  "apkSha256": "cf40ade17d346aa158d012b8749109de7bbc1c75817512fb2a9a20ea8c58fd99"
+}

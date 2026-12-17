@@ -1,0 +1,21 @@
+{
+  "referenceScope": "Local archived original #43 winter_lab; production app is not modified. Only normal binding driver and report persistence added.",
+  "referenceHashes": {
+    "lib/main.dart": "4236d0c97b39c854a2073d942f65bf90e3672d98309235cbdc44d4a53f31bf47",
+    "lib/winter_scene.dart": "377bded69d5a964a34ca48163cf0af9f216c250da1a268417db7b0229bf6647e",
+    "android/app/src/main/kotlin/com/example/ruffle/winter_lab/MainActivity.kt": "c87f438372530cd496b7716ef28c0759271ca9a1192edf554ee7ac5a64f3193f",
+    "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterMath.kt": "1f0970e0000966234c902faea137d7115a7a299de8f633cb5b1b705cc675091d",
+    "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterScene.kt": "d019e707884f259e921a126bd443bfd439c48ae055bb8df95d6b5317f09cbe9d",
+    "android/app/src/main/kotlin/com/example/ruffle/winter_lab/WinterViews.kt": "8277006f56bf62242805f4bc93e9bbb029058d15782a7ae615c2f0a088ef41f7",
+    "assets/PROVENANCE.md": "8698b7bcf32392b16c92d35dc80603d14e841c366c3818969096e3e593ba2ed4",
+    "assets/winter.json": "0a22ef693782c1c5df74e160ebcd25fed47c34e9ffecfb14d3796a1dfd115363",
+    "assets/winter.mp4": "229cf00807dd08f541a188fb888281ca8f9b5915fecab97d4b11b068bad57de8",
+    "pubspec.lock": "64c2e76422dafadda3dd8fd85d0e010056a0094f64b9cf4afb86e2b4b1d6ffe7"
+  },
+  "driverSha256": "be10ff647ab9a942bb7839c507316544ce8a39d006614c5506940c8782fb4d70",
+  "measuredDriverSha256": "be10ff647ab9a942bb7839c507316544ce8a39d006614c5506940c8782fb4d70",
+  "measuredMainActivitySha256": "7eaaf8b8767c725bdb322e26d1cac8eb10e0f0e0b16239a20a599ec764bd04aa",
+  "apkBytes": 108255889,
+  "apkSha256": "7ae3abe01ecf1230eca79fef85fc44f6f9e1cee8a4cb63019f8c9471d8dda8a3",
+  "changes": "Normal real-timer driver plus saveReport native file hook; reference scene JSON, scenery, renderer implementations and MP4 unchanged."
+}

@@ -1,0 +1,453 @@
+{
+  "workItem": "RUFFLE-ME-M8-09",
+  "milestone": "RUFLE-M8",
+  "base": "fb978c5326d1f123f81d3418975a5d48bf2e985f",
+  "sourceState": "Owner-approved detailed French artwork/lighting and code for #51. Production packaging #54; M6 separate.",
+  "artApproval": "Owner approved the revised French artwork and all four lighting options on 16 December 2026 and explicitly authorised commit, push and a PR for #51.",
+  "rights": "Original procedural Ruffle artwork. References inform context only; no downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font bytes not distributed. Chateau duo is an invented contemporary violin/guitar ensemble, not a Loire folk tradition claim. Provence has a distinct galoubet/tambourin musician. No legal clearance ruling is claimed.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 59400,
+    "runtimeSourceGzipBytes": 15181,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 10441710,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 9,
+    "approximatePictureCommandBytesRange": [
+      206104,
+      235016
+    ],
+    "costBoundary": "Source gzip is not compiled APK cost. Picture command estimates exclude process/GPU/compositor costs. No fresh APK/device measurements or production catalogue registration."
+  },
+  "validation": {
+    "flutterAnalysis": "passed after final art refinements",
+    "relevantTestsPassed": 80,
+    "franceTestsPassed": 15,
+    "previewExporter": "passed with four lighting options and per-lighting cache observations",
+    "devices": "No fresh device build/install, sustained Galaxy trial or physical iOS result. Separate #54/#55/#56 gates."
+  },
+  "referencesChecked": "16 December 2026",
+  "references": [
+    {
+      "url": "https://www.toureiffel.paris/en/business/use-image-of-eiffel-tower",
+      "use": "Daytime tower context; original lattice drawing only. No protected illumination sequence, sparkle, downloaded photograph or logo."
+    },
+    {
+      "url": "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol",
+      "use": "Cour Napoleon palace/pyramid context; original compressed geometry. No copied architectural mesh, photograph or clearance claim."
+    },
+    {
+      "url": "https://www.paris.fr/pages/a-la-decouverte-des-4-arcs-de-triomphe-parisiens-18800",
+      "use": "Arc de Triomphe identity; original arch silhouette and abstract relief marks, no traced sculptural groups."
+    },
+    {
+      "url": "https://www.azay-le-rideau.fr/decouvrir/l-architecture-du-chateau",
+      "use": "Loire Renaissance architecture context. Invented light-stone/slate chateau, not a literal named estate replica."
+    },
+    {
+      "url": "https://www.aixenprovencetourism.com/en/aix-en-provence-en/lavender-fields-around-aix-en-provence/",
+      "use": "Provence lavender context for original market-side stems."
+    },
+    {
+      "url": "https://www.dignelesbains-tourisme.com/en/agendas/les-marches/",
+      "use": "Provencal produce-market context; invented stall and baskets."
+    },
+    {
+      "url": "https://www.azay-chinon-valdeloire.com/experiences/cest-le-temps-des-vendanges/",
+      "use": "Loire grape-harvest context; original vineyard, pickers and grape cart, no copied estate or wine branding."
+    },
+    {
+      "url": "https://www.conservatoire-tpm.fr/enseignement/galoubet-tambourin",
+      "use": "Provence galoubet and tambourin context. Original silent musician in modern clothing, not a universal French costume/music claim."
+    },
+    {
+      "url": "https://www.toureiffel.paris/en/the-monument",
+      "use": "Tower iron structure and lift/platform context. Original open trusses, rails and curved legs, no traced image or night display."
+    }
+  ],
+  "sources": [
+    {
+      "path": "lib/features/media/application/france_theme.dart",
+      "sha256": "4ebdbdeecf99308696fe08c068df4fb88d6801dbb914090cba0686023093bfd6"
+    },
+    {
+      "path": "lib/features/media/presentation/france_artwork.dart",
+      "sha256": "134b120e5acae62d677696a1b0826fb6f1b536152016109fe1d13e48fb3a3986"
+    },
+    {
+      "path": "lib/features/media/presentation/france_scene.dart",
+      "sha256": "21b9bcda55c7aae9621d61d437fef7a462d747f029fdb4828691e8fead74f350"
+    },
+    {
+      "path": "test/france_theme_test.dart",
+      "sha256": "e8889e1afe6ae09c797b2f0119b8abc7fc40cc2eda77a753aaf33491b1e26233"
+    },
+    {
+      "path": "tool/france_review.dart",
+      "sha256": "a47aead62295ec2e0bb4902c2f0669f51f5a51cabc53650a89fc12900a806d03"
+    },
+    {
+      "path": "tool/france_preview_test.dart",
+      "sha256": "d159f9ec3a0e8e642df9dff9b1916502b53128d073458af1e72f2b63033533b1"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "arc-320x400.png",
+      "bytes": 78740,
+      "sha256": "98752a28a2a005c7a07e68805be6ba03d9f85be4abf1b4995f4af08c6a955183"
+    },
+    {
+      "path": "arc-400x640.png",
+      "bytes": 109465,
+      "sha256": "871e96bd1c5ec6236982ea26ee35c0e547eb28ae46424c8df1ea2681723a0bc9"
+    },
+    {
+      "path": "arc-640x400.png",
+      "bytes": 115802,
+      "sha256": "c6a7dc74416661ea12603b25d3f0a9b3397fac1f7355f89dd03677762c7f7ef2"
+    },
+    {
+      "path": "chateau-arrival-review.gif",
+      "bytes": 323601,
+      "sha256": "d9b7abb0d24272496b4b167224db3246d544b49def6eff8e0c179b8322605ee6"
+    },
+    {
+      "path": "eiffel-320x400.png",
+      "bytes": 83214,
+      "sha256": "04d50efa4f5bda52884834d8e68a7d3d4803e4d6a379158eb2fea025f9cb9e5a"
+    },
+    {
+      "path": "eiffel-400x640.png",
+      "bytes": 118178,
+      "sha256": "ccb5ac6b36bad35372a2b784547e42db2d3d782706884f20db3b84cdaa1fd673"
+    },
+    {
+      "path": "eiffel-640x400.png",
+      "bytes": 139571,
+      "sha256": "d7c015a4d3e01a10c23b45e4d6e61093261447ec75f02cbf8d62acfb845de0b0"
+    },
+    {
+      "path": "festival-320x400.png",
+      "bytes": 83244,
+      "sha256": "75ef05dd2e7f952b6426b10509ecac9cabdd70e3c60a922b18a5255ca34e9092"
+    },
+    {
+      "path": "festival-400x640.png",
+      "bytes": 116547,
+      "sha256": "2fef465b2c84f1f7046593c0514da319500d84128d3ee9c2888d13ba916ab2c8"
+    },
+    {
+      "path": "festival-640x400.png",
+      "bytes": 122189,
+      "sha256": "2ce37238259334f311c51139665e3d683538b82995cf9eb49605904ab9c761fd"
+    },
+    {
+      "path": "french-montage-review.gif",
+      "bytes": 704800,
+      "sha256": "bcc5861fa4950df0c1b33786690fb0e043e452586762571d3f88a6ee908bc90c"
+    },
+    {
+      "path": "harvest-320x400.png",
+      "bytes": 91550,
+      "sha256": "8b32bec2b6515df396bd2f200d7e3139280b2fce0f6a8c0924dd86a2c0af03ce"
+    },
+    {
+      "path": "harvest-400x640.png",
+      "bytes": 127342,
+      "sha256": "d26e9677db081cd810c9e571a6a7ccca389b3bf22693e1176765e895f87fc307"
+    },
+    {
+      "path": "harvest-640x400.png",
+      "bytes": 144645,
+      "sha256": "5a0d41e14331f0a9bb3b765b83a6549fb0d1b4c0d314cfb20b4d41fa535d7c95"
+    },
+    {
+      "path": "lighting-arc-640x400.png",
+      "bytes": 153495,
+      "sha256": "34cf8017f0da3d405de15fad19c9a3e2c2e9a21a3ec809b13be348be10752007"
+    },
+    {
+      "path": "lighting-eiffel-400x640.png",
+      "bytes": 177157,
+      "sha256": "824385514d6b1cd3ea44214d21d73701069490fa30d3743cb370811dd1f1e284"
+    },
+    {
+      "path": "lighting-eiffel-640x400.png",
+      "bytes": 228625,
+      "sha256": "0efeadbe25f1b7972f35ced3f75da0cb587c77da1278d3b034ed11bbc31d9604"
+    },
+    {
+      "path": "lighting-festival-640x400.png",
+      "bytes": 174642,
+      "sha256": "6c9f2dbd470afb5892c0f4c195a9975b06af2487aeb6182b2e732bd96c4727b5"
+    },
+    {
+      "path": "lighting-harvest-640x400.png",
+      "bytes": 197722,
+      "sha256": "04a77f7bd985397432d927d798c300d6969fab19edca3100083bf0465f15c915"
+    },
+    {
+      "path": "lighting-loire-640x400.png",
+      "bytes": 210185,
+      "sha256": "b19bce014820c73afa0727d5e13e6bab6c7146397ee981f6cbe18ddd04cb03af"
+    },
+    {
+      "path": "lighting-louvre-400x640.png",
+      "bytes": 218136,
+      "sha256": "af77a25889478bf7d8da0944a2806d094ef1b56f9384ed63e40851cfb9c32f81"
+    },
+    {
+      "path": "lighting-louvre-640x400.png",
+      "bytes": 305533,
+      "sha256": "d630ba2984be00b7035b2a6947ee2469d47cfd3b8990d9a6b1b1b8cd7173d2aa"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 261916,
+      "sha256": "679cbf0dd1997e635bc46568293fd55805ceb2d416bcacd0df1aa229f4c7244c"
+    },
+    {
+      "path": "lighting-provence-640x400.png",
+      "bytes": 177905,
+      "sha256": "d0a8b87197dff38c71b94c59edeb763179d7c146b55aa1547acbd69e39d202e2"
+    },
+    {
+      "path": "loire-320x400.png",
+      "bytes": 88145,
+      "sha256": "08170e8ef3409024f9799541bf5ea3f182ff6f59716ee71bf693465c87bd31ea"
+    },
+    {
+      "path": "loire-400x640.png",
+      "bytes": 123449,
+      "sha256": "1ac1b9fe0819d222c4d271aa571fb2fab43be50ceac8c25663a76ce08ee940d0"
+    },
+    {
+      "path": "loire-640x400.png",
+      "bytes": 133595,
+      "sha256": "90c6a70cbffcdb8766621d5b422168cca940ef0f428b59ff3e1eeeb2456a0b2a"
+    },
+    {
+      "path": "loire-harvest-review.gif",
+      "bytes": 510504,
+      "sha256": "c60f1ef527435eb20523d85186f5eeb00bcda30cedbe08d206c6aa33466b5628"
+    },
+    {
+      "path": "louvre-320x400.png",
+      "bytes": 93231,
+      "sha256": "040f558556a4637fb7dbbe05f65761e7e5311eaf149602511f1a72fecccd80bb"
+    },
+    {
+      "path": "louvre-400x640.png",
+      "bytes": 132770,
+      "sha256": "fd379c544eeae39a9c4d966a32058885ac06e04d14b996f6e993cbe19117721a"
+    },
+    {
+      "path": "louvre-640x400.png",
+      "bytes": 165553,
+      "sha256": "51cd2bf105b6095b7640c19ff91b3f03ca5fcdfb97fb5b21612a76fa600372f2"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 134156,
+      "sha256": "9a2d0f9577e58f3d458e7ffcd9f4f0e0502991e1017a61538c7c128d60e4dfee"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 193585,
+      "sha256": "b0ebe81ca70c721aad79b8c6e563fe3eb360e7f8f5f612ed0f7b812578bfc806"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 237261,
+      "sha256": "459a43cf55eadd4ea0ef990df4689886ee2a6826c749698137eb9cecb8b0f6d3"
+    },
+    {
+      "path": "poster-arc-1280x800.png",
+      "bytes": 100945,
+      "sha256": "e6d7dc3c163ef56149831f2dbeb2e395ff0e960bd07a4cdf387ece3f8805f7e6"
+    },
+    {
+      "path": "poster-arc-800x1280.png",
+      "bytes": 96118,
+      "sha256": "dc93706864d665ee9f9dfeb27e38793800656cca33d0826a527bbb3859ab4ca0"
+    },
+    {
+      "path": "poster-eiffel-1280x800.png",
+      "bytes": 164040,
+      "sha256": "74368efa3bdb7ebddd7cbf5aae4163665a14d68cc49a0a10a85a40107d4b536b"
+    },
+    {
+      "path": "poster-eiffel-800x1280.png",
+      "bytes": 125223,
+      "sha256": "c3dde4d5dda6293e66776b1cb219b81d7d767d0ff17ef0955f5da5ca35707e1a"
+    },
+    {
+      "path": "poster-eiffel-earlyEvening-1280x800.png",
+      "bytes": 131323,
+      "sha256": "84fd4d9a9d766a3545375d03f59a6dc7009f71c0258932f04f4de2746e0586cd"
+    },
+    {
+      "path": "poster-eiffel-earlyEvening-800x1280.png",
+      "bytes": 97101,
+      "sha256": "8f4c941620820784550ae4d07773e7eb59cb765a611ceddc4b25d3a9fddad618"
+    },
+    {
+      "path": "poster-eiffel-lateEvening-1280x800.png",
+      "bytes": 126137,
+      "sha256": "a40dd686827927ab622555a7a68df9c4e6ebe44b57af173fd8a323d7dfeac735"
+    },
+    {
+      "path": "poster-eiffel-lateEvening-800x1280.png",
+      "bytes": 92510,
+      "sha256": "ce76e70beb4157c7614bb03a10bbe26f804364c7b38c38c95e1f51808bab6603"
+    },
+    {
+      "path": "poster-eiffel-sunset-1280x800.png",
+      "bytes": 177695,
+      "sha256": "68736082bffde4fca67b6c78d1fc74e4f992b82702c49eeb76f1bef4f772621c"
+    },
+    {
+      "path": "poster-eiffel-sunset-800x1280.png",
+      "bytes": 145749,
+      "sha256": "5f0ed4213661444cc4568bc1b51e272980bd264e0ffcf7bf3fa6dd3e8727e1ef"
+    },
+    {
+      "path": "poster-festival-1280x800.png",
+      "bytes": 112471,
+      "sha256": "2d95443aca59c9421e07a93b1ce1b14e7be5fbe3553b9a0dee3700a3dd92b79f"
+    },
+    {
+      "path": "poster-festival-800x1280.png",
+      "bytes": 105307,
+      "sha256": "397e896c0e175e513e41103d6156b050bbdbccfd663a16ccdc7f83c75e25a1a7"
+    },
+    {
+      "path": "poster-harvest-1280x800.png",
+      "bytes": 129016,
+      "sha256": "a19d275ada0c34a18c3bc3b7df906b7ad34ac61fcd70693da38a9291922256ea"
+    },
+    {
+      "path": "poster-harvest-800x1280.png",
+      "bytes": 112251,
+      "sha256": "92cd9b84017d4906a4ed6faea842bc83918d3402f706c5b6950571cd60cbf30b"
+    },
+    {
+      "path": "poster-loire-1280x800.png",
+      "bytes": 120468,
+      "sha256": "efd0f270e319e05b4920f6feb91f3ddb55544d1a2b2347496665e1b959602fcb"
+    },
+    {
+      "path": "poster-loire-800x1280.png",
+      "bytes": 114416,
+      "sha256": "40829a6b3e1759f85f522ff2116dff30c728e74c266b39e5d540a0abaae0b396"
+    },
+    {
+      "path": "poster-louvre-1280x800.png",
+      "bytes": 185641,
+      "sha256": "6d63423aae2cb4a2fe108fcddb9c84a45c56c6cf17bbbcfd16234d91497be6b7"
+    },
+    {
+      "path": "poster-louvre-800x1280.png",
+      "bytes": 143360,
+      "sha256": "3ed97db5e8687ee9c1d3e2be14efb258e8b6bcfbcd60c09b3b6e05adb029552c"
+    },
+    {
+      "path": "poster-louvre-earlyEvening-1280x800.png",
+      "bytes": 181830,
+      "sha256": "98ea1738bbadd65d80313171a8f636aca98f7b39232143a534c574b7b2831c37"
+    },
+    {
+      "path": "poster-louvre-earlyEvening-800x1280.png",
+      "bytes": 125922,
+      "sha256": "a6c3159fe1dabcb2259f7a4c55701ebf0dbaaa2a7c542c46d46e7a5d7cd6c9ba"
+    },
+    {
+      "path": "poster-louvre-lateEvening-1280x800.png",
+      "bytes": 178217,
+      "sha256": "f4319093ae47f3f27e469b111f1c1a180b441e09cf4d2d67e7c2cae43f618b2d"
+    },
+    {
+      "path": "poster-louvre-lateEvening-800x1280.png",
+      "bytes": 122948,
+      "sha256": "df9a0d37982e82aab7d1b1a3eb57cd4bb946d4a4359e6c8203d0bb7c04b6f6b4"
+    },
+    {
+      "path": "poster-louvre-sunset-1280x800.png",
+      "bytes": 226015,
+      "sha256": "13de8b9c429656f701d29761fb5ab3c959d40f269a7de9cb7a058e9039c47065"
+    },
+    {
+      "path": "poster-louvre-sunset-800x1280.png",
+      "bytes": 167859,
+      "sha256": "582368c30a4ff709467e5406080b95c5574ff3d4f33589f84eea247faee936cc"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 161147,
+      "sha256": "590be1b8fbe3c6bbbf3b74b07359f9ba237ff40cd904c6fdc9350bcf42050486"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 132047,
+      "sha256": "093832fb1809db4377957c0609d82c9a554404a8106d28c4f9932e392c262d63"
+    },
+    {
+      "path": "poster-provence-1280x800.png",
+      "bytes": 116186,
+      "sha256": "675a23ecf192759d5ae229ec0f3bf04557e602231cf87c856b1c9e5bb29ff038"
+    },
+    {
+      "path": "poster-provence-800x1280.png",
+      "bytes": 109022,
+      "sha256": "26cc6533d19e9119466b646b0ba378fb86cab5d0e6779c73cea3ea2d71f655e2"
+    },
+    {
+      "path": "provence-320x400.png",
+      "bytes": 92718,
+      "sha256": "b6ba5f943e0927c666f63a6272af3ec3afe169f0d70579962812baff60ea512e"
+    },
+    {
+      "path": "provence-400x640.png",
+      "bytes": 132302,
+      "sha256": "557e337dfb5d1f49e06169cf4741b4ebd55de6e03df571ed38070b5bb1909ff1"
+    },
+    {
+      "path": "provence-640x400.png",
+      "bytes": 139273,
+      "sha256": "5e8eb9ecd686a180b880c7b7f6b733fb2101e8d3be2d4b4c9f09a2c896b34e1b"
+    }
+  ],
+  "lighting": {
+    "options": [
+      "daylight",
+      "sunset",
+      "earlyEvening",
+      "lateEvening"
+    ],
+    "switching": "Fixed selection independent of clock; reveal-safe player deferral; bounded cache replaces seven pictures on change.",
+    "motionReviews": {
+      "montage": "sunset",
+      "chateau": "earlyEvening",
+      "harvest": "sunset"
+    },
+    "eiffelBoundary": "Original unlit tower silhouette and ironwork. Ambient sky, surrounding generic city windows and street lamps only; no reproduced tower illumination, sparkle or beacon."
+  }
+}

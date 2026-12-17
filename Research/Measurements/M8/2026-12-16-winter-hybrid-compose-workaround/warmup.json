@@ -1,0 +1,29 @@
+{
+  "specifiedWaitSeconds": 120,
+  "snapshotSpanSeconds": 122.086,
+  "scope": "Warm-up plus intervening presentation checks/capture delay; excluded from measured interval.",
+  "pssMiBBeforeWarmup": 349.0390625,
+  "pssMiBMeasuredStart": 376.3994140625,
+  "categoriesMiBBeforeWarmup": {
+    "summary.code": 48.1796875,
+    "summary.stack": 1.4609375,
+    "summary.graphics": 170.2861328125,
+    "summary.java-heap": 12.98046875,
+    "summary.native-heap": 63.86328125,
+    "summary.system": 12.8544921875,
+    "summary.total-pss": 349.0390625,
+    "summary.private-other": 39.4140625,
+    "summary.total-swap": 6.6953125
+  },
+  "categoriesMiBMeasuredStart": {
+    "summary.code": 48.28125,
+    "summary.stack": 1.2890625,
+    "summary.graphics": 184.9814453125,
+    "summary.java-heap": 24.2734375,
+    "summary.native-heap": 59.77734375,
+    "summary.system": 13.203125,
+    "summary.total-pss": 376.3994140625,
+    "summary.private-other": 44.59375,
+    "summary.total-swap": 6.26953125
+  }
+}

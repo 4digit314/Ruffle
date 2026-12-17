@@ -1,0 +1,359 @@
+{
+  "workItem": "RUFFLE-ME-M8-05",
+  "issue": 47,
+  "milestone": "RUFLE-M8",
+  "base": "fb978c5326d1f123f81d3418975a5d48bf2e985f",
+  "sourceState": "Owner-approved revised artwork and lighting for independent M8 delivery. No shared contract, host rig or M6 changes. Production catalogue #54 and device gates #55/#56 remain separate.",
+  "artApproval": "Owner approved all revised Christmas individual scenes, montage and four lighting options on 16 December 2026, then instructed board update and continuation. Approved host #45/#58 reused unchanged; M6 separate.",
+  "changes": "Fuller curved tree tiers, needle detail, snow loads, baubles and garlands; chimneys, shutters, pane grids, roof snow and icicles; dimensional gifts, bows and patterned wrapping; sleigh scrollwork and deer detail. Interior wainscoting and floorboards are clearer, with snowfall clipped to the outside window.",
+  "rights": "New original procedural Ruffle artwork drawn in the listed source. No downloaded images, copied TV material/music, stock assets, portrait photographs or incidental branding. No runtime audio or fonts. Review labels use local Segoe UI; font data not distributed.",
+  "referenceBoundary": "Original v1 references retained as context; no downloaded/traced imagery or additional costume claims. Site facts inform original simplified geometry, not an exact survey or replica.",
+  "references": [],
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 46251,
+    "runtimeSourceGzipBytes": 11423,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 9808094,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 6,
+    "approximatePictureCommandBytesRange": [
+      147064,
+      151224
+    ],
+    "costBoundary": "Source gzip is not compiled APK size. Test-renderer picture commands exclude process, GPU and compositor costs. Review exports are outside runtime assets."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 69,
+    "finalPackTestsPassed": 17,
+    "previewExporter": "passed after final composition corrections",
+    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate.",
+    "prReview": "Reproduced montage weather clipping/dissolve defect with a rendered regression; weather now composites inside each scene layer. Regression passes in both directions. Approved static posters and lighting sheets remain byte-identical; exporter and full-cycle GIF refreshed."
+  },
+  "lighting": {
+    "options": [
+      "daylight",
+      "sunset",
+      "earlyEvening",
+      "lateEvening"
+    ],
+    "switching": "Fixed selection independent of clock. Reveal defers changes until moving loop wrap, or immediately after reveal in static mode. Cache replacement stays bounded.",
+    "motionReviews": "lateEvening",
+    "illumination": "Warm selected panes, local lamps and gentle reflection strokes where appropriate; no blinking, strobe or accelerated day/night loop."
+  },
+  "sources": [
+    {
+      "path": "lib/features/media/application/christmas_theme.dart",
+      "sha256": "a07d2c4904ede6f971da51f8358847113c8225486d9b7e5df39e0a8d71a23f2a"
+    },
+    {
+      "path": "lib/features/media/presentation/christmas_artwork.dart",
+      "sha256": "2931fd5e5ee22d754697d043444fdc6632b258422040e20a32252ab3de321e3e"
+    },
+    {
+      "path": "lib/features/media/presentation/christmas_scene.dart",
+      "sha256": "7c1ebf16d37553e436b21dc48a065a98febb7b8cfb0874d1ecfb53f1296b1ed7"
+    },
+    {
+      "path": "test/christmas_theme_test.dart",
+      "sha256": "ba47ffac6a04867b69d01cdcd16f37012668c439d76eb68e04ec468cf61dbda1"
+    },
+    {
+      "path": "test/christmas_detail_test.dart",
+      "sha256": "f1fe2f53746511aa68cabc327428ffdede28f457d8d90c2d51c92d18904ba7ef"
+    },
+    {
+      "path": "tool/christmas_review.dart",
+      "sha256": "e7c9ebc362411d29fc7db8258cfaac2d6f82b5043ce72d16891fa49194b3be82"
+    },
+    {
+      "path": "tool/christmas_detail_preview_test.dart",
+      "sha256": "5a1190a364639b325d96382354c9d9c3abf05f74409e40b992cb603a808c87c2"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "christmas-montage-review.gif",
+      "bytes": 1053228,
+      "sha256": "8f024ee81c0bcb5ecd9e17d3ef7e8e6e271bad33a089b4eb8b3a9e4ce7c9d672"
+    },
+    {
+      "path": "journey-320x400.png",
+      "bytes": 121763,
+      "sha256": "99e76937a4902046df7a60213a65a02a0d8c495d7d63456892cf799e7cf19e81"
+    },
+    {
+      "path": "journey-400x640.png",
+      "bytes": 160466,
+      "sha256": "d3bd606b8805a24a5319978297f6c3405c6734333b4bd3cc20c029cafe36decc"
+    },
+    {
+      "path": "journey-640x400.png",
+      "bytes": 167286,
+      "sha256": "058338db3bebb605b35ddfefea95dd5eb155879a93c8590d152be38adac57040"
+    },
+    {
+      "path": "lighting-journey-400x640.png",
+      "bytes": 256533,
+      "sha256": "fd617624af5449c6169fa9cdece4ea6f95fbd023d6b6cdc2e99d2695332b935e"
+    },
+    {
+      "path": "lighting-journey-640x400.png",
+      "bytes": 265012,
+      "sha256": "0488988a9ad6b6839dfc36ed50011c72cf143b410d4e678a0085f4cbb543aac7"
+    },
+    {
+      "path": "lighting-montage-400x640.png",
+      "bytes": 289116,
+      "sha256": "1e603678510214b60473397bc49ce92455d705efdd694d5d673d538911ff7042"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 320829,
+      "sha256": "b3164b71a5afcbc7641a1dcdc430384d4561e8ec0ec30cd11d027e3f0dab9115"
+    },
+    {
+      "path": "lighting-tree-400x640.png",
+      "bytes": 167265,
+      "sha256": "76d96278e7833d70c1af37045fa65faabfb1f311ac1df81054991c3dc8dc5e45"
+    },
+    {
+      "path": "lighting-tree-640x400.png",
+      "bytes": 163770,
+      "sha256": "27f73e392a560c966a89bd58b621ce4c7122f81977c675878982c18e0e3bf087"
+    },
+    {
+      "path": "lighting-village-400x640.png",
+      "bytes": 235417,
+      "sha256": "02688ad6dd7b8b4a41e35c02c64e69924a149d6a5241c60eb2103c14aeb17b0c"
+    },
+    {
+      "path": "lighting-village-640x400.png",
+      "bytes": 256665,
+      "sha256": "3a09b1ecd0624c5482c5a791d27b7d860e9997190bc60bc0f49022c9346634a4"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 125249,
+      "sha256": "bdb097a0c30671795af6b658eaeb98e05a6880db988e763a959d6d5708cc7feb"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 168443,
+      "sha256": "ebbc0986f7b8d3e977fe1b8aa7ac8e32209696cc64cc4688ae3df2b1a52405f1"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 174687,
+      "sha256": "9acde15917fad3dd9982b7488842c491b60e88a89601e49885be4fb7fbd943e1"
+    },
+    {
+      "path": "poster-journey-1280x800.png",
+      "bytes": 147924,
+      "sha256": "a3e2a5e4c795c000f4487ed0d697f768cd9e02be021281eaaca03bc6adbcee88"
+    },
+    {
+      "path": "poster-journey-800x1280.png",
+      "bytes": 142095,
+      "sha256": "d7ccf856e2e9e0c5202e23436a59db174a0f1fd8ede6f528ddf2840cc431d088"
+    },
+    {
+      "path": "poster-journey-daylight-1280x800.png",
+      "bytes": 190200,
+      "sha256": "163e3dcc691d63c1ed86e6c0cc1168ed8dff4f67e19defbc31c15185f2feda69"
+    },
+    {
+      "path": "poster-journey-daylight-800x1280.png",
+      "bytes": 180734,
+      "sha256": "aec96c5d1b58e4c667497a33b15f4ddbda6b9a980aec19c2f7908b52a3e9e835"
+    },
+    {
+      "path": "poster-journey-earlyEvening-1280x800.png",
+      "bytes": 154597,
+      "sha256": "7f6ed147e75ca5da99690d9a0e45371dc300d3082300df759ef181905cd2a814"
+    },
+    {
+      "path": "poster-journey-earlyEvening-800x1280.png",
+      "bytes": 148150,
+      "sha256": "9080d3d7fb09e43f8494d5de0c0002d63d2ddbf6f0a161adf0269b2b1e10837a"
+    },
+    {
+      "path": "poster-journey-sunset-1280x800.png",
+      "bytes": 197826,
+      "sha256": "32ce7fa63605d6415ae064793309c258f74c248f1ea4a2705c6efec254e169d2"
+    },
+    {
+      "path": "poster-journey-sunset-800x1280.png",
+      "bytes": 193453,
+      "sha256": "292c6b4c7d75359dc230258d2c542ac93678c416d19f3c4447f6c8eedef5a963"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 204830,
+      "sha256": "18229bd84f3e2c938719f7741b8cbd64e0358ed84cb884f37274acb9391c4da5"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 180604,
+      "sha256": "266cc17547274cbfced9709b81aa39b2fbc31ca0c0487d3d4d203d56023fd8c1"
+    },
+    {
+      "path": "poster-montage-daylight-1280x800.png",
+      "bytes": 246479,
+      "sha256": "33186942e652ebb65653b4e07fb611351e452287e292199ef70976981e6d100d"
+    },
+    {
+      "path": "poster-montage-daylight-800x1280.png",
+      "bytes": 217583,
+      "sha256": "0a10a59df10c341651afe21da3c6648574544c2022b5f6e836536bb1ca6a549e"
+    },
+    {
+      "path": "poster-montage-earlyEvening-1280x800.png",
+      "bytes": 211955,
+      "sha256": "654b6434fc4921376eafd3ec9da21019a01526cfdde9e82ffd032f2fdf359af2"
+    },
+    {
+      "path": "poster-montage-earlyEvening-800x1280.png",
+      "bytes": 187550,
+      "sha256": "0fea09cd4203b04d55519b34f6336188fa03f325b5a6f853698fc46fa39351e1"
+    },
+    {
+      "path": "poster-montage-sunset-1280x800.png",
+      "bytes": 251326,
+      "sha256": "c7e70e3148b40f2db17b34cb9ff168688cbb13d2109193e97963b7f24424275d"
+    },
+    {
+      "path": "poster-montage-sunset-800x1280.png",
+      "bytes": 233536,
+      "sha256": "709194ff70b3212391c4b286cd357d824925283e41299162b52970326c9a3468"
+    },
+    {
+      "path": "poster-tree-1280x800.png",
+      "bytes": 98775,
+      "sha256": "97afdf4f6f54d3055619ed95c068b8e661bd8efed7aff4c275db559ed2f7c160"
+    },
+    {
+      "path": "poster-tree-800x1280.png",
+      "bytes": 100834,
+      "sha256": "47cf5900b670ee8911d677f6a21de752cf3292c3a8b214b7e80a5c8e1ce15384"
+    },
+    {
+      "path": "poster-tree-daylight-1280x800.png",
+      "bytes": 110254,
+      "sha256": "fe34b26c0943112e1b96e73e90cddfe459d1ea325577738d3b522e9117c4d249"
+    },
+    {
+      "path": "poster-tree-daylight-800x1280.png",
+      "bytes": 110023,
+      "sha256": "686a4e5085ce7d165b1d0f0d70831005ea6b5f3653d8175dde484ee727afba74"
+    },
+    {
+      "path": "poster-tree-earlyEvening-1280x800.png",
+      "bytes": 101927,
+      "sha256": "62d09124950328a37a338aafeabc11d473026943a9b3c572e27470ea8ee32de0"
+    },
+    {
+      "path": "poster-tree-earlyEvening-800x1280.png",
+      "bytes": 103447,
+      "sha256": "2f4765c5822509c214ef456857bf4303da2aa28a58457358049f87a1486b9e98"
+    },
+    {
+      "path": "poster-tree-sunset-1280x800.png",
+      "bytes": 108288,
+      "sha256": "716b70d0638b46b5211407cc701399c5fc5fe3ffda821042319d4ee4c3492923"
+    },
+    {
+      "path": "poster-tree-sunset-800x1280.png",
+      "bytes": 109147,
+      "sha256": "cae577791c863ac413e156b339f4a4f13b072caac1a1a7429700f10bae48a1de"
+    },
+    {
+      "path": "poster-village-1280x800.png",
+      "bytes": 144568,
+      "sha256": "c074e59a09093bafdd7fa7aca79b34b6a4cd681180d6f29216139cec6ef7265d"
+    },
+    {
+      "path": "poster-village-800x1280.png",
+      "bytes": 127823,
+      "sha256": "c0f63b54ffc39cf0c149573ad8791b104769e3d3fcb74b20e421cc25b0950df6"
+    },
+    {
+      "path": "poster-village-daylight-1280x800.png",
+      "bytes": 178257,
+      "sha256": "8c4e3492df67792324887af8157906c43e7d5977ed36dded19dd14f2c2cf2eb2"
+    },
+    {
+      "path": "poster-village-daylight-800x1280.png",
+      "bytes": 162504,
+      "sha256": "aa0395cb70c5f9284a39ef30c2061a59229ce8fa0faba7465e11710785c9bf8d"
+    },
+    {
+      "path": "poster-village-earlyEvening-1280x800.png",
+      "bytes": 149611,
+      "sha256": "a736d52540b69af3c6c7f228949888c443ad2a5114a140cb8fb36258db7a8171"
+    },
+    {
+      "path": "poster-village-earlyEvening-800x1280.png",
+      "bytes": 132505,
+      "sha256": "74cb953ff51d9bc98d538945dd7b4f5103f1cee41140358167ec2b33484b2604"
+    },
+    {
+      "path": "poster-village-sunset-1280x800.png",
+      "bytes": 187567,
+      "sha256": "ebb8cc772a49ba87e5a5532da71af43b8dca25a335cd6e03d09976cd7e4ddaf4"
+    },
+    {
+      "path": "poster-village-sunset-800x1280.png",
+      "bytes": 175999,
+      "sha256": "c553f4417c1252ce1b509939587d592a0dadbcf8178dcd0aed72f23334eb3a67"
+    },
+    {
+      "path": "tree-320x400.png",
+      "bytes": 74741,
+      "sha256": "e46416a80ae978dc3c5425ee2153cd137a6fb73e9231860a9aca61b51911bd8a"
+    },
+    {
+      "path": "tree-400x640.png",
+      "bytes": 104243,
+      "sha256": "4172c9fe0e19e896b56395b75392c06b855d113ce7c829b8a486643779d0332c"
+    },
+    {
+      "path": "tree-640x400.png",
+      "bytes": 101482,
+      "sha256": "10335ecad4a5964cfad65d28bfbdfe7b8368d8a8af1712791ba743687c0e6ee6"
+    },
+    {
+      "path": "village-320x400.png",
+      "bytes": 112102,
+      "sha256": "22c1df2744a76ea5d5ac894be1680f7d96ddc99e99ce52d3e5c54bbbae79868c"
+    },
+    {
+      "path": "village-400x640.png",
+      "bytes": 143347,
+      "sha256": "c8f573b5e377d04d71130292b14f2a06d388dc4283ec913a5fb4e5e24adf666b"
+    },
+    {
+      "path": "village-640x400.png",
+      "bytes": 156079,
+      "sha256": "f5329386788cea987c6cd0964148f893940b98bb41a44bb205715539ecc65cb2"
+    }
+  ]
+}

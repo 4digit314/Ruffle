@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "workItem": "RUFFLE-ME-M8-12",
+  "artApproval": "All included artwork and lighting choices owner-approved through the linked merged PRs. Owner approved library integration and total size ceilings on 16 December 2026; see the issue #54 delivery record.",
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalised to LF; thumbnail hashes are byte-exact. Historical authoring manifests describe their authoring revisions; this manifest hashes the packaged runtime sources.",
+  "sharedSources": [
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    },
+    {
+      "path": "lib/features/media/application/theme_library.dart",
+      "sha256": "0c52b67f6738967914575ee5eec4d33d9df35c86f4ffd31dbde8106f6869f70f"
+    },
+    {
+      "path": "lib/features/media/application/bundled_media.dart",
+      "sha256": "6aeea3826c4d3bb53129fe1d3dc98c7e6c7457861ef4d5eb8a06c20a547199e5"
+    },
+    {
+      "path": "lib/features/media/presentation/bundled_theme_scene.dart",
+      "sha256": "c92792110045769241ab81c0de8662929f5d4326966758d5d03f15fa2b97e3a7"
+    },
+    {
+      "path": "lib/features/media/presentation/theme_library_picker.dart",
+      "sha256": "76d47844b1235a52513651d9b30eebe72203314b9c66a4e09811d061b3cb0312"
+    },
+    {
+      "path": "lib/features/media/presentation/media_assignments_screen.dart",
+      "sha256": "5391bc4166e56141926df8895450071878bd5d16521c8686a627480151faf54a"
+    },
+    {
+      "path": "lib/features/raffle/presentation/media_surface.dart",
+      "sha256": "d712f110f37016e2dd3dac4adf45f4215fb7800263216c3e23c815c518a8d589"
+    },
+    {
+      "path": "lib/features/raffle/presentation/winter_glow.dart",
+      "sha256": "56826adcfed7e84bf35268ea3b9e7649b7569f5d2cacb7c16205d606961131b1"
+    }
+  ],
+  "packs": [
+    {
+      "family": "winter",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/58",
+      "provenance": "Research/Art/M8/winter-v1-provenance.json",
+      "rights": "Original owner-approved Ruffle procedural artwork and host; see source provenance.",
+      "references": [],
+      "sources": [
+        {
+          "path": "lib/features/media/application/winter_theme.dart",
+          "sha256": "ca69fd1a9952541a083ab2be1e6ed8e7dec6f2b391c044072ab24dbbcbfab9f0"
+        },
+        {
+          "path": "lib/features/media/application/winter_scene_contract.dart",
+          "sha256": "59c8f215d7cb31e9f6a831cc65085d671235aff8b699c457b0130dcc028d44a7"
+        },
+        {
+          "path": "lib/features/media/presentation/winter_scene.dart",
+          "sha256": "310f451d5dee888d2c6110f4a1543d6d6abb2a281ef8bf633d26fd7db969c498"
+        }
+      ],
+      "sourceUTF8Bytes": 18638,
+      "sourceGzipBytes": 5547,
+      "entries": 3,
+      "basePresets": 3,
+      "thumbnailBytes": 71463,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "christmas",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/65",
+      "provenance": "Research/Art/M8/Christmas-v2/provenance.json",
+      "rights": "New original procedural Ruffle artwork drawn in the listed source. No downloaded images, copied TV material/music, stock assets, portrait photographs or incidental branding. No runtime audio or fonts. Review labels use local Segoe UI; font data not distributed.",
+      "references": [],
+      "sources": [
+        {
+          "path": "lib/features/media/application/christmas_theme.dart",
+          "sha256": "a07d2c4904ede6f971da51f8358847113c8225486d9b7e5df39e0a8d71a23f2a"
+        },
+        {
+          "path": "lib/features/media/presentation/christmas_artwork.dart",
+          "sha256": "2931fd5e5ee22d754697d043444fdc6632b258422040e20a32252ab3de321e3e"
+        },
+        {
+          "path": "lib/features/media/presentation/christmas_scene.dart",
+          "sha256": "7c1ebf16d37553e436b21dc48a065a98febb7b8cfb0874d1ecfb53f1296b1ed7"
+        }
+      ],
+      "sourceUTF8Bytes": 46251,
+      "sourceGzipBytes": 11423,
+      "entries": 16,
+      "basePresets": 4,
+      "thumbnailBytes": 435017,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "britain",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/66",
+      "provenance": "Research/Art/M8/Britain-v2/provenance.json",
+      "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Generic English estate and Welsh castle do not assert a named real site. Scottish plaid is invented, not a named clan tartan.",
+      "references": [
+        {
+          "url": "https://www.parliament.uk/about/living-heritage/building/palace/architecture/palacestructure/towers-of-parliament/",
+          "use": "Elizabeth Tower and palace context; Big Ben is the bell. Original simplified clock/tower geometry."
+        },
+        {
+          "url": "https://www.stpauls.co.uk/explore-our-map",
+          "use": "St Paul’s dome and cathedral layout; original dome/portico silhouette."
+        },
+        {
+          "url": "https://www.stpauls.co.uk/6-western-towers-c-1685-1710",
+          "use": "Ogee-shaped west tower caps with pineapple finials; original simplified paths."
+        },
+        {
+          "url": "https://www.towerbridge.org.uk/stories/engineering",
+          "use": "Twin towers and high-level walkways; original bridge geometry."
+        },
+        {
+          "url": "https://www.edinburghcastle.scot/see-and-do/highlights/half-moon-battery/",
+          "use": "Edinburgh castle battery context; original compressed castle-complex postcard."
+        },
+        {
+          "url": "https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CSM90130",
+          "use": "Castle Rock, palace, hall and battery form a complex, not one keep."
+        },
+        {
+          "url": "https://www.visitscotland.com/things-to-do/culture-history/kilts-tartan",
+          "use": "Scottish kilt and piper cues; invented plaid with no named clan/regimental identity."
+        },
+        {
+          "url": "https://museum.wales/collections/online/object/5b3a5f77-19d9-3149-b5e4-53a111de879c/Harp/?field0=string&field1=with_images&value0=cymreigyddion&value1=on",
+          "use": "Welsh triple-harp context; original simplified harp and contemporary concert attire."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/britain_theme.dart",
+          "sha256": "4447a46334ecca8fbf116262cdf39415f93a2f1661e1a578275fd52ccf9c4395"
+        },
+        {
+          "path": "lib/features/media/presentation/britain_artwork.dart",
+          "sha256": "13c248a7c37113c2f55deee388a56a8fcfc7a930a881c134255b155391bf3ce3"
+        },
+        {
+          "path": "lib/features/media/presentation/britain_scene.dart",
+          "sha256": "9deeb540a5bb85d08ea81b3f1ac58275a9e67fe7003b46f44c7bf4d377cf5d55"
+        }
+      ],
+      "sourceUTF8Bytes": 54985,
+      "sourceGzipBytes": 13937,
+      "entries": 28,
+      "basePresets": 7,
+      "thumbnailBytes": 487770,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "estonia",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/67",
+      "provenance": "Research/Art/M8/Estonia-v2/provenance.json",
+      "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Regional dress is simplified original festive illustration, not an ethnographic replica or universal/status-coded costume.",
+      "references": [
+        {
+          "url": "https://visitestonia.com/en/where-to-go/tallinns-unesco-heritage-a-guided-walk-through-old-town",
+          "use": "Gothic Town Hall / Old Town context; original compressed square sketch."
+        },
+        {
+          "url": "https://nigulistemuuseum.ekm.ee/en/syndmus/permanent-display-of-church-bells-in-the-tower-of-the-niguliste-church/",
+          "use": "Niguliste church/tower context; original simplified silhouette."
+        },
+        {
+          "url": "https://teletorn.ee/en/acessibility/",
+          "use": "TV Tower observation deck, shaft and porthole context; original geometry."
+        },
+        {
+          "url": "https://visitestonia.com/en/angla-windmill-mount",
+          "use": "Saaremaa post-windmill context. Generic island coast/mill/ferry collage, not literal Angla harbour geography."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/kihnu-cultural-space-00042",
+          "use": "Distinct Kihnu community crafts, striped wool clothing and coastal setting; original simplified motifs."
+        },
+        {
+          "url": "https://estinst.ee/wp-content/uploads/2017/03/482_rahvariided_sisu_ja_kaaned_eng_veebi_Akta2013_STkokku.pdf",
+          "use": "Regional costume reference, including Kihnu vertical striped skirt and embroidered blouse. Invented stripes, no status-coded authenticity claim."
+        },
+        {
+          "url": "https://ich.unesco.org/en/lists?RL=00173",
+          "use": "Seto leelo lead/response polyphonic tradition; schematic silent lead/chorus gesture, no copied tune or words."
+        },
+        {
+          "url": "https://www.visitsetomaa.ee/en/setomaa-imago-brochure",
+          "use": "Separate Seto red/black/white festive dress and silver jewellery context; simplified adult celebration figures, not universal daily dress."
+        },
+        {
+          "url": "https://www.europeana.eu/en/stories/laulupidu-estonias-song-and-dance-celebration",
+          "use": "Song grounds and Kalev dance stadium are separate venues; separate vignettes avoid merging their physical setting."
+        },
+        {
+          "url": "https://www.visittallinn.ee/eng/visitor/see-do/events/events/14249/song-celebration",
+          "use": "Communal choir celebration atmosphere; no copied music or event branding."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/estonia_theme.dart",
+          "sha256": "71d2da921d04a4f3f9f6770bb27b8eaa8989be5598ff422cebb57eaa98d48979"
+        },
+        {
+          "path": "lib/features/media/presentation/estonia_artwork.dart",
+          "sha256": "54c055d4315fd9f85f46d432b70d143ee6260167e0a5208a4376aaaa4bab0534"
+        },
+        {
+          "path": "lib/features/media/presentation/estonia_scene.dart",
+          "sha256": "30e19d4e2cf66ced70e7c21bdccf4830408b8297e2746aafe2368889694ac5c0"
+        }
+      ],
+      "sourceUTF8Bytes": 54252,
+      "sourceGzipBytes": 13179,
+      "entries": 32,
+      "basePresets": 8,
+      "thumbnailBytes": 505166,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "denmark",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/68",
+      "provenance": "Research/Art/M8/Denmark-v2/provenance.json",
+      "rights": "New original procedural Ruffle artwork; references inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font data not distributed. Contemporary clothing and original generic coast/community setting; no universal national costume, named festival performance or lighthouse-replica claim.",
+      "references": [
+        {
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/nyhavn-gdk474735",
+          "use": "Nyhavn coloured houses, historic harbour and canal-tour context. Original compressed gables, moored sailboat and unbranded canal boat."
+        },
+        {
+          "url": "https://www.rundetaarn.dk/en/front-page/",
+          "use": "Round Tower / spiral ramp / rooftop observatory context; original brick-cylinder and adjoining church-wing silhouette, no copied monogram."
+        },
+        {
+          "url": "https://www.rundetaarn.dk/en/event/experience-the-secrets-of-the-trinitatis-complex/",
+          "use": "Round Tower and Trinitatis Church form a complex. Simplified adjoining wing rather than an invented detached setting."
+        },
+        {
+          "url": "https://www.kongehuset.dk/en/palaces-and-the-royal-yacht/amalienborg/",
+          "use": "Four palaces around an octagonal courtyard, with equestrian centre. Original compressed courtyard diagram and abstract horse/rider, no traced sculpture or royal insignia."
+        },
+        {
+          "url": "https://www.visitdenmark.com/denmark/plan-your-trip/hirtshals-fyr-lighthouse-gdk594892",
+          "use": "Danish coast and lighthouse context only. The artwork is a representative invented coast/lighthouse, not a Hirtshals replica."
+        },
+        {
+          "url": "https://denmark.dk/people-and-culture/biking",
+          "use": "Everyday cycling culture; original town cyclists and ordinary contemporary clothing, no national folk-costume claim."
+        },
+        {
+          "url": "https://denmark.dk/people-and-culture/danish-traditions",
+          "use": "Saint Hans community-bonfire context; original evening gathering and optional visual guitarist. No copied song or lyrics, no claim of mandatory costume."
+        },
+        {
+          "url": "https://www.visitdenmark.com/denmark/plan-your-trip/sankt-hans-aften-midsummer-celebrations-gdk1100650",
+          "use": "Sankt Hans Aften midsummer gathering context. Gentle bonfire motif; no copied festival imagery or recorded audio."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/denmark_theme.dart",
+          "sha256": "321b1c6d719d9062f2d94b222629a35144fcb91b203092276f1479438d0fdea3"
+        },
+        {
+          "path": "lib/features/media/presentation/denmark_artwork.dart",
+          "sha256": "170ad544799ef1dc6f11110981aebb2da4c30ca7776911a719eb0cd4a582b1f0"
+        },
+        {
+          "path": "lib/features/media/presentation/denmark_scene.dart",
+          "sha256": "5526df99b3247b5ea888a31d7fa18828a3ab1a3d260a45caac83348a1d7406e2"
+        }
+      ],
+      "sourceUTF8Bytes": 51685,
+      "sourceGzipBytes": 12913,
+      "entries": 28,
+      "basePresets": 7,
+      "thumbnailBytes": 503616,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "france",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/64",
+      "provenance": "Research/Art/M8/France-v1/provenance.json",
+      "rights": "Original procedural Ruffle artwork. References inform context only; no downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or branding. No runtime audio/fonts. Local Segoe UI used only for review labels; font bytes not distributed. Chateau duo is an invented contemporary violin/guitar ensemble, not a Loire folk tradition claim. Provence has a distinct galoubet/tambourin musician. No legal clearance ruling is claimed.",
+      "references": [
+        {
+          "url": "https://www.toureiffel.paris/en/business/use-image-of-eiffel-tower",
+          "use": "Daytime tower context; original lattice drawing only. No protected illumination sequence, sparkle, downloaded photograph or logo."
+        },
+        {
+          "url": "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol",
+          "use": "Cour Napoleon palace/pyramid context; original compressed geometry. No copied architectural mesh, photograph or clearance claim."
+        },
+        {
+          "url": "https://www.paris.fr/pages/a-la-decouverte-des-4-arcs-de-triomphe-parisiens-18800",
+          "use": "Arc de Triomphe identity; original arch silhouette and abstract relief marks, no traced sculptural groups."
+        },
+        {
+          "url": "https://www.azay-le-rideau.fr/decouvrir/l-architecture-du-chateau",
+          "use": "Loire Renaissance architecture context. Invented light-stone/slate chateau, not a literal named estate replica."
+        },
+        {
+          "url": "https://www.aixenprovencetourism.com/en/aix-en-provence-en/lavender-fields-around-aix-en-provence/",
+          "use": "Provence lavender context for original market-side stems."
+        },
+        {
+          "url": "https://www.dignelesbains-tourisme.com/en/agendas/les-marches/",
+          "use": "Provencal produce-market context; invented stall and baskets."
+        },
+        {
+          "url": "https://www.azay-chinon-valdeloire.com/experiences/cest-le-temps-des-vendanges/",
+          "use": "Loire grape-harvest context; original vineyard, pickers and grape cart, no copied estate or wine branding."
+        },
+        {
+          "url": "https://www.conservatoire-tpm.fr/enseignement/galoubet-tambourin",
+          "use": "Provence galoubet and tambourin context. Original silent musician in modern clothing, not a universal French costume/music claim."
+        },
+        {
+          "url": "https://www.toureiffel.paris/en/the-monument",
+          "use": "Tower iron structure and lift/platform context. Original open trusses, rails and curved legs, no traced image or night display."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/france_theme.dart",
+          "sha256": "4ebdbdeecf99308696fe08c068df4fb88d6801dbb914090cba0686023093bfd6"
+        },
+        {
+          "path": "lib/features/media/presentation/france_artwork.dart",
+          "sha256": "134b120e5acae62d677696a1b0826fb6f1b536152016109fe1d13e48fb3a3986"
+        },
+        {
+          "path": "lib/features/media/presentation/france_scene.dart",
+          "sha256": "21b9bcda55c7aae9621d61d437fef7a462d747f029fdb4828691e8fead74f350"
+        }
+      ],
+      "sourceUTF8Bytes": 59400,
+      "sourceGzipBytes": 15181,
+      "entries": 32,
+      "basePresets": 8,
+      "thumbnailBytes": 751496,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "germany",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/69",
+      "provenance": "Research/Art/M8/Germany-v1/provenance.json",
+      "rights": "Original procedural Ruffle artwork. Context references only; no downloaded photos/graphics, tracing, copied TV graphics/music, stock assets, private portraits, branded trains or third-party fonts in runtime. Local Segoe UI used only for review labels; font bytes not distributed. Architecture and attire are interpretive compressed drawings, not replicas or clearance claims. Original Bamberg painted shapes do not reproduce the facade frescoes.",
+      "references": [
+        {
+          "url": "https://www.visitberlin.de/en/brandenburg-gate",
+          "use": "Six Doric columns per row and quadriga context; original compressed open-column drawing and invented sculptural marks."
+        },
+        {
+          "url": "https://www.muenchen.de/en/sights/attractions/new-town-hall",
+          "use": "Marienplatz Neo-Gothic tower, clock and Glockenspiel context; no copied clock figures or facade sculpture."
+        },
+        {
+          "url": "https://www.stuttgart.de/tourismus/sehenswuerdigkeiten/schlossplatz",
+          "use": "Schlossplatz green space and palace context."
+        },
+        {
+          "url": "https://presse.stuttgart-tourist.de/en/freizeit/stuttgart-instagrammable",
+          "use": "New Palace and Jubilee Column identity; original compressed facade, fountain and winged-column motifs."
+        },
+        {
+          "url": "https://www.cologne-tourism.com/arts-culture/sights/detail/cologne-cathedral",
+          "use": "Gothic cathedral context; original twin-spire/tracery drawing, no traced stained glass, sculpture or logo."
+        },
+        {
+          "url": "https://www.bonn.de/de/bonn-erleben/aktiv-und-unterwegs/parks-und-gaerten/alter-zoll",
+          "use": "Rhine terrace, chestnuts and concert setting. Original invented pavilion and contemporary violinist; no claim that this pavilion or Beethoven monument stands at this spot."
+        },
+        {
+          "url": "https://en.bamberg.info/poi/altes_rathaus-4656/",
+          "use": "River town hall and painted facades context; original abstract panels instead of copying frescoes."
+        },
+        {
+          "url": "https://www.munich.travel/en/topics/convention-bureau/news-highlights-2024/beer-gardens-and-inns-for-companies",
+          "use": "Bavarian chestnut-shaded garden and snack setting; waistcoat/felt hat are confined to this invented Bavarian gathering, not all-Germany dress. Silent accordionist is an invented guest, not a reconstruction of a named tradition or performance."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/germany_theme.dart",
+          "sha256": "db5782196fb6fbcb0335946b17854cc6a7c3d06f46bd2e317e545316a9312c15"
+        },
+        {
+          "path": "lib/features/media/presentation/germany_artwork.dart",
+          "sha256": "04f70da4ad2edfe66903a3e9d90d2dd6fd6bf770516e9750cfb1f2cd8d72834c"
+        },
+        {
+          "path": "lib/features/media/presentation/germany_scene.dart",
+          "sha256": "b8edc3db1d1bb919944bc1b3d3e5b80ec547e5432dcb3289a82f7e0004a3f6cd"
+        }
+      ],
+      "sourceUTF8Bytes": 59024,
+      "sourceGzipBytes": 14792,
+      "entries": 32,
+      "basePresets": 8,
+      "thumbnailBytes": 744449,
+      "newVideoBytes": 0
+    },
+    {
+      "family": "christmasLocations",
+      "approvalPR": "https://github.com/4digit314/Ruffle/pull/70",
+      "provenance": "Research/Art/M8/Christmas-locations-v1/provenance.json",
+      "rights": "Original procedural Ruffle artwork/code. Reuses unchanged approved location painters and host rig; new tree/bauble/gift/festoon geometry follows original Christmas visual vocabulary. No downloaded photos/graphics, tracing, copied TV graphics/music, stock assets, private portraits or new branded media. Local Segoe UI used only for review labels; font bytes not distributed. No new architecture/cultural claims; inherited base drawings remain interpretive.",
+      "references": [
+        {
+          "path": "Research/Art/M8/Christmas-v2/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/Britain-v2/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/Estonia-v2/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/Denmark-v2/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/France-v1/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/Germany-v1/provenance.json",
+          "use": "Existing approved source artwork and rights/context references; no new copying or downloads."
+        },
+        {
+          "path": "Research/Art/M8/Host/Rig-review-v1/README.md",
+          "use": "Unchanged approved one-host rig."
+        },
+        {
+          "path": "docs/m8-scene-contract-v1.md",
+          "use": "Finalized version-1 compatibility and timeline rules."
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/features/media/application/christmas_location_theme.dart",
+          "sha256": "3d9fa8e44fa79c47efd71d515304c6025816d7cb0dd1742815ae13b659e7d8c0"
+        },
+        {
+          "path": "lib/features/media/presentation/christmas_location_artwork.dart",
+          "sha256": "96e220e439c38bfc2972ee6d9aa684d995292ee6fc9304a3adc8cb2349616813"
+        },
+        {
+          "path": "lib/features/media/presentation/christmas_location_scene.dart",
+          "sha256": "bd82a0563bea3194eea50adee015fb38dc8ab565c9d5dd7e887ef598e0d8b8ae"
+        }
+      ],
+      "sourceUTF8Bytes": 25159,
+      "sourceGzipBytes": 6562,
+      "entries": 20,
+      "basePresets": 5,
+      "thumbnailBytes": 522122,
+      "newVideoBytes": 0
+    }
+  ],
+  "totalThumbnailBytes": 4021099,
+  "newVideoBytes": 0,
+  "nativeDependenciesChanged": false,
+  "privacy": "No raw portraits, event/guest data, user imports, device logs, signing material or third-party fonts. No downloaded photos, music or TV footage. Procedural roles are silent; existing app sound settings and imported encrypted paths remain unchanged."
+}

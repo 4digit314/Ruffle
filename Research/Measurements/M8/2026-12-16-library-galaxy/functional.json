@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "scope": "Separate fully-live functional phase; resource/frame timings intentionally excluded from ambient results. Paired split-screen passed in the separate focused run recorded in paired-split.json. Attended real authentication/lock is recorded separately.",
+  "binding": "IntegrationTestWidgetsFlutterBinding fullyLive",
+  "apkSha256": "effa3b347cf8c59a63f97eca2360e9068d8abb591300c01e1594137dd58422c7",
+  "apkBytes": 71256110,
+  "freshOfflineInstall": true,
+  "wifiDisabledVerified": true,
+  "activeDefaultNetworkAbsent": true,
+  "smoke": {
+    "library191PostersAndStaticRenderers": 191,
+    "librarySevenFamiliesIntroPauseRevealCelebration": true,
+    "nativeBundledAndEncryptedImportedVideoSeekPauseResume": true,
+    "homePickerSavedExactLightingKey": "ruffle.france.v1.eiffel-tower.lighting-sunset",
+    "all191FrozenKeysResumeAndHomePreserved": true,
+    "eightFamiliesWinnerOverlays200PercentAndAcknowledgement": true,
+    "nativeAdminCredentialSuccessAndRelock": "Not requested in this run; see separate attended checkpoint",
+    "ruffle.winter.v1.evening": {
+      "views": [
+        {
+          "active": true,
+          "frame": 35,
+          "draws": 36,
+          "width": 2800.0,
+          "height": 1752.0,
+          "particles": 120
+        }
+      ],
+      "inMultiWindow": false,
+      "deviceLocked": false,
+      "refreshHz": 60.0
+    },
+    "ruffle.winter.v1.blue-hour": {
+      "views": [
+        {
+          "active": true,
+          "frame": 35,
+          "draws": 35,
+          "width": 2800.0,
+          "height": 1752.0,
+          "particles": 80
+        }
+      ],
+      "inMultiWindow": false,
+      "deviceLocked": false,
+      "refreshHz": 60.0
+    },
+    "ruffle.winter.v1.quiet-night": {
+      "views": [
+        {
+          "active": true,
+          "frame": 38,
+          "draws": 37,
+          "width": 2800.0,
+          "height": 1752.0,
+          "particles": 48
+        }
+      ],
+      "inMultiWindow": false,
+      "deviceLocked": false,
+      "refreshHz": 60.0
+    },
+    "pause": true,
+    "resume": true,
+    "backgroundRoundTrip": {
+      "before": {
+        "views": [
+          {
+            "active": true,
+            "frame": 133,
+            "draws": 130,
+            "width": 2800.0,
+            "height": 1752.0,
+            "particles": 48
+          }
+        ],
+        "inMultiWindow": false,
+        "deviceLocked": false,
+        "refreshHz": 60.0
+      },
+      "during": {
+        "views": [
+          {
+            "active": false,
+            "frame": 135,
+            "draws": 131,
+            "width": 2800.0,
+            "height": 1752.0,
+            "particles": 48
+          }
+        ],
+        "inMultiWindow": false,
+        "deviceLocked": false,
+        "refreshHz": 60.0
+      }
+    },
+    "reducedMotion": true,
+    "adapterLossFallback": true,
+    "portrait": {
+      "views": [
+        {
+          "active": true,
+          "frame": 62,
+          "draws": 63,
+          "width": 1752.0,
+          "height": 2800.0,
+          "particles": 80
+        }
+      ],
+      "inMultiWindow": false,
+      "deviceLocked": false,
+      "refreshHz": 60.0
+    },
+    "landscape": {
+      "views": [
+        {
+          "active": true,
+          "frame": 197,
+          "draws": 198,
+          "width": 2800.0,
+          "height": 1752.0,
+          "particles": 80
+        }
+      ],
+      "inMultiWindow": false,
+      "deviceLocked": false,
+      "refreshHz": 60.0
+    },
+    "transparentBottomPanel": true,
+    "committedDraw": {
+      "count": 1,
+      "hasSavedResult": true
+    },
+    "realAndroidMultiWindow": {
+      "observed": true,
+      "kind": "Samsung freeform mode 5; not a paired split-screen test",
+      "nativeDrawsAndRevealAcknowledgePassed": true,
+      "logicalWidth": 1330.0,
+      "logicalHeight": 816.0
+    }
+  },
+  "dartDefines": {
+    "RUFFLE_M8_LIBRARY": true,
+    "RUFFLE_M8_SECONDS": 15,
+    "RUFFLE_M8_ATTENDED_AUTH": false,
+    "RUFFLE_M8_PAIRED_SPLIT": false
+  }
+}

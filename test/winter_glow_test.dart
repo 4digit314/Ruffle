@@ -6,6 +6,7 @@ import 'package:ruffle/app/application_database.dart';
 import 'package:ruffle/features/raffle/application/presentation_snapshot.dart';
 import 'package:ruffle/features/raffle/presentation/media_surface.dart';
 import 'package:ruffle/features/raffle/presentation/winter_glow.dart';
+import 'package:ruffle/features/media/presentation/bundled_theme_scene.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 import 'guest_service_test.dart' as fixture;
@@ -63,7 +64,7 @@ void main() {
   });
 
   testWidgets(
-    'unassigned media uses winter; explicit media and reveal are respected',
+    'new theme defaults coexist with legacy winter and explicit media',
     (tester) async {
       final dir = (await tester.runAsync(
         () => Directory.systemTemp.createTemp('ruffle-winter-'),
@@ -83,29 +84,51 @@ void main() {
         admin.dispose();
         await dir.delete(recursive: true);
       });
-      Future<void> show({bool revealing = false, bool still = false}) =>
-          tester.pumpWidget(
-            MaterialApp(
-              home: MediaSurface(
-                key: ValueKey(still),
-                db: db,
-                runId: '',
-                sessionId: '',
-                revealing: revealing,
-                entries: still
-                    ? const [
-                        PresentationMedia(
-                          0,
-                          null,
-                          'ruffle.still',
-                          'bundled',
-                          null,
-                        ),
-                      ]
-                    : const [],
-              ),
-            ),
-          );
+      Future<void> show({
+        bool revealing = false,
+        bool still = false,
+        bool legacy = true,
+        String runId = '',
+      }) => tester.pumpWidget(
+        MaterialApp(
+          home: MediaSurface(
+            key: ValueKey((still, legacy, runId)),
+            db: db,
+            runId: runId,
+            sessionId: '',
+            revealing: revealing,
+            entries: still
+                ? const [
+                    PresentationMedia(0, null, 'ruffle.still', 'bundled', null),
+                  ]
+                : legacy
+                ? const [
+                    PresentationMedia(
+                      0,
+                      null,
+                      'ruffle.winter',
+                      'bundled',
+                      null,
+                    ),
+                  ]
+                : const [],
+          ),
+        ),
+      );
+      await show(legacy: false);
+      await tester.pump();
+      expect(find.byType(WinterGlow), findsNothing);
+      expect(
+        tester
+            .widget<BundledThemeScene>(find.byType(BundledThemeScene))
+            .entry
+            .key,
+        'ruffle.winter.v1.evening',
+      );
+      await show(legacy: false, runId: 'unassigned-event');
+      await tester.pump();
+      expect(find.byType(BundledThemeScene), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
       await show();
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

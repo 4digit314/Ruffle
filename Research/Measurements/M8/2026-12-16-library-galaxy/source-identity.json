@@ -1,0 +1,7 @@
+{
+  "baseCommit": "a0bc1108343ca13c80cc23ffd16a772e1fcbfe8b",
+  "sourceState": "Merged PR #71 runtime and unchanged normal-binding probe, duration define 900 seconds. Installed APK independently matched the archived artifact before measurement and again after the interval, before replacement.",
+  "apkBytes": 69814318,
+  "apkSha256": "11c7be1e212a769cfe8d327062ca2d65858aa3be7ae515906a661b9bed1da067",
+  "durationAuthority": "User explicitly shortened #55 run from 30 to 15 minutes; original memory growth limits retained."
+}

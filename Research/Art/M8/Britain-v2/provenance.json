@@ -1,0 +1,591 @@
+{
+  "workItem": "RUFFLE-ME-M8-06",
+  "issue": 48,
+  "milestone": "RUFLE-M8",
+  "base": "fb978c5326d1f123f81d3418975a5d48bf2e985f",
+  "sourceState": "Owner-approved revised artwork and lighting for independent M8 delivery. No shared contract, host rig or M6 changes. Production catalogue #54 and device gates #55/#56 remain separate.",
+  "artApproval": "Owner approved all revised Britain individual scenes, montage and four lighting options on 16 December 2026, then instructed board update and continuation. Approved host #45/#58 reused unchanged; M6 separate.",
+  "changes": "Westminster tracery, pinnacles and clock minute marks; St Paul’s drum, colonnades and roof courses; Tower Bridge bracing, rails and stone piers; stately-house cornices, Edinburgh masonry and rock fissures, and Welsh battlements and portcullis. Clock hands remain legible over the evening face.",
+  "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Generic English estate and Welsh castle do not assert a named real site. Scottish plaid is invented, not a named clan tartan.",
+  "referenceBoundary": "Original v1 references retained as context; no downloaded/traced imagery or additional costume claims. Site facts inform original simplified geometry, not an exact survey or replica.",
+  "references": [
+    {
+      "url": "https://www.parliament.uk/about/living-heritage/building/palace/architecture/palacestructure/towers-of-parliament/",
+      "use": "Elizabeth Tower and palace context; Big Ben is the bell. Original simplified clock/tower geometry."
+    },
+    {
+      "url": "https://www.stpauls.co.uk/explore-our-map",
+      "use": "St Paul’s dome and cathedral layout; original dome/portico silhouette."
+    },
+    {
+      "url": "https://www.stpauls.co.uk/6-western-towers-c-1685-1710",
+      "use": "Ogee-shaped west tower caps with pineapple finials; original simplified paths."
+    },
+    {
+      "url": "https://www.towerbridge.org.uk/stories/engineering",
+      "use": "Twin towers and high-level walkways; original bridge geometry."
+    },
+    {
+      "url": "https://www.edinburghcastle.scot/see-and-do/highlights/half-moon-battery/",
+      "use": "Edinburgh castle battery context; original compressed castle-complex postcard."
+    },
+    {
+      "url": "https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CSM90130",
+      "use": "Castle Rock, palace, hall and battery form a complex, not one keep."
+    },
+    {
+      "url": "https://www.visitscotland.com/things-to-do/culture-history/kilts-tartan",
+      "use": "Scottish kilt and piper cues; invented plaid with no named clan/regimental identity."
+    },
+    {
+      "url": "https://museum.wales/collections/online/object/5b3a5f77-19d9-3149-b5e4-53a111de879c/Harp/?field0=string&field1=with_images&value0=cymreigyddion&value1=on",
+      "use": "Welsh triple-harp context; original simplified harp and contemporary concert attire."
+    }
+  ],
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 54985,
+    "runtimeSourceGzipBytes": 13937,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 10804002,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 9,
+    "approximatePictureCommandBytesRange": [
+      115424,
+      134168
+    ],
+    "costBoundary": "Source gzip is not compiled APK size. Test-renderer picture commands exclude process, GPU and compositor costs. Review exports are outside runtime assets."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 67,
+    "finalPackTestsPassed": 15,
+    "previewExporter": "passed after final composition corrections",
+    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate."
+  },
+  "lighting": {
+    "options": [
+      "daylight",
+      "sunset",
+      "earlyEvening",
+      "lateEvening"
+    ],
+    "switching": "Fixed selection independent of clock. Reveal defers changes until moving loop wrap, or immediately after reveal in static mode. Cache replacement stays bounded.",
+    "motionReviews": "daylight",
+    "illumination": "Warm selected panes, local lamps and gentle reflection strokes where appropriate; no blinking, strobe or accelerated day/night loop."
+  },
+  "sources": [
+    {
+      "path": "lib/features/media/application/britain_theme.dart",
+      "sha256": "4447a46334ecca8fbf116262cdf39415f93a2f1661e1a578275fd52ccf9c4395"
+    },
+    {
+      "path": "lib/features/media/presentation/britain_artwork.dart",
+      "sha256": "13c248a7c37113c2f55deee388a56a8fcfc7a930a881c134255b155391bf3ce3"
+    },
+    {
+      "path": "lib/features/media/presentation/britain_scene.dart",
+      "sha256": "9deeb540a5bb85d08ea81b3f1ac58275a9e67fe7003b46f44c7bf4d377cf5d55"
+    },
+    {
+      "path": "test/britain_theme_test.dart",
+      "sha256": "e23247e1cbdfc3eab06197eccd14d86cfa0018de985ce765f84e3b306542bf05"
+    },
+    {
+      "path": "test/britain_detail_test.dart",
+      "sha256": "ed58008f0d744153f8df9c53bd77d496cf542a92a3fc0647cffd7cfcdbf6d015"
+    },
+    {
+      "path": "tool/britain_review.dart",
+      "sha256": "a46b99f11a34f89056473300525ffe1da1f1c5bab8116761c9747aa9fc707284"
+    },
+    {
+      "path": "tool/britain_detail_preview_test.dart",
+      "sha256": "cb910de278617410bc222b493ae90a7cad68e4c7de15482217dd8b68d8d6c29b"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "british-montage-review.gif",
+      "bytes": 599334,
+      "sha256": "153c8e014d3ff57a25b833f70b8954f4b576e19ef637fe612282d6394c43d3b1"
+    },
+    {
+      "path": "edinburgh-320x400.png",
+      "bytes": 69633,
+      "sha256": "4991326477711cdb850cfb934d060b68c9f8e0c17bf1d74246d80a9c61701599"
+    },
+    {
+      "path": "edinburgh-400x640.png",
+      "bytes": 100349,
+      "sha256": "d2a36aa1da7960ea8e0456c3638767fd38731fdb6ba52bc17a6605fd931184c8"
+    },
+    {
+      "path": "edinburgh-640x400.png",
+      "bytes": 110744,
+      "sha256": "f9dec51a70417b77ef29357c48e9742790ecd7df6499017900a02804e3c59b32"
+    },
+    {
+      "path": "lighting-edinburgh-400x640.png",
+      "bytes": 141989,
+      "sha256": "434a7ad006aef46002d54e0b30bcd4f6f9e4647d2c7ac15b510c6b727d21eb82"
+    },
+    {
+      "path": "lighting-edinburgh-640x400.png",
+      "bytes": 167056,
+      "sha256": "3356ab3c3c95cdc9ba178300dfffe07bc460c0f636cbe82acc88b8f4a6d9c614"
+    },
+    {
+      "path": "lighting-montage-400x640.png",
+      "bytes": 159728,
+      "sha256": "cca60b52b8128a89a2011302dda7fb7c6695e08215a62b776ff22b58b21cfa56"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 165384,
+      "sha256": "e0c659bfec892d6de59d205d861734cd9a6da125e16caf8b8f6cd7fa40511edc"
+    },
+    {
+      "path": "lighting-stately-400x640.png",
+      "bytes": 141736,
+      "sha256": "e7e3953a71cd45d9a263f68e3f1d8d9e6505686369df154481b8e128f427538e"
+    },
+    {
+      "path": "lighting-stately-640x400.png",
+      "bytes": 163758,
+      "sha256": "19daff04b86bcfa52e04c3055cb9d41e6c91ca999de809905e347b95fc5b9138"
+    },
+    {
+      "path": "lighting-stPauls-400x640.png",
+      "bytes": 132316,
+      "sha256": "41c81af030ce17d578547b38c91afd7300dee38f13fef984af4dc755bb962bc6"
+    },
+    {
+      "path": "lighting-stPauls-640x400.png",
+      "bytes": 159915,
+      "sha256": "5afa52f3a4732a6f7410f84d2f78237fba85d5611ccb983628b311e0e9a0ecd5"
+    },
+    {
+      "path": "lighting-towerBridge-400x640.png",
+      "bytes": 134024,
+      "sha256": "1707affd1621f669df178f918decd27c6073c01390dda190166c4651fab55acb"
+    },
+    {
+      "path": "lighting-towerBridge-640x400.png",
+      "bytes": 160323,
+      "sha256": "c61ee796e3c40fbbac13693dff2b657b60704afb233219b46b4437d4baeddb36"
+    },
+    {
+      "path": "lighting-wales-400x640.png",
+      "bytes": 135328,
+      "sha256": "b210cccb0b283e02a9fc1721ab4e2a591643678da74552451863bd69339704a6"
+    },
+    {
+      "path": "lighting-wales-640x400.png",
+      "bytes": 148984,
+      "sha256": "c8e3d833b3350391dc7b9f965be40649b516e9c029d38393e2a18be2fcfac450"
+    },
+    {
+      "path": "lighting-westminster-400x640.png",
+      "bytes": 138610,
+      "sha256": "95fcc7bca4a1814061b8b72a69a8b0fbf6155bfd19f91282e4c7403301c7dbec"
+    },
+    {
+      "path": "lighting-westminster-640x400.png",
+      "bytes": 179395,
+      "sha256": "17a33220b2c4b7f00d8e069109d7d9eef270bcec4b3a3ab28da737ab9e6f952f"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 105676,
+      "sha256": "2b34c457e641fd5c8321fee772be35a70305789d54f577f7dc2af5b5fd9d8ee3"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 152367,
+      "sha256": "13a88f7725eb10d2aaa7f937d8756c071300ae25846a9d9ace975154c7431d79"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 177332,
+      "sha256": "6d03573e3cabbf35a95b006aed7ec279343169f11acb305adc60f392a20df330"
+    },
+    {
+      "path": "poster-edinburgh-1280x800.png",
+      "bytes": 112743,
+      "sha256": "aec1a551759151251e551ab0a535143103c746cf7dbffd64ecc188529c09015d"
+    },
+    {
+      "path": "poster-edinburgh-800x1280.png",
+      "bytes": 100504,
+      "sha256": "0a95b0e33d157b13511e382eb19e38fa25e03a8d999087c4a9fbcdf78239e63e"
+    },
+    {
+      "path": "poster-edinburgh-earlyEvening-1280x800.png",
+      "bytes": 93023,
+      "sha256": "c26b9584e0a08ef94c496d84528b95f6aa6c759c3c9b7a8747f46bc8cd312b53"
+    },
+    {
+      "path": "poster-edinburgh-earlyEvening-800x1280.png",
+      "bytes": 75180,
+      "sha256": "ac9d643c03982d14a3f62199e8d8c0da85decefe390cc1db1fb1bc57b0f9bb16"
+    },
+    {
+      "path": "poster-edinburgh-lateEvening-1280x800.png",
+      "bytes": 93521,
+      "sha256": "6690c1ebc2b3695cf7b300d32fe92e38ca39bda7941946b9d060c09f4cd0218b"
+    },
+    {
+      "path": "poster-edinburgh-lateEvening-800x1280.png",
+      "bytes": 74807,
+      "sha256": "f7cf17f15d9c6ce62b059b4508e94354522098d8cda60ea7e9d025591f1ce3b6"
+    },
+    {
+      "path": "poster-edinburgh-sunset-1280x800.png",
+      "bytes": 137272,
+      "sha256": "8f7868f377a630d799efcdec1f3ca11167b54c7d33d8978398e5597998d99c1d"
+    },
+    {
+      "path": "poster-edinburgh-sunset-800x1280.png",
+      "bytes": 117421,
+      "sha256": "3ffad5f22b07204ab6dd7a65d4e6b123b14409b5124c63ecf7c80167ec7de936"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 104283,
+      "sha256": "36631b88e94de9d1601f062bbdb2c31d51b2fdbd0197a337561472e2eea029a7"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 99064,
+      "sha256": "94c5d5a60289b0138572367bb7e5156351d6817d804327f227e793ecffd3c366"
+    },
+    {
+      "path": "poster-montage-earlyEvening-1280x800.png",
+      "bytes": 97209,
+      "sha256": "935b1432b6b7f2ac46852649f3ecfb12a99cf919b9a66163af08d8fcaaddceaa"
+    },
+    {
+      "path": "poster-montage-earlyEvening-800x1280.png",
+      "bytes": 96298,
+      "sha256": "b52ba58eab7b56ac27345b15c666f520492f2d03d5e7b3a33466eade35748714"
+    },
+    {
+      "path": "poster-montage-lateEvening-1280x800.png",
+      "bytes": 97198,
+      "sha256": "279a3750e29a9ffd5b6d2b1f3e1625f5bd5568bcc6c4de5b209d10bedbaad8bc"
+    },
+    {
+      "path": "poster-montage-lateEvening-800x1280.png",
+      "bytes": 95326,
+      "sha256": "c742595d7717f9197ac99d48608e8c332b9d7c9772ebb2421c690b63768e4120"
+    },
+    {
+      "path": "poster-montage-sunset-1280x800.png",
+      "bytes": 115430,
+      "sha256": "368b20a9fd9265094c3e300ad087818666e778924500b42fc6388d65cac15a4b"
+    },
+    {
+      "path": "poster-montage-sunset-800x1280.png",
+      "bytes": 109613,
+      "sha256": "ec0a3e0175fbfc56653e4e9ea44b00e48e7cc382edd04d4fac50d790f3c64af3"
+    },
+    {
+      "path": "poster-stately-1280x800.png",
+      "bytes": 102397,
+      "sha256": "3c20e99430f38731db35e40bd2ddc01a23998ec3395e9053967f7b227a0870d5"
+    },
+    {
+      "path": "poster-stately-800x1280.png",
+      "bytes": 95228,
+      "sha256": "373e6ce0fcf794e5c3b3785c41a77a5de727beb7107ba2973fc4fc435f1f7498"
+    },
+    {
+      "path": "poster-stately-earlyEvening-1280x800.png",
+      "bytes": 95126,
+      "sha256": "e88414624012d1555de870972d606437b30da74f8bf2a9a068bf755deee85100"
+    },
+    {
+      "path": "poster-stately-earlyEvening-800x1280.png",
+      "bytes": 77540,
+      "sha256": "e4323fe68df853f2570d522f7e1106ac26be2e49c02f1dcc4baad8d14226628b"
+    },
+    {
+      "path": "poster-stately-lateEvening-1280x800.png",
+      "bytes": 95720,
+      "sha256": "6a25198c92bfc314f728e41ffd7bb75fd3f9f98ff40d63ce5908bc569859484b"
+    },
+    {
+      "path": "poster-stately-lateEvening-800x1280.png",
+      "bytes": 77380,
+      "sha256": "069d7fe52365ea43ba04a61d5a757bbf4967d62df596113f4748f8bd21fe5bb4"
+    },
+    {
+      "path": "poster-stately-sunset-1280x800.png",
+      "bytes": 135760,
+      "sha256": "d6f46cf8ea104c3f0cf05720fea09cd2bcada6f061be627bece5a081f33b935c"
+    },
+    {
+      "path": "poster-stately-sunset-800x1280.png",
+      "bytes": 117036,
+      "sha256": "aa48b895e5b3d624c4074c19cc3f057fe58be7f081aa44650bca7df1e864ad80"
+    },
+    {
+      "path": "poster-stPauls-1280x800.png",
+      "bytes": 109441,
+      "sha256": "3625dc9baaa8eacfacc576818f1e617351425f3c9f2f32af0e001bf2e6a81877"
+    },
+    {
+      "path": "poster-stPauls-800x1280.png",
+      "bytes": 95787,
+      "sha256": "9a6c01eecd20c24b9e4d8c0c06c40c512c512ff9a9188c0418025fc73bffad2e"
+    },
+    {
+      "path": "poster-stPauls-earlyEvening-1280x800.png",
+      "bytes": 91540,
+      "sha256": "cb263e3b75db9b954d446e29ffe3d7dae57e3ea766c3313010f2c18d5a816139"
+    },
+    {
+      "path": "poster-stPauls-earlyEvening-800x1280.png",
+      "bytes": 71795,
+      "sha256": "095d02ef46539dcd3e2140cafc54fdfbc10199cc279292725eb184aba2e63576"
+    },
+    {
+      "path": "poster-stPauls-lateEvening-1280x800.png",
+      "bytes": 92527,
+      "sha256": "05e516d2e4b8eed072d0e5bd3ba04bf48de87be0d7e061a353e12e7c89ae837a"
+    },
+    {
+      "path": "poster-stPauls-lateEvening-800x1280.png",
+      "bytes": 71737,
+      "sha256": "52869092f49b286c2944eb17f1f13f5e4580112727a1e48165fed7be03550ff1"
+    },
+    {
+      "path": "poster-stPauls-sunset-1280x800.png",
+      "bytes": 136380,
+      "sha256": "8d6346b94aa4f9346fa30acc85c459ba65d8d28cf7c03a8064e8c83c4a57b918"
+    },
+    {
+      "path": "poster-stPauls-sunset-800x1280.png",
+      "bytes": 114791,
+      "sha256": "b9681f64eb23f4ebd6fca8067a266405a339d7bc3c563ee35e0cd1b98c0a98f6"
+    },
+    {
+      "path": "poster-towerBridge-1280x800.png",
+      "bytes": 105394,
+      "sha256": "fb21adc8803bdd88f2a8a9b80e7c4951fc35d522e217e77d2ccddfe768908818"
+    },
+    {
+      "path": "poster-towerBridge-800x1280.png",
+      "bytes": 94579,
+      "sha256": "d7cbcd079e38c88860ac787f3785d4bcd585b901da49a863a68b4d5181e187b2"
+    },
+    {
+      "path": "poster-towerBridge-earlyEvening-1280x800.png",
+      "bytes": 89319,
+      "sha256": "b72b7651850b7f2632e57714dfc5b913ecae80b8352d2a92c0918f18659890a3"
+    },
+    {
+      "path": "poster-towerBridge-earlyEvening-800x1280.png",
+      "bytes": 70853,
+      "sha256": "3dc7769833d90e924bfd4cd4d12edc195e4952105c5dbb5bba2a8b1057a2acca"
+    },
+    {
+      "path": "poster-towerBridge-lateEvening-1280x800.png",
+      "bytes": 88814,
+      "sha256": "9a0690df79a4a8b2f4cdaf0007033fcf82411a4a2290649011a1048c2e63a9a7"
+    },
+    {
+      "path": "poster-towerBridge-lateEvening-800x1280.png",
+      "bytes": 69642,
+      "sha256": "7ae7c0efaeda57fad4d34671c176841cfe4f389e2ec4e85fd88328fd5db3aefb"
+    },
+    {
+      "path": "poster-towerBridge-sunset-1280x800.png",
+      "bytes": 133313,
+      "sha256": "76634aaa9c2ad84516fcf9fc2ea37e4c50686f7c77763f410e5c5746317e27b4"
+    },
+    {
+      "path": "poster-towerBridge-sunset-800x1280.png",
+      "bytes": 113219,
+      "sha256": "a8b34079a76332eda236584ede11c5951f3e77e95cd61a93584ad03213551a4a"
+    },
+    {
+      "path": "poster-wales-1280x800.png",
+      "bytes": 100007,
+      "sha256": "62e45816ac5524d05075f93ce39226e577f1007d3c3efef68a9bb49a6819ef5b"
+    },
+    {
+      "path": "poster-wales-800x1280.png",
+      "bytes": 95010,
+      "sha256": "1c4a9ee03d6360f56f3dac49290a04d8258ee0b8e6ebb95e3e71131db89278e4"
+    },
+    {
+      "path": "poster-wales-earlyEvening-1280x800.png",
+      "bytes": 82585,
+      "sha256": "7b56a6382e13b92d7eec9d0cbe2ddd443ed31447180f430dff31eb7d1c084c1a"
+    },
+    {
+      "path": "poster-wales-earlyEvening-800x1280.png",
+      "bytes": 70612,
+      "sha256": "745ff87e685abc863b5aefcf508c646bd4fa21a150a2ff6a70af9859c5c67bad"
+    },
+    {
+      "path": "poster-wales-lateEvening-1280x800.png",
+      "bytes": 83546,
+      "sha256": "4e9df6747809ffcc27a43295e40503c8883914303c400295eb551aae236b994f"
+    },
+    {
+      "path": "poster-wales-lateEvening-800x1280.png",
+      "bytes": 70449,
+      "sha256": "60bf4ea0939d901777b15b7671dc70741a45e0be55eac968dca1f8b7a5220777"
+    },
+    {
+      "path": "poster-wales-sunset-1280x800.png",
+      "bytes": 125452,
+      "sha256": "ac9cbdcfa5d843b908cf03ea16d801be45f3f6688c6143a954274017b38068cf"
+    },
+    {
+      "path": "poster-wales-sunset-800x1280.png",
+      "bytes": 113035,
+      "sha256": "3544eb852ee4dd1d0938d995ced0dccbc5c65c16587109ed54d510f51fe0291f"
+    },
+    {
+      "path": "poster-westminster-1280x800.png",
+      "bytes": 112297,
+      "sha256": "da3bf6d31f19730c2f04f2cd3dfe326d9de715e15967fd3ea2a2eba97fc44e18"
+    },
+    {
+      "path": "poster-westminster-800x1280.png",
+      "bytes": 95953,
+      "sha256": "a67db481095de6a209312d51826c2b9b0d9b13024251f834951ba302d65debed"
+    },
+    {
+      "path": "poster-westminster-earlyEvening-1280x800.png",
+      "bytes": 110194,
+      "sha256": "951997025a987fbff266f14b9324fdb30a78ccd4c893dfc4800c13aaa3edbe06"
+    },
+    {
+      "path": "poster-westminster-earlyEvening-800x1280.png",
+      "bytes": 79085,
+      "sha256": "d75de870982b235a9e23897a361aa5e1645b0ae8ef7bd9ecb7bd3bf13df446af"
+    },
+    {
+      "path": "poster-westminster-lateEvening-1280x800.png",
+      "bytes": 111074,
+      "sha256": "7809650c5e07324deabd5dc959d02cde66c697797feec6a1d4abe26fcdf5c0f1"
+    },
+    {
+      "path": "poster-westminster-lateEvening-800x1280.png",
+      "bytes": 78377,
+      "sha256": "775c5c5f7ae26b096e1fb0146471083fc39625cf6d8832d112283511342d4de5"
+    },
+    {
+      "path": "poster-westminster-sunset-1280x800.png",
+      "bytes": 153602,
+      "sha256": "67d0992376a82c71e90a073e7660e74c9cba949a9e6a10421a2e5ef052e41569"
+    },
+    {
+      "path": "poster-westminster-sunset-800x1280.png",
+      "bytes": 124625,
+      "sha256": "8a4e822d5f68bf808568cb3f52141238423621665aede77162893b4243b9dfd2"
+    },
+    {
+      "path": "stately-320x400.png",
+      "bytes": 74765,
+      "sha256": "df5d0b92501f46899d306accf545730b72602ad405c8bd198566e30e54d0f75d"
+    },
+    {
+      "path": "stately-400x640.png",
+      "bytes": 102539,
+      "sha256": "de18877007a2c66838af3f2383289a551707908c1b56caff9b63da7f83cc7d70"
+    },
+    {
+      "path": "stately-640x400.png",
+      "bytes": 119896,
+      "sha256": "836c828b051781fdf3d20f1a935d6418778a874fa2bc997c4e4a6c0af1ab0738"
+    },
+    {
+      "path": "stately-arrival-review.gif",
+      "bytes": 395886,
+      "sha256": "dabd86e1ea4d237f6863e81a73814fdbe0fbf0c9e799eaae27461332bd666dde"
+    },
+    {
+      "path": "stPauls-320x400.png",
+      "bytes": 64129,
+      "sha256": "633540056314934218597bb792f20b55a9b785072267bfb80dba8122671e5453"
+    },
+    {
+      "path": "stPauls-400x640.png",
+      "bytes": 95800,
+      "sha256": "b52bad497337ecbc902ab365a132e58ae11403807a41d9b420c670bb19f9cdb4"
+    },
+    {
+      "path": "stPauls-640x400.png",
+      "bytes": 106392,
+      "sha256": "abc10fade8801bdade475b9e6adb5d15a0148e72e58ce39795ec2e7dca999383"
+    },
+    {
+      "path": "towerBridge-320x400.png",
+      "bytes": 68406,
+      "sha256": "c78d29e3ac4a474f1fecfa6a450d640203a5e6f70827ab505e4abcd9d9ea898f"
+    },
+    {
+      "path": "towerBridge-400x640.png",
+      "bytes": 100314,
+      "sha256": "e1a3fa06efe4af361fea992ff505890e4b2ae09341d7700937bda0e03a90c42c"
+    },
+    {
+      "path": "towerBridge-640x400.png",
+      "bytes": 112813,
+      "sha256": "7ec56bad3dd493732fc711dd0e9936820f252d3422b22c1cc8eff06177ebca9a"
+    },
+    {
+      "path": "wales-320x400.png",
+      "bytes": 66652,
+      "sha256": "12c7ce976e53e5d660f7cb103ee4e2451b976974835e174410f428427fae4991"
+    },
+    {
+      "path": "wales-400x640.png",
+      "bytes": 97590,
+      "sha256": "924115d4b0250aa2d961427d3d4a4f257e98f14c20caaba28bf19aeaacb7956a"
+    },
+    {
+      "path": "wales-640x400.png",
+      "bytes": 103569,
+      "sha256": "0814d2531186f2efdd1986aed840294b42ff60b5973a3ce041fa6f96982a3cf1"
+    },
+    {
+      "path": "westminster-320x400.png",
+      "bytes": 68246,
+      "sha256": "2d16d6dafaba881273d566fcc42f39acde5811daf7c1777b31a12c064327334a"
+    },
+    {
+      "path": "westminster-400x640.png",
+      "bytes": 99892,
+      "sha256": "3717720a7cba68eaa4cdc87e3e713016f24e1344dc1e77013e09eac38ec699de"
+    },
+    {
+      "path": "westminster-640x400.png",
+      "bytes": 113019,
+      "sha256": "615a6eeb7114b041d2b0f561322ca4b6bdfefdcf9ee578a03922b9c801e38aea"
+    }
+  ]
+}

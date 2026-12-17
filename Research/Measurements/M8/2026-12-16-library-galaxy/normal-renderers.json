@@ -1,0 +1,403 @@
+{
+  "binding": "WidgetsFlutterBinding",
+  "modeOrder": [
+    "flutter",
+    "compose",
+    "video"
+  ],
+  "measurementSecondsPerMode": 25,
+  "reports": [
+    {
+      "mode": "flutter",
+      "seconds": 25.231,
+      "warmupSeconds": 8,
+      "before": {
+        "mode": "flutter",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 4,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 4,
+        "flutterBuildP95Ms": 2.546,
+        "flutterRasterP95Ms": 4.482,
+        "error": null,
+        "native": {
+          "pssKiB": 215033,
+          "refreshHz": 60.0,
+          "view": null,
+          "elapsedMs": 2105872056,
+          "processCpuMs": 5608,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "after": {
+        "mode": "flutter",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 1508,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 1508,
+        "flutterBuildP95Ms": 2.674,
+        "flutterRasterP95Ms": 4.996,
+        "error": null,
+        "native": {
+          "pssKiB": 212252,
+          "refreshHz": 60.0,
+          "view": null,
+          "elapsedMs": 2105897286,
+          "processCpuMs": 17681,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "samples": [
+        {
+          "mode": "flutter",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 606,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 606,
+          "flutterBuildP95Ms": 1.862,
+          "flutterRasterP95Ms": 5.169,
+          "error": null,
+          "native": {
+            "pssKiB": 211398,
+            "refreshHz": 60.0,
+            "view": null,
+            "elapsedMs": 2105882144,
+            "processCpuMs": 10296,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        },
+        {
+          "mode": "flutter",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 1207,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 1207,
+          "flutterBuildP95Ms": 2.548,
+          "flutterRasterP95Ms": 5.051,
+          "error": null,
+          "native": {
+            "pssKiB": 210501,
+            "refreshHz": 60.0,
+            "view": null,
+            "elapsedMs": 2105892210,
+            "processCpuMs": 15142,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        }
+      ],
+      "pausePassed": true,
+      "cpuPercentOneCoreBasis": 47.85176377328577
+    },
+    {
+      "mode": "compose",
+      "seconds": 25.248,
+      "warmupSeconds": 8,
+      "before": {
+        "mode": "compose",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 0,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 0,
+        "flutterBuildP95Ms": 0.0,
+        "flutterRasterP95Ms": 0.0,
+        "error": null,
+        "native": {
+          "pssKiB": 353068,
+          "refreshHz": 60.0,
+          "view": {
+            "renderer": "compose",
+            "running": true,
+            "frame": 233,
+            "absoluteFrame": 233,
+            "draws": 234,
+            "firstDrawMs": 61,
+            "sceneryWidth": 1920,
+            "sceneryHeight": 1080
+          },
+          "elapsedMs": 2105906309,
+          "processCpuMs": 25113,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "after": {
+        "mode": "compose",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 1490,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 1490,
+        "flutterBuildP95Ms": 1.67,
+        "flutterRasterP95Ms": 3.171,
+        "error": null,
+        "native": {
+          "pssKiB": 357086,
+          "refreshHz": 60.0,
+          "view": {
+            "renderer": "compose",
+            "running": true,
+            "frame": 390,
+            "absoluteFrame": 990,
+            "draws": 987,
+            "firstDrawMs": 61,
+            "sceneryWidth": 1920,
+            "sceneryHeight": 1080
+          },
+          "elapsedMs": 2105931558,
+          "processCpuMs": 46503,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "samples": [
+        {
+          "mode": "compose",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 591,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 591,
+          "flutterBuildP95Ms": 1.005,
+          "flutterRasterP95Ms": 3.076,
+          "error": null,
+          "native": {
+            "pssKiB": 363646,
+            "refreshHz": 60.0,
+            "view": {
+              "renderer": "compose",
+              "running": true,
+              "frame": 536,
+              "absoluteFrame": 536,
+              "draws": 535,
+              "firstDrawMs": 61,
+              "sceneryWidth": 1920,
+              "sceneryHeight": 1080
+            },
+            "elapsedMs": 2105916393,
+            "processCpuMs": 33499,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        },
+        {
+          "mode": "compose",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 1191,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 1191,
+          "flutterBuildP95Ms": 1.617,
+          "flutterRasterP95Ms": 3.121,
+          "error": null,
+          "native": {
+            "pssKiB": 352846,
+            "refreshHz": 60.0,
+            "view": {
+              "renderer": "compose",
+              "running": true,
+              "frame": 239,
+              "absoluteFrame": 839,
+              "draws": 837,
+              "firstDrawMs": 61,
+              "sceneryWidth": 1920,
+              "sceneryHeight": 1080
+            },
+            "elapsedMs": 2105926486,
+            "processCpuMs": 42254,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        }
+      ],
+      "pausePassed": true,
+      "cpuPercentOneCoreBasis": 84.71622638520337
+    },
+    {
+      "mode": "video",
+      "seconds": 25.261,
+      "warmupSeconds": 8,
+      "before": {
+        "mode": "video",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 4,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 4,
+        "flutterBuildP95Ms": 0.855,
+        "flutterRasterP95Ms": 2.607,
+        "error": null,
+        "native": {
+          "pssKiB": 387397,
+          "refreshHz": 60.0,
+          "view": {
+            "renderer": "video",
+            "running": true,
+            "positionMs": 7900,
+            "firstFrameMs": 174,
+            "loops": 0,
+            "error": null,
+            "renderedVideoFrames": 239,
+            "droppedVideoFrames": 0,
+            "codec": "avc1.640028"
+          },
+          "elapsedMs": 2105940631,
+          "processCpuMs": 52738,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "after": {
+        "mode": "video",
+        "running": true,
+        "sceneVersion": 1,
+        "sceneFps": 30,
+        "loopSeconds": 20,
+        "flutterFrames": 1509,
+        "flutterFramesOver16667us": 0,
+        "timingWindow": 1509,
+        "flutterBuildP95Ms": 1.848,
+        "flutterRasterP95Ms": 3.291,
+        "error": null,
+        "native": {
+          "pssKiB": 388354,
+          "refreshHz": 60.0,
+          "view": {
+            "renderer": "video",
+            "running": true,
+            "positionMs": 13158,
+            "firstFrameMs": 174,
+            "loops": 1,
+            "error": null,
+            "renderedVideoFrames": 997,
+            "droppedVideoFrames": 0,
+            "codec": "avc1.640028"
+          },
+          "elapsedMs": 2105965891,
+          "processCpuMs": 70019,
+          "batteryLevel": 95,
+          "batteryTemperatureDeciC": 234,
+          "batteryPlugged": 2,
+          "thermalStatus": 0
+        }
+      },
+      "samples": [
+        {
+          "mode": "video",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 605,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 605,
+          "flutterBuildP95Ms": 1.232,
+          "flutterRasterP95Ms": 3.156,
+          "error": null,
+          "native": {
+            "pssKiB": 386816,
+            "refreshHz": 60.0,
+            "view": {
+              "renderer": "video",
+              "running": true,
+              "positionMs": 17985,
+              "firstFrameMs": 174,
+              "loops": 0,
+              "error": null,
+              "renderedVideoFrames": 542,
+              "droppedVideoFrames": 0,
+              "codec": "avc1.640028"
+            },
+            "elapsedMs": 2105950717,
+            "processCpuMs": 59457,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        },
+        {
+          "mode": "video",
+          "running": true,
+          "sceneVersion": 1,
+          "sceneFps": 30,
+          "loopSeconds": 20,
+          "flutterFrames": 1207,
+          "flutterFramesOver16667us": 0,
+          "timingWindow": 1207,
+          "flutterBuildP95Ms": 1.699,
+          "flutterRasterP95Ms": 3.219,
+          "error": null,
+          "native": {
+            "pssKiB": 387282,
+            "refreshHz": 60.0,
+            "view": {
+              "renderer": "video",
+              "running": true,
+              "positionMs": 8074,
+              "firstFrameMs": 174,
+              "loops": 1,
+              "error": null,
+              "renderedVideoFrames": 845,
+              "droppedVideoFrames": 0,
+              "codec": "avc1.640028"
+            },
+            "elapsedMs": 2105960805,
+            "processCpuMs": 66422,
+            "batteryLevel": 95,
+            "batteryTemperatureDeciC": 234,
+            "batteryPlugged": 2,
+            "thermalStatus": 0
+          }
+        }
+      ],
+      "pausePassed": true,
+      "cpuPercentOneCoreBasis": 68.41250989707046
+    }
+  ],
+  "scope": "Original identical winter scene, normal binding, real timers. Short regression checks, not renderer ranking or sustained hybrid acceptance."
+}

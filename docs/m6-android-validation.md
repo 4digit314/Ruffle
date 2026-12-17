@@ -6,7 +6,13 @@ as **RUFLE-M6**. This batch is Android only. The Samsung Galaxy Tab S10+,
 Android 16, is connected through authorised ADB. iOS acceptance
 remains a separate, unpassed project gate.
 
-Review follow-up: [PR #42 code/documentation findings](m6-pr42-review.md).\nThe branch conflicts with newer theme changes on main; merge integration is\nseparate and the PR remains draft/unmerged.\n\n## Work sequence and evidence
+Review follow-up: [code/documentation findings](m6-pr42-review.md).
+The [main integration record](m6-main-integration.md) covers conflict resolution
+and combined-source checks. Earlier Galaxy evidence retains its original
+runtime/artifact; no new combined-build device acceptance is inferred.
+PR #42 remains draft/unmerged.
+
+## Work sequence and evidence
 
 | Package | Current work | Exit evidence still required |
 | --- | --- | --- |
@@ -1005,3 +1011,22 @@ overlap with newer theme integration. That combined baseline is unvalidated
 here; keep theme integration separate and the PR draft/unmerged. #22/#23/M6
 remain open/Blocked. Signing, M13, decoder-budget review and further worst-case
 automated checks remain operator-deferred, with no acceptance pass or waiver.
+
+
+## PR #42 main integration — 17 December 2026
+
+The operator authorised resolving the three conflicts with main 7d7ac3d while
+preserving newer theme work. The [integration record](m6-main-integration.md)
+documents combined native initialization, main's theme defaults/router/lifecycle,
+retained legacy Winter glow references and both presentation regression suites.
+All 191 newer theme choices/art/posters remain unchanged; catalogue count 197
+includes the additive legacy key. Shared source hashes are refreshed.
+
+Combined checks pass: clean Flutter analysis, 26 focused Flutter tests, 15 native
+JVM tests, ordinary all-ABI release build, source/rights/poster audit, formatting,
+66 local links and whitespace checks. The integration record records candidate
+APK size/hash, unchanged provisional/debug certificate, production channels and
+absent isolated controls. No device installation or new attended acceptance is
+claimed. The earlier conflict note above is historical and resolved by this
+follow-up. PR stays draft/unmerged; #22/#23/M6 acceptance remains open/Blocked.
+Signing, M13, decoder-budget review and further worst-case checks remain deferred.

@@ -17,7 +17,16 @@ Preparation pack: [verified manual-test manifest](m6-manual-test-manifest.md) an
 preparation from final pilot delivery; use the final artifact's own manifest once
 signing resumes.
 
-## Current manual-test build
+## Source integration and installed-build boundary
+
+The [main integration record](m6-main-integration.md) covers PR #42's combined
+M6/M8 source. The installed APK below retains its original acceptance evidence;
+source/build checks do not establish a new device rehearsal. A new APK needs its
+own checksum. Main's unassigned Home uses snowy evening and event fallback is
+still. Explicit legacy Winter glow references remain valid; newer saved theme/
+lighting keys and native rendering are preserved.
+
+## Installed M6 manual-test build
 
 The operator requested an ordinary local Ruffle installation after automated
 checks, with decoder-budget review and further worst-case checks deferred.

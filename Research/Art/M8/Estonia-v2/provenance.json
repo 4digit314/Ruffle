@@ -1,0 +1,664 @@
+{
+  "workItem": "RUFFLE-ME-M8-07",
+  "issue": 49,
+  "milestone": "RUFLE-M8",
+  "base": "fb978c5326d1f123f81d3418975a5d48bf2e985f",
+  "sourceState": "Owner-approved revised artwork and lighting for independent M8 delivery. No shared contract, host rig or M6 changes. Production catalogue #54 and device gates #55/#56 remain separate.",
+  "artApproval": "Owner approved all revised Estonia individual scenes, montage and four lighting options on 16 December 2026, then instructed board update and continuation. Approved host #45/#58 reused unchanged; M6 separate.",
+  "changes": "Town Hall limestone courses, tiled roof and arcades; Niguliste buttresses, tracery and spire ribs; TV Tower glazing and rails; Saaremaa windmill timber, roof hatching and door hardware; Kihnu house masonry and Setomaa farm boards, panes and roof courses; Song Arch support tiers. Kihnu/Seto clothing and separate song/dance grounds retain their approved context.",
+  "rights": "New original procedural Ruffle artwork; reference sites inform context only. No downloaded photos/graphics, tracing, copied TV material/music, stock assets, source portraits or incidental branding. No runtime audio/fonts. Local Segoe UI used for review labels; font data not distributed. Regional dress is simplified original festive illustration, not an ethnographic replica or universal/status-coded costume.",
+  "referenceBoundary": "Original v1 references retained as context; no downloaded/traced imagery or additional costume claims. Site facts inform original simplified geometry, not an exact survey or replica.",
+  "references": [
+    {
+      "url": "https://visitestonia.com/en/where-to-go/tallinns-unesco-heritage-a-guided-walk-through-old-town",
+      "use": "Gothic Town Hall / Old Town context; original compressed square sketch."
+    },
+    {
+      "url": "https://nigulistemuuseum.ekm.ee/en/syndmus/permanent-display-of-church-bells-in-the-tower-of-the-niguliste-church/",
+      "use": "Niguliste church/tower context; original simplified silhouette."
+    },
+    {
+      "url": "https://teletorn.ee/en/acessibility/",
+      "use": "TV Tower observation deck, shaft and porthole context; original geometry."
+    },
+    {
+      "url": "https://visitestonia.com/en/angla-windmill-mount",
+      "use": "Saaremaa post-windmill context. Generic island coast/mill/ferry collage, not literal Angla harbour geography."
+    },
+    {
+      "url": "https://ich.unesco.org/en/RL/kihnu-cultural-space-00042",
+      "use": "Distinct Kihnu community crafts, striped wool clothing and coastal setting; original simplified motifs."
+    },
+    {
+      "url": "https://estinst.ee/wp-content/uploads/2017/03/482_rahvariided_sisu_ja_kaaned_eng_veebi_Akta2013_STkokku.pdf",
+      "use": "Regional costume reference, including Kihnu vertical striped skirt and embroidered blouse. Invented stripes, no status-coded authenticity claim."
+    },
+    {
+      "url": "https://ich.unesco.org/en/lists?RL=00173",
+      "use": "Seto leelo lead/response polyphonic tradition; schematic silent lead/chorus gesture, no copied tune or words."
+    },
+    {
+      "url": "https://www.visitsetomaa.ee/en/setomaa-imago-brochure",
+      "use": "Separate Seto red/black/white festive dress and silver jewellery context; simplified adult celebration figures, not universal daily dress."
+    },
+    {
+      "url": "https://www.europeana.eu/en/stories/laulupidu-estonias-song-and-dance-celebration",
+      "use": "Song grounds and Kalev dance stadium are separate venues; separate vignettes avoid merging their physical setting."
+    },
+    {
+      "url": "https://www.visittallinn.ee/eng/visitor/see-do/events/events/14249/song-celebration",
+      "use": "Communal choir celebration atmosphere; no copied music or event branding."
+    }
+  ],
+  "sourceHashEncoding": "SHA-256 of UTF-8 bytes with CRLF normalized to LF; exports byte-exact.",
+  "costs": {
+    "runtimeSourceUTF8Bytes": 54252,
+    "runtimeSourceGzipBytes": 13179,
+    "newBundledMediaBytes": 0,
+    "reviewExportBytes": 12317105,
+    "ownedHostTextures": 21,
+    "ownedHostDecodedBytes": 3053304,
+    "ownedPictures": 9,
+    "approximatePictureCommandBytesRange": [
+      135680,
+      145376
+    ],
+    "costBoundary": "Source gzip is not compiled APK size. Test-renderer picture commands exclude process, GPU and compositor costs. Review exports are outside runtime assets."
+  },
+  "validation": {
+    "flutterAnalysis": "passed",
+    "relevantTestsPassed": 67,
+    "finalPackTestsPassed": 15,
+    "previewExporter": "passed after final composition corrections",
+    "deviceBoundary": "No fresh device build/install or sustained profiling. Production catalogue #54, Galaxy/native #55 and physical iPad #56 remain separate."
+  },
+  "lighting": {
+    "options": [
+      "daylight",
+      "sunset",
+      "earlyEvening",
+      "lateEvening"
+    ],
+    "switching": "Fixed selection independent of clock. Reveal defers changes until moving loop wrap, or immediately after reveal in static mode. Cache replacement stays bounded.",
+    "motionReviews": "daylight",
+    "illumination": "Warm selected panes, local lamps and gentle reflection strokes where appropriate; no blinking, strobe or accelerated day/night loop."
+  },
+  "sources": [
+    {
+      "path": "lib/features/media/application/estonia_theme.dart",
+      "sha256": "71d2da921d04a4f3f9f6770bb27b8eaa8989be5598ff422cebb57eaa98d48979"
+    },
+    {
+      "path": "lib/features/media/presentation/estonia_artwork.dart",
+      "sha256": "54c055d4315fd9f85f46d432b70d143ee6260167e0a5208a4376aaaa4bab0534"
+    },
+    {
+      "path": "lib/features/media/presentation/estonia_scene.dart",
+      "sha256": "30e19d4e2cf66ced70e7c21bdccf4830408b8297e2746aafe2368889694ac5c0"
+    },
+    {
+      "path": "test/estonia_theme_test.dart",
+      "sha256": "be5951668257342e42623857a6d100fdee09324838528946f47e141c81abb8f1"
+    },
+    {
+      "path": "test/estonia_detail_test.dart",
+      "sha256": "dfda5336fccbad51047b2ce9d884ddc63d54fec4f182fcba7b961b6a031c17f6"
+    },
+    {
+      "path": "tool/estonia_review.dart",
+      "sha256": "34213becdf82a7f2a5ed8818e10c869ce0864c726204f8271f20f5c2c5889964"
+    },
+    {
+      "path": "tool/estonia_detail_preview_test.dart",
+      "sha256": "718cb027d507b864269ef07a7ff374774792995b49bfa23bc4c5dea622019196"
+    },
+    {
+      "path": "lib/features/media/application/scene_contract.dart",
+      "sha256": "9b01a160b6f5452d32b366fac339846a529efadbc5ba34182cd19e408d4852cf"
+    },
+    {
+      "path": "lib/features/media/application/winter_clock.dart",
+      "sha256": "262c0f7a1b9b2bc9bda90cfd970b0df01444a6dc84dac9cc7f50e5b8dbbbbe6b"
+    },
+    {
+      "path": "lib/features/media/application/host_motion.dart",
+      "sha256": "ce61758921199a9969360a74fe5d67d2bdc6a2de4e03554dead1a19dfd1f757f"
+    },
+    {
+      "path": "lib/features/media/presentation/host_rig.dart",
+      "sha256": "87ce5f8ab1d1be202b36cc271b8a8da85d5629f5a2e4fd07dae91d98508cf84d"
+    }
+  ],
+  "exports": [
+    {
+      "path": "estonian-montage-review.gif",
+      "bytes": 709049,
+      "sha256": "b1a23e9788a14d4fac0ab42930837d52cc228499dfbb9c95dcc6541c7aeced19"
+    },
+    {
+      "path": "kihnu-320x400.png",
+      "bytes": 66747,
+      "sha256": "f3dd831168a485efe570b533ad0ee8ea3d14e44116cb45be31f994cfe7bbab9f"
+    },
+    {
+      "path": "kihnu-400x640.png",
+      "bytes": 98106,
+      "sha256": "cfb8357c062d4869f8432ad018684e63b296c80c4fe3cc9e92fc502473b326aa"
+    },
+    {
+      "path": "kihnu-640x400.png",
+      "bytes": 105023,
+      "sha256": "a85f7b187c7a6e9412de99f599a2259ecfe07996c06a649086b9ef21934b56d8"
+    },
+    {
+      "path": "lighting-kihnu-400x640.png",
+      "bytes": 125081,
+      "sha256": "9a9dd2bcd2eca439a28d0424a7baf696c50454243e23a341e17015924c2c7587"
+    },
+    {
+      "path": "lighting-kihnu-640x400.png",
+      "bytes": 136605,
+      "sha256": "a2b8fbacdcd2ae9949bc8af744ebf242975cacfe7300d0695baa0799e959dbe0"
+    },
+    {
+      "path": "lighting-montage-400x640.png",
+      "bytes": 140563,
+      "sha256": "0073a1b5ce4db426b1ad8bc4eb879e475274e07d82bddfd129dbf27b0d0df627"
+    },
+    {
+      "path": "lighting-montage-640x400.png",
+      "bytes": 167211,
+      "sha256": "8f5cc73cd361c33d4a68423f5b65dc20310d14755ce5bee929edc0f4e8d32573"
+    },
+    {
+      "path": "lighting-niguliste-400x640.png",
+      "bytes": 126440,
+      "sha256": "31967d2ceeda42387db050ce02f6d0cdec3c660800e5e19d02cf126a1b220431"
+    },
+    {
+      "path": "lighting-niguliste-640x400.png",
+      "bytes": 153266,
+      "sha256": "087468f4e83d5d118d4b0835214c4d56abb6cf7226a2312d165cfc2eabbdc917"
+    },
+    {
+      "path": "lighting-oldTown-400x640.png",
+      "bytes": 136629,
+      "sha256": "9da986797079853b95ea1274e4f7c36ed778fd06129a439f250205591f333cd3"
+    },
+    {
+      "path": "lighting-oldTown-640x400.png",
+      "bytes": 163030,
+      "sha256": "cebd67c79f7269abd984e82d413ace4230f96f0962fece0433df660b469fe265"
+    },
+    {
+      "path": "lighting-saaremaa-400x640.png",
+      "bytes": 109889,
+      "sha256": "b224d4a60c29adf39b1923cfbd63f3bfdd29937684ab9c3d69c5eeefb149e2f7"
+    },
+    {
+      "path": "lighting-saaremaa-640x400.png",
+      "bytes": 125477,
+      "sha256": "a0e6b10488b31ddae7ccd7cd58136bceb3d8de1e9c728c3c5e0f6af348794558"
+    },
+    {
+      "path": "lighting-setomaa-400x640.png",
+      "bytes": 111465,
+      "sha256": "9bd899526c73301a5e576a9bf12e31067f21c6d1e64418e8c3d70950112319b0"
+    },
+    {
+      "path": "lighting-setomaa-640x400.png",
+      "bytes": 138424,
+      "sha256": "860068da08def80dc19e9ae81a6940bdc8396fda1b34349fe57641aec33b053b"
+    },
+    {
+      "path": "lighting-songDance-400x640.png",
+      "bytes": 152656,
+      "sha256": "34cd27e013155823707cb316d938b690dbdc79e9566b8bd4f16263bb3ac6fbde"
+    },
+    {
+      "path": "lighting-songDance-640x400.png",
+      "bytes": 176756,
+      "sha256": "ac2509eb647635ec56c187a444a395aa1003167f66284cdb84058dcc0c1b3a50"
+    },
+    {
+      "path": "lighting-tvTower-400x640.png",
+      "bytes": 103798,
+      "sha256": "67cb6692b77eb7c54bef7f717f6434b620b0b35d3208f51f5a59cf399decbb3d"
+    },
+    {
+      "path": "lighting-tvTower-640x400.png",
+      "bytes": 119632,
+      "sha256": "f1d417bf094c2df99063f2f263ef336066704dddfb3cdcec4789d4e78768c4a1"
+    },
+    {
+      "path": "montage-320x400.png",
+      "bytes": 121863,
+      "sha256": "5cbdad8c38fa5406ab8c8a02c394408531793b7cdbab1e52e926b3010535f55f"
+    },
+    {
+      "path": "montage-400x640.png",
+      "bytes": 174892,
+      "sha256": "1f15a36cb02ec21131fe9dc6f9db43e37c7ed9faea98e9882bf1a2034345cc95"
+    },
+    {
+      "path": "montage-640x400.png",
+      "bytes": 219635,
+      "sha256": "c52307c2ab53dde9eb211ca4e8ccb99271ac6ba94b2f7d0fc455287f2fd2c832"
+    },
+    {
+      "path": "niguliste-320x400.png",
+      "bytes": 64690,
+      "sha256": "74d77016e3235c47e50fa427d784e764507370b97aa3146af2942f7c5187e23d"
+    },
+    {
+      "path": "niguliste-400x640.png",
+      "bytes": 92191,
+      "sha256": "f95af93f355faa53ebb0f833959db960bbd59637c7dd01a08e9eec56a29523be"
+    },
+    {
+      "path": "niguliste-640x400.png",
+      "bytes": 104153,
+      "sha256": "4d7a3a73b0799a0f2ec12c9affb819df14afc85285838df3e459dc26a97d35cb"
+    },
+    {
+      "path": "oldTown-320x400.png",
+      "bytes": 66475,
+      "sha256": "4f0cb4a4590ea29bdd3f7bd08734f6f01facd110a5b9ed090d8281a1d8e4bf60"
+    },
+    {
+      "path": "oldTown-400x640.png",
+      "bytes": 96705,
+      "sha256": "70cad1cc46693286b9bb7ca19d895d4eab02224e96d26bec10922fdd7c36cd60"
+    },
+    {
+      "path": "oldTown-640x400.png",
+      "bytes": 107936,
+      "sha256": "8c73ea66bccb075f7219c07777bb6705f7eac3cd90f183d2ef834763194aef8c"
+    },
+    {
+      "path": "poster-kihnu-1280x800.png",
+      "bytes": 106236,
+      "sha256": "c060e409c3048b5aecd60cf71833720190c87b1166afb2bb5b4c2404b2e04be7"
+    },
+    {
+      "path": "poster-kihnu-800x1280.png",
+      "bytes": 99545,
+      "sha256": "2e4dafb0c601c0f3761f5ce3fa8203e3c04031af710a81bf72b5839b842ec96d"
+    },
+    {
+      "path": "poster-kihnu-earlyEvening-1280x800.png",
+      "bytes": 71016,
+      "sha256": "621230d9e2c2a29075bca72ef7997ebcf3de99e41accf717e0954382ba379b5c"
+    },
+    {
+      "path": "poster-kihnu-earlyEvening-800x1280.png",
+      "bytes": 64170,
+      "sha256": "165e73e0c32355fed01dd2366ad08744a64fa9008b85a28f9fbea5c40d09850c"
+    },
+    {
+      "path": "poster-kihnu-lateEvening-1280x800.png",
+      "bytes": 69541,
+      "sha256": "c35594740767523567ec8b248b6dec47f9740358529639164c2f9d5ce46a42f8"
+    },
+    {
+      "path": "poster-kihnu-lateEvening-800x1280.png",
+      "bytes": 62719,
+      "sha256": "0d2d7ef26b15d5b44a9200606dab692ac0b11da9ec78c08e80236f851f6232ae"
+    },
+    {
+      "path": "poster-kihnu-sunset-1280x800.png",
+      "bytes": 114947,
+      "sha256": "99fa5abc33bc911008fc3df6c6f95f60679f085172ae3bc85e8575ca440c57b8"
+    },
+    {
+      "path": "poster-kihnu-sunset-800x1280.png",
+      "bytes": 104099,
+      "sha256": "cfe6c9c00158706137d4fb1cdab19bcdd341f1b1c9b1f3b9dcc4f34888ce5c04"
+    },
+    {
+      "path": "poster-montage-1280x800.png",
+      "bytes": 114107,
+      "sha256": "1f99781a51e93acd2778c5159b2ee173691c162e7008b2b3ceb9261f9ffe36f4"
+    },
+    {
+      "path": "poster-montage-800x1280.png",
+      "bytes": 94173,
+      "sha256": "25b819d2cf797cd6a94534adf9c5b59e2f4acc171de81c73a5a49326587516c2"
+    },
+    {
+      "path": "poster-montage-earlyEvening-1280x800.png",
+      "bytes": 94723,
+      "sha256": "580014313036305f89c39ccf8dac779c84b15946feca4310321e07305f6e742c"
+    },
+    {
+      "path": "poster-montage-earlyEvening-800x1280.png",
+      "bytes": 84556,
+      "sha256": "a4b2c17e8c9bb0d0cb70d21e8577a5e0acf36e0ddbc141338919638fbbfd46a3"
+    },
+    {
+      "path": "poster-montage-lateEvening-1280x800.png",
+      "bytes": 94694,
+      "sha256": "a4c6c2a57c901ad832a0408d6a69404670d260cc7e86b6c66ebe217345828e0c"
+    },
+    {
+      "path": "poster-montage-lateEvening-800x1280.png",
+      "bytes": 83161,
+      "sha256": "f72eaa116452e977ce34e1583bac3c3da12c7cf39277e86801b703ea806c9933"
+    },
+    {
+      "path": "poster-montage-sunset-1280x800.png",
+      "bytes": 119667,
+      "sha256": "8a6481b72badacf40b959079c235fea51fee5877a8e7ecdb75d9dfcaa9cbd0b4"
+    },
+    {
+      "path": "poster-montage-sunset-800x1280.png",
+      "bytes": 97303,
+      "sha256": "ad97c2609c0e02660228559455e9539480be3b7a62714e1367d880c4589e87de"
+    },
+    {
+      "path": "poster-niguliste-1280x800.png",
+      "bytes": 102542,
+      "sha256": "347d33b0ca115e9e92fc29d49bc449eaf56804ac98697b303cb26da4ea196649"
+    },
+    {
+      "path": "poster-niguliste-800x1280.png",
+      "bytes": 90011,
+      "sha256": "9e2570549047cff6252c9af279a81b4240e98535b88c3cbdacdecbfcf1efe1cd"
+    },
+    {
+      "path": "poster-niguliste-earlyEvening-1280x800.png",
+      "bytes": 87162,
+      "sha256": "e00977bd01ecfd99abc543c9f37b75c973d507a460b23283ab5cbfee29ec223f"
+    },
+    {
+      "path": "poster-niguliste-earlyEvening-800x1280.png",
+      "bytes": 68645,
+      "sha256": "d934e8e3a61a5b2d86016143207a6bc990f7700352b1b4bb6618a9a584e25386"
+    },
+    {
+      "path": "poster-niguliste-lateEvening-1280x800.png",
+      "bytes": 88051,
+      "sha256": "4113d16b782d7b2f7d9654dcd94bbf7a5aa41a6992fda2a138fa917a2bc26bd6"
+    },
+    {
+      "path": "poster-niguliste-lateEvening-800x1280.png",
+      "bytes": 68937,
+      "sha256": "d55435767465848ac56740a3a21bdccf1318f45de8e940b2af39e7a4bf660089"
+    },
+    {
+      "path": "poster-niguliste-sunset-1280x800.png",
+      "bytes": 131638,
+      "sha256": "f0bffed79bec480881ebfc4c6681d17ed225f61b3983f5f8b807d0d4d651625e"
+    },
+    {
+      "path": "poster-niguliste-sunset-800x1280.png",
+      "bytes": 113848,
+      "sha256": "852b28f39676d9c61738a3428697150102e2b7d9473787794673a52e35d4665d"
+    },
+    {
+      "path": "poster-oldTown-1280x800.png",
+      "bytes": 108750,
+      "sha256": "d375084fa78c4ecdca50b6211ca2069b8e7b8cd08342108887b9ad9f8c00df82"
+    },
+    {
+      "path": "poster-oldTown-800x1280.png",
+      "bytes": 95626,
+      "sha256": "556f0c94ae836d90fc07107e7ab9f160c71b5d545c65ce66e6b7a4aa40be2330"
+    },
+    {
+      "path": "poster-oldTown-earlyEvening-1280x800.png",
+      "bytes": 92092,
+      "sha256": "ecc3986d760010342be46954bbb76cf39bfa9c303fa0805a4cda16421aae41a2"
+    },
+    {
+      "path": "poster-oldTown-earlyEvening-800x1280.png",
+      "bytes": 73453,
+      "sha256": "cd244ff2b8b6f59fa63166aed03a934fe45de5f4f6dd9b05251b77e40f0f4b29"
+    },
+    {
+      "path": "poster-oldTown-lateEvening-1280x800.png",
+      "bytes": 92451,
+      "sha256": "ce71f026be8462a7ea77266fa1c5caebf2df5d7dce02cb9ea5fd070cf4c85ab6"
+    },
+    {
+      "path": "poster-oldTown-lateEvening-800x1280.png",
+      "bytes": 72975,
+      "sha256": "7483d6868f24bac11877e9d6542c02b122804b6dabe7b00a8e7eb2817c6fde2d"
+    },
+    {
+      "path": "poster-oldTown-sunset-1280x800.png",
+      "bytes": 136031,
+      "sha256": "14bcfaa0aaa23b58178233d3484cacc094db2b01fe66b6b89a0982e52cad0af9"
+    },
+    {
+      "path": "poster-oldTown-sunset-800x1280.png",
+      "bytes": 116718,
+      "sha256": "395140e4904a08d91389277ae9cf38abf0c867863d7dafa1775d795d05a3548f"
+    },
+    {
+      "path": "poster-saaremaa-1280x800.png",
+      "bytes": 99511,
+      "sha256": "87928c07a7fe172e892376dc94fe8f21d20a250abf86e8c0d76d4886399ff656"
+    },
+    {
+      "path": "poster-saaremaa-800x1280.png",
+      "bytes": 90728,
+      "sha256": "93b273353aca3e8a118674419401bda5dadb349e5308349492998de57661e2cc"
+    },
+    {
+      "path": "poster-saaremaa-earlyEvening-1280x800.png",
+      "bytes": 61485,
+      "sha256": "01f55a84e70c4db882c0d79b696608b3b6e1b6be4baace5f08ad7622e7f2e522"
+    },
+    {
+      "path": "poster-saaremaa-earlyEvening-800x1280.png",
+      "bytes": 54075,
+      "sha256": "798cb4d16c6b59ec559b91c37cc0a522317aee99a913ba3bb16591d8284d9af5"
+    },
+    {
+      "path": "poster-saaremaa-lateEvening-1280x800.png",
+      "bytes": 60976,
+      "sha256": "96da063cde9f2ce0387f8d532d0a5e31e7c0feb79bb479bf60916e6d5cd64ce9"
+    },
+    {
+      "path": "poster-saaremaa-lateEvening-800x1280.png",
+      "bytes": 53610,
+      "sha256": "d3967b7147bbf62909847f61ffbdf705337b42740a41b9fe532e9b6af9a0ba90"
+    },
+    {
+      "path": "poster-saaremaa-sunset-1280x800.png",
+      "bytes": 108084,
+      "sha256": "d6f0fdc366af7152f29f8ebb7263071472682035f0dbee3705452031ca2eda19"
+    },
+    {
+      "path": "poster-saaremaa-sunset-800x1280.png",
+      "bytes": 97690,
+      "sha256": "419b8756a004d6f934d81ea1e5c537d22abc9afe4fe82a1b9f2b86e17148b329"
+    },
+    {
+      "path": "poster-setomaa-1280x800.png",
+      "bytes": 107697,
+      "sha256": "e13e6a04e0b712c528945a3e96cefd583c68d9f2844bd6c971c600ee5ff2e022"
+    },
+    {
+      "path": "poster-setomaa-800x1280.png",
+      "bytes": 92897,
+      "sha256": "f306b138b9aad89e2162575cc38e11ec8365f454163b29436522daee21a4a840"
+    },
+    {
+      "path": "poster-setomaa-earlyEvening-1280x800.png",
+      "bytes": 73836,
+      "sha256": "0f55cc70cc7c680c33d6c4aeba2eab2b1421c936ae7efe89b19efd8f04b5cad7"
+    },
+    {
+      "path": "poster-setomaa-earlyEvening-800x1280.png",
+      "bytes": 57811,
+      "sha256": "ae310f2f92a83bbd8e1683b85ec3be7e5af688ea47f04fb88827a17382756eab"
+    },
+    {
+      "path": "poster-setomaa-lateEvening-1280x800.png",
+      "bytes": 72687,
+      "sha256": "4b0d767d0a160b3df49d6607c9ce38e84bb2e04d27469cd1db64bd84a2cb3afc"
+    },
+    {
+      "path": "poster-setomaa-lateEvening-800x1280.png",
+      "bytes": 57178,
+      "sha256": "5d44d39d944aa57e78550da1ad1082da4114cdb6bab25e348310c8abf0f179f6"
+    },
+    {
+      "path": "poster-setomaa-sunset-1280x800.png",
+      "bytes": 120058,
+      "sha256": "e468d2581585412e6d2b00c58f53e39eb64dc6bd53195f30119060451be078be"
+    },
+    {
+      "path": "poster-setomaa-sunset-800x1280.png",
+      "bytes": 99457,
+      "sha256": "8e05ba18e45a1a0bce905737ab6f127311799bb1b13e8a1306ca9c0e628b2234"
+    },
+    {
+      "path": "poster-songDance-1280x800.png",
+      "bytes": 130134,
+      "sha256": "87305c72b75da38b228d1e335e762672aa81dcbf4fc5c7cd9f40a57ca27fbd5a"
+    },
+    {
+      "path": "poster-songDance-800x1280.png",
+      "bytes": 121050,
+      "sha256": "ef3eada7038584fbf6012fb201e6fe4ba9ab5e8416220b259b1cc6bb9acd97ed"
+    },
+    {
+      "path": "poster-songDance-earlyEvening-1280x800.png",
+      "bytes": 89008,
+      "sha256": "b46af9bcb431d4033d27148115cd82da6a93b65fcf6ba0facea374f97eb19d3a"
+    },
+    {
+      "path": "poster-songDance-earlyEvening-800x1280.png",
+      "bytes": 79545,
+      "sha256": "39941c8947022e7a2d662b791210465fbe5ebccf05b016db8a8db28bcce27fb8"
+    },
+    {
+      "path": "poster-songDance-lateEvening-1280x800.png",
+      "bytes": 86638,
+      "sha256": "401f474abdce8ae3d4bddf353364a89ac707345624f7a8f1c7032decdf2e4e0a"
+    },
+    {
+      "path": "poster-songDance-lateEvening-800x1280.png",
+      "bytes": 78052,
+      "sha256": "c370b073b68ff2b4bc8f1887483d4ed68d0c73fffadea40a310d2e29f9f53662"
+    },
+    {
+      "path": "poster-songDance-sunset-1280x800.png",
+      "bytes": 133806,
+      "sha256": "29075a3eedfb2e2c4a920eaf6443cebd0b9b2be295916919ea8b0568ce1179b9"
+    },
+    {
+      "path": "poster-songDance-sunset-800x1280.png",
+      "bytes": 121447,
+      "sha256": "75a13d9060cd1254c9a461875f64d24619adbbacd856e31563e0a7a7c7237d4d"
+    },
+    {
+      "path": "poster-tvTower-1280x800.png",
+      "bytes": 99572,
+      "sha256": "1e746e62f51166e512da7ae49baccda439062b00b3ed38585b0abf5969965bb4"
+    },
+    {
+      "path": "poster-tvTower-800x1280.png",
+      "bytes": 87358,
+      "sha256": "8197b933a72805fb782a078e2b9b55e2bad8771f5b705ce04e2edeb415bdbe4c"
+    },
+    {
+      "path": "poster-tvTower-earlyEvening-1280x800.png",
+      "bytes": 60853,
+      "sha256": "0389a9c803eb35bd970f6de9c35a2bb2bdbb1404dc777781152055597e40e816"
+    },
+    {
+      "path": "poster-tvTower-earlyEvening-800x1280.png",
+      "bytes": 51208,
+      "sha256": "ea247fc85b24aded00e1a85a4cfaa1e26302462a91e2517905b052ccff97e429"
+    },
+    {
+      "path": "poster-tvTower-lateEvening-1280x800.png",
+      "bytes": 60153,
+      "sha256": "3703b07f439206b68bf21f892fa9516fd511082929be58117d4dea2f345dd743"
+    },
+    {
+      "path": "poster-tvTower-lateEvening-800x1280.png",
+      "bytes": 50754,
+      "sha256": "f23105526c0ac1b2f052cf23e278304c161c240d3bc94fd2159ef8b000caa84d"
+    },
+    {
+      "path": "poster-tvTower-sunset-1280x800.png",
+      "bytes": 108433,
+      "sha256": "5943238219c7e4870ef079a797f3322aaad9f1fc14cbcc9431ac01382582c53a"
+    },
+    {
+      "path": "poster-tvTower-sunset-800x1280.png",
+      "bytes": 96032,
+      "sha256": "440859b4aca040ce783bc3015e9d94fe061bf43ea8919dc39550bb9386db77bc"
+    },
+    {
+      "path": "saaremaa-320x400.png",
+      "bytes": 84496,
+      "sha256": "598811ccba9498d3fcfebb5e6d2eac30312e9cdecce486ad449c3fa6b44855a5"
+    },
+    {
+      "path": "saaremaa-400x640.png",
+      "bytes": 120133,
+      "sha256": "93ae52ae431d954881ca27fbcd87cdbeb37abf767ee5bd70fe7bd518bde0302b"
+    },
+    {
+      "path": "saaremaa-640x400.png",
+      "bytes": 153198,
+      "sha256": "baa2e1f11806a0c19df0d0bc819c79b294c1eace75648dbe1d0b157f69d7030f"
+    },
+    {
+      "path": "saaremaa-ferry-review.gif",
+      "bytes": 1099843,
+      "sha256": "ac3865760b03f3f4c102b45b8fbf705d6017e61416fd2d249dfeaf6fd936852d"
+    },
+    {
+      "path": "setomaa-320x400.png",
+      "bytes": 67033,
+      "sha256": "b309ed221b2a149edccc70f066ec15b40998212446ffe81815753f5728bbe743"
+    },
+    {
+      "path": "setomaa-400x640.png",
+      "bytes": 91861,
+      "sha256": "4d37c91741b333b8f2d6e6105a186ff2fde5ed5b4b50745ae9dbe8d3d2edf0b3"
+    },
+    {
+      "path": "setomaa-640x400.png",
+      "bytes": 102664,
+      "sha256": "3bf6d7f75143eb06e84a457872371105103b055e4e4a2f0c6368f1845242acf5"
+    },
+    {
+      "path": "songDance-320x400.png",
+      "bytes": 91844,
+      "sha256": "07f9aeac6c59589781b957dd5f918f7911dacdf71ea56302f78100492e312737"
+    },
+    {
+      "path": "songDance-400x640.png",
+      "bytes": 134047,
+      "sha256": "7d9a2e1e096fcb4b95d7bc18c38ab706788a03de4766f6515d73748276903801"
+    },
+    {
+      "path": "songDance-640x400.png",
+      "bytes": 142630,
+      "sha256": "2179cb890004a1d96886ad017fc15e906e33a129bcb995a0397b2fcfdea0b401"
+    },
+    {
+      "path": "tvTower-320x400.png",
+      "bytes": 57947,
+      "sha256": "e4b285faeab981f4193d511594412b81b063b974cfe679da46ab64b03d336111"
+    },
+    {
+      "path": "tvTower-400x640.png",
+      "bytes": 86185,
+      "sha256": "b23db8bb4e7fd651f6a03b0aa851fa0ed164c29794b56f502700aa651854436b"
+    },
+    {
+      "path": "tvTower-640x400.png",
+      "bytes": 95427,
+      "sha256": "263e0abfe661ebf8e41d9fef4e582423085d7bddf62e1a0cd3c8fc349f8632e3"
+    }
+  ]
+}

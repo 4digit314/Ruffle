@@ -1,0 +1,1626 @@
+{
+  "workItem": "RUFFLE-ME-M8-08",
+  "contractVersion": 1,
+  "artApproval": "owner-approved revised detailed artwork and four lighting options, 16 December 2026; original v1 approval retained separately",
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal",
+      "sheet": "nyhavn-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5001,
+        "host": 23494,
+        "overlay": 22466
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal",
+      "sheet": "nyhavn-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5001,
+        "host": 23494,
+        "overlay": 22466
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.nyhavn-canal",
+      "sheet": "nyhavn-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5001,
+        "host": 23494,
+        "overlay": 22466
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower",
+      "sheet": "roundTower-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5002,
+        "host": 23493,
+        "overlay": 22465
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower",
+      "sheet": "roundTower-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5002,
+        "host": 23493,
+        "overlay": 22465
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.round-tower",
+      "sheet": "roundTower-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5002,
+        "host": 23493,
+        "overlay": 22465
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival",
+      "sheet": "amalienborg-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5003,
+        "host": 23492,
+        "overlay": 22464
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival",
+      "sheet": "amalienborg-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5003,
+        "host": 23492,
+        "overlay": 22464
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.amalienborg-arrival",
+      "sheet": "amalienborg-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5003,
+        "host": 23492,
+        "overlay": 22464
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse",
+      "sheet": "coast-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5004,
+        "host": 23491,
+        "overlay": 22471
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse",
+      "sheet": "coast-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5004,
+        "host": 23491,
+        "overlay": 22471
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.coast-lighthouse",
+      "sheet": "coast-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5004,
+        "host": 23491,
+        "overlay": 22471
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling",
+      "sheet": "cycling-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5005,
+        "host": 23490,
+        "overlay": 22470
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling",
+      "sheet": "cycling-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5005,
+        "host": 23490,
+        "overlay": 22470
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.town-cycling",
+      "sheet": "cycling-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5005,
+        "host": 23490,
+        "overlay": 22470
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square",
+      "sheet": "midsummer-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5006,
+        "host": 23489,
+        "overlay": 22469
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square",
+      "sheet": "midsummer-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5006,
+        "host": 23489,
+        "overlay": 22469
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.midsummer-square",
+      "sheet": "midsummer-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5006,
+        "host": 23489,
+        "overlay": 22469
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5007,
+        "host": 23488,
+        "overlay": 22468
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5007,
+        "host": 23488,
+        "overlay": 22468
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.denmark.v1.travel-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 5007,
+        "host": 23488,
+        "overlay": 22468
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150232,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ],
+  "lightingRecords": [
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "nyhavn",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "roundTower",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "amalienborg",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "coast",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "cycling",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "midsummer",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "daylight",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 150160
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "sunset",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 189024
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "earlyEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 188016
+    },
+    {
+      "preset": "montage",
+      "timeOfDay": "lateEvening",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "ownedPictures": 8,
+      "approximatePictureCommandBytes": 190272
+    }
+  ],
+  "lightingOptions": [
+    "daylight",
+    "sunset",
+    "earlyEvening",
+    "lateEvening"
+  ]
+}

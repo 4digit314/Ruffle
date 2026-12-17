@@ -1,0 +1,12 @@
+{
+  "defaultProfilerRun": "20261216-025850",
+  "disabledProfilerRun": "20261216-032652",
+  "changedSourceFiles": [
+    "android/app/gradle.lockfile",
+    "test/host_rig_test.dart",
+    "tool/report_m8_winter.py",
+    "tool/run_m8_winter.py"
+  ],
+  "appRuntimeSourceIdentical": true,
+  "note": "APK hashes differ; release ABI lock entries, unit test and host launch/report tools changed. No SDK upgrade."
+}

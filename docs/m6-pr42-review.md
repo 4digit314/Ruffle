@@ -50,16 +50,13 @@ No deferred driver, device/load acceptance test, CI workflow, build or
 installation was run. Existing APK/runtime evidence remains separately
 attributed; these changes affect host harnesses and documentation only.
 
-## Remaining integration finding
+## Integration finding — resolved in the follow-up
 
-**PR #42 is not merge-ready:** main 7d7ac3d includes newer theme integration and
-GitHub reports conflicts in MainActivity.kt, media_surface.dart and
-presentation_screen_test.dart. A non-mutating merge-tree inspection confirms
-competing M6/M8 default-background/rendering changes as well as native/test
-integration. No merge/rebase or theme change was made: that work stays separate
-from this M6 baseline review. Resolve the theme integration and run applicable
-regressions before a future merge; current branch tests do not establish that
-combined result. Keep the PR draft and unmerged.
+At cfa8010, main 7d7ac3d conflicted in native setup, media defaults/rendering
+and presentation tests. The operator subsequently authorised resolving these
+conflicts while preserving newer theme work. See the [integration record](m6-main-integration.md)
+for resolution and new checks. The review verification above belongs to cfa8010;
+integrated-source checks are separately attributed. PR remains draft/unmerged.
 
 ## Acceptance boundaries
 

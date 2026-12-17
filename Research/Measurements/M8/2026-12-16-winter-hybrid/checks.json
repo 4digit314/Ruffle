@@ -1,0 +1,18 @@
+{
+  "sampledNativeViewsContinuouslyActive": true,
+  "sampledNativeDrawsMonotonicallyAdvance": true,
+  "allRefreshSamples60Hz": true,
+  "meanNativeDrawHz": 29.888309737737845,
+  "medianIntervalCpuPercentOneCore": 70.0097473770859,
+  "maxIntervalCpuPercentOneCore": 80.1526717557252,
+  "devicePreferencesRestored": {
+    "rotation": true,
+    "peak_refresh_rate": true,
+    "min_refresh_rate": true
+  },
+  "flutterTimingWindowFrames": 4096,
+  "flutterFrameTimingScope": "Normal Flutter pipeline; native compositor deadlines excluded; p95 uses final bounded window",
+  "largestThermalSampleGapSeconds": 28.371076699986588,
+  "first5MinutesMedianPssMiB": 358.9658203125,
+  "last5MinutesMedianPssMiB": 379.58447265625
+}

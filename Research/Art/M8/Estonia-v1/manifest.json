@@ -1,0 +1,1208 @@
+{
+  "workItem": "RUFFLE-ME-M8-07",
+  "contractVersion": 1,
+  "artApproval": "owner approved 16 December 2026; commit/push/PR explicitly authorised",
+  "publication": "authoring only; production bundling remains #54",
+  "records": [
+    {
+      "key": "ruffle.estonia.v1.old-town-square",
+      "sheet": "oldTown-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4901,
+        "host": 23402,
+        "overlay": 22134
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square",
+      "sheet": "oldTown-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4901,
+        "host": 23402,
+        "overlay": 22134
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.old-town-square",
+      "sheet": "oldTown-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4901,
+        "host": 23402,
+        "overlay": 22134
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste",
+      "sheet": "niguliste-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4902,
+        "host": 23401,
+        "overlay": 22133
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste",
+      "sheet": "niguliste-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4902,
+        "host": 23401,
+        "overlay": 22133
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.niguliste",
+      "sheet": "niguliste-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4902,
+        "host": 23401,
+        "overlay": 22133
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower",
+      "sheet": "tvTower-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4903,
+        "host": 23400,
+        "overlay": 22132
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower",
+      "sheet": "tvTower-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4903,
+        "host": 23400,
+        "overlay": 22132
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.tv-tower",
+      "sheet": "tvTower-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4903,
+        "host": 23400,
+        "overlay": 22132
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast",
+      "sheet": "saaremaa-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4904,
+        "host": 23399,
+        "overlay": 22139
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast",
+      "sheet": "saaremaa-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4904,
+        "host": 23399,
+        "overlay": 22139
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.saaremaa-coast",
+      "sheet": "saaremaa-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4904,
+        "host": 23399,
+        "overlay": 22139
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.83,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "vehicle": {
+          "x": 0.86,
+          "y": 0.82,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community",
+      "sheet": "kihnu-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4905,
+        "host": 23398,
+        "overlay": 22138
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community",
+      "sheet": "kihnu-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4905,
+        "host": 23398,
+        "overlay": 22138
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.kihnu-community",
+      "sheet": "kihnu-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4905,
+        "host": 23398,
+        "overlay": 22138
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration",
+      "sheet": "setomaa-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4906,
+        "host": 23397,
+        "overlay": 22137
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration",
+      "sheet": "setomaa-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4906,
+        "host": 23397,
+        "overlay": 22137
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.seto-celebration",
+      "sheet": "setomaa-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4906,
+        "host": 23397,
+        "overlay": 22137
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance",
+      "sheet": "songDance-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4907,
+        "host": 23396,
+        "overlay": 22136
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance",
+      "sheet": "songDance-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4907,
+        "host": 23396,
+        "overlay": 22136
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.song-dance",
+      "sheet": "songDance-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4907,
+        "host": 23396,
+        "overlay": 22136
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        },
+        "partner": {
+          "x": 0.93,
+          "y": 0.78,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage",
+      "sheet": "montage-640x400.png",
+      "viewport": [
+        640.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4908,
+        "host": 23395,
+        "overlay": 22143
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage",
+      "sheet": "montage-400x640.png",
+      "viewport": [
+        400.0,
+        640.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4908,
+        "host": 23395,
+        "overlay": 22143
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    },
+    {
+      "key": "ruffle.estonia.v1.travel-montage",
+      "sheet": "montage-320x400.png",
+      "viewport": [
+        320.0,
+        400.0
+      ],
+      "roles": {
+        "ambient": 60.0,
+        "intro": 6.0,
+        "celebration": 3.0,
+        "poster": 0.0
+      },
+      "seeds": {
+        "weather": 4908,
+        "host": 23395,
+        "overlay": 22143
+      },
+      "renderer": "flutter",
+      "nativeLayers": 0,
+      "particles": 0,
+      "celebrationAmbientStartSeconds": 30,
+      "ownedPictures": 9,
+      "approximatePictureCommandBytes": 124480,
+      "hostTextures": 21,
+      "hostDecodedBytes": 3053304,
+      "anchors": {
+        "host": {
+          "x": 0.8,
+          "y": 0.78,
+          "space": "viewport"
+        },
+        "ground": {
+          "x": 0.8,
+          "y": 0.86,
+          "space": "viewport"
+        },
+        "sky": {
+          "x": 0.5,
+          "y": 0.2,
+          "space": "viewport"
+        }
+      },
+      "validationErrors": []
+    }
+  ]
+}

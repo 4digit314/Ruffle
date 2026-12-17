@@ -1,0 +1,52 @@
+{
+  "ownerApprovalDate": "2026-12-16",
+  "timezone": "Europe/London",
+  "instruction": "Approve the implemented host likeness/style and winter artwork. Finalize the M8 delivery and close #44 and #45. Keep this separate from M6.",
+  "scope": [
+    "implemented host likeness/style",
+    "winter artwork",
+    "finalize winter/host M8 delivery",
+    "close #44 and #45"
+  ],
+  "animatedDirections": [
+    "01",
+    "02",
+    "04"
+  ],
+  "staticBackup": "03",
+  "runtimeAndHarnessFilesUnchangedFromPassingMeasuredCandidate": true,
+  "approvedReviewAndConceptFilesSha256": {
+    "Research/Art/M8/Host/host-option-01.png": "cad9d235db82831eed289fbe446c86b892ed5317c19e4f6bf7a41bd39fb71316",
+    "Research/Art/M8/Host/host-option-02.png": "da3003bae365af086eeb11b970b7a03bd27eaf3024706b7a47d8871acd407ce2",
+    "Research/Art/M8/Host/host-option-03-static-backup.png": "baae793c16cb78f69a5a6c407c558ac561451b47d176ffc7d2fda2f0d303d54a",
+    "Research/Art/M8/Host/host-option-04.png": "b6941bacc5128d7252eff98df5d138963224681b872c4fff3eaed8bb3e81b4d9",
+    "Research/Art/M8/Host/Rig-review-v1/actions-01.png": "389e939e12d2e2e878bc2d112d37b7c6456a869eba07b32af9c3ce7526b8162e",
+    "Research/Art/M8/Host/Rig-review-v1/actions-02.png": "2ecba4a932d65ad5ffc471ac9f40b24162a8cdff6de460864f0d786034b197d7",
+    "Research/Art/M8/Host/Rig-review-v1/actions-04.png": "21c1f74b999b0a49662c32ac051ba958567bc2b40903ad1dde41980679f556ab",
+    "Research/Art/M8/Host/Rig-review-v1/expressions.png": "531a87fe7e31e92aacaa283b207e8210d03d861f817e915deee1a96d0d16d88d",
+    "Research/Art/M8/Host/Rig-review-v1/motion-review.gif": "af618810e1e6668baf6e255261a58fdc9b2b0a9c0af655a3b4984ddb3470a188",
+    "Research/Art/M8/Host/Rig-review-v1/turnarounds.png": "32b4abe4f0ce02b3c603d9cbc12ccabc5ffafaa9b8a1e2622d758428b8452858",
+    "Research/Art/M8/Host/Rig-review-v1/winter-1280x800.png": "18bb854eb7b3f636455419c53b83b16f494ba3afd7bea5e2d3f7af3a4a6b0a7e",
+    "Research/Art/M8/Host/Rig-review-v1/winter-800x1280.png": "b06687439b26a6bbd04405a09872caf82ba29da1e711b481d376e5084c18822b"
+  },
+  "disclosedLimitationsAccepted": [
+    "simplified face at background scale",
+    "front and three-quarter share substantial geometry"
+  ],
+  "originalPortraitsBundledOrPublished": false,
+  "m6Scope": "excluded",
+  "remainingMilestoneGates": [
+    43,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+  ]
+}

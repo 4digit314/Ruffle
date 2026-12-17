@@ -1,0 +1,17 @@
+# Compose frame-rate diagnostic lead
+
+16 December 2026, #57. Investigated independently while the cached-drawing trial ran; **not applied to that partial candidate**. The next fresh candidate applies the app-local workaround described below.
+
+The raw local device log repeatedly reports `setRequestedFrameRate(NaN)` from Compose's API-35 drawing path. The pinned Compose UI is 1.9.0 (BOM 2025.08.01). An [AndroidX fix dated 16 April 2026](https://android.googlesource.com/platform/frameworks/support/+/59e21467962fe232cad57ca257cd1715b86ba9b4) describes matching repeated requests/logging: NaN equality prevents the old path from recognizing an unchanged request. It adds checks against previously committed values. This establishes a relevant upstream bug, **not its contribution to Ruffle's retained memory or CPU**.
+
+Read-only inspection of the pinned AAR confirms `ComposeUiFlags.isAdaptiveRefreshRateEnabled` exists and is captured during `AndroidComposeView` construction before the API-35 request path. `WinterEffects` now disables that optional app-local heuristic before creating Compose content. Compose is used only for the bounded snow layer; no preferred-frame-rate modifiers are used. A verified dependency update containing the upstream fix is another future option; no version change has been made. Global system logging levels are unchanged.
+
+This experimental flag is process-wide within Ruffle. Revisit the workaround when upgrading Compose or introducing other Compose UI; it is not an operating-system setting. The new candidate's startup/warm-up has zero matching NaN-request lines, versus 114,900 across the completed failed control's launch/playback and 30,824 across the cached-drawing partial. These are aggregate log counts, not a byte-allocation measurement or an equal-duration CPU comparison.
+
+The cached-drawing-only trial was intentionally stopped at last valid sample 390.320 seconds; [partial summary](cached-drawing-partial-summary.json) and [trace](cached-drawing-partial.csv) are preserved, not accepted as a 30-minute result. The host launcher was stopped, its runner force-stopped only the M8 package and restored all saved preferences, then only the isolated synthetic test app state was cleared. This avoids the earlier HOME/relaunch interruption race. Locked Android compilation/JUnit passed with `-Ptarget-platform=android-arm64`; an initial command without that target requested unpinned debug ABIs and failed without changing locks. No dependency update was used.
+
+The workaround changes the workload and requires fresh functional checks and a separate full sustained run. Keep prior candidate/source hashes unchanged. The 60 Hz device mode and 30-step effects are separate from these optional refresh-rate hints. Raw logs and inspected binaries remain ignored; no device identifier or class dump is published here. A successful disappearance of the repeated request logs is evidence that the path is bypassed, not by itself memory acceptance.
+
+## Completed verification
+
+The full candidate ran 1800.489 seconds at 60 Hz with zero matching NaN-request lines across the whole launch. It passed both unchanged memory screens; separate standard-composition functional smoke and locked Android unit tests passed. See [full results](../2026-12-16-winter-hybrid-compose-workaround/README.md). The combined candidate and differing heap cycles do not isolate this workaround's individual CPU/memory effect.
