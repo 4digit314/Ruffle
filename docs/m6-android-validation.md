@@ -878,3 +878,17 @@ Created fresh synthetic **M12-reduced-motion** from the synthetic T3 configurati
 The app is left on the stopped M12 event's Results with one acknowledged draw and two prizes remaining. Completed T3 and its 2 → 10 → 8 results are unchanged. This is host-operated ordinary-release device evidence with sampled stillness, not a continuous frame audit or imported GIF/video test. No app defect, code change, rebuild, reinstall or data reset was needed; existing artifact analysis/test/build results remain applicable. Raw screenshots/comparison JSON stay local ignored artifacts.
 
 **M04–M07 and M10–M12 are now passed.** Checklist and board updated; #22 remains In progress for the other uncompleted acceptance items. AC12/AC13 and overall M6 remain open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.
+
+
+## WP22 M08 denied-DND/manual-preparation acceptance — 17 December 2026
+
+Ordinary installed source **0e2f771**, 0.1.0+1, SHA-256 `f5f62335a336934519d469fb4f03568bdd0d05136852994abb67c6b0d0ccd0e9`, Galaxy Tab S10+ / Android 16.
+
+- **Access ungranted:** Samsung's actual **Do not disturb permission** list shows **ruffle OFF** before and after the rehearsal. No access toggle was touched. The older secure package-list entry was unset, so it was not treated as actual grant proof. The app-detail Settings intent is unsupported on this firmware; the permission list supplied the evidence.
+- **Clear limitation, usable Play:** the real preflight says to set Do Not Disturb manually if needed and that Ruffle does not change system sound volume or DND. Resume stays enabled with no permission request. Resumed the stopped synthetic **M12-reduced-motion** run, then Spin produced readable ticket **9** as draw **2 of 3**, one prize remaining.
+- **DND unchanged:** global `zen_mode` reads **0/off** at baseline, preflight, running, after the draw, after Stop and final return. No grant/revoke, DND-mode, notification-rule or system-volume mutation was performed.
+- **Results preserved:** Stop → confirmation retains draw 1 **ticket 3 acknowledged** and draw 2 **ticket 9 awaiting acknowledgement**, exactly once each. The app is left on these stopped Results with one prize remaining. Completed T3 and order **2 → 10 → 8** are unchanged.
+
+This passes the **already-ungranted permission/manual-preparation path**. It does not claim rejection of a new grant dialog or a new app-owned-DND-rule failure/recovery probe; earlier isolated native evidence remains separately attributed. Device screenshots remain ignored local artifacts; unrelated Settings permission rows are not published. No app defect, code change, rebuild, reinstall or data reset was needed; prior artifact checks remain applicable.
+
+**M04–M08 and M10–M12 are now passed.** Checklist and board updated; #22 remains In progress for the other uncompleted acceptance items. Overall issue/milestone acceptance is not closed by this batch. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run without a disposable destination.

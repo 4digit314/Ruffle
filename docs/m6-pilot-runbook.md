@@ -36,7 +36,10 @@ limits and ordinary WARM relaunch are recorded in the validation evidence;
 M12 also passes on a fresh event with Reduced motion saved before first Play:
 the default Winter glow stays still in sampled running/control states, and
 draw, winner, Pause/Resume, acknowledgement, Controls and Stop remain usable.
-Other checklist and pilot acceptance gates remain open.
+M08 also passes the already-ungranted DND path: Android Settings confirms
+Ruffle access off, preflight explains manual preparation, Resume/Spin remain
+usable and system DND stays off through Stop. Other checklist and pilot
+acceptance gates remain open.
 
 Home and events without assigned media show **Winter glow** automatically.
 For an existing background selection, unlock Admin and choose Winter glow in
