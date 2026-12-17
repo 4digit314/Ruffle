@@ -734,3 +734,29 @@ part of the attended rehearsal; Home alone is not claimed as that evidence.
 The ordinary app is left open on Home. System settings and research packages
 were untouched. Raw screenshots/logs and deployment checks are local ignored
 artifacts. #22 remains In progress for the attended checks and residual gates.
+
+
+## WP22 operator restart acceptance and resumed rehearsal — 17 December 2026
+
+The operator confirmed: **“App restarts fine now and saved events/results are
+visible.”** The restart defect retest and visibility of existing records pass
+on source `f528304`; this does not assert a pending winner survived the remaining
+secure-lock/split-screen/Bluetooth checks. The installed base-APK SHA-256 was
+read back again and matches `deed3859bb5c438fa9b07e6b847790caaaccfadf7eb176aa6e6645ae96743474`.
+No code change, reinstall or test rerun is needed for this evidence update.
+
+Read-only rehearsal baseline: font scale 1.0, automatic rotation enabled, user
+rotation 0, DND 0/off, brightness 28 with automatic brightness enabled and screen
+timeout 600,000 ms. No settings or app data were changed. Attended instructions
+cover one unacknowledged reference winner across secure lock/unlock,
+split-screen/resize/rotation, physical Bluetooth disconnect and Home/Back Cancel;
+then Stop/restoration and ordered completion/reopen. The original #22 checklist
+retains remaining theme, denied-DND and reduced-motion observations. #21's earlier
+accepted evidence is attributed separately, not relabelled as a new #22 run.
+
+GitHub #22 is updated with the operator confirmation, current artifact and M13
+**Not run: no disposable destination device**. Its board status remains In
+progress for the attended evidence. Signing, decoder-budget review and further
+worst-case automated checks remain deferred. TalkBack is removed from
+requirements; parallel animation research is separate. AC12/AC13, #22, #23 and
+M6 remain open. No new passing manual result is inferred while awaiting rehearsal.
