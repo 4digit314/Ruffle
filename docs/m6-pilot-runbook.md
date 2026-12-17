@@ -31,8 +31,9 @@ lighting keys and native rendering are preserved.
 PR #42 runtime `0caf3b8` is installed as an in-place update for manual testing.
 Its [deployment record](m6-main-integration.md#galaxy-deployment-for-manual-testing)
 and [manifest](m6-manual-test-manifest.md#current-installed-manual-test-build)
-record the checksum, preserved events/completed results and remaining partial-result
-comparison. The tablet is on Play; prior M6 acceptance below retains its original
+record the checksum and preserved events/completed results. The exact M01-M02
+partial-result comparison also passes: ticket 109 acknowledged, 1/3 draws and two
+prizes remaining. The tablet is on M01-M02 Results; prior M6 acceptance retains its original
 build attribution. Newer Home uses snowy evening and unassigned events use still;
 explicit legacy Winter glow references remain valid. All four deferrals remain.
 

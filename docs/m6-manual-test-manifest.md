@@ -51,7 +51,8 @@ The operator-authorised PR #42 update is now installed from runtime source
 The provisional package and debug certificate above are unchanged. Existing
 events are visible and completed T3 results retain their acknowledged winner
 order. See the [deployment record](m6-main-integration.md#galaxy-deployment-for-manual-testing)
-for preservation checks and remaining manual verification. The table above
+for preservation checks. The [saved partial-result comparison](m6-main-integration.md#saved-partial-result-verification-after-update)
+also passes: M01-M02 retains ticket 109 acknowledged, 1/3 draws and two prizes remaining. The table above
 retains the original M6 acceptance baseline; it is no longer the installed APK.
 This remains a manual-test candidate, with all four deferrals unchanged.
 

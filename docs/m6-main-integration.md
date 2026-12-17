@@ -90,3 +90,21 @@ M01-M12 evidence keeps its original runtime attribution; this launch/data smoke
 check is not a full combined-build acceptance or final signed update rehearsal.
 Signing, M13, decoder-budget review and further worst-case automated checks
 remain deferred. #22/#23 remain open/Blocked and PR #42 stays draft/unmerged.
+
+## Saved partial-result verification after update
+
+17 December 2026: with the operator completing normal Admin authentication,
+opened Events → M01-M02 → Details → Results on the installed `0caf3b8` runtime.
+The installed APK checksum still matches the deployment manifest. Details retain
+Guests 2/10, locked configuration, tickets 101–110 and Draws 1/3. Results shows
+**Draw 1: ticket 109**, **Acknowledged**, **Draws: 1 of 3** and
+**Prizes remaining: 2**, matching the captured pre-update Results screen.
+No second draw is present. The previously pending exact partial-result comparison
+therefore **passes**. Left the tablet on M01-M02 Results.
+
+This was read-only navigation: no presentation Resume, Spin, Acknowledge, Stop,
+event edit, reinstall, data clear or database export. No new build was needed.
+The original M01-M12 evidence retains its build attribution; this supplies the
+combined-build saved-result comparison only. #22 remains open/Blocked because
+signing, M13, decoder-budget review and further worst-case automated checks
+remain deferred (signing tracked under #23).
