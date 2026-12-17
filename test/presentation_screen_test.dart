@@ -10,6 +10,7 @@ import 'package:ruffle/features/raffle/presentation/presentation_screen.dart';
 import 'package:ruffle/security/admin_session.dart';
 
 import 'guest_recovery_ui_test.dart' as fixtures;
+import 'presentation_coordinator_test.dart' as platform_fixture;
 
 void main() {
   for (final size in [
@@ -41,6 +42,7 @@ void main() {
               keys: fixtures.Keys(),
               session: admin,
               space: fixtures.Space(),
+              platform: platform_fixture.WindowDevice(),
             );
             final date = DateTime.now().toUtc().toIso8601String().substring(
               0,
@@ -189,6 +191,38 @@ void main() {
             await tester.pump();
             expect(find.text('Pause'), findsOneWidget);
           }
+          await tester.ensureVisible(find.text('Spin'));
+          await tester.tap(find.text('Spin'));
+          await waitFor(find.text('Acknowledge result'));
+          final second = await tester.runAsync(() => db.results.read(run));
+          final interruptedTicket = second!.draws.last.ticket;
+          // Route loss must preserve a pending winner even after its cue ends.
+          // Duplicate native notifications must not acknowledge or redraw it.
+          for (var i = 0; i < 2; i++) {
+            await tester.runAsync(() async {
+              await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+                'ruffle/media_interruption',
+                const StandardMethodCodec().encodeMethodCall(
+                  const MethodCall('pause'),
+                ),
+                (_) {},
+              );
+            });
+            await waitFor(find.text('Resume'));
+          }
+          expect(find.text('Acknowledge result'), findsNothing);
+          expect(
+            find.text('Audio interrupted. Check speaker routing, then Resume.'),
+            findsOneWidget,
+          );
+          expect(find.text('$interruptedTicket'), findsOneWidget);
+          final interrupted = await tester.runAsync(() => db.results.read(run));
+          expect(interrupted!.draws, hasLength(2));
+          expect(interrupted.draws.last.ticket, interruptedTicket);
+          await tester.ensureVisible(find.text('Resume'));
+          await tester.tap(find.text('Resume'));
+          await waitFor(find.text('Acknowledge result'));
+          expect(find.text('$interruptedTicket'), findsOneWidget);
           expect(tester.takeException(), isNull);
         } finally {
           semantics.dispose();

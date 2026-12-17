@@ -773,3 +773,36 @@ Ordinary installed release source `f528304`, synthetic T3 (tickets 1–10, three
 Checklist fields updated. M06 physical Bluetooth disconnect/reconnect is next and remains unpassed. No Acknowledge, additional Spin, Stop, reinstall or data reset was performed. Raw device screenshots remain ignored local artifacts; split-screen images include another app and are not published.
 
 #22 remains In progress; AC12/AC13 and overall acceptance stay open. Signing, decoder-budget review and further worst-case automated checks remain deferred. TalkBack is removed from requirements; parallel animation research remains separate. OEM transfer remains Not run (no destination).
+
+
+## WP22 M06 Bluetooth interruption correction — 17 December 2026
+
+The operator physically disconnected the connected Bluetooth device while T3
+remained foreground with unacknowledged ticket 2, 1/3 draws and two prizes left.
+The winner/count survived, but Pause/Acknowledge remained available: the app did
+not enter the required explicit-Resume state. M06 is failed pending retest.
+The operator reconnected and could not confirm hearing the original winner cue;
+audibility is unconfirmed, not passed.
+
+Android's interruption handler suppressed notifications when both video handle
+and short celebration cue were absent. This happens in the default Winter glow
+presentation after the sound has finished. Remove that early return: route loss
+still releases native media/audio focus and forwards pause to Dart. The Dart
+handler exists only during presentation; it preserves the durable result and
+requires explicit Resume. No Bluetooth adapter control, system volume override,
+draw or persistence rule changes.
+
+The widget regression sends duplicate native interruption messages with a pending
+second winner at three window sizes and 200% text. It checks an unchanged two-result count and pending
+winner ticket, visible winner, no Acknowledge while paused, guidance and explicit
+Resume back to the same winner. The existing window-platform fake is necessary
+for Resume; the new sequence follows the earlier keyboard/timer sequence so the
+independent timer assertions retain their baseline. Final targeted Flutter run:
+all seven tests pass; source/test/integration Flutter analysis is clean. The first
+whole-checkout analysis attempt stalled and was cancelled without a result.
+Native tests, release build, update-only deployment and physical retest are
+recorded below when complete. No new device pass is inferred from host tests.
+
+#22 remains In progress; signing, decoder-budget review and further worst-case
+automated checks remain deferred. TalkBack is removed from requirements. Parallel
+animation research stays separate; OEM transfer remains Not run.
